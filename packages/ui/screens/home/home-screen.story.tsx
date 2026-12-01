@@ -5,7 +5,7 @@ import { HomeScreen } from "./home-screen";
 
 const byId = (id: string) => users.find((u) => u.id === id) as User;
 
-const meta: Meta<typeof HomeScreen> = { title: "Screens/Overview/Home", component: HomeScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof HomeScreen> = { title: "Screens/Home/Home", id: "screens-overview-home", component: HomeScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof HomeScreen>;
 

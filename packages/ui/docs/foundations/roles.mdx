@@ -1,0 +1,59 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { PermissionMatrix } from "../../components/meraki/permission-matrix";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, SCREEN, docs, story } from "../components";
+
+<Meta title="Foundations/Roles & permissions" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Roles &" accent="permissions">
+  Who can see and do what, decided in one place and enforced twice.
+</Hero>
+
+<Lead>
+  Each person has an access level and a role. <b>Admins</b> can do everything at every salon. <b>Users</b> can do what their role allows, at the salons they belong to. The same table drives what the screens show and what the database will allow.
+</Lead>
+
+## The roles
+
+<DocTable
+  columns={["Role", "In the salon", "Can"]}
+  rows={[
+    ["Owner", "Owns the business", "Everything. Always an admin."],
+    ["Manager", "Runs a salon", "Count, adjust, schedule and approve counts, build and receive orders, review flags, see costs and reports."],
+    ["Front desk", "Receives deliveries", "See stock, count, log use, see orders and receive them."],
+    ["Technician", "Uses the products", "See stock, count and log use."],
+  ]}
+/>
+
+## The full table
+
+This is the live component the Team screen uses, reading the real rules.
+
+<div className="sb-unstyled my-5">
+  <PermissionMatrix />
+</div>
+
+## Rules that are not about roles
+
+<DocTable
+  columns={["Rule", "Why"]}
+  rows={[
+    ["Only an admin who did not create an order can approve it", "Nobody approves their own spending."],
+    ["Nobody can close a flag about their own entry", "A flag is a question about what someone did. Someone else answers it."],
+    ["A person sees only the salons they belong to", "A Lynnfield manager cannot change Newburyport's stock."],
+    ["Costs are hidden from roles without the costs permission", "Front desk and technicians see quantities, not dollars."],
+    ["An open invite link can never grant admin", "A link that might be forwarded should not hand out the keys."],
+    ["The last admin cannot be removed or demoted", "The salon can never lock itself out."],
+  ]}
+/>
+
+<Callout tone="note" title="See it per role">
+  Most screens have a story for a role with less access, for example <DocLink href={story(SCREEN.stock, "As Technician")}>Stock as a technician</DocLink>. They are gathered under <DocLink href={docs("Edge cases/Overview")}>Edge cases</DocLink>.
+</Callout>
+
+<Callout tone="client" title="Still to decide with Meraki">
+  Whether requiring a second admin to approve orders is what Meraki wants, whether open invite links stay, and whether a non-owner admin may remove an owner. These are on the <DocLink href={docs("Start Here/Status board")}>status board</DocLink>.
+</Callout>
+
+</Page>

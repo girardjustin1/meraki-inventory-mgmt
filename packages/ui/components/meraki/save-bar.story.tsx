@@ -39,7 +39,9 @@ const Demo = ({ startWith, ...props }: Partial<SaveBarProps> & { startWith?: { p
 };
 
 const meta: Meta<typeof SaveBar> = {
-    title: "Meraki/Save bar",
+    title: "Components/Operations/Shell & navigation/Save bar",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-save-bar",
     component: SaveBar,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

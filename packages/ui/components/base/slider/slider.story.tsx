@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Sliders from "@/components/base/slider/slider.demo";
 
 export default {
-    title: "Base components/Sliders",
+    title: "Components/Untitled UI/Base/Sliders",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-sliders",
     decorators: [
         (Story: FC) => (
             <div className="bg-primary p-16">

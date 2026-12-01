@@ -5,7 +5,9 @@ import { TextArea } from "@/components/base/textarea/textarea";
 import { FieldChips } from "./field-chips";
 
 const meta: Meta<typeof FieldChips> = {
-    title: "Meraki/Field chips",
+    title: "Components/Operations/Shell & navigation/Field chips",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-field-chips",
     component: FieldChips,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

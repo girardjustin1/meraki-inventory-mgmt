@@ -7,7 +7,9 @@ import { SettingsTeamScreen } from "./settings-team-screen";
 const owner = users.find((u) => u.role === "owner") as User;
 
 const meta: Meta<typeof SettingsTeamScreen> = {
-    title: "Screens/Settings/Team",
+    title: "Screens/Admin/Team",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "screens-settings-team",
     component: SettingsTeamScreen,
     parameters: { layout: "fullscreen" },
     args: { user: owner },

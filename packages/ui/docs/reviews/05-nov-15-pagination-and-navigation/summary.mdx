@@ -1,0 +1,106 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, SCREEN, app, component, newStory, story } from "../../components";
+import { Points, StatusLine, Where } from "../blocks";
+
+<Meta title="Reviews/Nov 15 · Pagination & navigation/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Nov 15 ·" accent="Pagination & navigation">
+  Stock in pages, a search icon in place of the search bar, and a fix for the first load.
+</Hero>
+
+<Lead>
+  Asked for: the stock list in pages, with a choice of page size and an address for each page, then the control made simpler and stacked on a phone; and a search icon beside the logo in place of the search bar. Delivered: all of that on the supplies list and the polish wall, as a shared component other lists can adopt. The round also fixed a fault: a remembered salon and person were ignored the first time a page loaded.
+</Lead>
+
+<Facts
+  items={[
+    { value: "50", label: "Items a page by default", note: "The choice carries across the stock tabs." },
+    { value: "4", label: "Page sizes", note: "10, 25, 50 and 100." },
+    { value: "2", label: "Lists paged", note: "Supplies and the polish wall. The tips grid is not paged." },
+    { value: "48", label: "Engine tests", note: "All passing, with both builds." },
+  ]}
+/>
+
+## What was asked and what changed
+
+<DocTable
+  columns={["Asked for", "What changed", "Where to look"]}
+  rows={[
+    [
+      "Stock in pages, with a page size picker",
+      "Supplies and the polish wall are paged in place of a list that grew with \"Show more\". Sizes are 10, 25, 50 and 100. Ticked rows stay ticked from page to page.",
+      <Where
+        links={[
+          ["Stock list, ten a page", story(SCREEN.stock, "Ten Per Page")],
+          ["List pagination", story(component("List pagination"), "Default")],
+        ]}
+      />,
+    ],
+    [
+      "An address for each page",
+      "The page and the page size are in the address, so any page can be bookmarked or sent. A new search, filter, tab or salon starts again at page 1, and a link past the last page opens the last page.",
+      <Where
+        links={[
+          ["Stock list, polish page three", story(SCREEN.stock, "Polish Page Three")],
+          ["The same page in the prototype", app("/stock?tab=polish&page=3&per=25")],
+        ]}
+      />,
+    ],
+    [
+      "The control simplified to one line",
+      "Items per page, then a step back, the rows showing out of the total, and a step forward. The page numbers and the Previous and Next labels are gone. It is built from Untitled UI's own select and buttons.",
+      <Where
+        links={[
+          ["List pagination, many pages", story(component("List pagination"), "Many Pages")],
+          ["List pagination, one page", story(component("List pagination"), "One Page")],
+        ]}
+      />,
+    ],
+    [
+      "Stacked on a phone",
+      "On a phone the arrows come first and the size picker sits under them. Both are compact and centred.",
+      <Where
+        links={[
+          ["List pagination, phone", story(component("List pagination"), "Mobile")],
+          ["Stock list, phone", story(SCREEN.stock, "Mobile")],
+        ]}
+      />,
+    ],
+    [
+      "A search icon beside the logo, in place of the search bar",
+      "The icon opens the same search as Cmd+K and frees a row in the left rail.",
+      <Where
+        links={[
+          ["App shell", story(component("App shell"), "Desktop")],
+          ["Command menu", story(component("Command menu"), "Open")],
+        ]}
+      />,
+    ],
+    [
+      "Also fixed: the first load ignored a remembered salon and person",
+      "Screens are now drawn in the browser only. Before, a page drawn on the server first started on the defaults and stayed there, so a manager of one salon could land on the other. The published static site was not affected.",
+      "No story shows this. It only happens when the app runs on a server.",
+    ],
+  ]}
+/>
+
+<Callout title="The stories are shown as they are today">
+  <DocLink href={newStory("Reviews/Nov 15 · Pagination & navigation/Edits", "Stock Ten Per Page")}>Edits</DocLink> shows the stories this round added or changed, one after another.
+</Callout>
+
+<Callout tone="warning" title="Not verified or still open">
+  <Points
+    items={[
+      "At 320px wide the stock page scrolls sideways by about 10px. This was noted and not investigated.",
+      "Only Stock was paged in this round. The component was left for the other lists to adopt.",
+      "The Gel-X tips tab is one grid of 19 rows and is not paged.",
+      "The record shows phone layouts checked at 390px and 360px wide. It does not mention a physical phone.",
+    ]}
+  />
+</Callout>
+
+<StatusLine status="live">Merged to main on Nov 15, 2026, in pull request 4.</StatusLine>
+
+</Page>

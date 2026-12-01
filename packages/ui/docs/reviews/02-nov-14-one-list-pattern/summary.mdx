@@ -1,0 +1,146 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, SCREEN, component, newStory, story } from "../../components";
+import { Points, StatusLine, Where } from "../blocks";
+
+<Meta title="Reviews/Nov 14 · One list pattern/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Nov 14 ·" accent="One list pattern">
+  The third round of the day, after the first pass was compared with the Shopify admin.
+</Hero>
+
+<Lead>
+  Asked for: the inventory table and detail pages to work the way the Shopify admin's do, with each thing said once and the same controls on every list. Delivered: navigation grouped by job, a Home that fits one screen, item and order pages rebuilt around a main column and a right rail, and one toolbar with one-line rows on six lists. Quantities are edited where they are shown, rows can be acted on in batches, a polish colour holds its finishes as variants, and collections were added. The patterns are borrowed and the look stays Meraki's.
+</Lead>
+
+<Facts
+  items={[
+    { value: "6", label: "Lists on one pattern", note: "Stock, Orders, Counts, Flags, Activity and Collections." },
+    { value: "29", label: "Screens", note: "On 40 routes. Collections and Collection detail are new." },
+    { value: "48", label: "Engine tests", note: "46 before this round." },
+    { value: "350", label: "Database rule checks", note: "Unchanged, and still run in an in-memory Postgres." },
+  ]}
+/>
+
+## What was asked and what changed
+
+<DocTable
+  columns={["Asked for", "What changed", "Where to look"]}
+  rows={[
+    [
+      "Navigation grouped by job",
+      "The sidebar and the More menu on a phone are grouped as Inventory, Purchasing, Review and Insights. The note about prototype data became a small chip that opens on click.",
+      <Where
+        links={[
+          ["App shell", story(component("App shell"), "Desktop")],
+          ["More, phone", story(SCREEN.more, "Mobile")],
+        ]}
+      />,
+    ],
+    [
+      "A slimmer Home",
+      "The stat cards, the stock health bar, the long flag and reorder lists and the recent activity are gone. Home is one strip of three linked numbers, a one-line-per-task list for today, three flags and five items running low. It fits one screen.",
+      <Where
+        links={[
+          ["Home", story(SCREEN.home, "Desktop")],
+          ["Home, nothing to do", story(SCREEN.home, "Nothing To Do")],
+          ["Number strip", story(component("Number strip"), "Default")],
+        ]}
+      />,
+    ],
+    [
+      "Item and order pages built around a main column and a right rail",
+      "The item page is one scroll in place of tabs: details, stock per salon, the forecast, orders, flags, history and notes, with status and reorder settings in a plain right rail and one bar for unsaved changes. The order page follows the same shape, with one-line rows, a timeline, and a product picker locked to the order's vendor.",
+      <Where
+        links={[
+          ["Item detail", story(SCREEN.item, "Desktop")],
+          ["Item detail, unsaved", story(SCREEN.item, "Unsaved")],
+          ["Order detail, draft", story(SCREEN.order, "Draft")],
+          ["Order detail, adding items", story(SCREEN.order, "Adding Items")],
+          ["Save bar", story(component("Save bar"), "Unsaved")],
+        ]}
+      />,
+    ],
+    [
+      "One toolbar and one-line rows on every list",
+      "Stock, Orders, Counts, Flags, Activity and Collections share a single bar for views, search, filters and sort, with one line per row and compact cards on a phone. Every view is in the address bar.",
+      <Where
+        links={[
+          ["Data table toolbar", story(component("Data table toolbar"), "Default")],
+          ["Stock list", story(SCREEN.stock, "Desktop")],
+          ["Orders", story(SCREEN.orders, "Desktop")],
+          ["Counts", story(SCREEN.counts, "Desktop")],
+          ["Review queue", story(SCREEN.flags, "Desktop")],
+          ["Activity log", story(SCREEN.activity, "Desktop")],
+        ]}
+      />,
+    ],
+    [
+      "Quantities edited in place",
+      "In the stock table a quantity is a button: adjust by an amount or set a new number, give a reason, and undo if needed. Several items can be edited together in a spreadsheet-style grid.",
+      <Where
+        links={[
+          ["Stock list, editing a quantity", story(SCREEN.stock, "Editing Quantity")],
+          ["Stock list, editing in a grid", story(SCREEN.stock, "Bulk Editing")],
+          ["Quantity edit popover", story(component("Quantity edit popover"), "Open")],
+        ]}
+      />,
+    ],
+    [
+      "Batch actions",
+      "Ticked rows can be acted on together on Stock, Orders, Counts and Flags. An action that does not apply to some of the rows runs for the rest and says what was skipped and why. Dismissing flags in bulk leaves high-severity ones in the queue unless a box is ticked and a note written, and resolving them asks for the PIN.",
+      <Where
+        links={[
+          ["Stock list, selected", story(SCREEN.stock, "Selected")],
+          ["Orders, selected", story(SCREEN.orders, "Selected")],
+          ["Counts, selected", story(SCREEN.counts, "Selected")],
+          ["Review queue, dismissing", story(SCREEN.flags, "Dismiss High Severity")],
+          ["Review queue, resolving", story(SCREEN.flags, "Resolve Selected")],
+        ]}
+      />,
+    ],
+    [
+      "Polish finishes as variants",
+      "A colour is one product with a row per finish (Regular, Gel, Dip), each with its bottles in use and in backstock. The polish wall filters by finish, and the product picker nests the finishes under the colour.",
+      <Where
+        links={[
+          ["Item detail, a polish colour", story(SCREEN.item, "Polish Item")],
+          ["Item detail, adjusting a finish", story(SCREEN.item, "Polish Variant Adjusting")],
+          ["Stock list, gel only", story(SCREEN.stock, "Polish Gel")],
+        ]}
+      />,
+    ],
+    [
+      "Collections",
+      "Saved sets of items, picked by hand or defined by rules: a list screen, a detail screen and a rules editor, with \"Count this collection\" and \"Order what's low\".",
+      <Where
+        links={[
+          ["Collections", story(SCREEN.collections, "Desktop")],
+          ["Collection detail", story(SCREEN.collection, "Desktop")],
+          ["Collection detail, editing rules", story(SCREEN.collection, "Editing Rules")],
+        ]}
+      />,
+    ],
+  ]}
+/>
+
+<Callout title="The stories are shown as they are today">
+  <DocLink href={newStory("Reviews/Nov 14 · One list pattern/Edits", "Navigation Grouped")}>Edits</DocLink> shows the stories this round added or changed, one after another. A story is the live screen, not a picture taken on the day, so a screen that a later round changed again looks the way it does now.
+</Callout>
+
+<Callout tone="warning" title="Not verified or still open">
+  <Points
+    items={[
+      "Batch actions, edits made in place and changes to a collection last until the page is reloaded. Nothing is written to a database yet.",
+      "Exported CSV files were triggered and confirmed on screen. Their contents have not been opened and checked.",
+      "Shift-click range selection, and long-press selection on a phone, were not exercised by the automated browser checks.",
+      "A collection has no record of who last changed it, and a count is not yet linked to the collection it came from, so \"Used for\" on a collection is an estimate.",
+      "The polish reorder point is worked out in two places, the stock list and the colour forecast, and they can differ by a bottle.",
+    ]}
+  />
+</Callout>
+
+<StatusLine status="live">Merged to main on Nov 14, 2026, in pull request 1.</StatusLine>
+
+</Page>

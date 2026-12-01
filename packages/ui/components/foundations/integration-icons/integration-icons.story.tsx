@@ -38,7 +38,9 @@ const icons = [
 ];
 
 export default {
-    title: "Foundations/Integration Icons",
+    title: "Components/Untitled UI/Foundations/Integration Icons",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "foundations-integration-icons",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen w-full overflow-auto bg-primary p-8">

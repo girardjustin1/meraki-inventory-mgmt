@@ -1,0 +1,72 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, LinkCards, Page, docs } from "../components";
+import { EMPTY, ERRORS, GAPS, GROUPS, LIMITS, NOT_SHOWN, PHONE, ROLES, SAFEGUARDS } from "./cases";
+import { COLUMNS, cards, rows } from "./edge";
+
+<Meta title="Edge cases/Overview" />
+
+<Page>
+
+<Hero eyebrow="Edge cases" title="When things are" accent="not normal">
+  How the app behaves when a list is empty, a person is not allowed, the data is thin, or something goes wrong.
+</Hero>
+
+<Lead>
+  An edge case here is any moment the usual screen does not fit: nothing to show, a role that cannot do the thing, a number that is only a sample, a list at its longest, a step the app makes a person stop at, or an error. Each one is a story you can open, with one sentence saying what should happen. Read the sentence, open the story, and check that the screen does what the sentence says.
+</Lead>
+
+<LinkCards items={cards(GROUPS)} />
+
+<Callout tone="note" title="Where these stories come from">
+  Nothing here is drawn twice. Every edge case is a story from its own screen, shown again in this section, so a change to the screen changes it here too. The screens themselves are in the <DocLink href={docs("Screens/Screen index")}>Screen index</DocLink>.
+</Callout>
+
+## Empty & first use
+
+Nothing to show yet, nothing that matches, or a link to something that is not there. The screen should say which of those it is and give the next step.
+
+<DocTable columns={COLUMNS} rows={rows(EMPTY)} />
+
+## Roles & permissions
+
+The same screen for the owner, a manager, front desk and a technician, and what each role cannot open, change or see. A screen a role cannot open says so in words. It does not show a blank page.
+
+<DocTable columns={COLUMNS} rows={rows(ROLES)} />
+
+## Data gaps
+
+Numbers that are samples, values that are missing, and things the records cannot say yet. The screen should mark what is not real and say what is missing. It should not fill the gap with a guess.
+
+<DocTable columns={COLUMNS} rows={rows(GAPS)} />
+
+## Limits & extremes
+
+The longest name, the biggest list, the last page, the largest order, and zero. Nothing should be cut off, and a link to somewhere past the end should still land somewhere useful.
+
+<DocTable columns={COLUMNS} rows={rows(LIMITS)} />
+
+## Safeguards
+
+Where the app slows a person down or stops them, so a mistake or a conflict of interest is caught. Nobody approves or receives their own order, approves their own count, or closes a flag about themselves.
+
+<DocTable columns={COLUMNS} rows={rows(SAFEGUARDS)} />
+
+## Errors & recovery
+
+Something went wrong or was refused. The screen should say what happened in plain words and what to do next.
+
+<DocTable columns={COLUMNS} rows={rows(ERRORS)} />
+
+## On a phone
+
+The same hard cases at 390 pixels wide, where there is the least room for them.
+
+<DocTable columns={COLUMNS} rows={rows(PHONE)} />
+
+## Not shown yet
+
+These situations have no story. Some are not built, and some cannot be shown without changing a screen first.
+
+<DocTable columns={["Situation", "Why it is not shown"]} rows={NOT_SHOWN.map((item) => [item.situation, item.why])} />
+
+</Page>

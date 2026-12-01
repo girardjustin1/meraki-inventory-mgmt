@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Demos from "./tabs.demo";
 
 export default {
-    title: "Application/Tabs",
+    title: "Components/Untitled UI/Application/Tabs",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-tabs",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen items-center justify-center bg-primary p-8">

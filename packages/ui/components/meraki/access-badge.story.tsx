@@ -5,7 +5,9 @@ import { ACCESS_DESCRIPTION } from "@/engine/permissions";
 import { AccessBadge } from "./access-badge";
 
 const meta: Meta<typeof AccessBadge> = {
-    title: "Meraki/Access badge",
+    title: "Components/Operations/Access & team/Access badge",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-access-badge",
     component: AccessBadge,
     parameters: { layout: "padded" },
     args: { access: "admin" },

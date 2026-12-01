@@ -1,0 +1,54 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, StatusTag, Steps, docs } from "../components";
+
+<Meta title="Start Here/Process & roadmap" />
+
+<Page>
+
+<Hero eyebrow="Start here" title="Process &" accent="roadmap">
+  How a change gets from a request to the live prototype, and what comes after the prototype.
+</Hero>
+
+<Lead>
+  The app is being designed in the open, one review round at a time. Each round is small enough to look at in one sitting, and each leaves a record here.
+</Lead>
+
+## How a round works
+
+<Steps
+  items={[
+    { title: "A request", text: "A change is asked for: a new screen, a different layout, a rule that should work another way." },
+    { title: "Built on a branch", text: "The change is built and checked on a copy of the project, so the published prototype does not move while work is in progress." },
+    { title: "Shown locally first", text: "It runs on the designer's own computer and is reviewed there. Nothing is published until it has a yes." },
+    { title: "Recorded here", text: <>The round gets a folder under <b>Reviews</b>: a summary, and the screens it changed. Anything risky gets a story under <b>Edge cases</b>.</> },
+    { title: "Merged and published", text: "Once agreed, the change is merged. The prototype and this Storybook rebuild themselves and are live about two minutes later." },
+  ]}
+/>
+
+<Callout tone="note" title="Checks that run before anything is merged">
+  The screens are type-checked, the forecasting and flag rules have 48 automated tests, the database rules have 350 checks against a throwaway database, and both the app and this Storybook must build. Each screen is also driven in a real browser at desktop and phone width.
+</Callout>
+
+## Roadmap
+
+Seven milestones. The first is this review. Each later one depends on something Meraki supplies or decides.
+
+<DocTable
+  columns={["Milestone", "What it includes", "Depends on", "Status"]}
+  rows={[
+    ["1. Review", "Walk the screens with the owner and settle the open questions.", "Nothing", <StatusTag status="in-review" />],
+    ["2. Live data", "Create the sign-in, database, email and hosting accounts. Load the catalogue. Real sign-in and PIN.", "Account access and a sending domain", <StatusTag status="not-connected" />],
+    ["3. Daily use at Lynnfield", "Counts, receiving, adjustments and scanning on real data. Shelf labels. The weekly digest.", "Milestone 2 and a cleaned supply list", <StatusTag status="planned" />],
+    ["4. Ordering", "The reorder builder and approvals live. Emailed purchase orders. Costs from invoices.", "Vendor contacts and price lists", <StatusTag status="planned" />],
+    ["5. Newburyport", "The second salon with its own catalogue and counts. Transfers between salons.", "Newburyport's inventory list", <StatusTag status="planned" />],
+    ["6. Deeper insight", "Usage per service from the booking system, seasonality, ordering through vendor systems where they exist, counting without a connection.", "Booking-system access and 6 to 12 months of history", <StatusTag status="planned" />],
+    ["7. Cart agent pilot", "An AI agent fills one vendor's cart from an approved order and stops for a person to review and pay.", "The vendor's terms allowing it", <StatusTag status="planned" />],
+  ]}
+  caption="From section 10 of the product requirements."
+/>
+
+## Open questions
+
+Fifteen questions are open with Meraki. The ones that block a milestone are on the <DocLink href={docs("Start Here/Status board")}>status board</DocLink>; the full list is in section 11 of the <DocLink href={docs("Research/Product requirements")}>product requirements</DocLink>.
+
+</Page>

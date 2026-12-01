@@ -12,7 +12,9 @@ const Controlled = ({ vendor, isDisabled }: { vendor: Vendor; isDisabled?: boole
 };
 
 const meta: Meta<typeof SendOptionList> = {
-    title: "Meraki/Send option list",
+    title: "Components/Operations/Orders & receiving/Send option list",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-send-option-list",
     component: SendOptionList,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

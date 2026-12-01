@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Tags from "@/components/base/tags/tags.demo";
 
 export default {
-    title: "Base components/Tags",
+    title: "Components/Untitled UI/Base/Tags",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-tags",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen w-full overflow-auto bg-primary p-4">

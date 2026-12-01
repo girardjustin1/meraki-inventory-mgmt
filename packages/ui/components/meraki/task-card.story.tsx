@@ -11,7 +11,9 @@ const done = byId("task-done-run");
 const overdue: Task = { ...assigned, id: "task-overdue", title: "Costco run for Lynnfield", dueAt: "2026-11-12T13:00:00Z" };
 
 const meta: Meta<typeof TaskCard> = {
-    title: "Meraki/Task card",
+    title: "Components/Operations/Notes & tasks/Task card",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-task-card",
     component: TaskCard,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

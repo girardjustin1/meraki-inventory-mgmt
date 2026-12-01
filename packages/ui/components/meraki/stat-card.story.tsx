@@ -3,7 +3,9 @@ import { AlertTriangle, Flag01, Package, Truck01 } from "@untitledui/icons";
 import { StatCard, StatGrid } from "./stat-card";
 
 const meta: Meta<typeof StatCard> = {
-    title: "Meraki/Stat card",
+    title: "Components/Operations/Lists & tables/Stat card",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-stat-card",
     component: StatCard,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

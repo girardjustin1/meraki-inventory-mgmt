@@ -3,7 +3,12 @@ import { users } from "@/data/inventory";
 import type { User } from "@/data/types";
 import { CollectionsScreen } from "./collections-screen";
 
-const meta: Meta<typeof CollectionsScreen> = { title: "Screens/Stock/Collections", component: CollectionsScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof CollectionsScreen> = {
+    title: "Screens/Inventory/Collections",
+    id: "screens-stock-collections",
+    component: CollectionsScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof CollectionsScreen>;
 

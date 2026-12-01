@@ -82,7 +82,9 @@ const every: StockMovement[] = [
 ];
 
 const meta: Meta<typeof LedgerList> = {
-    title: "Meraki/Ledger list",
+    title: "Components/Operations/Stock/Ledger list",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-ledger-list",
     component: LedgerList,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

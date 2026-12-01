@@ -5,7 +5,12 @@ import { TaskDetailScreen } from "./task-detail-screen";
 
 const jordan = users.find((u) => u.id === "u-mgr-lyn") as User;
 
-const meta: Meta<typeof TaskDetailScreen> = { title: "Screens/Tasks/Pickup run", component: TaskDetailScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof TaskDetailScreen> = {
+    title: "Screens/Purchasing/Pickup run",
+    id: "screens-tasks-pickup-run",
+    component: TaskDetailScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof TaskDetailScreen>;
 

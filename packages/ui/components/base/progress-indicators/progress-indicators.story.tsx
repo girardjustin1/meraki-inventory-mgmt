@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Demos from "./progress-indicators.demo";
 
 export default {
-    title: "Base components/Progress indicators",
+    title: "Components/Untitled UI/Base/Progress indicators",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-progress-indicators",
 };
 
 const DefaultDecorator = (Story: FC) => (

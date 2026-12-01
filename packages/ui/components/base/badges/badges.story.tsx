@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Badges from "@/components/base/badges/badges.demo";
 
 export default {
-    title: "Base components/Badges",
+    title: "Components/Untitled UI/Base/Badges",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-badges",
     decorators: [
         (Story: FC) => (
             <div className="flex h-screen w-full bg-primary p-4">

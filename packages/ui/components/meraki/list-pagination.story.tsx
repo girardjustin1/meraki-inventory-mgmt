@@ -24,7 +24,9 @@ const Demo = ({ total = 333, noun = "colours", page: startPage = 1, pageSize: st
 };
 
 const meta: Meta<typeof ListPagination> = {
-    title: "Meraki/List pagination",
+    title: "Components/Operations/Lists & tables/List pagination",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-list-pagination",
     component: ListPagination,
     render: (args) => <Demo {...args} />,
 };
@@ -41,4 +43,4 @@ export const ManyPages: Story = { args: { pageSize: 10, page: 17 } };
 export const OnePage: Story = { args: { total: 36, noun: "supplies" } };
 
 /** On a phone the arrows come first and the size picker sits under them, both centred. */
-export const Mobile: Story = { args: { page: 2 }, globals: { viewport: { value: "mobile1", isRotated: false } } };
+export const Mobile: Story = { args: { page: 2 }, globals: { viewport: { value: "mobile", isRotated: false } } };

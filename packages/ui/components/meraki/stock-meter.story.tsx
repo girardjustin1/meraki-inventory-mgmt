@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { StockMeter } from "./stock-meter";
 
 const meta: Meta<typeof StockMeter> = {
-    title: "Meraki/Stock meter",
+    title: "Components/Operations/Stock/Stock meter",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-stock-meter",
     component: StockMeter,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

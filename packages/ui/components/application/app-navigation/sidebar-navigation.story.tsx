@@ -2,7 +2,9 @@ import { withOverlayAware } from "@/components/internal/decorators";
 import * as Demos from "./sidebar-navigation.demo";
 
 export default {
-    title: "Application/Application navigation",
+    title: "Components/Untitled UI/Application/Application navigation",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-application-navigation",
     decorators: [
         withOverlayAware((Story) => (
             <div className="min-h-screen w-full bg-primary">

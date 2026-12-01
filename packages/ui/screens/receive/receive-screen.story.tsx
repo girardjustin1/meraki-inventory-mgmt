@@ -2,7 +2,12 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { CURRENT_USER } from "@/data/inventory";
 import { ReceiveScreen } from "./receive-screen";
 
-const meta: Meta<typeof ReceiveScreen> = { title: "Screens/Receiving/Receive delivery", component: ReceiveScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof ReceiveScreen> = {
+    title: "Screens/Purchasing/Receive delivery",
+    id: "screens-receiving-receive-delivery",
+    component: ReceiveScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof ReceiveScreen>;
 

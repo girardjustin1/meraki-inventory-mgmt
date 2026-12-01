@@ -10,7 +10,9 @@ const amazon = pick("lynnfield-2026-11-supply-amazon");
 const longPolish = pick("lynnfield-2026-07-polish-nail-supply-store");
 
 const meta: Meta<typeof OrderEmailDraft> = {
-    title: "Meraki/Order email draft",
+    title: "Components/Operations/Orders & receiving/Order email draft",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-order-email-draft",
     component: OrderEmailDraft,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

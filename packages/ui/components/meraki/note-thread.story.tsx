@@ -9,7 +9,9 @@ const sam = users.find((u) => u.id === "u-tech-1") as User;
 const morgan = users.find((u) => u.id === "u-fd-lyn") as User;
 
 const meta: Meta<typeof NoteThread> = {
-    title: "Meraki/Note thread",
+    title: "Components/Operations/Notes & tasks/Note thread",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-note-thread",
     component: NoteThread,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

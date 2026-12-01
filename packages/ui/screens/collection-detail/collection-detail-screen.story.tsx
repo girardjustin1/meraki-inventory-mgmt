@@ -4,7 +4,9 @@ import type { User } from "@/data/types";
 import { CollectionDetailScreen } from "./collection-detail-screen";
 
 const meta: Meta<typeof CollectionDetailScreen> = {
-    title: "Screens/Stock/Collection detail",
+    title: "Screens/Inventory/Collection detail",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "screens-stock-collection-detail",
     component: CollectionDetailScreen,
     parameters: { layout: "fullscreen" },
 };

@@ -10,7 +10,9 @@ const measured = reorderCalendar(lynnfield, items, vendors, TODAY, { horizonDays
 const unitOf = (id: string) => getItem(id)?.unit;
 
 const meta: Meta<typeof ReorderTimeline> = {
-    title: "Meraki/Reorder timeline",
+    title: "Components/Operations/Orders & receiving/Reorder timeline",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-reorder-timeline",
     component: ReorderTimeline,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

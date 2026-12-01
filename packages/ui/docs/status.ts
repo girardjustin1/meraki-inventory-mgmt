@@ -1,0 +1,131 @@
+import type { Status } from "./components/doc";
+
+/**
+ * Where each part of the project stands. Feeds Start Here › Status board.
+ * When work merges or something is decided, change its row here: the page reads this file.
+ */
+export interface StatusRow {
+    area: "Screens" | "Data" | "Services" | "Decisions";
+    item: string;
+    status: Status;
+    note: string;
+    /** Sidebar title of a docs page that says more. */
+    more?: string;
+}
+
+export const STATUS_ROWS: StatusRow[] = [
+    // Screens
+    {
+        area: "Screens",
+        item: "All 29 screens, desktop and phone",
+        status: "live",
+        note: "Published as a clickable prototype. Edits last until the page is reloaded.",
+        more: "Screens/Screen index",
+    },
+    {
+        area: "Screens",
+        item: "One list pattern with batch actions",
+        status: "live",
+        note: "Stock, Orders, Counts, Flags, Activity and Collections share one toolbar, one-line rows and batch actions.",
+        more: "Reviews/Nov 14 · One list pattern/Summary",
+    },
+    {
+        area: "Screens",
+        item: "Stock pagination and the search icon",
+        status: "live",
+        note: "Each page of a list has its own address; search is an icon beside the logo.",
+        more: "Reviews/Nov 15 · Pagination & navigation/Summary",
+    },
+    {
+        area: "Screens",
+        item: "This Storybook's new structure",
+        status: "live",
+        note: "Start Here, Edge cases and Reviews were added on Dec 1. The repository's README was rewritten to match.",
+        more: "Reviews/Dec 1 · Storybook reorganised/Summary",
+    },
+    {
+        area: "Screens",
+        item: "Barcode scanner on a real iPhone",
+        status: "planned",
+        note: "Works in desktop Chrome with a test video. Not yet tried on a phone in the salon.",
+    },
+
+    // Data
+    {
+        area: "Data",
+        item: "Catalogue and 2026 orders",
+        status: "live",
+        note: "145 supplies, 1,583 polish colours and 19 tip boxes, imported from the three workbooks.",
+        more: "Foundations/Data & sample rules",
+    },
+    {
+        area: "Data",
+        item: "Product photos and swatch colours",
+        status: "live",
+        note: "Every colour and tip box, and 92 of 145 supplies. Photos are linked from brand sites, not yet approved for public use.",
+        more: "Reviews/Nov 14 · Product imagery/Summary",
+    },
+    { area: "Data", item: "Costs and invoices", status: "waiting-on-meraki", note: "No prices are in the workbooks, so every dollar figure is a sample." },
+    {
+        area: "Data",
+        item: "Newburyport's inventory list",
+        status: "waiting-on-meraki",
+        note: "Only an order form exists. Newburyport stock on screen is sample data.",
+    },
+    {
+        area: "Data",
+        item: "Corrections the photo search found",
+        status: "waiting-on-meraki",
+        note: "About 20 wrong colour codes and 130 misspelt names in the sheets, listed for someone to check against the shelf.",
+        more: "Research/Product imagery",
+    },
+
+    // Services
+    {
+        area: "Services",
+        item: "Sign-in with Google and the PIN lock",
+        status: "not-connected",
+        note: "Screens and server code are written. No Clerk project exists yet.",
+    },
+    {
+        area: "Services",
+        item: "Database",
+        status: "not-connected",
+        note: "Schema and access rules are written and tested in a throwaway database. No Supabase project exists yet.",
+    },
+    {
+        area: "Services",
+        item: "Digest and alert emails",
+        status: "not-connected",
+        note: "Templates and schedules are written. No Resend account or sending domain yet.",
+    },
+    {
+        area: "Services",
+        item: "Hosting",
+        status: "live",
+        note: "The prototype is on GitHub Pages. The real app needs a host that runs a server, such as Vercel.",
+        more: "Reviews/Nov 14 · Live on GitHub Pages/Summary",
+    },
+
+    // Decisions
+    {
+        area: "Decisions",
+        item: "Who approves orders",
+        status: "waiting-on-meraki",
+        note: "The app requires an admin who did not create the order. If admins also build orders, Meraki needs at least two.",
+    },
+    { area: "Decisions", item: "Open invite links", status: "waiting-on-meraki", note: "Keep them for hiring at the front desk, or allow email invites only." },
+    {
+        area: "Decisions",
+        item: "Phones, a shared tablet, or both",
+        status: "waiting-on-meraki",
+        note: "Decides how prominent the PIN and switching person should be.",
+    },
+    {
+        area: "Decisions",
+        item: "The 119 Lynnfield order lines never marked received",
+        status: "waiting-on-meraki",
+        note: "A one-time check of whether those goods arrived would reset the baseline.",
+    },
+    { area: "Decisions", item: "Repository visibility", status: "live", note: "Public by choice. Nothing private goes in the repository or on these pages." },
+];

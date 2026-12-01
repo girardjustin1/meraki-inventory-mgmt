@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Demos from "./loading-indicator.demo";
 
 export default {
-    title: "Application/Loading indicators",
+    title: "Components/Untitled UI/Application/Loading indicators",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-loading-indicators",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen items-center justify-center bg-primary p-8">

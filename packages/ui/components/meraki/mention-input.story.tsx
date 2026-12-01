@@ -45,7 +45,9 @@ const Controlled = ({ hideSubmit, ...props }: Partial<MentionInputProps> & { hid
 };
 
 const meta: Meta<typeof MentionInput> = {
-    title: "Meraki/Mention input",
+    title: "Components/Operations/Notes & tasks/Mention input",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-mention-input",
     component: MentionInput,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

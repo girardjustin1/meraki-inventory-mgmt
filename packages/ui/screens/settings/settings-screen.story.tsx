@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { SettingsScreen } from "./settings-screen";
 
-const meta: Meta<typeof SettingsScreen> = { title: "Screens/Settings/Settings", component: SettingsScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof SettingsScreen> = {
+    title: "Screens/Admin/Settings",
+    id: "screens-settings-settings",
+    component: SettingsScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof SettingsScreen>;
 

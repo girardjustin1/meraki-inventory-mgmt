@@ -17,7 +17,9 @@ const Stateful = (props: CollectionRulesEditorProps) => {
 };
 
 const meta: Meta<typeof CollectionRulesEditor> = {
-    title: "Meraki/Collection rules editor",
+    title: "Components/Operations/Stock/Collection rules editor",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-collection-rules-editor",
     component: CollectionRulesEditor,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

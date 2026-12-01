@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Selects from "@/components/base/select/select.demo";
 
 export default {
-    title: "Base components/Select",
+    title: "Components/Untitled UI/Base/Select",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-select",
 };
 
 const DefaultDecorator = (Story: FC) => (

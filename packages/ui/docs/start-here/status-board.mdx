@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, Hero, Lead, Page } from "../components";
+import { StatusCounts, StatusTable } from "./sections";
+
+<Meta title="Start Here/Status board" />
+
+<Page>
+
+<Hero eyebrow="Start here" title="Status" accent="board">
+  Where each part of the project stands today, in five words used the same way everywhere.
+</Hero>
+
+<Lead>
+  <b>Live</b> is published and working in the prototype. <b>In review</b> is built and waiting for a yes. <b>Waiting on Meraki</b> needs a decision or a file from the salon. <b>Built, not connected</b> is written and tested, with no real account behind it yet. <b>Planned</b> has not started.
+</Lead>
+
+<StatusCounts />
+
+## Screens
+
+<StatusTable area="Screens" />
+
+## Data
+
+<StatusTable area="Data" />
+
+## Services
+
+<StatusTable area="Services" />
+
+<Callout tone="note" title="Why nothing is connected yet">
+  The prototype runs with no accounts and no keys, on purpose: screens can be reviewed and changed freely, and no client data sits in a service until Meraki has agreed how the app should work. Connecting sign-in, the database and email is the next milestone on the [roadmap](?path=/docs/start-here-process-roadmap--docs).
+</Callout>
+
+## Decisions
+
+<StatusTable area="Decisions" />
+
+This board is kept in `packages/ui/docs/status.ts`. When work merges or a question is answered, its row changes there.
+
+</Page>

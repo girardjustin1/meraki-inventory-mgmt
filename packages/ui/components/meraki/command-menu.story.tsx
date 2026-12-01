@@ -5,7 +5,9 @@ import type { User } from "@/data/types";
 import { CommandMenu, CommandMenuTrigger } from "./command-menu";
 
 const meta: Meta<typeof CommandMenu> = {
-    title: "Meraki/Command menu",
+    title: "Components/Operations/Shell & navigation/Command menu",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-command-menu",
     component: CommandMenu,
     parameters: { layout: "fullscreen" },
     args: { isOpen: true, location: "lynnfield" },

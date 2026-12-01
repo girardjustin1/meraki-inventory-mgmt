@@ -21,7 +21,9 @@ const Bars = ({ values }: { values: [string, number][] }) => {
 };
 
 const meta: Meta<typeof InsightCard> = {
-    title: "Meraki/Insight card",
+    title: "Components/Operations/Insights & charts/Insight card",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-insight-card",
     component: InsightCard,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

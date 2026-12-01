@@ -6,7 +6,9 @@ import { UsageChart } from "./usage-chart";
 const pick = (confidence: Forecast["confidence"]) => forecasts.find((f) => f.locationId === "lynnfield" && f.confidence === confidence) as Forecast;
 
 const meta: Meta<typeof UsageChart> = {
-    title: "Meraki/Usage chart",
+    title: "Components/Operations/Insights & charts/Usage chart",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-usage-chart",
     component: UsageChart,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

@@ -6,7 +6,12 @@ import { NotificationsScreen } from "./notifications-screen";
 const sam = users.find((u) => u.id === "u-tech-1") as User;
 const taylor = users.find((u) => u.id === "u-tech-2") as User;
 
-const meta: Meta<typeof NotificationsScreen> = { title: "Screens/Notifications/Inbox", component: NotificationsScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof NotificationsScreen> = {
+    title: "Screens/Home/Notifications",
+    id: "screens-notifications-inbox",
+    component: NotificationsScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof NotificationsScreen>;
 

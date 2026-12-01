@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as ButtonGroup from "@/components/base/button-group/button-group.demo";
 
 export default {
-    title: "Base components/Button groups",
+    title: "Components/Untitled UI/Base/Button groups",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-button-groups",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen w-full bg-primary p-4">

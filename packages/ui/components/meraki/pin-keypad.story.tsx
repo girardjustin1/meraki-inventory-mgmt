@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { PinKeypad } from "./pin-keypad";
 
 const meta: Meta<typeof PinKeypad> = {
-    title: "Meraki/PIN keypad",
+    title: "Components/Operations/Access & team/PIN keypad",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-pin-keypad",
     component: PinKeypad,
     tags: ["autodocs"],
     parameters: { layout: "centered" },

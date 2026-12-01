@@ -9,7 +9,9 @@ const costco = pick("lynnfield-2026-11-supply-costco-bjs");
 const nailSupply = pick("lynnfield-2026-11-supply-nail-supply-store");
 
 const meta: Meta<typeof PickList> = {
-    title: "Meraki/Pick list",
+    title: "Components/Operations/Orders & receiving/Pick list",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-pick-list",
     component: PickList,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

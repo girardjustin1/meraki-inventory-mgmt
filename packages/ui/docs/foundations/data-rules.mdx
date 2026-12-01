@@ -1,0 +1,70 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, docs } from "../components";
+
+<Meta title="Foundations/Data & sample rules" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Data &" accent="sample rules">
+  What on screen is Meraki's own data, what is made up to fill a gap, and how the app works out its numbers.
+</Hero>
+
+<Lead>
+  The prototype runs on Meraki's real catalogue and 2026 order history. Where the workbooks hold nothing, the prototype fills the gap with sample values and says so. Nothing sample should ever be read as a real count or a real cost.
+</Lead>
+
+<Facts
+  items={[
+    { value: "145", label: "Supplies", note: "Real, from the Lynnfield sheet" },
+    { value: "1,583", label: "Polish colours", note: "Real, from the colour sheets" },
+    { value: "19", label: "Gel-X tip boxes", note: "Real, by shape and length" },
+    { value: "9", label: "Order cycles", note: "Real, every 2026 order" },
+  ]}
+/>
+
+## Real and sample
+
+<DocTable
+  columns={["On screen", "Where it comes from", "Marked how"]}
+  rows={[
+    ["Items, shelves, vendors, par levels", "Meraki's workbooks", "Not marked: it is real"],
+    ["Orders, received dates and quantities", "Meraki's workbooks", "Not marked: it is real"],
+    ["Polish bottles in use and in backstock at Lynnfield", "Meraki's colour sheets", "Not marked: it is real"],
+    ["Product photos and swatch colours", "Public brand and distributor pages", "Low-confidence photos are held back. Estimated colours say approximate."],
+    ["Unit costs and every dollar figure", "Made up: the workbooks hold no prices", "A Sample tag beside the number"],
+    ["Most supply counts", "Made up: the sheets record a count for few supplies", "A small dot beside the quantity"],
+    ["Everything at Newburyport", "Made up: only an order form exists for it", "The sample-data note on the screen"],
+    ["Staff", "Made up: no real names are used anywhere", "Nothing to mark: they are fictional people"],
+  ]}
+/>
+
+<Callout tone="warning" title="A rule for anything built from this data">
+  If a value is marked sample, show the mark or leave the value out. A made-up count shown as real is worse than no count.
+</Callout>
+
+## How the numbers are worked out
+
+The app keeps one record: every movement of stock, with who, when and why. Everything else is calculated from it, so there is one version of the truth and it can always be traced.
+
+<DocTable
+  columns={["Number", "How it is worked out"]}
+  rows={[
+    ["On hand", "The last count, plus what was received, minus what was used or written off since."],
+    ["Usage", "From order history today. From counts and logged use once the app is in daily use."],
+    ["Days of cover", "On hand divided by daily usage. Blank when usage is unknown."],
+    ["Reorder point", "Usage over the time an order takes to arrive, plus a margin."],
+    ["Suggested order", "Enough to return to par, when stock is at or below the reorder point or at three quarters of par."],
+    ["Incoming", "Open order lines placed in the last 120 days. Older open lines are shown as unconfirmed, not counted as on the way."],
+    ["Flags", "Rules run over the same record: a count that came up short, more received than ordered, an order far above the usual size."],
+  ]}
+/>
+
+## Polish is counted two ways
+
+A polish colour is one product with a row for each finish: Regular, Gel and Dip. Each row has bottles in use on the wall and spares in backstock. Dip powder is its own item, linked to the colour. Supplies that are not counted by the unit, such as a tub of scrub, are tracked by how full they are.
+
+## What the search for photos found
+
+Matching every item to a brand page showed mistakes in the sheets themselves: codes that belong to another colour, misspelt names, and a block of colours filed under the wrong line. The catalogue was not changed. The list is on the <DocLink href={docs("Research/Product imagery")}>Product imagery</DocLink> page for someone to check against the shelf.
+
+</Page>

@@ -1,0 +1,101 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, SCREEN, component, docs, newStory, story } from "../../components";
+import { Points, StatusLine, Where } from "../blocks";
+
+<Meta title="Reviews/Nov 14 · Product imagery/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Nov 14 ·" accent="Product imagery">
+  A photo and a true colour for the catalogue, and what the search found wrong in the spreadsheets.
+</Hero>
+
+<Lead>
+  Asked for: a product photo for every item that had none, and swatches in the real colour of the polish. Delivered: a photo for every polish colour and tip box and for 92 of the 145 supplies, the brand's own colour on 1,253 swatches, and a checked barcode on 439 items. Searching for each product also showed where the spreadsheets disagree with the brands, and that list is written down for a person to check.
+</Lead>
+
+<Facts
+  items={[
+    { value: "1,602", label: "Polish colours and tip boxes with a photo", note: "Every one of them." },
+    { value: "92 of 145", label: "Supplies with a photo", note: "44 before this round." },
+    { value: "1,253", label: "Swatches in the brand's own colour", note: "330 more are estimated from the bottle photo." },
+    { value: "439", label: "Items that gained a barcode", note: "Each passes its check digit." },
+  ]}
+/>
+
+## What was asked and what changed
+
+<DocTable
+  columns={["Asked for", "What changed", "Where to look"]}
+  rows={[
+    [
+      "A product photo for every polish colour and tip box",
+      "All 1,602 have a photo from a public brand or distributor page, matched by item. A polish page shows the bottle photo, with the swatch beside the title.",
+      <Where
+        links={[
+          ["Item detail, a polish colour", story(SCREEN.item, "Polish Item")],
+          ["Item detail, a dip powder", story(SCREEN.item, "Dip Powder Item")],
+          ["Item detail, a tip box", newStory("Reviews/Nov 14 · Product imagery/Edits", "Tip Box")],
+        ]}
+      />,
+    ],
+    [
+      "Product photos for the supplies",
+      "92 of 145 supplies show a photo, up from 44. Of the other 53, 41 name no specific product, 7 have a low-confidence match that is stored and not shown, and 5 were not found or could not be identified.",
+      <Where
+        links={[
+          ["Stock list, supplies", story(SCREEN.stock, "Desktop")],
+          ["Item detail, a supply", story(SCREEN.item, "Desktop")],
+          ["Product picker", story(component("Product picker"), "Default")],
+        ]}
+      />,
+    ],
+    [
+      "Real swatch colours",
+      "1,253 colours use the brand's own colour, either a published value or one sampled from the brand's colour chip. 330 more are estimated from the bottle photo and are still labelled approximate in the app.",
+      <Where links={[["Stock list, polish", story(SCREEN.stock, "Polish")]]} />,
+    ],
+    [
+      "Barcodes",
+      "439 items gained a barcode found on a public page. Each one passes its check digit before it is kept.",
+      <Where
+        links={[
+          ["Item detail, a supply", story(SCREEN.item, "Desktop")],
+          ["Product imagery, the numbers by brand", docs("Research/Product imagery")],
+        ]}
+      />,
+    ],
+    [
+      "A list of the mistakes the search found in the spreadsheets",
+      "About 20 codes that point at a different colour and about 130 names spelt differently from the brand, with lines filed under the wrong range, supplies in the wrong category and shades that look retired. Nothing was changed in the catalogue: each one needs a person to check the shelf and correct the sheet.",
+      <Where links={[["Product imagery, the full list", docs("Research/Product imagery")]]} />,
+    ],
+    [
+      "Also fixed: a name in the imported notes",
+      "The importer now drops a person's name from notes that say an item is held for a client.",
+      "No story shows this. It is a change to the import script.",
+    ],
+  ]}
+/>
+
+<Callout title="The stories are shown as they are today">
+  This round changed data, not story files, so it added no story of its own. <DocLink href={newStory("Reviews/Nov 14 · Product imagery/Edits", "Polish Wall")}>Edits</DocLink> shows the existing stories where the photos and colours appear.
+</Callout>
+
+<Callout tone="warning" title="Not verified or still open">
+  <Points
+    items={[
+      "Photos were checked by loading each address and by looking at samples and contact sheets. No person has compared every photo with the shelf.",
+      "Photos are loaded from the brand and distributor sites. Before production they should be approved by a person and copied to Meraki's own storage, or supplied by the vendors.",
+      "53 supplies still have no photo. The 41 with generic names need a real product name first.",
+      "330 swatch colours are estimates from the bottle photo.",
+      "No barcodes were found for DND or Chisel, and for only 10 of the 102 Dazzle Dry colours.",
+      "The wrong codes, misspelt names and misfiled lines are still in the catalogue as the spreadsheets have them.",
+      "Some brand pages are wrong themselves: one site shows the previous number's jar for a run of colours, so those matches are marked medium confidence.",
+    ]}
+  />
+</Callout>
+
+<StatusLine status="live">Merged to main on Nov 14, 2026, in pull request 1.</StatusLine>
+
+</Page>

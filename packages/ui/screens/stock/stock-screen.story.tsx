@@ -1,8 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { userById } from "@/data/inventory";
+import { userEvent, within } from "storybook/test";
+import { stockRows, userById } from "@/data/inventory";
 import { StockScreen } from "./stock-screen";
 
-const meta: Meta<typeof StockScreen> = { title: "Screens/Stock/Stock list", component: StockScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof StockScreen> = {
+    title: "Screens/Inventory/Stock list",
+    id: "screens-stock-stock-list",
+    component: StockScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof StockScreen>;
 
@@ -61,3 +67,40 @@ export const AsTechnician: Story = { args: { user: userById("u-tech-1") } };
 
 /** Selection on a phone: the bulk bar docks above the tab bar. */
 export const MobileSelected: Story = { args: { initialSelected: SOME.slice(0, 3) }, globals: mobile };
+
+/** A search that matches no supply: the empty state says so and one button clears the search and filters. */
+export const NoMatches: Story = { args: { initialQuery: "lash glue" } };
+
+/** The Out view: the four supplies with nothing on the shelf at Lynnfield. */
+export const OutOfStock: Story = { args: { initialStatus: "out" } };
+
+/** The No par view: supplies with no par level set, so there is nothing to measure low or overstocked against. */
+export const NoPar: Story = { args: { initialStatus: "unknown" } };
+
+/** A hundred supplies a page, the most the list shows at once. */
+export const HundredPerPage: Story = { args: { initialPageSize: 100 } };
+
+/** A link to page 99 of a three-page list (`?page=99`): the list opens on its last page instead. */
+export const PagePastTheEnd: Story = { args: { initialPage: 99 } };
+
+/** The whole polish wall, every line together: 1,583 colours, 50 to a page. The tab opens on OPI unless a link says otherwise (`?line=all`). */
+export const PolishEveryLine: Story = { args: { initialTab: "polish", initialLine: "all" } };
+
+/** Every supply at Lynnfield selected, 145 rows across three pages: the bulk bar counts them all. */
+export const EverythingSelected: Story = { args: { initialSelected: stockRows("lynnfield", "supply").map((r) => r.item.id) } };
+
+/** The polish tab at Newburyport, as its manager: no colour sheet is on file there, so the tab explains that and links to Lynnfield's wall. */
+export const PolishNewburyport: Story = { args: { location: "newburyport", user: userById("u-mgr-nbp"), initialTab: "polish" } };
+
+/**
+ * After a bulk action: the list says what changed and offers Undo. The story opens "More" in the
+ * bulk bar and picks "Pause reorder", the way a person would, so the notice is the real one.
+ */
+export const UndoAfterBulkAction: Story = {
+    args: { initialSelected: SOME },
+    play: async ({ canvasElement }) => {
+        const page = within(canvasElement.ownerDocument.body);
+        await userEvent.click(await page.findByRole("button", { name: "More actions for the selection" }));
+        await userEvent.click(await page.findByRole("menuitem", { name: "Pause reorder" }));
+    },
+};

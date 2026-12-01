@@ -86,7 +86,9 @@ const Controlled = (props: Partial<DataTableToolbarProps>) => {
 };
 
 const meta: Meta<typeof DataTableToolbar> = {
-    title: "Meraki/Data table toolbar",
+    title: "Components/Operations/Lists & tables/Data table toolbar",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-data-table-toolbar",
     component: DataTableToolbar,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

@@ -3,7 +3,9 @@ import { Button } from "@/components/base/buttons/button";
 import { AppShell, Card, CardHeader, PageContent, PageHeader, SampleDataNote } from "./app-shell";
 
 const meta: Meta<typeof AppShell> = {
-    title: "Meraki/App shell",
+    title: "Components/Operations/Shell & navigation/App shell",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-app-shell",
     component: AppShell,
     parameters: { layout: "fullscreen" },
     args: { activeUrl: "/stock", location: "lynnfield", children: null },

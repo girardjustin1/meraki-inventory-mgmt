@@ -1,0 +1,199 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, SCREEN, app, component, docs, newStory, story } from "../../components";
+import { Points, StatusLine, Where } from "../blocks";
+
+<Meta title="Reviews/Nov 14 · First pass/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Nov 14 ·" accent="First pass">
+  The first working version of the inventory app, and the additions made in a second round the same day.
+</Hero>
+
+<Lead>
+  Asked for: an app to replace the three inventory workbooks at both salons, for counting stock, ordering, receiving deliveries, reviewing flags and reading a weekly and monthly digest. Delivered: the workbooks imported as they are, the engines that forecast and flag, a design system matched to the website, 21 screens, a barcode scanner, and a backend that is written and not connected. A second round the same day added search, access levels with invites, order sending, notes, notifications, pickup runs and Insights, which brought the count to 27 screens.
+</Lead>
+
+<Facts
+  items={[
+    { value: "27", label: "Screens", note: "21 in the first set and 6 more the same day, each at desktop and phone widths." },
+    { value: "1,583", label: "Polish colours imported", note: "With 145 supplies, 19 tip sets and 9 order cycles." },
+    { value: "46", label: "Engine tests", note: "26 after the first set of work." },
+    { value: "350", label: "Database rule checks", note: "Run in an in-memory Postgres, not on a live database." },
+  ]}
+/>
+
+## What was asked and what changed
+
+<DocTable
+  columns={["Asked for", "What changed", "Where to look"]}
+  rows={[
+    [
+      "The three workbooks brought in as they are",
+      "An importer turns the three Excel workbooks into the catalogue the app starts from: 145 supplies, 1,583 polish colours, 19 tip sets and 9 order cycles. Staff names are replaced by roles and are not written to the repository.",
+      <Where
+        links={[
+          ["Stock list, supplies", story(SCREEN.stock, "Desktop")],
+          ["Stock list, polish", story(SCREEN.stock, "Polish")],
+          ["Stock list, tips", story(SCREEN.stock, "Tips")],
+        ]}
+      />,
+    ],
+    [
+      "Forecasts, flags and digests worked out from that data",
+      "Three engines in plain TypeScript: usage and reorder points from the order history, eleven flag rules that each explain themselves, and the builder for the weekly and monthly digest.",
+      <Where
+        links={[
+          ["Item detail, forecast", story(SCREEN.item, "Desktop")],
+          ["Review queue", story(SCREEN.flags, "Desktop")],
+          ["Flag detail, count variance", story(SCREEN.flag, "Count Variance")],
+          ["Digest, weekly", story(SCREEN.digest, "Desktop")],
+        ]}
+      />,
+    ],
+    [
+      "A design system that matches the website",
+      "Untitled UI themed with the website's type and colours: Figtree for text, an Instrument Serif italic accent, aqua primary buttons with ink text, and deep teal controls.",
+      <Where
+        links={[
+          ["Foundations, introduction", docs("Foundations/Introduction")],
+          ["App shell", story(component("App shell"), "Desktop")],
+        ]}
+      />,
+    ],
+    [
+      "The screens for a day's work",
+      "21 screens, each with a desktop and a phone story: home, stock, item detail, scan, counts, count session, count review, orders, order detail, new order, receive, flags, flag detail, activity, reports, digests, team, settings, sign-in, PIN lock and more.",
+      <Where
+        links={[
+          ["Home", story(SCREEN.home, "Desktop")],
+          ["Count session, phone", story(SCREEN.countSession, "Mobile")],
+          ["Count review", story(SCREEN.countReview, "Desktop")],
+          ["New order, unusual quantity", story(SCREEN.newOrder, "Unusual Quantity")],
+          ["Receive delivery, partial receipt", story(SCREEN.receive, "Partial Receipt")],
+        ]}
+      />,
+    ],
+    [
+      "Barcode scanning with no app store install",
+      "A scanner that uses the camera in the browser: the browser's own detector where it exists and a fallback decoder elsewhere, with a demo mode that uses sample codes. A switch on the scan screen moves between the demo codes and the camera.",
+      <Where
+        links={[
+          ["Scan, demo codes", story(SCREEN.scan, "Mobile")],
+          ["Scan, live camera", story(SCREEN.scan, "Live Camera")],
+          ["Barcode scanner", story(component("Barcode scanner"), "Simulated")],
+        ]}
+      />,
+    ],
+    [
+      "A backend ready to connect later",
+      "A Supabase schema of 21 tables with row-level security, a Clerk request guard, the PIN lock, Resend emails for digests and flag alerts, scheduled jobs and the home-screen manifest. All of it is written and none of it is connected: the app runs on the imported data with no service keys.",
+      <Where
+        links={[
+          ["Sign in", story(SCREEN.signIn, "Desktop")],
+          ["PIN lock", story(SCREEN.pinLock, "Mobile")],
+          ["Settings, integrations", story(SCREEN.settings, "Integrations")],
+          ["Architecture", docs("Research/Architecture")],
+        ]}
+      />,
+    ],
+    [
+      "Second round: search, and links that open a screen in a given state",
+      "A command menu on Cmd+K that finds products, colour codes, orders, flags and pages. Screens mirror their tabs and filters into the address, so any view can be linked.",
+      <Where
+        links={[
+          ["Command menu, a product", story(component("Command menu"), "Product Search")],
+          ["Command menu, a colour code", story(component("Command menu"), "Colour Code")],
+        ]}
+      />,
+    ],
+    [
+      "Second round: Admin and User access, with invites",
+      "Two access levels with a list of what each role may do, invite links that are stored hashed and work once, and sign-up from an invite. Team gains invites and the permission matrix.",
+      <Where
+        links={[
+          ["Team, invites", story(SCREEN.team, "Invites")],
+          ["Team, permissions", story(SCREEN.team, "Permissions")],
+          ["Accept invite", story(SCREEN.invite, "Desktop")],
+        ]}
+      />,
+    ],
+    [
+      "Second round: sending orders to vendors",
+      "A send screen that prepares each order the way its vendor takes it: an email draft, a cart link, or a pick list for buying in person.",
+      <Where
+        links={[
+          ["Send orders", story(SCREEN.sendOrders, "Desktop")],
+          ["Send orders, email draft", story(SCREEN.sendOrders, "Email Draft")],
+          ["Send orders, pick list", story(SCREEN.sendOrders, "Pick List")],
+          ["Send orders, cart link", story(SCREEN.sendOrders, "Cart Link Not Set Up")],
+        ]}
+      />,
+    ],
+    [
+      "Second round: notes that can mention a person",
+      "Orders and flags gain notes. Typing @ and a name mentions that person, and the mention creates a notification for them.",
+      <Where
+        links={[
+          ["Note thread", story(component("Note thread"), "With Notes")],
+          ["Mention input", story(component("Mention input"), "With Mentions")],
+        ]}
+      />,
+    ],
+    [
+      "Second round: notifications and pickup runs",
+      "A notifications inbox, a tasks list, and a pickup run screen for collecting an order in person.",
+      <Where
+        links={[
+          ["Notifications", story(SCREEN.notifications, "Desktop")],
+          ["Tasks", story(SCREEN.tasks, "Desktop")],
+          ["Pickup run, phone", story(SCREEN.pickupRun, "Mobile")],
+        ]}
+      />,
+    ],
+    [
+      "Second round: an Insights tab",
+      "Demand per colour, how ready the data is for seasonality, a reorder calendar and cost per service.",
+      <Where
+        links={[
+          ["Insights", story(SCREEN.insights, "Desktop")],
+          ["Insights, colours", story(SCREEN.insights, "Colours")],
+          ["Insights, planning", story(SCREEN.insights, "Planning")],
+        ]}
+      />,
+    ],
+    [
+      "Second round: a way to see the app as each kind of person",
+      "A \"view as\" switch at the bottom of the sidebar, for the prototype only, shows the app as the owner, a manager, front desk or a technician.",
+      <Where
+        links={[
+          ["More, as a technician", story(SCREEN.more, "Technician")],
+          ["Open the prototype", app("/")],
+        ]}
+      />,
+    ],
+  ]}
+/>
+
+<Callout title="The stories are shown as they are today">
+  <DocLink href={newStory("Reviews/Nov 14 · First pass/Edits", "Stock Supplies")}>Edits</DocLink> shows the stories this round added, one after another. A story is the live screen, not a picture taken on the day, so a screen that a later round changed again looks the way it does now.
+</Callout>
+
+<Callout tone="warning" title="Not verified or still open">
+  <Points
+    items={[
+      "Nothing has run against a real Supabase, Clerk, Resend or Vercel project. The database rules were checked in an in-memory Postgres.",
+      "The scanner's fallback was exercised in desktop Chrome with a made-up barcode video. The scanner and mentions have not been tested on a physical iPhone.",
+      "The scanner's fallback decoder is downloaded from a public CDN when it is needed. For production it should be hosted with the app.",
+      "Screens keep their state to themselves. Saving a count, a receipt or an adjustment updates that screen only, and choosing a salon does not carry to the next page.",
+      "The workbooks hold no costs, and no usage beyond orders. Costs, staff and counts on screen are sample values and are labelled as such.",
+      "Polish swatch colours were approximations from the colour family at this point. The product imagery round replaced most of them.",
+      "Vendor lead times are assumptions. The measured figure is the whole cycle from count to receipt, about 48 days.",
+      "The flag thresholds shown in Settings are not yet read from the database.",
+    ]}
+  />
+</Callout>
+
+<StatusLine status="live">Merged to main on Nov 14, 2026, in pull request 1.</StatusLine>
+
+</Page>

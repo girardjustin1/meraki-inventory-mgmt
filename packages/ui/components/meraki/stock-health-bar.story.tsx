@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { StockHealthBar } from "./stock-health-bar";
 
 const meta: Meta<typeof StockHealthBar> = {
-    title: "Meraki/Stock health bar",
+    title: "Components/Operations/Stock/Stock health bar",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-stock-health-bar",
     component: StockHealthBar,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

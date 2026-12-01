@@ -14,7 +14,9 @@ import {
 } from "./status-badges";
 
 const meta: Meta = {
-    title: "Meraki/Status badges",
+    title: "Components/Operations/Lists & tables/Status badges",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-status-badges",
     parameters: { layout: "padded" },
 };
 

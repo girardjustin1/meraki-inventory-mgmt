@@ -2,7 +2,9 @@ import type { FC } from "react";
 import { CreditCard } from "./credit-card";
 
 export default {
-    title: "Shared Assets/Miscellaneous assets/Credit Card",
+    title: "Components/Untitled UI/Shared assets/Miscellaneous assets/Credit Card",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "shared-assets-miscellaneous-assets-credit-card",
     decorators: [
         (Story: FC) => (
             <div className="min-h-screen bg-secondary p-8">

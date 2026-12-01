@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { PermissionMatrix, PermissionSummary } from "./permission-matrix";
 
 const meta: Meta<typeof PermissionMatrix> = {
-    title: "Meraki/Permission matrix",
+    title: "Components/Operations/Access & team/Permission matrix",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-permission-matrix",
     component: PermissionMatrix,
     parameters: { layout: "padded" },
     decorators: [

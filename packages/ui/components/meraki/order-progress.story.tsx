@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { OrderProgress } from "./order-progress";
 
 const meta: Meta<typeof OrderProgress> = {
-    title: "Meraki/Order progress",
+    title: "Components/Operations/Orders & receiving/Order progress",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-order-progress",
     component: OrderProgress,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

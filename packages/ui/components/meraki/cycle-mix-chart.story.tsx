@@ -14,7 +14,9 @@ const supplies = demandFor("lynnfield", "supply");
 const vendorOf = new Map(items.map((i) => [i.id, vendorById(i.vendorId).name]));
 
 const meta: Meta<typeof CycleMixChart> = {
-    title: "Meraki/Cycle mix chart",
+    title: "Components/Operations/Insights & charts/Cycle mix chart",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-cycle-mix-chart",
     component: CycleMixChart,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

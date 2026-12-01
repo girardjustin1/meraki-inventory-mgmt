@@ -3,7 +3,9 @@ import { Button } from "@/components/base/buttons/button";
 import { DetailRail, RailField, RailSection } from "./detail-rail";
 
 const meta: Meta<typeof DetailRail> = {
-    title: "Meraki/Detail rail",
+    title: "Components/Operations/Shell & navigation/Detail rail",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-detail-rail",
     component: DetailRail,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

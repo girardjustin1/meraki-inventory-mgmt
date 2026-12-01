@@ -1,0 +1,42 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, ScreenIndex, docs } from "./components";
+
+<Meta title="Components/Overview" />
+
+<Page>
+
+<Hero eyebrow="Components" title="The" accent="parts">
+  What screens are built from: our own Operations components, and the Untitled UI library underneath them.
+</Hero>
+
+<Lead>
+  <b>Operations</b> holds the parts written for this app, grouped by the job they do. <b>Untitled UI</b> is the open-source library they are built on, kept here as reference. Reach for an Operations component first; build a new one only when none fits.
+</Lead>
+
+## Operations, by job
+
+<DocTable
+  columns={["Group", "What is in it", "Used on"]}
+  rows={[
+    ["Shell & navigation", "The app frame, search menu, notification bell, save bar, detail rail, field chips", "Every screen"],
+    ["Lists & tables", "The list toolbar, the one-line table, pagination, the bulk action bar and grid, number strips, stat cards, status badges", "Stock, Orders, Counts, Flags, Activity, Collections"],
+    ["Stock", "Stock meter, quantity stepper and editor, fill-level picker, ledger, product picker, collection parts, barcode scanner", "Stock, Item, Collections, Scan, Counts"],
+    ["Orders & receiving", "Order progress and timeline, email draft, send options, pick list, reorder timeline", "Orders, Send orders, Receive"],
+    ["Flags & review", "Flag card and evidence list", "Flags"],
+    ["Notes & tasks", "Note thread, mentions, notifications, task card, pickup assignment", "Orders, Flags, Tasks, Notifications"],
+    ["Insights & charts", "Insight card, forecast, mix and usage charts, data readiness, digest", "Insights, Reports, Digest, Item"],
+    ["Access & team", "Access badge, permission table, invite link, PIN keypad", "Team, Sign in, PIN lock"],
+  ]}
+/>
+
+## Every Operations component
+
+<ScreenIndex prefix="Components/Operations" />
+
+<Callout tone="note" title="Untitled UI">
+  The Base, Application and Foundations folders under Untitled UI are the library's own stories: buttons, inputs, tables, charts, date pickers and icons. They are kept so the building blocks can be seen on their own. The library is copied into the project, so a change made there is ours; such changes are small and marked in the code.
+</Callout>
+
+The patterns these parts add up to, such as one toolbar per list, are in the <DocLink href={docs("Start Here/Style guide")}>style guide</DocLink>.
+
+</Page>

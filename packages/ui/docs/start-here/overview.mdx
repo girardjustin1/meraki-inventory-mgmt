@@ -1,0 +1,91 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, app, docs, published } from "../components";
+import { WaitingOnMeraki } from "./sections";
+
+<Meta title="Start Here/Overview" />
+
+<Page>
+
+<Hero eyebrow="Meraki Spa · Operations" title="Meraki" accent="Inventory">
+  The inventory app for both salons: every screen, the rules it follows, the awkward cases, and a record of each change.
+</Hero>
+
+<Lead>
+  This is where the inventory app is designed, reviewed and agreed before it is connected to real accounts. It holds <b>the screens</b> (as stories you can click through), <b>the rules</b> they follow, <b>the edge cases</b> (what happens when things are not normal), and <b>a record of every review round</b>, so anyone joining later can see what was decided and why.
+</Lead>
+
+<LinkCards
+  items={[
+    { title: "See the app working", text: "The same screens as a clickable prototype, on sample data.", href: app("/"), label: "Open the prototype" },
+    { title: "Check what is done", text: "What is live, in review, waiting on Meraki, or not connected yet.", href: docs("Start Here/Status board"), label: "Status board" },
+    { title: "Review a change", text: "How to click through a round and what to look for.", href: docs("Start Here/How to review"), label: "How to review" },
+  ]}
+/>
+
+## What the app does
+
+Staff count stock, reorder, receive deliveries and review anything that looks wrong, on a desktop or on a phone at the shelf. Every change to a quantity is recorded with who made it and why, and the app works out the rest from that record: what is on hand, how fast it is used, what to order, and what does not add up.
+
+<Facts
+  items={[
+    { value: "2", label: "Salons", note: "Lynnfield and Newburyport" },
+    { value: "145", label: "Supplies", note: "From the Lynnfield inventory sheet" },
+    { value: "1,583", label: "Polish colours", note: "OPI, DND, Chisel and Dazzle Dry" },
+    { value: "29", label: "Screens", note: "Each at desktop and phone width" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real and what is sample">
+  The catalogue, shelves, vendors, par levels and every 2026 order come from Meraki's own workbooks. Costs, staff names, most counts and all Newburyport stock are sample values, because the workbooks do not hold them. Screens that show sample values say so. The rules are on the [Data & sample rules](?path=/docs/foundations-data-sample-rules--docs) page.
+</Callout>
+
+## What is new
+
+<DocTable
+  columns={["Round", "What changed", ""]}
+  rows={[
+    ["Dec 1 · Storybook reorganised", "This structure: Start Here, screens grouped like the app, Edge cases, and Reviews as dated rounds. The README was rewritten to match.", <DocLink href={docs("Reviews/Dec 1 · Storybook reorganised/Summary")}>Summary</DocLink>],
+    ["Nov 15 · Pagination & navigation", "Stock lists are paged with their own address per page. Search is an icon beside the logo.", <DocLink href={docs("Reviews/Nov 15 · Pagination & navigation/Summary")}>Summary</DocLink>],
+    ["Nov 14 · Live on GitHub Pages", "The prototype is published and rebuilt on every merge.", <DocLink href={docs("Reviews/Nov 14 · Live on GitHub Pages/Summary")}>Summary</DocLink>],
+    ["Nov 14 · Product imagery", "A product photo for every colour and tip box, and real swatch colours.", <DocLink href={docs("Reviews/Nov 14 · Product imagery/Summary")}>Summary</DocLink>],
+    ["Nov 14 · One list pattern", "One toolbar and batch actions on every list. Polish finishes as variants. Collections.", <DocLink href={docs("Reviews/Nov 14 · One list pattern/Summary")}>Summary</DocLink>],
+    ["Nov 14 · First pass", "The importer, the engines, the first screens, access and invites, ordering and insights.", <DocLink href={docs("Reviews/Nov 14 · First pass/Summary")}>Summary</DocLink>],
+  ]}
+/>
+
+## What we need from Meraki
+
+Nothing here blocks reviewing the screens. Each one blocks a later step.
+
+<WaitingOnMeraki />
+
+## Where things are
+
+Seven folders in the sidebar, in this order.
+
+<DocTable
+  columns={["Folder", "What it holds", "Start with"]}
+  rows={[
+    ["Start Here", "This page, the status board, how to review, the plan and the writing rules.", <DocLink href={docs("Start Here/Status board")}>Status board</DocLink>],
+    ["Foundations", "Colour, type and logo, and the rules the data, the roles and the addresses follow.", <DocLink href={docs("Foundations/Introduction")}>Introduction</DocLink>],
+    ["Components", "Operations: our own parts, grouped by job. Untitled UI: the library they are built on.", <DocLink href={docs("Components/Overview")}>Overview</DocLink>],
+    ["Screens", "Every screen of the app, grouped the way the app's navigation is.", <DocLink href={docs("Screens/Screen index")}>Screen index</DocLink>],
+    ["Edge cases", "The awkward situations, gathered by kind, each with what should happen.", <DocLink href={docs("Edge cases/Overview")}>Overview</DocLink>],
+    ["Reviews", "One folder per round, newest first: a summary and the stories that round changed.", <DocLink href={docs("Reviews/Dec 1 · Storybook reorganised/Summary")}>Latest round</DocLink>],
+    ["Research", "The requirements and the research the build was based on.", <DocLink href={docs("Research/Overview")}>Overview</DocLink>],
+  ]}
+/>
+
+## Where the live prototype is
+
+<DocTable
+  columns={["What", "Link"]}
+  rows={[
+    ["The prototype", <DocLink href={published.app}>girardjustin1.github.io/meraki-inventory-mgmt</DocLink>],
+    ["This Storybook, published", <DocLink href={published.storybook}>…/meraki-inventory-mgmt/storybook</DocLink>],
+    ["The code", <DocLink href={published.repo}>github.com/girardjustin1/meraki-inventory-mgmt</DocLink>],
+  ]}
+  caption="Everything on GitHub Pages is public to anyone with the link, although search engines are asked not to list it. Nothing private belongs on these pages."
+/>
+
+</Page>
