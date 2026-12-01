@@ -1,0 +1,61 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, StatusTag, docs } from "../../components";
+
+<Meta title="Reviews/Dec 1 · Storybook reorganised/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Dec 1 ·" accent="Storybook reorganised">
+  The same screens, arranged so someone new can find their way, see the awkward cases, and follow what changed.
+</Hero>
+
+<Lead>
+  Asked for: reorganise this Storybook along the lines of the Meraki website's, from an operations point of view, show a variety of edge cases, and add a folder for reviews and updates. Delivered: seven folders in a fixed order, a Start Here section, an Edge cases section, and a Reviews section with one folder per round. No screen was redesigned in this round.
+</Lead>
+
+<StatusTag status="in-review" />
+
+<Facts
+  items={[
+    { value: "7", label: "Folders", note: "Start Here to Research" },
+    { value: "29", label: "Screens", note: "Regrouped like the app's navigation" },
+    { value: "50", label: "Operations components", note: "Grouped by job" },
+    { value: "6", label: "Review rounds", note: "Written up from the project's history" },
+  ]}
+/>
+
+## What was asked and what changed
+
+<DocTable
+  columns={["Asked for", "What changed", "Where to look"]}
+  rows={[
+    ["A structure close to the website's Storybook", "The sidebar is now Start Here, Foundations, Components, Screens, Edge cases, Reviews, Research, in that order. Storybook's own frame uses Meraki's logo and colours.", <DocLink href={docs("Start Here/Overview")}>Overview</DocLink>],
+    ["A place to start", "Five pages: what this is, a status board, how to review, the plan, and the rules every screen follows.", <DocLink href={docs("Start Here/Status board")}>Status board</DocLink>],
+    ["An operations point of view", "Screens are grouped by job, the way the app's navigation is: Home, Inventory, Purchasing, Review, Insights, Admin, Access. Our own components are grouped the same way, apart from the library they are built on.", <DocLink href={docs("Screens/Screen index")}>Screen index</DocLink>],
+    ["A variety of edge cases", "A section that gathers the awkward situations by kind, each with one sentence on what should happen.", <DocLink href={docs("Edge cases/Overview")}>Edge cases</DocLink>],
+    ["A folder for reviews and updates", "One folder per round, newest first. Each has a summary and an Edits folder holding only the screens that round changed.", <DocLink href={docs("Reviews/Nov 15 · Pagination & navigation/Summary")}>The previous round</DocLink>],
+    ["The rules written down", "Foundations now covers colour and type, what is real and what is sample, who can do what, and how addresses work.", <DocLink href={docs("Foundations/Data & sample rules")}>Data & sample rules</DocLink>],
+    ["The background kept with it", "The product requirements and research documents are shown under Research, read straight from the repository so they are never written twice.", <DocLink href={docs("Research/Overview")}>Research</DocLink>],
+  ]}
+/>
+
+## What did not change
+
+<DocTable
+  columns={["Thing", "Detail"]}
+  rows={[
+    ["Links to stories", "Every story kept its old address. A link shared before this round still opens the same story."],
+    ["The screens themselves", "No layout, wording or behaviour was changed. Stories were added for edge cases; none were removed."],
+    ["The prototype", "The app at its published address is untouched by this round."],
+  ]}
+/>
+
+<Callout tone="warning" title="Not verified or still open">
+  This round is on a branch and has not been merged, so the published Storybook still shows the old structure. The status board is written by hand in one file and is only as current as its last edit. Earlier rounds were written up afterwards from the project's history, not at the time, so they record what was built more reliably than why.
+</Callout>
+
+<Callout tone="client" title="To decide">
+  Whether this structure is right before it is published, and whether any group of screens or any edge case is missing.
+</Callout>
+
+</Page>

@@ -1,0 +1,55 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, Hero, Lead, LinkCards, Page, docs } from "../components";
+
+<Meta title="Research/Overview" />
+
+<Page>
+
+<Hero eyebrow="Research" title="What the build" accent="was based on">
+  The requirements, the research behind them, and how the pieces fit together.
+</Hero>
+
+<Lead>
+  Six documents sit behind the app. They were written on Nov 14, 2026, from the salons' own 2026 spreadsheets and from public sources, before and during the first pass. Each one says what it found, what it recommends, and what it could not confirm.
+</Lead>
+
+<LinkCards
+  items={[
+    {
+      title: "Product requirements",
+      text: "What does the app have to do, what did the spreadsheets show, what is built so far, and which questions are still open?",
+      href: docs("Research/Product requirements"),
+    },
+    {
+      title: "UX patterns",
+      text: "How do other apps lay out a stock list, a count, a delivery or a review queue, and which of those patterns suit Meraki?",
+      href: docs("Research/UX patterns"),
+    },
+    {
+      title: "Inventory controls",
+      text: "Which stock-keeping practices fit two salons: par levels, counting routines, two-person checks and reasons for every adjustment?",
+      href: docs("Research/Inventory controls"),
+    },
+    {
+      title: "Vendors & product data",
+      text: "Where can product names, photos and barcodes come from, and how far can ordering from the app go with each vendor?",
+      href: docs("Research/Vendors & product data"),
+    },
+    {
+      title: "Product imagery",
+      text: "Where did each product photo and swatch colour come from, and what did the search show is wrong in the catalogue?",
+      href: docs("Research/Product imagery"),
+    },
+    {
+      title: "Architecture",
+      text: "How do the app, the database, sign-in and email fit together, and what runs today with nothing connected?",
+      href: docs("Research/Architecture"),
+    },
+  ]}
+/>
+
+<Callout title="These pages show the files themselves">
+  Each of the six pages shows a Markdown file from the repository's `docs` folder as it is, so nothing is written twice. To change a page, edit its file.
+</Callout>
+
+</Page>

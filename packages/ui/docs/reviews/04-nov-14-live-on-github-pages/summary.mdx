@@ -1,0 +1,86 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, app, component, newStory, published, story } from "../../components";
+import { Points, StatusLine, Where } from "../blocks";
+
+<Meta title="Reviews/Nov 14 · Live on GitHub Pages/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Nov 14 ·" accent="Live on GitHub Pages">
+  The prototype and this Storybook at a web address, and a hot fix for the logo.
+</Hero>
+
+<Lead>
+  Asked for: the prototype at an address that can be opened without installing or running anything. Delivered: the app and Storybook published as a static site that is rebuilt on every change to the main branch. A hot fix followed the same night: the Meraki logo now goes Home from every screen.
+</Lead>
+
+<Facts
+  items={[
+    { value: "2", label: "Addresses", note: "The app, and Storybook one folder below it." },
+    { value: "About 1,900", label: "Pages written out", note: "One per item, order, count, flag, task, collection and invite." },
+    { value: "44px", label: "Logo tap target on a phone", note: "From the hot fix." },
+  ]}
+/>
+
+## What was asked and what changed
+
+<DocTable
+  columns={["Asked for", "What changed", "Where to look"]}
+  rows={[
+    [
+      "The prototype at a web address",
+      "The app and Storybook are published as a static site. Every push to the main branch runs the engine tests, rebuilds the site and publishes it again.",
+      <Where
+        links={[
+          ["The published app", published.app],
+          ["The published Storybook", published.storybook],
+        ]}
+      />,
+    ],
+    [
+      "The same screens with no server behind them",
+      "GitHub Pages serves files and runs no server. Pages now read the address, the \"view as\" person and the salon in the browser, and one page is written out for each item, order, count, flag, task, collection and invite. The static build leaves out the API routes and sign-in, which the prototype does not use.",
+      <Where links={[["How the static build works", `${published.repo}/blob/main/docs/github-pages.md`]]} />,
+    ],
+    [
+      "Links that work under the site's sub-path",
+      "Screens keep linking to plain paths. Clicks go through the router, which adds the sub-path, and a link's address is corrected when the pointer or keyboard reaches it, so opening in a new tab works.",
+      <Where
+        links={[
+          ["Stock in the prototype", app("/stock")],
+          ["A deep link: gel polish", app("/stock?tab=polish&finish=gel")],
+        ]}
+      />,
+    ],
+    [
+      "Hot fix: the logo goes Home",
+      "The logo in the sidebar and in the phone header was a plain image. It is now a link to Home on every screen, with a 44px tap target on a phone and a visible keyboard focus ring. The logo on the sign-in, PIN lock and invite screens is unchanged, because those sit in front of the app.",
+      <Where
+        links={[
+          ["App shell", story(component("App shell"), "Desktop")],
+          ["App shell, phone", story(component("App shell"), "Mobile")],
+        ]}
+      />,
+    ],
+  ]}
+/>
+
+<Callout title="The stories are shown as they are today">
+  Publishing changed how the app is built, not what a screen looks like, so it added no story of its own. <DocLink href={newStory("Reviews/Nov 14 · Live on GitHub Pages/Edits", "Logo Desktop")}>Edits</DocLink> shows the stories where the logo fix appears, and the three screens it left alone.
+</Callout>
+
+<Callout tone="warning" title="Not verified or still open">
+  <Points
+    items={[
+      "The site is public. Pages carry a tag that asks search engines not to list them. It does not stop anyone who has the address.",
+      "Nothing is saved on the static site. An edit lasts until the page is reloaded.",
+      "The static site has no API routes, no sign-in, no database and no email. When those are connected the app needs a real host, and this site stays a design preview.",
+      "The static build was checked by serving it locally under the same sub-path. The record does not show a check of the published site itself.",
+      "The logo fix was checked from three places: Flags and Home on desktop, and Orders on a phone. Those are the only checks recorded.",
+    ]}
+  />
+</Callout>
+
+<StatusLine status="live">Merged to main on Nov 14, 2026, in pull requests 2 and 3.</StatusLine>
+
+</Page>
