@@ -7,7 +7,7 @@ const owner = users.find((u) => u.role === "owner") as User;
 const technician = users.find((u) => u.role === "technician") as User;
 const mobile = { viewport: { value: "mobile", isRotated: false } };
 
-const meta: Meta<typeof ActivityScreen> = { title: "Screens/Activity/Activity log", component: ActivityScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof ActivityScreen> = { title: "Screens/Review/Activity log", id: "screens-activity-activity-log", component: ActivityScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof ActivityScreen>;
 

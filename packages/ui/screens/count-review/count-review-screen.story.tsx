@@ -3,7 +3,7 @@ import { users } from "@/data/inventory";
 import type { User } from "@/data/types";
 import { CountReviewScreen } from "./count-review-screen";
 
-const meta: Meta<typeof CountReviewScreen> = { title: "Screens/Counts/Count review", component: CountReviewScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof CountReviewScreen> = { title: "Screens/Inventory/Count review", id: "screens-counts-count-review", component: CountReviewScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof CountReviewScreen>;
 

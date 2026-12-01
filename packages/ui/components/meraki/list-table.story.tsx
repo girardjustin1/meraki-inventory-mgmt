@@ -113,7 +113,9 @@ const Demo = ({ selected = [], empty }: DemoProps) => {
 };
 
 const meta: Meta<typeof Demo> = {
-    title: "Meraki/List table",
+    title: "Components/Operations/Lists & tables/List table",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-list-table",
     component: Demo,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

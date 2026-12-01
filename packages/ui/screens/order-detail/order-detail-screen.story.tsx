@@ -10,7 +10,7 @@ const receivedImported =
 const partiallyReceived =
     purchaseOrders.find((po) => po.id === "lynnfield-2026-07-polish-nail-supply-store") ?? purchaseOrders.find((po) => po.status === "partially-received");
 
-const meta: Meta<typeof OrderDetailScreen> = { title: "Screens/Orders/Order detail", component: OrderDetailScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof OrderDetailScreen> = { title: "Screens/Purchasing/Order detail", id: "screens-orders-order-detail", component: OrderDetailScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof OrderDetailScreen>;
 

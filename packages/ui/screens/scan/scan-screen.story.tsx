@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { labelCodeForItem, labelCodeForShelf } from "@/components/meraki/scan-lookup";
 import { ScanScreen } from "./scan-screen";
 
-const meta: Meta<typeof ScanScreen> = { title: "Screens/Scan/Scan", component: ScanScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof ScanScreen> = { title: "Screens/Inventory/Scan", id: "screens-scan-scan", component: ScanScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof ScanScreen>;
 

@@ -118,7 +118,9 @@ const icons = [
 ];
 
 export default {
-    title: "Foundations/Payment Icons",
+    title: "Components/Untitled UI/Foundations/Payment Icons",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "foundations-payment-icons",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen w-full overflow-auto bg-primary p-8">

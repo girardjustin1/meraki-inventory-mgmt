@@ -16,7 +16,9 @@ const Controlled = (props: Partial<FillLevelPickerProps>) => {
 };
 
 const meta: Meta<typeof FillLevelPicker> = {
-    title: "Meraki/Fill level picker",
+    title: "Components/Operations/Stock/Fill level picker",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-fill-level-picker",
     component: FillLevelPicker,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

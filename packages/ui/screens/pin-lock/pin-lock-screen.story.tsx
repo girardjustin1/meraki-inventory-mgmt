@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { PinLockScreen } from "./pin-lock-screen";
 
-const meta: Meta<typeof PinLockScreen> = { title: "Screens/Auth/PIN lock", component: PinLockScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof PinLockScreen> = { title: "Screens/Access/PIN lock", id: "screens-auth-pin-lock", component: PinLockScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof PinLockScreen>;
 

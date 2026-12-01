@@ -4,7 +4,9 @@ import type { FC } from "react";
 import * as Demos from "./date-picker.demo";
 
 export default {
-    title: "Application/Date pickers",
+    title: "Components/Untitled UI/Application/Date pickers",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-date-pickers",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen items-start justify-center bg-tertiary p-8">

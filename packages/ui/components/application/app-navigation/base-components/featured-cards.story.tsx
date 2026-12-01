@@ -4,7 +4,9 @@ import { withOverlayAware } from "@/components/internal/decorators";
 import * as FeatureCard from "./featured-cards.demo";
 
 export default {
-    title: "Application/Application navigation/Base components",
+    title: "Components/Untitled UI/Application/Application navigation/Base components",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-application-navigation-base-components",
     decorators: [
         withOverlayAware((Story) => (
             <div className="min-h-screen w-full bg-primary p-8">

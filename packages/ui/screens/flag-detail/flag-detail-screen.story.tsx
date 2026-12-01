@@ -7,7 +7,7 @@ const owner = users.find((u) => u.role === "owner") as User;
 const countVariance = flags.find((f) => f.type === "count-variance" && f.severity === "high") ?? flags.find((f) => f.type === "count-variance");
 const reviewing = flags.find((f) => f.status === "reviewing");
 
-const meta: Meta<typeof FlagDetailScreen> = { title: "Screens/Flags/Flag detail", component: FlagDetailScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof FlagDetailScreen> = { title: "Screens/Review/Flag detail", id: "screens-flags-flag-detail", component: FlagDetailScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof FlagDetailScreen>;
 

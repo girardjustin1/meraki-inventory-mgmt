@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Charts from "./activity-gauges.demo";
 
 export default {
-    title: "Application/Charts",
+    title: "Components/Untitled UI/Application/Charts",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-charts",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen items-center justify-center bg-primary py-8">

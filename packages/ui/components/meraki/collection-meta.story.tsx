@@ -3,7 +3,9 @@ import { collections } from "@/data/inventory";
 import { CollectionPurposeChip, ColumnHint, InlineNotice, KIND_HINT, KIND_LABEL, PURPOSE_HINT, PURPOSE_ORDER, summariseRules } from "./collection-meta";
 
 const meta: Meta<typeof CollectionPurposeChip> = {
-    title: "Meraki/Collection meta",
+    title: "Components/Operations/Stock/Collection meta",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-collection-meta",
     component: CollectionPurposeChip,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

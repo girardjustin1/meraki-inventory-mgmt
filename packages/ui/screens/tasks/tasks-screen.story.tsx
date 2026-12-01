@@ -6,7 +6,7 @@ import { TasksScreen } from "./tasks-screen";
 const sam = users.find((u) => u.id === "u-tech-1") as User;
 const riley = users.find((u) => u.id === "u-mgr-nbp") as User;
 
-const meta: Meta<typeof TasksScreen> = { title: "Screens/Tasks/Tasks", component: TasksScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof TasksScreen> = { title: "Screens/Purchasing/Tasks", id: "screens-tasks-tasks", component: TasksScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof TasksScreen>;
 

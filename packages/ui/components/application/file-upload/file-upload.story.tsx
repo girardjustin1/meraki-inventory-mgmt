@@ -3,7 +3,9 @@ import { Draggable } from "./draggable";
 import * as FileUploads from "./file-upload.demo";
 
 export default {
-    title: "Application/File upload",
+    title: "Components/Untitled UI/Application/File upload",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-file-upload",
     decorators: [
         (Story: FC) => (
             <div data-drag-constraint className="flex min-h-screen w-full flex-col items-center gap-12 bg-primary p-8">

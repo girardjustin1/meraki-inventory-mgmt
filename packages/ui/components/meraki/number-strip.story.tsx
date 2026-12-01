@@ -4,7 +4,9 @@ import { Button } from "@/components/base/buttons/button";
 import { NumberComparison, NumberStrip } from "./number-strip";
 
 const meta: Meta<typeof NumberStrip> = {
-    title: "Meraki/Number strip",
+    title: "Components/Operations/Lists & tables/Number strip",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-number-strip",
     component: NumberStrip,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

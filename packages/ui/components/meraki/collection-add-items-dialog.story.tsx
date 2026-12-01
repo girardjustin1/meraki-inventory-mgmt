@@ -22,7 +22,9 @@ const Stateful = (props: CollectionAddItemsDialogProps) => {
 };
 
 const meta: Meta<typeof CollectionAddItemsDialog> = {
-    title: "Meraki/Collection add items dialog",
+    title: "Components/Operations/Stock/Collection add items dialog",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-collection-add-items-dialog",
     component: CollectionAddItemsDialog,
     parameters: { layout: "padded" },
     args: { isOpen: true, rows, collectionName: "Pedicure station" },

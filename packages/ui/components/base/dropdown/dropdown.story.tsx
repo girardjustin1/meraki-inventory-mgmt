@@ -17,7 +17,9 @@ import { DropdownSearchAdvanced } from "@/components/base/dropdown/dropdown-sear
 import { DropdownSearchSimple } from "@/components/base/dropdown/dropdown-search-simple";
 
 export default {
-    title: "Base components/Dropdown menus",
+    title: "Components/Untitled UI/Base/Dropdown menus",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-dropdown-menus",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen w-full items-start justify-center bg-primary p-8">

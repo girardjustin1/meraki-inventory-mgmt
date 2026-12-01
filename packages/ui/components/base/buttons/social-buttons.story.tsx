@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Buttons from "./social-buttons.demo";
 
 export default {
-    title: "Base components/Buttons",
+    title: "Components/Untitled UI/Base/Buttons",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-buttons",
     excludeStories: ["GoogleLogo", "GoogleButton", "FacebookButton", "AppleButton"],
     decorators: [
         (Story: FC) => (

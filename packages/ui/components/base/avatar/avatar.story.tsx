@@ -2,7 +2,9 @@ import type { FC } from "react";
 import * as Avatar from "@/components/base/avatar/avatar.demo";
 
 export default {
-    title: "Base components/Avatars",
+    title: "Components/Untitled UI/Base/Avatars",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "base-components-avatars",
     decorators: [
         (Story: FC) => (
             <div className="flex min-h-screen w-full bg-primary p-4">

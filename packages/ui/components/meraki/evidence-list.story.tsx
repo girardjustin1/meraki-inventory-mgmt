@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { EvidenceList } from "./evidence-list";
 
 const meta: Meta<typeof EvidenceList> = {
-    title: "Meraki/Evidence list",
+    title: "Components/Operations/Flags & review/Evidence list",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-evidence-list",
     component: EvidenceList,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

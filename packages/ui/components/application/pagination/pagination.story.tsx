@@ -4,7 +4,9 @@ import type { FC } from "react";
 import * as Demos from "./pagination.demo";
 
 export default {
-    title: "Application/Pagination",
+    title: "Components/Untitled UI/Application/Pagination",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-pagination",
     decorators: [
         (Story: FC) => (
             <div className="min-h-screen bg-primary p-8 dark:bg-secondary">

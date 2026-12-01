@@ -9,7 +9,9 @@ const Controlled = (props: Partial<QuantityStepperProps>) => {
 };
 
 const meta: Meta<typeof QuantityStepper> = {
-    title: "Meraki/Quantity stepper",
+    title: "Components/Operations/Stock/Quantity stepper",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-quantity-stepper",
     component: QuantityStepper,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

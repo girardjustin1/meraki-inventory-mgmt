@@ -2,7 +2,9 @@ import type { Meta } from "@storybook/nextjs-vite";
 import { MerakiLogo } from "./meraki-logo";
 
 export default {
-    title: "Meraki/Foundations/Logo",
+    title: "Foundations/Logo",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-foundations-logo",
     parameters: { layout: "padded" },
 } satisfies Meta;
 

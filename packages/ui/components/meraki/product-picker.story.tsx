@@ -33,7 +33,9 @@ const Demo = (props: Partial<ProductPickerProps>) => {
 };
 
 const meta: Meta<typeof ProductPicker> = {
-    title: "Meraki/Product picker",
+    title: "Components/Operations/Stock/Product picker",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-product-picker",
     component: ProductPicker,
     parameters: { layout: "fullscreen" },
     render: (args) => <Demo {...args} />,

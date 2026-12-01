@@ -6,7 +6,9 @@ import { InviteLinkCard } from "./invite-link-card";
 const byId = (id: string) => invites.find((i) => i.id === id) as Invite;
 
 const meta: Meta<typeof InviteLinkCard> = {
-    title: "Meraki/Invite link card",
+    title: "Components/Operations/Access & team/Invite link card",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-invite-link-card",
     component: InviteLinkCard,
     parameters: { layout: "padded" },
     args: { invite: byId("inv-1") },

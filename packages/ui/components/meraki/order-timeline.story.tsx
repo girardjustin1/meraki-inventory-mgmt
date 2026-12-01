@@ -8,7 +8,9 @@ const owner = users.find((u) => u.role === "owner") as User;
 const orderId = "lynnfield-2026-11-supply-nail-supply-store";
 
 const meta: Meta<typeof OrderTimeline> = {
-    title: "Meraki/Order timeline",
+    title: "Components/Operations/Orders & receiving/Order timeline",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-order-timeline",
     component: OrderTimeline,
     parameters: { layout: "padded" },
     decorators: [

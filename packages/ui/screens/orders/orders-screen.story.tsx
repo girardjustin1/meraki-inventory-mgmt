@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { userById } from "@/data/inventory";
 import { OrdersScreen } from "./orders-screen";
 
-const meta: Meta<typeof OrdersScreen> = { title: "Screens/Orders/Orders", component: OrdersScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof OrdersScreen> = { title: "Screens/Purchasing/Orders", id: "screens-orders-orders", component: OrdersScreen, parameters: { layout: "fullscreen" } };
 export default meta;
 type Story = StoryObj<typeof OrdersScreen>;
 

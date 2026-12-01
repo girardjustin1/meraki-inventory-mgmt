@@ -4,7 +4,9 @@ import { withOverlayAware } from "@/components/internal/decorators";
 import * as Tables from "./table.demo";
 
 export default {
-    title: "Application/Tables",
+    title: "Components/Untitled UI/Application/Tables",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "application-tables",
     decorators: [
         withOverlayAware((Story) => (
             <div className="min-h-screen bg-primary p-5">

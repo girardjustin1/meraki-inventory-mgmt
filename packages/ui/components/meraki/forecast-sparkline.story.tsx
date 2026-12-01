@@ -9,7 +9,9 @@ const pick = (confidence: Forecast["confidence"]) => withUsage.find((f) => f.con
 const none = forecasts.find((f) => f.confidence === "none");
 
 const meta: Meta<typeof ForecastSparkline> = {
-    title: "Meraki/Forecast sparkline",
+    title: "Components/Operations/Insights & charts/Forecast sparkline",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-forecast-sparkline",
     component: ForecastSparkline,
     tags: ["autodocs"],
     parameters: { layout: "padded" },

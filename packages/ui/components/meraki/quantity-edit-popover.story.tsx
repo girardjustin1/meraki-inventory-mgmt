@@ -34,7 +34,9 @@ const Controlled = (props: Partial<QuantityEditPopoverProps>) => {
 };
 
 const meta: Meta<typeof QuantityEditPopover> = {
-    title: "Meraki/Quantity edit popover",
+    title: "Components/Operations/Stock/Quantity edit popover",
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    id: "meraki-quantity-edit-popover",
     component: QuantityEditPopover,
     tags: ["autodocs"],
     parameters: { layout: "padded" },
