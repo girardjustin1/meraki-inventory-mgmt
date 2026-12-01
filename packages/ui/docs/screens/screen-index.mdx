@@ -1,0 +1,61 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, ScreenIndex, app, docs } from "../components";
+
+<Meta title="Screens/Screen index" />
+
+<Page>
+
+<Hero eyebrow="Screens" title="Screen" accent="index">
+  Every screen of the app and every state it is shown in, grouped the way the app's own navigation is.
+</Hero>
+
+<Lead>
+  Each screen has a desktop and a phone story, then stories for its other states: another role, the other salon, something selected, nothing found. The list below is read from Storybook itself, so it is always complete. To move between screens as a user would, open <DocLink href={app("/")}>the prototype</DocLink>.
+</Lead>
+
+<DocTable
+  columns={["Group", "The job", "Screens"]}
+  rows={[
+    ["Home", "What needs doing today", "Home, Notifications, More (the phone menu)"],
+    ["Inventory", "Knowing what is on the shelf", "Stock list, Item detail, Collections, Counts, Scan"],
+    ["Purchasing", "Getting more of it", "Orders, New order, Send orders, Receive delivery, Tasks and pickup runs"],
+    ["Review", "Checking what does not add up", "Review queue, Flag detail, Activity log"],
+    ["Insights", "Planning ahead", "Insights, Reports, Digest"],
+    ["Admin", "Who can do what, and how the app behaves", "Team, Settings"],
+    ["Access", "Getting in", "Sign in, Accept invite, PIN lock"],
+  ]}
+/>
+
+## Home
+
+<ScreenIndex prefix="Screens/Home" />
+
+## Inventory
+
+<ScreenIndex prefix="Screens/Inventory" />
+
+## Purchasing
+
+<ScreenIndex prefix="Screens/Purchasing" />
+
+## Review
+
+<ScreenIndex prefix="Screens/Review" />
+
+## Insights
+
+<ScreenIndex prefix="Screens/Insights" />
+
+## Admin
+
+<ScreenIndex prefix="Screens/Admin" />
+
+## Access
+
+<ScreenIndex prefix="Screens/Access" />
+
+<Callout tone="note" title="Looking for what goes wrong?">
+  Empty lists, missing access, bad data and errors are gathered by kind under <DocLink href={docs("Edge cases/Overview")}>Edge cases</DocLink>.
+</Callout>
+
+</Page>

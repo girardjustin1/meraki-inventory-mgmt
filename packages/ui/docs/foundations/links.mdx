@@ -1,0 +1,69 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocTable, Hero, Lead, Page } from "../components";
+
+<Meta title="Foundations/Links & addresses" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Links &" accent="addresses">
+  Every view of the app has an address. Copy it, send it, and the other person sees the same thing.
+</Hero>
+
+<Lead>
+  As someone changes a tab, a filter, a search or a page, the address bar follows. Opening that address later, or on another device, restores the view. This is what makes "look at this" possible in a message.
+</Lead>
+
+## Screens and what their address can carry
+
+<DocTable
+  columns={["Screen", "Address", "What it can carry"]}
+  rows={[
+    ["Stock", "/stock", "Salon, tab, polish line, finish, status, needs reorder, search, page and items per page"],
+    ["Item", "/items/<id>", "Salon and tab"],
+    ["Collections", "/collections and /collections/<id>", "Salon, kind of collection, search"],
+    ["Counts", "/counts and /counts/<id>", "Salon, view, search, assignee, area, sort"],
+    ["Scan", "/scan", "Mode, a barcode to look up, and whether to use the camera"],
+    ["Orders", "/orders and /orders/<id>", "Salon, tab, search, vendor, status, created by, sort"],
+    ["New order", "/orders/new", "Salon, vendor, urgent only"],
+    ["Send orders", "/orders/send", "Salon, one order to open, or a set of orders to send"],
+    ["Receive", "/receive", "Salon and the order being received"],
+    ["Flags", "/flags and /flags/<id>", "Salon, tab, severity, type, assignee, source, search, sort, and one flag opened"],
+    ["Activity", "/activity", "Salon, type, date range, person, reason, search, sort"],
+    ["Insights", "/insights", "Salon and tab"],
+    ["Reports", "/reports", "Salon and period"],
+    ["Digest", "/digest", "Weekly or monthly, and which salon"],
+    ["Team and Settings", "/settings/team and /settings", "Tab"],
+  ]}
+/>
+
+## Examples
+
+<DocTable
+  columns={["Address", "Opens"]}
+  rows={[
+    ["/stock?reorder=1", "Supplies that need reordering"],
+    ["/stock?tab=polish&finish=gel&page=3&per=25", "Page 3 of the gel polish wall, 25 colours a page"],
+    ["/flags?severity=high", "High-severity flags only"],
+    ["/orders?tab=open&vendor=amazon", "Open Amazon orders"],
+    ["/activity?type=adjust&range=30", "Stock adjustments in the last 30 days"],
+  ]}
+/>
+
+## Rules
+
+<DocTable
+  columns={["Rule", "Why"]}
+  rows={[
+    ["Page 1 and default choices leave nothing in the address", "Links stay short and readable."],
+    ["A value that is not allowed is ignored", "A mistyped or old link opens the default view, not an error."],
+    ["A page number past the end opens the last page", "A link to a list that has since shrunk still lands somewhere sensible."],
+    ["The salon is remembered between visits", "Someone at Newburyport does not have to pick it every time."],
+    ["A new screen with tabs or filters must put them in the address", "Otherwise a view cannot be shared, and reviews are harder."],
+  ]}
+/>
+
+<Callout tone="note" title="Searching instead of navigating">
+  Cmd+K, or the search icon beside the logo, finds a product by name or colour code, and also orders, flags and pages. It is the fastest way to any address.
+</Callout>
+
+</Page>

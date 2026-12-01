@@ -1,0 +1,67 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, docs } from "../components";
+
+<Meta title="Start Here/Style guide" />
+
+<Page>
+
+<Hero eyebrow="Start here" title="Style" accent="guide">
+  The rules every screen follows, so a new screen looks and reads like the ones already there.
+</Hero>
+
+<Lead>
+  These were agreed after comparing the first pass with the Shopify admin, whose inventory table and detail pages Meraki prefers. The patterns are borrowed; the look stays Meraki's own.
+</Lead>
+
+## Nine layout rules
+
+<DocTable
+  columns={["Rule", "In practice"]}
+  rows={[
+    ["Say each thing once", "One badge per status. Not a coloured number, a meter and a badge for the same fact."],
+    ["One line per row", "A table row is one line, with numbers right-aligned so they can be compared down the column."],
+    ["Edit where you look", "A quantity in a table is a button. Changing it does not mean opening another page."],
+    ["One search-and-filter bar per list", "Views, search, filters and sort live in a single bar above the list."],
+    ["Headers explain themselves", "A column header carries a tooltip. The page does not carry paragraphs explaining its own table."],
+    ["Main column, plain right rail", "A detail page has cards down the middle and a quiet rail on the right for status and organisation."],
+    ["Optional fields are chips", "A field that is often empty appears as a chip that opens when needed."],
+    ["One action cluster, one save bar", "Actions sit together at the top right. Edits are saved from one bar, not from each card."],
+    ["Navigation follows the job", "Inventory, Purchasing, Review, Insights: grouped by what someone is doing, not by what the data is."],
+  ]}
+  caption="The interface principles in section 7 of the product requirements."
+/>
+
+## Writing
+
+<DocTable
+  columns={["Do", "Not", "Why"]}
+  rows={[
+    ["Out of stock", "A red number alone", "Colour is never the only signal. A word goes with it."],
+    ["5 bottles", "5", "A count carries its unit, except in a column whose header already names it."],
+    ["Nov 14 · today, overdue by 9 days", "A red date", "Late is said in words."],
+    ["1 approved. 2 skipped: not waiting for approval.", "Done", "After a batch action, say what happened to every row, and why some were left."],
+    ["Sample", "A real-looking number with no mark", "A value the app made up is always labelled."],
+    ["Sentence case", "Title Case Everywhere", "It reads like a person wrote it."],
+    ["Items per page", "PP", "No abbreviations a new member of staff would have to ask about."],
+  ]}
+/>
+
+## Safeguards a screen should not lose
+
+<DocTable
+  columns={["Situation", "What the app does"]}
+  rows={[
+    ["A quantity changes", "It asks for a reason. A change of three or more asks for a note as well."],
+    ["Something is removed or dismissed", "It offers Undo."],
+    ["Flags are dismissed in bulk", "High-severity flags stay in the queue unless a box is ticked and a note is written."],
+    ["Someone reviews a flag about their own entry", "They cannot close it. Someone else has to."],
+    ["An order is approved", "Only an admin who did not create it can approve it."],
+    ["A page has unsaved changes", "One bar says so, and the first click on a link is held back."],
+  ]}
+/>
+
+<Callout tone="note" title="Brand">
+  Type is Figtree, with one word of a page title in Instrument Serif italic. Primary buttons are aqua with dark text; links, focus rings and controls are deep teal. The values and their uses are on the <DocLink href={docs("Foundations/Colors")}>Colors</DocLink> and <DocLink href={docs("Foundations/Typography")}>Typography</DocLink> pages.
+</Callout>
+
+</Page>

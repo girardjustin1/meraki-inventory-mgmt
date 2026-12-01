@@ -1,0 +1,66 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, Steps, app, docs, published } from "../components";
+
+<Meta title="Start Here/How to review" />
+
+<Page>
+
+<Hero eyebrow="Start here" title="How to" accent="review">
+  Ten minutes to look at a round of changes and say yes, no, or change this.
+</Hero>
+
+<Lead>
+  You do not need to read everything. Each review round has a short summary and a folder of the exact screens it changed. Start there, try the same screens in the working prototype, then say what you think.
+</Lead>
+
+<Steps
+  items={[
+    { title: "Open the latest round", text: <>In the sidebar, <b>Reviews</b> lists rounds newest first. Read its <b>Summary</b>: what was asked, what changed, and what is still open.</> },
+    { title: "Click through its Edits", text: <>The <b>Edits</b> folder under the same round holds every screen that round changed, one story each. Nothing else is in there.</> },
+    { title: "Try it for real", text: <>Stories show one state at a time. To click from screen to screen, open <DocLink href={app("/")}>the prototype</DocLink>. It runs the same screens on the same sample data.</> },
+    { title: "Look at the awkward cases", text: <>If a change touches something risky (approving, dismissing, counting), open <DocLink href={docs("Edge cases/Overview")}>Edge cases</DocLink> for what happens when things go wrong.</> },
+    { title: "Say what you think", text: "A sentence per point is enough: which screen, what you expected, what you saw. A link to the story helps: copy it from the address bar." },
+  ]}
+/>
+
+## Reading a story
+
+<DocTable
+  columns={["You want to", "Do this"]}
+  rows={[
+    ["See it on a phone", "Use the viewport button in the toolbar above a story: Mobile 390, Tablet 834 or Desktop 1440. Stories named Mobile already open at phone width."],
+    ["See it as another person", <>Stories named <b>As technician</b>, <b>As front desk</b> and so on show what that role gets. In the prototype, use the <b>view as</b> switch at the bottom of the sidebar.</>],
+    ["See the other salon", "Stories named Newburyport, or the salon picker at the top of the sidebar in the prototype."],
+    ["Share exactly what you are looking at", "Copy the address bar. Every story and every view in the prototype has its own address."],
+    ["Find a screen by name", "Press Cmd+K in Storybook to search the sidebar, or open the Screen index."],
+  ]}
+/>
+
+## What to look for
+
+<DocTable
+  columns={["Question", "Why it matters"]}
+  rows={[
+    ["Is it clear what to do next on this screen?", "Staff use this between clients. One obvious action beats five."],
+    ["Does it say each thing once?", "A status shown as a badge should not also be a coloured number and a bar."],
+    ["Would you trust this number?", "Sample values are marked. If a real-looking number is wrong, say so: the rule behind it may be wrong."],
+    ["What happens if someone makes a mistake?", "Changes that matter ask for a reason and can be undone. Tell us where that is missing."],
+    ["Does it work in your hand?", "Try the phone width. Buttons should be easy to hit and nothing should scroll sideways."],
+  ]}
+/>
+
+<Callout tone="note" title="What a prototype cannot tell you">
+  Nothing is saved: an edit lasts until the page is reloaded. Sign-in, the database and email are written and not connected, so nobody receives anything. Speed with real data, the scanner on a real phone, and how it holds up over months of use can only be judged once it is live.
+</Callout>
+
+## Where the published copies are
+
+<DocTable
+  columns={["What", "Link"]}
+  rows={[
+    ["The prototype", <DocLink href={published.app}>girardjustin1.github.io/meraki-inventory-mgmt</DocLink>],
+    ["This Storybook", <DocLink href={published.storybook}>…/meraki-inventory-mgmt/storybook</DocLink>],
+  ]}
+/>
+
+</Page>

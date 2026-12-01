@@ -1,0 +1,44 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocTable, Hero, Lead, Page } from "../components";
+import { TitleSample } from "./samples";
+
+<Meta title="Foundations/Typography" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Typo" accent="graphy">
+  One typeface for everything, and one italic for a single word of each page title.
+</Hero>
+
+<Lead>
+  Figtree is the working typeface: titles, labels, tables and buttons. Instrument Serif italic is the accent, borrowed from the website, and used once per page: one word of the title.
+</Lead>
+
+<TitleSample />
+
+## Sizes in use
+
+<DocTable
+  columns={["Use", "Size", "Weight", "Example"]}
+  rows={[
+    ["Page title", "30 to 36 px", "Semibold, one word in the italic accent", "Stock at Lynnfield"],
+    ["Card title", "16 to 18 px", "Semibold", "Inventory"],
+    ["Body and table cells", "14 px", "Regular or medium", "Nugenesis Base Gel (2) Pink"],
+    ["Labels and column headers", "12 px", "Semibold", "On hand"],
+    ["Numbers in tables", "14 px, figures of equal width", "Medium", "1,583"],
+  ]}
+/>
+
+## Rules
+
+<DocTable
+  columns={["Rule", "Why"]}
+  rows={[
+    ["Numbers use figures of equal width and align right", "So a column of quantities can be compared at a glance."],
+    ["Sentence case everywhere", "It reads like a person wrote it."],
+    ["One accent word per page", "The italic is a signature, not decoration. Two on a page and it stops meaning anything."],
+    ["No text smaller than 12 px", "It has to be readable on a phone at the shelf."],
+  ]}
+/>
+
+</Page>

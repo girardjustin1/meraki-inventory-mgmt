@@ -164,7 +164,11 @@ export const Steps = ({ items }: { items: { title: string; text: ReactNode }[] }
 /** A colour chip with its name and value, for the Foundations pages. */
 export const Swatch = ({ name, value, token, note, dark }: { name: string; value: string; token?: string; note?: string; dark?: boolean }) => (
     <div className="sb-unstyled overflow-hidden rounded-xl bg-primary ring-1 ring-secondary ring-inset">
-        <div className={cx("flex h-20 items-end p-3 text-xs font-semibold", dark ? "text-white" : "text-ink")} style={{ backgroundColor: value }}>
+        {/* Filled from the token itself, so the chip can never drift from the theme. `value` is only the label. */}
+        <div
+            className={cx("flex h-20 items-end p-3 text-xs font-semibold", dark ? "text-white" : "text-ink")}
+            style={{ backgroundColor: token ? `var(--color-${token})` : value }}
+        >
             {value}
         </div>
         <div className="p-3">

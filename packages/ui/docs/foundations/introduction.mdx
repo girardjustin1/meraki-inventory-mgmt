@@ -1,53 +1,60 @@
 import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, LinkCards, Page, docs } from "../components";
 
 <Meta title="Foundations/Introduction" />
 
-# Meraki Inventory design system
+<Page>
 
-The component library and screen prototypes for the Meraki Spa inventory app.
+<Hero eyebrow="Foundations" title="How it is" accent="built">
+  What the app is made of, and the rules a new screen or component has to follow.
+</Hero>
 
-It is built on [Untitled UI React](https://github.com/untitleduico/react) (MIT): React 19, Tailwind CSS v4 and React Aria. The Untitled UI components are **vendored**, meaning they are copied into this repo and we own them.
+<Lead>
+  The app is built on Untitled UI React, an open-source component library, themed to match Meraki's website. The library's components are copied into this project, so they are ours to change. Everything Meraki-specific is built from them.
+</Lead>
 
-## How the sidebar is organised
+<LinkCards
+  items={[
+    { title: "Colors", text: "The palette and what each colour is for.", href: docs("Foundations/Colors") },
+    { title: "Typography", text: "Two typefaces and the sizes used.", href: docs("Foundations/Typography") },
+    { title: "Data & sample rules", text: "What is real, what is sample, and how numbers are worked out.", href: docs("Foundations/Data & sample rules") },
+    { title: "Roles & permissions", text: "Who can see and do what.", href: docs("Foundations/Roles & permissions") },
+    { title: "Links & addresses", text: "Every view has an address that can be shared.", href: docs("Foundations/Links & addresses") },
+  ]}
+/>
 
-| Section             | What lives there                                                             | Folder                    |
-| ------------------- | ---------------------------------------------------------------------------- | ------------------------- |
-| **Meraki**          | Our own components: app shell, stat cards, status badges, scanner, steppers  | `components/meraki/`      |
-| **Screens**         | Full-page prototypes, each with Desktop and Mobile stories                   | `screens/`                |
-| **Base components** | Untitled UI building blocks: buttons, inputs, badges, selects                | `components/base/`        |
-| **Application**     | Untitled UI app patterns: tables, charts, navigation, date pickers           | `components/application/` |
-| **Foundations**     | Icons, logos, featured icons                                                 | `components/foundations/` |
+## What it is made of
 
-Use the viewport button in the toolbar to switch between Mobile (375), Tablet and Desktop on any story.
-
-## Brand
-
-The theme follows merakispainc.com (tokens mirrored from the website's `tokens.css`).
-
-- **Type**: Figtree for everything. Instrument Serif italic is the accent: put one word of a page title in `<em>`.
-- **Primary buttons**: aqua `#65c5c3` (`brand-400`) with ink `#17262e` text, lighter aqua on hover. Aqua is a fill only; it does not pass contrast as text on white.
-- **Links, focus rings, checkboxes, toggles**: deep teal `#245b59` (`brand-700`).
-- **Neutrals**: cool slate, not pure gray. Page background is mist `#f1f7f8`.
-- Use **semantic tokens** (`text-primary`, `bg-secondary`, `ring-secondary`, `text-brand-secondary`) instead of raw colours. They swap in dark mode.
-
-## What is real and what is sample
-
-Screens read from `data/inventory.ts`.
-
-- **Real**, imported from Meraki's 2026 workbooks: the catalogue, shelves, vendors, par levels, and every purchase order with its received dates and quantities. Flags marked "From your sheets" are computed from this.
-- **Sample**, generated: unit costs, staff names, counts, most on-hand numbers, and all Newburyport stock.
-
-Forecasts and flags are produced by the real engine in `engine/`, so they update as soon as real counts and costs replace the sample layer.
+<DocTable
+  columns={["Part", "What it is", "Where"]}
+  rows={[
+    ["Untitled UI React", "Buttons, inputs, tables, charts and navigation, built on React Aria for keyboard and screen-reader support.", "components/base, components/application"],
+    ["Operations components", "Our own parts: the app shell, list toolbar, stock meter, scanner, flag card and the rest.", "components/meraki"],
+    ["Screens", "Full pages built from those parts, each with desktop and phone stories.", "screens"],
+    ["Engines", "The rules: forecasting, reorder suggestions, flags, digests, permissions. Plain code with tests, no screen attached.", "engine"],
+    ["Data layer", "The catalogue and orders from Meraki's workbooks, plus a marked sample layer.", "data"],
+    ["The app", "A Next.js app that shows the same screens at real addresses.", "apps/web"],
+  ]}
+  caption="Paths are inside packages/ui unless they start with apps."
+/>
 
 ## Working on a screen
 
-1. Screens live in `screens/<name>/<name>-screen.tsx` with a `<name>-screen.story.tsx` beside them.
-2. Wrap the screen in `AppShell` and build it from `components/meraki/*` plus Untitled UI components.
-3. Keep `SampleDataNote` on any screen that shows sample values.
-4. The Next.js app (`apps/web`) imports the same screen with the same `@/screens/...` path.
+<DocTable
+  columns={["Step", "Detail"]}
+  rows={[
+    ["1. Put it in the right place", "A screen lives in screens/<name>/<name>-screen.tsx with a story file beside it."],
+    ["2. Build from what exists", "Wrap it in the app shell and use the Operations components before writing anything new. Lists use the shared toolbar, table and bulk bar."],
+    ["3. Mark sample values", "Keep the sample-data note on any screen that shows values the workbooks did not supply."],
+    ["4. Give every view an address", "Tabs, filters, search and page number go in the address bar, so a view can be shared."],
+    ["5. Show the awkward cases", "Add stories for empty, no-access and error states, and re-show the important ones under Edge cases."],
+  ]}
+/>
 
-## Conventions (from Untitled UI)
+<Callout tone="note" title="Conventions">
+  Files are named in kebab-case. Stories are named `*.story.tsx` and sit next to what they show. Colours come from named tokens, never raw values, so light and dark themes both work. The full list for people writing code is in `CLAUDE.md` at the top of the repository.
+</Callout>
 
-- Name files in kebab-case (`stat-card.tsx`).
-- Import React Aria components with an `Aria` prefix: `import { Button as AriaButton } from "react-aria-components"`.
-- Name stories `*.story.tsx` and keep them next to their component.
+How the sidebar is organised is on the <DocLink href={docs("Start Here/Overview")}>Overview</DocLink> page.
+
+</Page>

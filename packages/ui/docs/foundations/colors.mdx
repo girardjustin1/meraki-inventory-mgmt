@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocTable, Hero, Lead, Page, Swatch, SwatchGrid } from "../components";
+
+<Meta title="Foundations/Colors" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Colors" accent="& meaning">
+  A small palette taken from Meraki's website, and one job for each colour.
+</Hero>
+
+<Lead>
+  Aqua is the brand. Deep teal does the work that needs contrast. Cool slate carries text and lines. Red, amber and green are kept for status, and never appear without a word beside them.
+</Lead>
+
+## Brand
+
+<SwatchGrid>
+  <Swatch name="Aqua" value="#65c5c3" token="brand-400" note="Primary buttons and fills. Never text on white: it does not pass contrast." />
+  <Swatch name="Deep teal" value="#245b59" token="brand-700" dark note="Links, focus rings, checkboxes, toggles, selected items." />
+  <Swatch name="Aqua wash" value="#e7f7f7" token="brand-50" note="Selected rows and quiet highlights." />
+  <Swatch name="Ink" value="#17262e" token="ink" dark note="Text on aqua buttons, and headings." />
+</SwatchGrid>
+
+## Neutrals
+
+Cool slate, not pure grey, so the page sits with the aqua.
+
+<SwatchGrid>
+  <Swatch name="Mist" value="#f1f7f8" token="neutral-50" note="Page background." />
+  <Swatch name="Line" value="#d0e0e4" token="neutral-200" note="Borders and dividers." />
+  <Swatch name="Slate 500" value="#6e8c92" token="neutral-500" dark note="Icons and quiet labels." />
+  <Swatch name="Slate 600" value="#536970" token="neutral-600" dark note="Secondary text." />
+  <Swatch name="Slate 900" value="#17262e" token="neutral-900" dark note="Primary text." />
+</SwatchGrid>
+
+## Status
+
+<DocTable
+  columns={["Colour", "Means", "Always shown with"]}
+  rows={[
+    ["Red", "Out of stock, high severity, something failed", "The words: Out of stock, High"],
+    ["Amber", "Low, needs attention soon, unconfirmed", "The words: Low, Medium, unconfirmed"],
+    ["Green", "In stock, received, approved", "The words: In stock, Received, Approved"],
+    ["Blue", "Overstocked, in progress, sent", "The words: Overstocked, In progress, Sent"],
+    ["Grey", "Draft, scheduled, no information yet", "The words: Draft, Scheduled, No par"],
+  ]}
+/>
+
+<Callout tone="note" title="How colours are used in code">
+  Screens never name a colour value. They use named roles such as text-primary, bg-secondary and ring-brand, which are defined once in styles/theme.css. That is what lets the theme change in one place.
+</Callout>
+
+## Polish swatches are not brand colours
+
+The colour chips on the polish wall come from each brand's own swatch for that shade, where one is published. Where none is, the chip is estimated from the bottle photo and the item page says the colour is approximate.
+
+</Page>
