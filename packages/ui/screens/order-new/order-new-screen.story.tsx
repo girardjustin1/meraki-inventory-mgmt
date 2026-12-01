@@ -4,7 +4,12 @@ import { OrderNewScreen } from "./order-new-screen";
 
 const softener = items.find((i) => i.name === "Divina Cuticle Softener");
 
-const meta: Meta<typeof OrderNewScreen> = { title: "Screens/Purchasing/New order", id: "screens-orders-new-order", component: OrderNewScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof OrderNewScreen> = {
+    title: "Screens/Purchasing/New order",
+    id: "screens-orders-new-order",
+    component: OrderNewScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof OrderNewScreen>;
 

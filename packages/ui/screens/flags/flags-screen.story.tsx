@@ -11,7 +11,12 @@ const open = flags.filter((f) => f.locationId === "lynnfield" && f.status === "o
 /** Three high-severity flags and two low ones, the mix a careless "select all, dismiss" would catch. */
 const MIXED = [...open.filter((f) => f.severity === "high").slice(0, 3), ...open.filter((f) => f.severity === "low").slice(0, 2)].map((f) => f.id);
 
-const meta: Meta<typeof FlagsScreen> = { title: "Screens/Review/Review queue", id: "screens-flags-review-queue", component: FlagsScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof FlagsScreen> = {
+    title: "Screens/Review/Review queue",
+    id: "screens-flags-review-queue",
+    component: FlagsScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof FlagsScreen>;
 

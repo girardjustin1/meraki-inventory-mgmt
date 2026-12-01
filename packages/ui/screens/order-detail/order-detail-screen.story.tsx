@@ -10,7 +10,12 @@ const receivedImported =
 const partiallyReceived =
     purchaseOrders.find((po) => po.id === "lynnfield-2026-07-polish-nail-supply-store") ?? purchaseOrders.find((po) => po.status === "partially-received");
 
-const meta: Meta<typeof OrderDetailScreen> = { title: "Screens/Purchasing/Order detail", id: "screens-orders-order-detail", component: OrderDetailScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof OrderDetailScreen> = {
+    title: "Screens/Purchasing/Order detail",
+    id: "screens-orders-order-detail",
+    component: OrderDetailScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof OrderDetailScreen>;
 
@@ -32,6 +37,8 @@ export const MoreActions: Story = { args: { orderId: draft?.id, moreOpen: true }
 
 /** Adding to a draft: the picker opens on the order's vendor, with the lines already on it marked. */
 export const AddingItems: Story = { args: { orderId: draft?.id, pickerOpen: true } };
+/** The same picker on a phone: it opens as a full-height sheet, still locked to the order's vendor. */
+export const AddingItemsMobile: Story = { args: { orderId: draft?.id, pickerOpen: true }, globals: { viewport: { value: "mobile", isRotated: false } } };
 
 /** March supply order from the 2026 backlog, every line received. */
 export const ReceivedImported: Story = { args: { orderId: receivedImported?.id } };

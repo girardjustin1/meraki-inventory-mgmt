@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { SignInScreen } from "./sign-in-screen";
 
-const meta: Meta<typeof SignInScreen> = { title: "Screens/Access/Sign in", id: "screens-auth-sign-in", component: SignInScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof SignInScreen> = {
+    title: "Screens/Access/Sign in",
+    id: "screens-auth-sign-in",
+    component: SignInScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof SignInScreen>;
 

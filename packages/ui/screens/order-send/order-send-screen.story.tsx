@@ -8,7 +8,12 @@ const COSTCO = "lynnfield-2026-11-supply-costco-bjs";
 /** April's Dazzle Dry order from the 2026 backlog. No Dazzle Dry or FarmHouse Fresh order is waiting in the sample data. */
 const DAZZLE_DRY = "lynnfield-2026-04-supply-dazzle-dry";
 
-const meta: Meta<typeof OrderSendScreen> = { title: "Screens/Purchasing/Send orders", id: "screens-orders-send-orders", component: OrderSendScreen, parameters: { layout: "fullscreen" } };
+const meta: Meta<typeof OrderSendScreen> = {
+    title: "Screens/Purchasing/Send orders",
+    id: "screens-orders-send-orders",
+    component: OrderSendScreen,
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 type Story = StoryObj<typeof OrderSendScreen>;
 
