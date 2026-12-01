@@ -39,8 +39,8 @@ export const STATUS_ROWS: StatusRow[] = [
     {
         area: "Screens",
         item: "This Storybook's new structure",
-        status: "in-review",
-        note: "Start Here, Edge cases and Reviews were added on Dec 1. Not merged yet.",
+        status: "live",
+        note: "Start Here, Edge cases and Reviews were added on Dec 1. The repository's README was rewritten to match.",
         more: "Reviews/Dec 1 · Storybook reorganised/Summary",
     },
     {
