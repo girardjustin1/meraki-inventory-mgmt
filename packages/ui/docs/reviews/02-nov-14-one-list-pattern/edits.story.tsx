@@ -19,7 +19,12 @@ import { reshow } from "../../components";
  * The stories the third round of Nov 14 added or changed, in the order of the summary page.
  * Each one is the original story shown again, as it is today.
  */
-const meta: Meta = { title: "Reviews/Nov 14 · One list pattern/Edits", parameters: { layout: "fullscreen" } };
+// The id is this file's address from before Dec 6, 2026, when Reviews became Project record: old links still open.
+const meta: Meta = {
+    title: "Project record/Nov 14 · One list pattern/Edits",
+    id: "reviews-nov-14-·-one-list-pattern-edits",
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 
 // Navigation and Home.

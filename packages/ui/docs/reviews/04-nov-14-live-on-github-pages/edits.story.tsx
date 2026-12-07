@@ -9,7 +9,12 @@ import { reshow } from "../../components";
  * Publishing changed how the app is built, not what a screen looks like, so no story was added.
  * These are the stories where the logo hot fix shows, and the three screens it left alone.
  */
-const meta: Meta = { title: "Reviews/Nov 14 · Live on GitHub Pages/Edits", parameters: { layout: "fullscreen" } };
+// The id is this file's address from before Dec 6, 2026, when Reviews became Project record: old links still open.
+const meta: Meta = {
+    title: "Project record/Nov 14 · Live on GitHub Pages/Edits",
+    id: "reviews-nov-14-·-live-on-github-pages-edits",
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 
 export const LogoDesktop: StoryObj = { ...reshow(AppShell, "Desktop"), name: "App shell · the logo in the sidebar goes Home" };

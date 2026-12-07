@@ -27,21 +27,21 @@ export const STATUS_ROWS: StatusRow[] = [
         item: "One list pattern with batch actions",
         status: "live",
         note: "Stock, Orders, Counts, Flags, Activity and Collections share one toolbar, one-line rows and batch actions.",
-        more: "Reviews/Nov 14 · One list pattern/Summary",
+        more: "Project record/Nov 14 · One list pattern/Summary",
     },
     {
         area: "Screens",
         item: "Stock pagination and the search icon",
         status: "live",
         note: "Each page of a list has its own address; search is an icon beside the logo.",
-        more: "Reviews/Nov 15 · Pagination & navigation/Summary",
+        more: "Project record/Nov 15 · Pagination & navigation/Summary",
     },
     {
         area: "Screens",
         item: "This Storybook's new structure",
         status: "live",
         note: "Start Here, Edge cases and Reviews were added on Dec 1. The repository's README was rewritten to match.",
-        more: "Reviews/Dec 1 · Storybook reorganized/Summary",
+        more: "Project record/Dec 1 · Storybook reorganized/Summary",
     },
     {
         area: "Screens",
@@ -63,7 +63,7 @@ export const STATUS_ROWS: StatusRow[] = [
         item: "Product photos and swatch colors",
         status: "live",
         note: "Every color and tip box, and 92 of 145 supplies. Photos are linked from brand sites, not yet approved for public use.",
-        more: "Reviews/Nov 14 · Product imagery/Summary",
+        more: "Project record/Nov 14 · Product imagery/Summary",
     },
     { area: "Data", item: "Costs and invoices", status: "waiting-on-meraki", note: "No prices are in the workbooks, so every dollar figure is a sample." },
     {
@@ -104,7 +104,7 @@ export const STATUS_ROWS: StatusRow[] = [
         item: "Hosting",
         status: "live",
         note: "The prototype is on GitHub Pages. The real app needs a host that runs a server, such as Vercel.",
-        more: "Reviews/Nov 14 · Live on GitHub Pages/Summary",
+        more: "Project record/Nov 14 · Live on GitHub Pages/Summary",
     },
 
     // Decisions

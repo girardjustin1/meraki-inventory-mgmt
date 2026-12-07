@@ -8,7 +8,12 @@ import { reshow } from "../../components";
  * The imagery pass changed data, not story files, so no story was added. These are the existing
  * stories where the new photos and swatch colors show. Each one is the original story shown again.
  */
-const meta: Meta = { title: "Reviews/Nov 14 · Product imagery/Edits", parameters: { layout: "fullscreen" } };
+// The id is this file's address from before Dec 6, 2026, when Reviews became Project record: old links still open.
+const meta: Meta = {
+    title: "Project record/Nov 14 · Product imagery/Edits",
+    id: "reviews-nov-14-·-product-imagery-edits",
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 
 export const PolishWall: StoryObj = { ...reshow(Stock, "Polish"), name: "Stock list · the brand's own swatch colors" };

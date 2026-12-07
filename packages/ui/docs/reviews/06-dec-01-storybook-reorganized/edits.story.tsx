@@ -9,7 +9,12 @@ import { reshow } from "../../components";
  * The stories this round added. No screen was redesigned: each of these shows an awkward situation
  * that had no story before, and each also appears under Edge cases with what should happen.
  */
-const meta: Meta = { title: "Reviews/Dec 1 · Storybook reorganized/Edits", parameters: { layout: "fullscreen" } };
+// The id is this file's address from before Dec 6, 2026, when Reviews became Project record: old links still open.
+const meta: Meta = {
+    title: "Project record/Dec 1 · Storybook reorganized/Edits",
+    id: "reviews-dec-1-·-storybook-reorganised-edits",
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 
 export const StockNothingMatches = { ...reshow(Stock, "NoMatches"), name: "Stock · nothing matches the search" };
