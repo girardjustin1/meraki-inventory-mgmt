@@ -66,7 +66,7 @@ const PAGES: PageDoc[] = [
         title: "Polish wall",
         href: "/stock?tab=polish",
         icon: Package,
-        keywords: "colours colors opi dnd dazzle dry chisel swatches",
+        keywords: "colors colors opi dnd dazzle dry chisel swatches",
     },
     { id: "p-low", kind: "page", title: "Low and out of stock", href: "/stock?status=low", icon: Package, keywords: "running low reorder needed" },
     { id: "p-scan", kind: "page", title: "Scan a barcode", href: "/scan", icon: QrCode02, keywords: "camera qr upc label" },
@@ -116,7 +116,7 @@ const PAGES: PageDoc[] = [
         title: "Insights",
         href: "/insights",
         icon: LineChartUp01,
-        keywords: "forecast colours seasonality profitability planning",
+        keywords: "forecast colors seasonality profitability planning",
         permission: "reports.view",
     },
     {
@@ -243,7 +243,7 @@ export interface CommandMenuProps {
 }
 
 /**
- * Command menu (Cmd+K or Ctrl+K). Finds a product by name, brand, colour code, SKU or barcode,
+ * Command menu (Cmd+K or Ctrl+K). Finds a product by name, brand, color code, SKU or barcode,
  * shows what is on the shelf, and jumps to it. Also finds orders, open flags and pages.
  *
  * Built on React Aria's Autocomplete + Menu: focus stays in the input while the arrow keys move
@@ -339,7 +339,7 @@ export const CommandMenu = ({ isOpen, onOpenChange, location = "lynnfield", user
                                 onKeyDown={(event) => {
                                     if (event.key === "Escape") close();
                                 }}
-                                placeholder="Search products, colour codes, orders…"
+                                placeholder="Search products, color codes, orders…"
                                 className="h-14 min-w-0 flex-1 bg-transparent text-md text-primary outline-hidden placeholder:text-placeholder [&::-webkit-search-cancel-button]:hidden"
                             />
                             <span className="hidden shrink-0 text-xs text-quaternary sm:block">{locationName(location)}</span>
@@ -359,7 +359,7 @@ export const CommandMenu = ({ isOpen, onOpenChange, location = "lynnfield", user
                             renderEmptyState={() => (
                                 <div className="flex flex-col items-center gap-1 px-6 py-10 text-center">
                                     <p className="text-sm font-semibold text-primary">Nothing matches “{trimmed}”</p>
-                                    <p className="text-sm text-tertiary">Try a brand, a colour code like PK01, a SKU, or the barcode number.</p>
+                                    <p className="text-sm text-tertiary">Try a brand, a color code like PK01, a SKU, or the barcode number.</p>
                                 </div>
                             )}
                         >

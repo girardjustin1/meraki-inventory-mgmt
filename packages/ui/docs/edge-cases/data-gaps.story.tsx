@@ -26,7 +26,7 @@ export const ItemNoPhoto = { ...show(ItemDetail, "NoPhoto", cases.ItemNoPhoto), 
 export const ItemPhotoHeldBack = { ...show(ItemDetail, "PhotoHeldBack", cases.ItemPhotoHeldBack), name: "Item detail · a photo match held back" };
 export const ItemApproximateSwatch = {
     ...show(ItemDetail, "ApproximateSwatch", cases.ItemApproximateSwatch),
-    name: "Item detail · an approximate swatch colour",
+    name: "Item detail · an approximate swatch color",
 };
 export const CountWithVariance = { ...show(CountReview, "Desktop", cases.CountWithVariance), name: "Count review · a count with variance" };
 export const ItemNeverOrdered = { ...show(ItemDetail, "NoHistory", cases.ItemNeverOrdered), name: "Item detail · no order history to forecast from" };

@@ -5,7 +5,7 @@ import { CollectionDetailScreen } from "./collection-detail-screen";
 
 const meta: Meta<typeof CollectionDetailScreen> = {
     title: "Screens/Inventory/Collection detail",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "screens-stock-collection-detail",
     component: CollectionDetailScreen,
     parameters: { layout: "fullscreen" },
@@ -20,7 +20,7 @@ const newburyportManager = users.find((u) => u.role === "manager" && u.locations
 export const Desktop: Story = {};
 export const Mobile: Story = { globals: { viewport: { value: "mobile", isRotated: false } } };
 
-/** OPI pinks: two rules choose 35 colours. Each colour shows its finishes as chips. */
+/** OPI pinks: two rules choose 35 colors. Each color shows its finishes as chips. */
 export const SmartCollection: Story = { args: { collectionId: "col-opi-pinks" } };
 
 /** The weekly class A count list. */
@@ -29,7 +29,7 @@ export const CountList: Story = { args: { collectionId: "col-class-a" } };
 /** A manual collection with nothing in it yet. */
 export const Empty: Story = { args: { collectionId: "col-empty" } };
 
-/** The add-items dialog: search, tick, and a footer that keeps count. */
+/** The add-items dialog: search, check, and a footer that keeps count. */
 export const AddingItems: Story = { args: { addingItems: true } };
 
 /** A rule being added to a smart collection. */

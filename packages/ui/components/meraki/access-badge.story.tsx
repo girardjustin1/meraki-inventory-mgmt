@@ -6,7 +6,7 @@ import { AccessBadge } from "./access-badge";
 
 const meta: Meta<typeof AccessBadge> = {
     title: "Components/Operations/Access & team/Access badge",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-access-badge",
     component: AccessBadge,
     parameters: { layout: "padded" },

@@ -4,7 +4,7 @@ import { AppShell, Card, CardHeader, PageContent, PageHeader, SampleDataNote } f
 
 const meta: Meta<typeof AppShell> = {
     title: "Components/Operations/Shell & navigation/App shell",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-app-shell",
     component: AppShell,
     parameters: { layout: "fullscreen" },

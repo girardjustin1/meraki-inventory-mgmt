@@ -45,7 +45,7 @@ export const EMPTY = group("Empty & first use", "Nothing to show yet, nothing th
     },
     StockNoPolishAtNewburyport: {
         name: "Stock · no polish recorded at Newburyport",
-        expect: "The polish tab says no colour sheet is on file for Newburyport, says when colours will appear, and links to Lynnfield's wall.",
+        expect: "The polish tab says no color sheet is on file for Newburyport, says when colors will appear, and links to Lynnfield's wall.",
     },
     TasksNothingAssigned: {
         name: "Tasks · nothing assigned to you",
@@ -61,7 +61,7 @@ export const EMPTY = group("Empty & first use", "Nothing to show yet, nothing th
     },
     ItemDoesNotExist: {
         name: "Item detail · an item that does not exist",
-        expect: "The page says the item is not in the catalogue and gives the way back to stock.",
+        expect: "The page says the item is not in the catalog and gives the way back to stock.",
     },
     CollectionDoesNotExist: {
         name: "Collection detail · a collection that does not exist",
@@ -142,8 +142,8 @@ export const GAPS = group("Data gaps", "Numbers that are samples, values that ar
         expect: "A photo the search was not sure of is not shown, so the item keeps the package icon until a person checks the match.",
     },
     ItemApproximateSwatch: {
-        name: "Item detail · an approximate swatch colour",
-        expect: "When a swatch was estimated and not measured, the line under the name says the swatch colour is approximate.",
+        name: "Item detail · an approximate swatch color",
+        expect: "When a swatch was estimated and not measured, the line under the name says the swatch color is approximate.",
     },
     CountWithVariance: {
         name: "Count review · a count with variance",
@@ -162,11 +162,11 @@ export const GAPS = group("Data gaps", "Numbers that are samples, values that ar
 export const LIMITS = group("Limits & extremes", "The longest, the most and the least: names, lists, pages, orders and quantities at their ends.", {
     ItemVeryLongName: {
         name: "Item detail · a very long name",
-        expect: "The longest name in the catalogue, 50 characters, shows in full in the title and the cards, and the buttons stay where they are.",
+        expect: "The longest name in the catalog, 50 characters, shows in full in the title and the cards, and the buttons stay where they are.",
     },
     StockWholePolishWall: {
-        name: "Stock · the 1,583-colour polish wall",
-        expect: "All 1,583 colours from every line show as swatches, 50 to a page, with out-of-stock colours faded.",
+        name: "Stock · the 1,583-color polish wall",
+        expect: "All 1,583 colors from every line show as swatches, 50 to a page, with out-of-stock colors faded.",
     },
     StockPagePastTheEnd: {
         name: "Stock · a page number past the last page",
@@ -182,7 +182,7 @@ export const LIMITS = group("Limits & extremes", "The longest, the most and the 
     },
     OrderWithManyLines: {
         name: "Order detail · an order with 64 lines",
-        expect: 'The table shows the first 50 rows with a button for the rest, and lines that match nothing in the catalogue are marked "Not in catalogue".',
+        expect: 'The table shows the first 50 rows with a button for the rest, and lines that match nothing in the catalog are marked "Not in catalog".',
     },
     OrderEmailTooLong: {
         name: "Order email · 64 lines, too long for the mail app",
@@ -194,7 +194,7 @@ export const LIMITS = group("Limits & extremes", "The longest, the most and the 
     },
     ItemOverstocked: {
         name: "Item detail · more on hand than par",
-        expect: 'A colour holding more bottles than its par level is marked "Overstocked" beside its name.',
+        expect: 'A color holding more bottles than its par level is marked "Overstocked" beside its name.',
     },
     StockEveryRowSelected: {
         name: "Stock · 145 rows selected",
@@ -205,7 +205,7 @@ export const LIMITS = group("Limits & extremes", "The longest, the most and the 
 export const SAFEGUARDS = group("Safeguards", "Where the app slows a person down or stops them, so a mistake or a conflict of interest is caught.", {
     DismissingHighSeverityFlags: {
         name: "Review queue · dismissing flags when some are high severity",
-        expect: "The high-severity flags are named and stay in the queue unless a box is ticked, so only the others are dismissed.",
+        expect: "The high-severity flags are named and stay in the queue unless a box is checked, so only the others are dismissed.",
     },
     FlagAboutYourOwnEntry: {
         name: "Flag detail · a flag about your own entry",
@@ -256,7 +256,7 @@ export const ERRORS = group("Errors & recovery", "Something went wrong or was re
     },
     InviteRevoked: {
         name: "Accept invite · a link an admin switched off",
-        expect: "The page says the invite was cancelled, the usual reason why, and who to ask for a new one.",
+        expect: "The page says the invite was canceled, the usual reason why, and who to ask for a new one.",
     },
     InviteForAnotherAccount: {
         name: "Accept invite · an invite for another account",
@@ -346,7 +346,7 @@ export const NOT_SHOWN: { situation: string; why: string }[] = [
     },
     {
         situation: "Overstocked supplies in the stock list",
-        why: "No supply in the sample data is over its par level, so the Overstocked filter returns nothing. An overstocked polish colour is shown on its own page.",
+        why: "No supply in the sample data is over its par level, so the Overstocked filter returns nothing. An overstocked polish color is shown on its own page.",
     },
     {
         situation: "A save that fails, a slow load, or no connection",

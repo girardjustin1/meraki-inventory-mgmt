@@ -16,7 +16,7 @@ interface Hsl {
     l: number;
 }
 
-/** Reads an `hsl(...)` or `#rrggbb` colour. Anything else is ignored. */
+/** Reads an `hsl(...)` or `#rrggbb` color. Anything else is ignored. */
 const parseColor = (value: string): Hsl | undefined => {
     const text = value.trim();
     const hsl = /^hsla?\(\s*(-?[\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%/i.exec(text);
@@ -35,7 +35,7 @@ const parseColor = (value: string): Hsl | undefined => {
 };
 
 /**
- * One colour standing for a set of swatches: the average hue, saturation and lightness.
+ * One color standing for a set of swatches: the average hue, saturation and lightness.
  * Returns nothing when the set has no common hue (a mixed collection averages to mud, which
  * would misrepresent it), or when there are too few swatches to tell.
  */
@@ -54,7 +54,7 @@ export const representativeSwatch = (swatches: (string | undefined)[]): string |
     return `hsl(${Math.round(h)} ${Math.round(s)}% ${Math.round(l)}%)`;
 };
 
-/** A representative swatch per colour family, computed from the items' own swatches. Families with no common hue are left out. */
+/** A representative swatch per color family, computed from the items' own swatches. Families with no common hue are left out. */
 export const familySwatches = (items: { colorFamily?: string; swatch?: string }[]): Record<string, string> => {
     const byFamily = new Map<string, (string | undefined)[]>();
     for (const item of items) {
@@ -73,7 +73,7 @@ export const familySwatches = (items: { colorFamily?: string; swatch?: string }[
 
 type Mode = "share" | "quantity";
 
-/** Neutral fills for groups that are not a colour family, with whether a label on top needs light text. */
+/** Neutral fills for groups that are not a color family, with whether a label on top needs light text. */
 const NEUTRALS: { className: string; lightText: boolean }[] = [
     { className: "text-utility-neutral-400", lightText: false },
     { className: "text-utility-neutral-300", lightText: false },
@@ -135,13 +135,13 @@ const segmentLabel = (lightText: boolean, mode: Mode) => {
 };
 
 export interface CycleMixChartProps {
-    /** Demand grouped by colour family, category or product line, from `demandMix`. */
+    /** Demand grouped by color family, category or product line, from `demandMix`. */
     mix: GroupMix[];
     /** Order cycles (yyyy-mm), oldest first. One bar each. */
     cycles: string[];
     /**
-     * A CSS colour for a group, e.g. from `familySwatches`. Groups it returns nothing for are drawn
-     * in neutral tones, so a grey segment always means "not a colour family".
+     * A CSS color for a group, e.g. from `familySwatches`. Groups it returns nothing for are drawn
+     * in neutral tones, so a gray segment always means "not a color family".
      */
     colorOf?: (group: string) => string | undefined;
     /** Groups shown on their own before the rest are folded into "Other". */
@@ -155,7 +155,7 @@ export interface CycleMixChartProps {
 /**
  * What each order cycle was made of. One stacked bar per cycle; switch between each group's share
  * of the cycle and the quantity ordered. The table underneath repeats every number, so nothing
- * depends on hovering or on telling two colours apart.
+ * depends on hovering or on telling two colors apart.
  */
 export const CycleMixChart = ({ mix, cycles, colorOf, maxGroups = 7, unit = "units", defaultMode = "share", className }: CycleMixChartProps) => {
     const [mode, setMode] = useState<Mode>(defaultMode);

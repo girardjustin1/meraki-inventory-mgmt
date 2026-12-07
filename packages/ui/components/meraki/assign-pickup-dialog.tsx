@@ -308,7 +308,7 @@ const AssignPickupForm = ({ orders, vendor, location, user, onAssign, onClose }:
 
                 <Section
                     title="Pick list"
-                    hint={`${lines.length} ${lines.length === 1 ? "line" : "lines"}, ${units} ${units === 1 ? "unit" : "units"}. They tick these off in the store.`}
+                    hint={`${lines.length} ${lines.length === 1 ? "line" : "lines"}, ${units} ${units === 1 ? "unit" : "units"}. They check these off in the store.`}
                 >
                     {lines.length > 0 ? (
                         <ul className="divide-y divide-secondary rounded-lg ring-1 ring-secondary ring-inset">

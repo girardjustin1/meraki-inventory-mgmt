@@ -213,7 +213,7 @@ const LineCard = ({ line, entry, polish, disabled, onChange }: LineCardProps) =>
                                 {[
                                     line.colorCode,
                                     line.variant ? `Ordered as ${line.variant}` : undefined,
-                                    line.itemId ? undefined : "Not matched to a catalogue item",
+                                    line.itemId ? undefined : "Not matched to a catalog item",
                                 ]
                                     .filter(Boolean)
                                     .join(" · ") ||

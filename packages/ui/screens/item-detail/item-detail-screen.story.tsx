@@ -19,16 +19,16 @@ export const Mobile: Story = { globals: { viewport: { value: "mobile", isRotated
 /** A bucket tracked by fill level: par is "Full", reorder at half, no usage to project. */
 export const FillLevelItem: Story = { args: { itemId: "sup-kds-orange-sugar-scrub" } };
 
-/** An OPI colour stocked in three finishes: swatch and finish chips by the title, a row per finish, and the per-colour forecast. */
+/** An OPI color stocked in three finishes: swatch and finish chips by the title, a row per finish, and the per-color forecast. */
 export const PolishItem: Story = { args: { itemId: "pol-opi-wh02" } };
 
-/** Adjusting one finish: the number is its backstock, the open bottle is a switch, and the colour total follows. */
+/** Adjusting one finish: the number is its backstock, the open bottle is a switch, and the color total follows. */
 export const PolishVariantAdjusting: Story = { args: { itemId: "pol-opi-wh02", adjusting: "gel" } };
 
-/** Dip powder is its own item, with a link back to the lacquer colour that shares its code. */
+/** Dip powder is its own item, with a link back to the lacquer color that shares its code. */
 export const DipPowderItem: Story = { args: { itemId: "pol-opi-dip-wh02" } };
 
-/** An OPI colour that is not offered in gel: one finish row, no dip link. */
+/** An OPI color that is not offered in gel: one finish row, no dip link. */
 export const PolishNoGel: Story = {
     args: { itemId: stock.find((s) => s.variants?.length === 1 && s.variants[0]?.id === "regular")?.itemId },
 };
@@ -72,8 +72,8 @@ export const WithUnconfirmed: Story = { args: { itemId: "sup-nugenesis-base-gel-
 
 const mobile = { viewport: { value: "mobile", isRotated: false } };
 
-/** A link to an item that is not in the catalogue: the page says so and offers the way back to stock. */
-export const NotFound: Story = { args: { itemId: "sup-not-in-the-catalogue" } };
+/** A link to an item that is not in the catalog: the page says so and offers the way back to stock. */
+export const NotFound: Story = { args: { itemId: "sup-not-in-the-catalog" } };
 
 /** Supplies with a found photo that was a low-confidence match, so it is kept out of the app until a person checks it. */
 const heldBack = Object.entries((imagesJson as unknown as { items: Record<string, { confidence: string }> }).items)
@@ -90,12 +90,12 @@ export const NoPhoto: Story = {
 /** A photo was found but the match is low confidence (it may be the wrong size or finish), so it is not shown: the package icon stands in. */
 export const PhotoHeldBack: Story = { args: { itemId: heldBack[0] } };
 
-/** An OPI colour whose swatch is an estimate (from its colour family or the bottle photo), not the maker's own value: the header says the swatch colour is approximate. */
+/** An OPI color whose swatch is an estimate (from its color family or the bottle photo), not the maker's own value: the header says the swatch color is approximate. */
 export const ApproximateSwatch: Story = { args: { itemId: items.find((i) => i.kind === "polish" && i.swatch && !i.swatchIsReal && i.imageUrl)?.id } };
 
 const longestName = [...items].sort((a, b) => b.name.length - a.name.length)[0];
 
-/** The longest name in the catalogue, 50 characters: it shows in full in the title and in every card. */
+/** The longest name in the catalog, 50 characters: it shows in full in the title and in every card. */
 export const LongName: Story = { args: { itemId: longestName?.id } };
 /** The same name on a phone, where it wraps onto two lines. */
 export const LongNameMobile: Story = { args: { itemId: longestName?.id }, globals: mobile };

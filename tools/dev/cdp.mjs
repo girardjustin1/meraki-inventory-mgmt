@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Drive headless Chrome over the DevTools protocol: real key presses, clicks, evals and screenshots.
-// Used to check interactive behaviour (Cmd+K, forms) that a static screenshot cannot show.
+// Used to check interactive behavior (Cmd+K, forms) that a static screenshot cannot show.
 //
 //   node tools/dev/cdp.mjs <url> <width> <height> '<steps json>'
 //

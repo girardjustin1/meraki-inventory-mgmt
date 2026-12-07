@@ -344,7 +344,7 @@ export const OrderSendScreen = ({
                                                         <span className="flex items-center gap-1.5 text-sm font-medium text-secondary">
                                                             <Lock01 className="size-4 shrink-0 text-fg-quaternary" aria-hidden="true" />
                                                             {status === "cancelled"
-                                                                ? "Cancelled"
+                                                                ? "Canceled"
                                                                 : status === "draft"
                                                                   ? "Draft: submit for approval"
                                                                   : "Waiting for approval"}

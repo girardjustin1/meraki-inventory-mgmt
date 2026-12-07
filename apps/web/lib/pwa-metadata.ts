@@ -30,7 +30,7 @@ import { withBase } from "./base-path";
 import type { Metadata, Viewport } from "next";
 import { withBase } from "./base-path";
 
-/** Brand colours, also used by app/manifest.ts. Keep in step with packages/ui/styles/theme.css. */
+/** Brand colors, also used by app/manifest.ts. Keep in step with packages/ui/styles/theme.css. */
 export const PWA_COLORS = {
     /** Aqua: icon background and browser chrome tint. */
     theme: "#65c5c3",

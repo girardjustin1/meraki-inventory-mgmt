@@ -20,7 +20,7 @@ export const CountMode: Story = {
 };
 /** Receive mode: the scanned item is matched to its open order line. */
 export const ReceiveMode: Story = { args: { initialMode: "receive", initialCode: "766150110173" }, globals: mobile };
-/** A barcode that is not in the catalogue yet. */
+/** A barcode that is not in the catalog yet. */
 export const UnknownCode: Story = { args: { initialCode: "0123456789012" }, globals: mobile };
 /** A Meraki shelf label opens everything on that shelf. */
 export const ShelfLabel: Story = { args: { initialCode: labelCodeForShelf("lynnfield", "Nail Area", "1A") }, globals: mobile };

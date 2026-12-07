@@ -29,7 +29,7 @@ const Demo = (props: Partial<BarcodeScannerProps>) => {
 
 const meta: Meta<typeof BarcodeScanner> = {
     title: "Components/Operations/Stock/Barcode scanner",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-barcode-scanner",
     component: BarcodeScanner,
     parameters: { layout: "padded" },

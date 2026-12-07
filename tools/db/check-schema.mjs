@@ -139,7 +139,7 @@ await expectRows("deactivated user sees no stock", "select item_id from public.s
 
 console.log("== technician");
 await as("u_tech");
-await expectRows("reads catalogue", "select id from public.items where id like 't-item-%'", 2);
+await expectRows("reads catalog", "select id from public.items where id like 't-item-%'", 2);
 await expectRows("sees only own location stock", "select * from public.stock_levels where item_id = 't-item-a'", 1);
 await expectRows("cannot read item_costs", "select * from public.item_costs", 0);
 await expectEq("items_with_cost hides cost", "select coalesce(unit_cost::text, 'null') from public.items_with_cost where id = 't-item-a'", "null");

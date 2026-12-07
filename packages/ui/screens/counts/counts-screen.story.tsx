@@ -37,7 +37,7 @@ export const NoMatches: Story = { args: { initialView: "review", initialFilters:
 /** Counts waiting for a manager, most variance first. */
 export const ToReview: Story = { args: { initialView: "review", initialSort: "variance" } };
 
-/** Newburyport, as its manager: one count, nine days overdue. "Overdue" is said in words, not only in colour. */
+/** Newburyport, as its manager: one count, nine days overdue. "Overdue" is said in words, not only in color. */
 export const Newburyport: Story = { args: { location: "newburyport", user: userById("u-mgr-nbp") } };
 
 /** A technician can open and export counts, but not schedule, reassign, move or cancel them. */

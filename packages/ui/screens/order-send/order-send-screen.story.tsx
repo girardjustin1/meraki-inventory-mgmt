@@ -38,7 +38,7 @@ export const EmailDraft: Story = { args: { treatAsApproved: [NAIL_SUPPLY], initi
  */
 export const CartLinkNotSetUp: Story = { args: { orderIds: [DAZZLE_DRY], treatAsApproved: [DAZZLE_DRY], initialOrderId: DAZZLE_DRY } };
 
-/** Costco / BJ's is bought in person, so the order becomes a pick list to print or tick off on a phone. */
+/** Costco / BJ's is bought in person, so the order becomes a pick list to print or check off on a phone. */
 export const PickList: Story = { args: { initialOrderId: COSTCO } };
 
 /** Amazon: the API is listed as not connected, and the order goes by email or is placed by hand. */

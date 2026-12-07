@@ -9,7 +9,7 @@ const orderId = "lynnfield-2026-11-supply-nail-supply-store";
 
 const meta: Meta<typeof OrderTimeline> = {
     title: "Components/Operations/Orders & receiving/Order timeline",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-order-timeline",
     component: OrderTimeline,
     parameters: { layout: "padded" },

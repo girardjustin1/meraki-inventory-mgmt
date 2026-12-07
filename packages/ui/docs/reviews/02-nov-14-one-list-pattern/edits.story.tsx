@@ -56,7 +56,7 @@ export const CountsSelected: StoryObj = { ...reshow(Counts, "Selected"), name: "
 export const FlagsSelected: StoryObj = { ...reshow(Flags, "Selected"), name: "Review queue · batch actions" };
 export const FlagsDismissHighSeverity: StoryObj = {
     ...reshow(Flags, "DismissHighSeverity"),
-    name: "Review queue · high-severity flags stay unless a box is ticked",
+    name: "Review queue · high-severity flags stay unless a box is checked",
 };
 export const FlagsResolveSelected: StoryObj = { ...reshow(Flags, "ResolveSelected"), name: "Review queue · resolving several flags at once" };
 

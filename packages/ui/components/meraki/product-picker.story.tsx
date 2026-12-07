@@ -34,7 +34,7 @@ const Demo = (props: Partial<ProductPickerProps>) => {
 
 const meta: Meta<typeof ProductPicker> = {
     title: "Components/Operations/Stock/Product picker",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-product-picker",
     component: ProductPicker,
     parameters: { layout: "fullscreen" },
@@ -46,7 +46,7 @@ type Story = StoryObj<typeof ProductPicker>;
 /** Nothing typed: what most needs ordering comes first, 30 at a time. */
 export const Default: Story = {};
 
-/** A colour found by name, opened to its finishes with Gel ticked: the colour's own tick shows the dash. */
+/** A color found by name, opened to its finishes with Gel checked: the color's own check shows the dash. */
 export const Searching: Story = {
     args: { initialQuery: "funny", initialExpanded: ["pol-opi-wh02"], initialSelection: [{ itemId: "pol-opi-wh02", variant: "gel" }] },
 };

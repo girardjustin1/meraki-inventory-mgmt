@@ -52,7 +52,7 @@ export interface ToolbarSort {
 export interface ToolbarColumn {
     id: string;
     label: string;
-    /** Always shown: the checkbox is ticked and disabled. */
+    /** Always shown: the checkbox is checked and disabled. */
     locked?: boolean;
 }
 

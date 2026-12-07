@@ -15,7 +15,7 @@ import {
 
 const meta: Meta = {
     title: "Components/Operations/Lists & tables/Status badges",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-status-badges",
     parameters: { layout: "padded" },
 };

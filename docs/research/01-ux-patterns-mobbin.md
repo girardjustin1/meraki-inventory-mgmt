@@ -10,27 +10,27 @@ Research date: 2026-11-14. Source: Mobbin screen and flow search (web and iOS).
 - Flow results are cited with the flow link (Mobbin returns one link per flow, not per step).
 - Everything under "Apply to Meraki" is a recommendation, not something a reference app does.
 
-Context that shapes the recommendations: two locations (Lynnfield, Newburyport); shared iPhones used as a home-screen web app plus desktop; three roles in today's process (management counts, executives order, front desk receives); about 1,500 polish colours plus back-bar consumables; shelf codes like "1A" inside areas (Nail Area, Supply Closet, Cleaning Closet, Wax Room); no cost data and no usage data yet; some quantities are text such as "Halfway Full".
+Context that shapes the recommendations: two locations (Lynnfield, Newburyport); shared iPhones used as a home-screen web app plus desktop; three roles in today's process (management counts, executives order, front desk receives); about 1,500 polish colors plus back-bar consumables; shelf codes like "1A" inside areas (Nail Area, Supply Closet, Cleaning Closet, Wax Room); no cost data and no usage data yet; some quantities are text such as "Halfway Full".
 
 ---
 
 ## 1. Inventory list and dashboard (web) — previously searched
 
 References
-- [Fresha — "Stock on hand" report: brand, primary SKU, product, location, stock on hand, total cost, avg cost, retail price, retail value, % margin, low stock level; date stepper, filters, customise](https://mobbin.com/screens/17fb76f9-8b9d-4365-a4e3-dae35775780a)
+- [Fresha — "Stock on hand" report: brand, primary SKU, product, location, stock on hand, total cost, avg cost, retail price, retail value, % margin, low stock level; date stepper, filters, customize](https://mobbin.com/screens/17fb76f9-8b9d-4365-a4e3-dae35775780a)
 - [Deel — Assets: total inventory card, stacked status bar by location state, filter chips, quick view per row](https://mobbin.com/screens/966dd7a5-28c6-4144-8a9d-a32e7e1f24fd)
 - [Square — Item library: thumbnail rows, availability pill (Available / Sold out / Mixed), column picker, quick create](https://mobbin.com/screens/36ae5076-f9b4-488d-a3b9-ace1d89c8aba)
 - [Shopify — Alerts popover](https://mobbin.com/screens/ebe2401d-db79-4367-92da-cce968a474b7)
 
 What it does well
 - Fresha puts the low stock level in the same row as stock on hand, so the reader compares the two numbers without opening anything. A totals row sits above the data.
-- Deel summarises the whole inventory in one stacked bar before the table. The bar segments double as a legend for the status filter.
+- Deel summarizes the whole inventory in one stacked bar before the table. The bar segments double as a legend for the status filter.
 - Square reduces state to one pill per row. "Mixed" handles items whose variants are in different states, which is the polish-line case.
 
 Apply to Meraki
 - Desktop: a summary strip (items tracked, below par, out, flagged for review) with one stacked bar per location (OK / low / out). Below it a table: item, line or category, area and shelf, on hand, par, status pill, last counted (date and person).
 - Leave cost columns out until cost data exists. Keep a column picker so they can be added later without a redesign.
-- Group polish by line (OPI regular, OPI gel, OPI dip, DND, Dazzle Dry, Chisel, Aprés Gel-X) with a "Mixed" pill at the group level. Expand to see colours.
+- Group polish by line (OPI regular, OPI gel, OPI dip, DND, Dazzle Dry, Chisel, Aprés Gel-X) with a "Mixed" pill at the group level. Expand to see colors.
 - Mobile: no table. One card per item with name, shelf code, on-hand value and status pill. Filter chips across the top (Low, Out, by area).
 
 ## 2. Mobile stock count row with stepper (iOS) — previously searched
@@ -47,7 +47,7 @@ What it does well
 - alias groups rows by where the thing is, which matches how a person walks a shelf.
 
 Apply to Meraki
-- Count rows grouped by area then shelf code (Supply Closet, then 1A, 1B, 2A). Each row: name, last count in grey only when the count is not blind, a minus / value / plus stepper.
+- Count rows grouped by area then shelf code (Supply Closet, then 1A, 1B, 2A). Each row: name, last count in gray only when the count is not blind, a minus / value / plus stepper.
 - For containers, add a fill-level control beside the stepper: Full, 3/4, 1/2, 1/4, Empty. This replaces free text like "Halfway Full".
 - Minimum 44 pt touch targets. Sticky footer with progress ("42 of 118 counted") and Save.
 
@@ -83,7 +83,7 @@ References
 - [Wix (web) — Inventory list with an inline quantity field per row, or an "In stock" dropdown for untracked items](https://mobbin.com/screens/25d37e90-93d4-415c-8969-ef0f674f9a19?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 
 What is on screen (Fresha)
-- Intro page sells four behaviours: count with a barcode scanner, pause and resume later, inventory updates only on completion, notes on the stocktake.
+- Intro page sells four behaviors: count with a barcode scanner, pause and resume later, inventory updates only on completion, notes on the stocktake.
 - Count screen: stocktake name and description, "Started just now", a "Quick-scan counting" toggle, a search field that also accepts scans, chips All / Uncounted / Counted with counts, and a table of product, Expected and a Counted input. A right panel lists "Your last counted products". Top right: Pause and Review stocktake.
 - Review screen: chips All / Uncounted / Unmatched / Matched / Excluded. The Unmatched view explains itself in one line ("The amount you counted was more or less than expected..."). Columns: Expected, Counted (in red with a down arrow), Difference, Cost. Buttons: Options, Resume, Complete stocktake.
 - Completed screen: Started on, Completed on, Counted by, Reviewed by, note, and a product summary with a totals row and a "Counted by" column per line.
@@ -154,7 +154,7 @@ Apply to Meraki
 ## 7. Activity / audit log
 
 References
-- [7shifts (web) — Activity Log: month stepper, "All Audit Types" and "All Employees" filters, rows of avatar, name, coloured verb pill (Added / Deleted / Declined), object, timestamp, "Show Details"](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [7shifts (web) — Activity Log: month stepper, "All Audit Types" and "All Employees" filters, rows of avatar, name, colored verb pill (Added / Deleted / Declined), object, timestamp, "Show Details"](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Deputy (web) — Timesheet history: grouped by day; each entry "name + action" with time; changed fields expand into a before → after row (Cost 90 → 0)](https://mobbin.com/screens/fd1a02ca-3bc4-47eb-bd05-a63926f531a3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Xero (web) — "History and notes" table on a record: Date, User, Action, Detail ("Total changed from 120.00 to 292.00"), with "Add note"](https://mobbin.com/screens/002c8c1f-505c-4bbf-a2de-54ac2578e2d7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Zendesk (web) — History: vertical timeline with a left rail to filter by user and by event type](https://mobbin.com/screens/22634310-09c4-4031-955f-b19edae488a0?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
@@ -162,7 +162,7 @@ References
 Also returned: [Basecamp — "History of changes" as a simple dotted timeline beside the item](https://mobbin.com/screens/07446502-ce66-4714-a13d-fd4d6b9707a9?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Better Stack — incident timeline mixing system events and human comments](https://mobbin.com/screens/f155b080-db3d-49b2-ba36-f47a0570db1f?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
 
 What it does well
-- 7shifts leads with the person and a coloured verb. The log can be skimmed for "Deleted" without reading.
+- 7shifts leads with the person and a colored verb. The log can be skimmed for "Deleted" without reading.
 - Deputy and Xero state the old value and the new value. That is the part an owner needs when something looks wrong.
 - Zendesk's two filters (who, what kind) are the two questions asked of an audit log.
 - Xero places the history on the record itself, and lets a human add a note to it.
@@ -171,7 +171,7 @@ Apply to Meraki
 - Two views of the same data. Global log (owners and managers): filters for location, person, action type, date range; rows of avatar, name, verb pill, item, "6 → 4", reason, time. Per-item history: the same rows on the item detail page.
 - Verb pills: Counted, Received, Adjusted, Transferred, Ordered, Approved, Flagged, Edited par.
 - Group by day. Expand a row for note, photo, device and the related count or order.
-- Colour removals with reasons Lost or Suspected theft differently from routine use.
+- Color removals with reasons Lost or Suspected theft differently from routine use.
 - Mobile: single-column list with the same filters behind a filter button.
 - Read-only. Notes can be added; entries cannot be changed.
 
@@ -216,7 +216,7 @@ What was not found
 - No inventory product page with a stock-level chart. The chart recommendation borrows from Uniswap, a finance product.
 
 Apply to Meraki
-- Header: name, line, colour swatch or photo, status (Active, Discontinued), barcode.
+- Header: name, line, color swatch or photo, status (Active, Discontinued), barcode.
 - Stock card: one row per location with on hand, par, on order, shelf code, last counted.
 - Chart: on-hand over time as a step line (stock moves in steps, not slopes), a horizontal par line and reorder-point line, markers for receipts and counts, and a dashed projection to the estimated run-out date once usage data exists.
 - Tabs: Overview, History (section 7 rows for this item), Orders.
@@ -278,7 +278,7 @@ References
 - [Arcade (web) — Insights: five KPI tiles, each with a value and a change chip; hovering explains the number in a sentence ("70% of players clicked on a CTA (352 of 500). A decrease of 5%... compared to the previous period of the same length."); the chart below is titled with a finding, not a metric name](https://mobbin.com/screens/7bc9c360-fe3b-405c-9ee7-bdbfbdd0cbcb?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [incident.io (web) — Insights tab: a section title with one line on what to look for, comparison chips ("All incidents: No change", "Minor incidents: -50%"), a stacked bar by severity, and a tooltip comparing two date ranges](https://mobbin.com/screens/8dce681f-436f-4270-afe8-4984d08b59f3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Featurebase (web) — Stat tiles that act as tabs over one area chart; range menu (Today, Yesterday, Last 7 days, Last 30 days, Last 12 months); "Top" lists with inline bars](https://mobbin.com/screens/c2c26f4e-bb5f-4900-bea6-b435f3826979?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Searchable (web) — Trend line above a colour-scaled table (rows by brand, columns by position)](https://mobbin.com/screens/f6a0bc31-f978-4c97-86b7-827682662c9d?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Searchable (web) — Trend line above a color-scaled table (rows by brand, columns by position)](https://mobbin.com/screens/f6a0bc31-f978-4c97-86b7-827682662c9d?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 
 Also returned: [Reddit — Trends: big number with a change chip "from previous month" over a line chart](https://mobbin.com/screens/b6e506f0-d945-4290-8f0c-6ea383e1463b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
 
@@ -286,14 +286,14 @@ What it does well
 - Arcade writes the takeaway as the chart title and explains each KPI in plain words with the comparison period stated.
 - incident.io compares against the previous equal-length period by default and puts the change in a chip.
 - Featurebase uses one chart and lets the tiles switch its metric. Fewer charts, less scrolling.
-- Searchable's colour-scaled table is a compact way to compare many rows across a few columns.
+- Searchable's color-scaled table is a compact way to compare many rows across a few columns.
 
 Apply to Meraki
 - Top: location switch (Lynnfield, Newburyport, Both) and period (This week, This month, Last month, Custom).
 - KPI tiles with change versus previous period: items below par, stockouts, count variance (units), adjustments by Lost or Suspected theft, orders awaiting receipt, count completion.
 - Insight cards written as sentences, each linking to the evidence: "Gel top coat in Lynnfield is being used about twice as fast as in Newburyport." "Three items were adjusted as Lost more than once this month."
-- One main chart switched by tile. Stacked bars for adjustments by reason per week. A colour-scaled table of variance by category and location.
-- Forecast shown as a dashed continuation (section 9) with the estimate labelled as such.
+- One main chart switched by tile. Stacked bars for adjustments by reason per week. A color-scaled table of variance by category and location.
+- Forecast shown as a dashed continuation (section 9) with the estimate labeled as such.
 - These same blocks are the content of the weekly and monthly digest emails, so design the cards once.
 - Mobile: tiles in a two-column grid, insight cards as a vertical list, charts full width.
 - Until cost data exists, report in units and counts of events, not dollars.
@@ -354,7 +354,7 @@ References
 - [Klaviyo (web) — A checkbox opens each section; frequency as radios (Immediately / daily / weekly); "Send daily notifications on" time and timezone; weekly summary with day, time, timezone; recipients as chips chosen from account users](https://mobbin.com/screens/9c81deb8-8d8d-4954-9a35-060e2e2304c1?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Vanta (web) — "My alerts" as toggles with a channel dropdown and a note that alerts are batched; "Email digests" as toggles with a description, a frequency select and sub-toggles for categories to include](https://mobbin.com/screens/72dcdeac-877c-4a2e-a970-8065f4a3fa34?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Rox (web) — Frequency per insight type (Daily / None) and a "Digest Email" block with frequency and an "Include in digest" checklist where each item has a description](https://mobbin.com/screens/dd09330b-9025-45dd-affc-908f138c037d?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Hotjar (web) — Weekly summary emails with a checkbox per site, grouped by organisation](https://mobbin.com/screens/f9a70dd3-b0af-4a79-9ebd-8aa15305465b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Hotjar (web) — Weekly summary emails with a checkbox per site, grouped by organization](https://mobbin.com/screens/f9a70dd3-b0af-4a79-9ebd-8aa15305465b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 
 Also returned: [Wrike — "Send report weekly on Monday at 6:00" and "monthly on the last Monday at 8:00" as inline sentences](https://mobbin.com/screens/a6797df0-83df-4032-8a5c-49e508b1fa2b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Trello — Never / Periodically / Instantly](https://mobbin.com/screens/bb5b65c3-a4bb-44bf-9469-0d580adcb083?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
 
@@ -385,7 +385,7 @@ What it does well
 - Deel gives "In transit" its own status, so stock is never in neither place.
 
 What was not found
-- Shopify's transfer creation and receive steps were not captured in the results, only the list. The create form below is modelled on the purchase order and on Wise.
+- Shopify's transfer creation and receive steps were not captured in the results, only the list. The create form below is modeled on the purchase order and on Wise.
 
 Apply to Meraki
 - Create: From and To with a swap button (two locations, so To fills itself). Add items by search or scan. Each line shows available at the source and a quantity stepper. Optional reason (rebalancing, urgent stockout, event).
@@ -398,20 +398,20 @@ Apply to Meraki
 ## 17. Mobile bottom tab navigation
 
 References
-- [Shopify (iOS) — Floating tab bar: search on its own at the left, a centre pill with Home, Orders, Products and menu, and a separate round button at the right](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify (iOS) — Floating tab bar: search on its own at the left, a center pill with Home, Orders, Products and menu, and a separate round button at the right](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Shopify (iOS) — The Products title opens a switcher menu: Products, Collections, Inventory, Purchase orders, Transfers, Gift cards, and "Scan inventory" below a divider](https://mobbin.com/flows/32f9bd70-e1b2-471b-b273-126e453b50a4?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [alias (iOS) — Five labelled tabs: Home, Search, Inventory, Orders, Account](https://mobbin.com/screens/e503d642-64d5-4b4c-8125-f221f0451ab6?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Chick-fil-A (iOS) — Five tabs with Scan in the centre position](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [alias (iOS) — Five labeled tabs: Home, Search, Inventory, Orders, Account](https://mobbin.com/screens/e503d642-64d5-4b4c-8125-f221f0451ab6?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Chick-fil-A (iOS) — Five tabs with Scan in the center position](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 - [Blank Street (iOS) — Location switcher pill at the top of the screen, category tabs under it, five-tab bar](https://mobbin.com/screens/164e3c24-fdcc-432d-b0d1-23884cd616df?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
 
 What it does well
 - Shopify keeps four or five tabs and folds the long tail (purchase orders, transfers, scan) into a title switcher inside one tab.
 - alias and Chick-fil-A label every tab. Icons alone are ambiguous for occasional users.
-- Chick-fil-A puts the most frequent physical action, Scan, in the centre.
+- Chick-fil-A puts the most frequent physical action, Scan, in the center.
 - Blank Street puts location at the top of every screen as a tappable pill.
 
 Apply to Meraki
-- Five labelled tabs: Home, Count, Scan (centre, emphasised), Orders, More.
+- Five labeled tabs: Home, Count, Scan (center, emphasized), Orders, More.
   - Home: tasks for this person today (count due, deliveries expected, flags) and low-stock summary.
   - Count: active and scheduled counts; item list.
   - Scan: opens the scanner with a mode chooser (Look up, Count, Receive, Adjust, Transfer).
@@ -434,7 +434,7 @@ Apply to Meraki
 | Stocktake | Count → Review (Uncounted / Unmatched / Matched) → Complete, with pause and resume, counted-by and reviewed-by; expected quantity hidden while counting | [Fresha stocktake flow](https://mobbin.com/flows/fef047c4-690f-473a-8f7f-e4b06044e36c?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 | Receiving | Per-line Accept and Reject quantities with "All" shortcuts and progress bars; order stays open when partial | [Shopify receiving flow](https://mobbin.com/flows/7fb1788e-8f30-42a7-aacb-be61fffa681b?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 | Stock adjustment | Sheet with Add / Remove / Set to, required reason from a fixed list, before → after preview | [Shopify adjust with reason](https://mobbin.com/screens/9628dd30-7311-4334-b9d2-6b93bd89eecc?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Audit log | Person + coloured verb + object rows, before → after detail on expand, filters by person and action type; same rows on the item page | [7shifts Activity Log](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Deputy history](https://mobbin.com/screens/fd1a02ca-3bc4-47eb-bd05-a63926f531a3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
+| Audit log | Person + colored verb + object rows, before → after detail on expand, filters by person and action type; same rows on the item page | [7shifts Activity Log](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Deputy history](https://mobbin.com/screens/fd1a02ca-3bc4-47eb-bd05-a63926f531a3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 | Low stock / reorder | Restock list grouped by vendor with on hand, par, on order and suggested quantity; one button creates the order | [Shopify Inventory with Incoming](https://mobbin.com/screens/d9deb551-88bf-4c93-91b3-43ef6659ccef?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Instacart Buy it again](https://mobbin.com/screens/f4b759b4-52a6-4331-9180-e21fb96becdf?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 | Item detail | Per-location stock rows, Overview / History tabs, step chart with par line and dashed forecast | [Shopify product inventory card](https://mobbin.com/screens/baf38bbf-6371-4ba6-a32c-d35ad5f584c2?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Uniswap projected line](https://mobbin.com/screens/6ef0731b-fc66-4ec5-9b8f-0643734b2444?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 | Barcode scanner | Live camera on top, last-scanned sheet below with editable quantity, batch review, link unknown barcode, manual entry and torch | [Shopify Inventory scanner](https://mobbin.com/screens/7a1afa26-153f-41da-9459-fdd306f93a21?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
@@ -444,7 +444,7 @@ Apply to Meraki
 | Team and roles | Table with role pill and location scope; four fixed roles described in the picker | [Lyssna team](https://mobbin.com/screens/249efdbd-e4f4-4fc7-a442-97f80c2c9a68?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Bonsai team](https://mobbin.com/screens/1b575eab-0659-4b26-bc02-f27cce0b7e9c?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 | Notification settings | Alerts and digests as separate blocks; schedule as a sentence; choose sections and locations; recipient chips | [Klaviyo notifications](https://mobbin.com/screens/9c81deb8-8d8d-4954-9a35-060e2e2304c1?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Vanta digests](https://mobbin.com/screens/72dcdeac-877c-4a2e-a970-8065f4a3fa34?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 | Stock transfer | From / To with swap and available shown; Sent → In transit → Received with received-of-sent | [Shopify Transfers](https://mobbin.com/screens/79d41cc7-0344-471a-be0b-016cffecb047?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Wise move](https://mobbin.com/screens/1b06b1af-0d92-4b1f-b872-99b5bbea5627?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Mobile navigation | Five labelled tabs with Scan in the centre, title switcher inside Orders, location pill on every screen | [Shopify iOS tab bar](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Chick-fil-A tabs](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
+| Mobile navigation | Five labeled tabs with Scan in the center, title switcher inside Orders, location pill on every screen | [Shopify iOS tab bar](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Chick-fil-A tabs](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
 
 ## Gaps in the research
 

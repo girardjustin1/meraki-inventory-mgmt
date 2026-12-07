@@ -42,7 +42,7 @@ interface NoteBodyProps {
     body: string;
     /** People the tokens can resolve to. Defaults to everyone on the team. */
     users?: Pick<User, "id" | "name">[];
-    /** The person reading. A mention of them is emphasised. */
+    /** The person reading. A mention of them is emphasized. */
     viewerId?: string;
     className?: string;
 }

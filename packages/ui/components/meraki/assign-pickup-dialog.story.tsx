@@ -44,7 +44,7 @@ const Demo = ({ startOpen = true, ...props }: Partial<AssignPickupDialogProps> &
 
 const meta: Meta<typeof AssignPickupDialog> = {
     title: "Components/Operations/Notes & tasks/Assign pickup dialog",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-assign-pickup-dialog",
     component: AssignPickupDialog,
     parameters: { layout: "padded" },

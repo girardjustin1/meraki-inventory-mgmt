@@ -24,7 +24,7 @@
  * sample invites from packages/ui/data/inventory.ts held IN MEMORY in this server process:
  *   - invites you create exist until the dev server restarts, and only on this machine
  *   - the same rules apply (single use, expiry, email binding, one pending per email), so
- *     the screens can be demoed and wired against real behaviour, including every refusal
+ *     the screens can be demoed and wired against real behavior, including every refusal
  *   - nothing is written anywhere and no invite email reaches a real inbox
  *   - the sample tokens in inventory.ts work as demo links
  * Each result carries `prototype: true` there, so a screen can say so.
@@ -162,7 +162,7 @@ export class InviteError extends Error {
 
 /**
  * These mirror INVITE_PATH and INVITE_TTL_DAYS in packages/ui/data/inventory.ts. They are
- * repeated because that module loads the whole sample catalogue, which live mode must not
+ * repeated because that module loads the whole sample catalog, which live mode must not
  * pay for. The database enforces the same limits (constraints on `invites`), in hours.
  */
 export const INVITE_PATH = "/invite";

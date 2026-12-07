@@ -5,7 +5,7 @@ import { RealDataBadge, SampleBadge } from "./status-badges";
 
 /**
  * Where the numbers in a card come from.
- * - real: Meraki's own spreadsheets (catalogue, par levels, 2026 orders and receipts).
+ * - real: Meraki's own spreadsheets (catalog, par levels, 2026 orders and receipts).
  * - sample: generated placeholder values (costs, counts, most on-hand numbers).
  * - mixed: a real series combined with a sample one; both badges are shown.
  */
@@ -31,7 +31,7 @@ export interface InsightCardProps {
     provenance: InsightProvenance;
     /** Overrides the sample badge text, e.g. "Sample costs". */
     sampleLabel?: string;
-    /** Colours the dot beside the metric label. */
+    /** Colors the dot beside the metric label. */
     tone?: InsightTone;
     /** The chart or table that backs the finding. */
     children?: ReactNode;

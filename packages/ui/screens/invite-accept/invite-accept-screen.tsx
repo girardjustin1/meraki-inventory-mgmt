@@ -330,7 +330,7 @@ export const InviteAcceptScreen = ({
                     {problem === "revoked" && invite && (
                         <ProblemView
                             icon={SlashCircle01}
-                            title="This invite was cancelled"
+                            title="This invite was canceled"
                             actions={
                                 <Button href={ROUTES.signIn} color="secondary" size="xl" className="min-h-12 w-full">
                                     I already have an account

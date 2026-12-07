@@ -22,7 +22,7 @@ import {
     PURPOSE_HINT,
     PURPOSE_LABEL,
     PURPOSE_ORDER,
-    summariseRules,
+    summarizeRules,
 } from "@/components/meraki/collection-meta";
 import { DataTableToolbar } from "@/components/meraki/data-table-toolbar";
 import { TODAY, locationName, collections as seedCollections, stockRows } from "@/data/inventory";
@@ -60,7 +60,7 @@ interface CollectionInfo {
     isNew: boolean;
 }
 
-const kindText = (c: Collection) => (c.kind === "smart" ? summariseRules(c) : undefined);
+const kindText = (c: Collection) => (c.kind === "smart" ? summarizeRules(c) : undefined);
 
 const countedText = (info: CollectionInfo) => {
     if (info.items === 0) return undefined;
@@ -363,7 +363,7 @@ export const CollectionsScreen = ({
 
                 <div className="flex flex-col gap-3">
                     <SampleDataNote>
-                        These collections are examples built from Meraki&apos;s catalogue. Items, shelves and par levels come from the spreadsheets; on-hand
+                        These collections are examples built from Meraki&apos;s catalog. Items, shelves and par levels come from the spreadsheets; on-hand
                         numbers, count dates and all Newburyport stock are sample values.
                     </SampleDataNote>
 

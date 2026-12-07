@@ -436,7 +436,7 @@ const CountsList = ({
     const [person, setPerson] = useState(team[0]?.id ?? "");
     const [newDue, setNewDue] = useState(addDays(TODAY, 7));
 
-    // null (not undefined) removes a parameter: useUrlSync serialises its input, which drops undefined keys before it can clear them.
+    // null (not undefined) removes a parameter: useUrlSync serializes its input, which drops undefined keys before it can clear them.
     useUrlSync({
         view: view === "all" ? null : view,
         q: query,
@@ -548,7 +548,7 @@ const CountsList = ({
         const targets = selectedCounts.filter((c) => c.status === "scheduled");
         apply(
             { ...edits, removed: [...edits.removed, ...targets.map((c) => c.id)] },
-            `${targets.length ? `${plural(targets.length, "count")} cancelled.` : "Nothing cancelled."}${skipped(selectedCounts.length - targets.length, "only counts that have not started can be cancelled")}`,
+            `${targets.length ? `${plural(targets.length, "count")} cancelled.` : "Nothing canceled."}${skipped(selectedCounts.length - targets.length, "only counts that have not started can be cancelled")}`,
             targets.length,
         );
     };

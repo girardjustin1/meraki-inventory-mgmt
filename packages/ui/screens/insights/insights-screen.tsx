@@ -77,12 +77,12 @@ import { useUrlSync } from "@/utils/url-sync";
 
 // ------------------------------------------------------------------------------------ helpers
 
-export type InsightsTab = "overview" | "products" | "colours" | "seasonality" | "profitability" | "planning";
+export type InsightsTab = "overview" | "products" | "colors" | "seasonality" | "profitability" | "planning";
 
 const TABS: { id: InsightsTab; label: string }[] = [
     { id: "overview", label: "Overview" },
     { id: "products", label: "Products" },
-    { id: "colours", label: "Colours" },
+    { id: "colors", label: "Colors" },
     { id: "seasonality", label: "Seasonality" },
     { id: "profitability", label: "Profitability" },
     { id: "planning", label: "Planning" },
@@ -191,7 +191,7 @@ const modelFor = (loc: LocationId) => {
 };
 
 const swatchCache = new Map<PolishLine, Record<string, string>>();
-/** Representative colour per family, averaged from every colour of the line in the catalogue. */
+/** Representative color per family, averaged from every color of the line in the catalog. */
 const swatchesFor = (line: PolishLine) => {
     const hit = swatchCache.get(line);
     if (hit) return hit;
@@ -200,7 +200,7 @@ const swatchesFor = (line: PolishLine) => {
     return swatches;
 };
 
-/** Colour-family mix for one polish line, over the cycles in which that line was ordered. */
+/** Color-family mix for one polish line, over the cycles in which that line was ordered. */
 const lineMix = (model: Model, line: PolishLine) => {
     const rows = model.polishDemand.filter((r) => r.line === line);
     const cycles = model.polishCycles.filter((c) => rows.some((r) => (r.byCycle[c] ?? 0) > 0));
@@ -388,57 +388,57 @@ const OverviewTab = ({ model }: TabProps) => {
                 />
                 <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
                     <InsightCard
-                        metric="Most reordered colour"
+                        metric="Most reordered color"
                         provenance="real"
                         title={
                             top && model.polishCycles.length >= 2
-                                ? `${top.name} is the most reordered colour: ${plural(top.qty, "bottle")} across ${plural(top.cycles, "order cycle")}`
+                                ? `${top.name} is the most reordered color: ${plural(top.qty, "bottle")} across ${plural(top.cycles, "order cycle")}`
                                 : top
-                                  ? `${plural(model.polishDemand.length, "colour was", "colours were")} ordered at ${place}, in one order cycle: too few to rank`
-                                  : `No colour orders are on file for ${place}`
+                                  ? `${plural(model.polishDemand.length, "color was", "colors were")} ordered at ${place}, in one order cycle: too few to rank`
+                                  : `No color orders are on file for ${place}`
                         }
                         why={
                             top && model.polishCycles.length >= 2
-                                ? `${plural(model.polishDemand.length, "colour was", "colours were")} reordered in 2026, out of ${plural(model.polishLevels.length, "colour")} stocked. Colours that come back every cycle are the ones to hold deeper stock of.`
-                                : "A ranking needs at least two order cycles. It fills in as colour orders are saved in the app."
+                                ? `${plural(model.polishDemand.length, "color was", "colors were")} reordered in 2026, out of ${plural(model.polishLevels.length, "color")} stocked. Colors that come back every cycle are the ones to hold deeper stock of.`
+                                : "A ranking needs at least two order cycles. It fills in as color orders are saved in the app."
                         }
-                        action={{ label: "See demand per colour", href: tabHref("colours") }}
+                        action={{ label: "See demand per color", href: tabHref("colors") }}
                     />
 
                     <InsightCard
-                        metric="Colour mix"
+                        metric="Color mix"
                         provenance="real"
                         title={
                             shift && line && firstCycle && lastCycle
                                 ? `${shift.group} went from ${pct(shift.from)} of the ${longMonth(firstCycle)} ${lineLabel(line)} order to ${pct(shift.to)} of ${longMonth(lastCycle)}'s`
-                                : "There is no change in colour mix to report yet"
+                                : "There is no change in color mix to report yet"
                         }
                         why={
                             shift && mix
                                 ? `An early signal from ${plural(mix.cycles.length, "order cycle")}, not a proven season. If next summer's order shows it again, stock ${shift.group.toLowerCase()} deeper ahead of it.`
-                                : "Comparing the mix needs colour orders from at least two cycles at this location."
+                                : "Comparing the mix needs color orders from at least two cycles at this location."
                         }
-                        action={{ label: "See the mix by cycle", href: tabHref("colours") }}
+                        action={{ label: "See the mix by cycle", href: tabHref("colors") }}
                     />
 
                     <InsightCard
-                        metric="Colours not reordered"
+                        metric="Colors not reordered"
                         provenance="real"
                         title={
                             model.slow.length
-                                ? `${plural(model.slow.length, "stocked colour was", "stocked colours were")} left off the last two orders: ${plural(slowBottles, "bottle")} on the shelf`
+                                ? `${plural(model.slow.length, "stocked color was", "stocked colors were")} left off the last two orders: ${plural(slowBottles, "bottle")} on the shelf`
                                 : model.polishLevels.length
-                                  ? "Every stocked colour with two or more bottles was on a recent order"
-                                  : `No polish stock is on file for ${place}, so slow colours cannot be listed`
+                                  ? "Every stocked color with two or more bottles was on a recent order"
+                                  : `No polish stock is on file for ${place}, so slow colors cannot be listed`
                         }
                         why={
                             model.slow.length
                                 ? `${neverOrdered} of them were not ordered at all in 2026. They are candidates to review or retire, not waste: some will be seasonal shades waiting for their months.`
                                 : model.polishLevels.length
                                   ? undefined
-                                  : "The polish sheets cover Lynnfield only. This appears once Newburyport's colours are counted in the app."
+                                  : "The polish sheets cover Lynnfield only. This appears once Newburyport's colors are counted in the app."
                         }
-                        action={{ label: "Review the list", href: tabHref("colours") }}
+                        action={{ label: "Review the list", href: tabHref("colors") }}
                     />
 
                     <InsightCard
@@ -707,7 +707,7 @@ const ParetoCard = ({ model }: TabProps) => {
 const ProductPanel = ({ row, onClose }: { row: ProductRow; onClose: () => void }) => {
     const { item, f, vendor, level, event } = row;
     const duringLead = round1(f.dailyUsage * vendor.leadTimeDays);
-    const maths: { label: string; value: ReactNode; note?: string }[] = [
+    const math: { label: string; value: ReactNode; note?: string }[] = [
         { label: "Monthly usage", value: formatCount(f.monthlyUsage, item.unit), note: `About ${Math.round(f.dailyUsage * 100) / 100} a day` },
         {
             label: "Lead time",
@@ -762,9 +762,9 @@ const ProductPanel = ({ row, onClose }: { row: ProductRow; onClose: () => void }
                 </section>
 
                 <section className="flex flex-col gap-1.5 pb-6">
-                    <h3 className="text-sm font-semibold text-primary">The reorder maths</h3>
+                    <h3 className="text-sm font-semibold text-primary">The reorder math</h3>
                     <dl className="flex flex-col divide-y divide-border-secondary">
-                        {maths.map((m) => (
+                        {math.map((m) => (
                             <div key={m.label} className="flex items-start justify-between gap-4 py-2.5">
                                 <dt className="min-w-0">
                                     <span className="block text-sm text-secondary">{m.label}</span>
@@ -985,7 +985,7 @@ const ProductsTab = ({ model }: TabProps) => {
                             ? `${plural(rows.length, "supply", "supplies")} with a usage estimate`
                             : `${filtered.length} of ${plural(rows.length, "supply", "supplies")}`}
                         {soonOnly && " that need ordering within 30 days"}
-                        {isDesktop && ". Select a row to see the chart and the reorder maths."}
+                        {isDesktop && ". Select a row to see the chart and the reorder math."}
                     </p>
                 </div>
 
@@ -1188,7 +1188,7 @@ const ProductsTab = ({ model }: TabProps) => {
     );
 };
 
-// ------------------------------------------------------------------------------------ colours
+// ------------------------------------------------------------------------------------ colors
 
 type SlowFilter = "all" | "never-ordered" | "not-ordered-recently";
 
@@ -1208,7 +1208,7 @@ const CycleBars = ({ row, cycles, max }: { row: DemandRow; cycles: string[]; max
     </div>
 );
 
-const ColoursTab = ({ model }: TabProps) => {
+const ColorsTab = ({ model }: TabProps) => {
     const isDesktop = useBreakpoint("lg");
     const slowPage = isDesktop ? 60 : 20;
     const place = locationName(model.loc);
@@ -1256,36 +1256,29 @@ const ColoursTab = ({ model }: TabProps) => {
                     ))}
                 </ChipRow>
                 <p className="text-sm text-tertiary">
-                    The number beside each line is how many of its colours were ordered at {place} in 2026.
+                    The number beside each line is how many of its colors were ordered at {place} in 2026.
                     {noOrders.length > 0 && ` ${listOf(noOrders)} ${noOrders.length === 1 ? "has" : "have"} no 2026 orders on file.`}
                 </p>
                 <div className="lg:max-w-sm">
-                    <Input
-                        size="md"
-                        icon={SearchLg}
-                        aria-label="Search colours"
-                        placeholder="Search by colour name or code"
-                        value={query}
-                        onChange={setQuery}
-                    />
+                    <Input size="md" icon={SearchLg} aria-label="Search colors" placeholder="Search by color name or code" value={query} onChange={setQuery} />
                 </div>
             </div>
 
             {rows.length === 0 ? (
                 <Callout title={`${lineLabel(line)} has no 2026 orders on file at ${place}`}>
-                    There is no demand to rank and no forecast per colour for this line. Its stocked colours still appear under “Not reordered” below, where
-                    there is polish stock on file.
+                    There is no demand to rank and no forecast per color for this line. Its stocked colors still appear under “Not reordered” below, where there
+                    is polish stock on file.
                 </Callout>
             ) : (
                 <>
                     <InsightCard
-                        metric={`${lineLabel(line)} colour families by order cycle`}
+                        metric={`${lineLabel(line)} color families by order cycle`}
                         provenance="real"
                         title={
                             cycles.length < 2
-                                ? `${lineLabel(line)} colours were ordered in one cycle at ${place}, so there is no change in mix to read yet`
+                                ? `${lineLabel(line)} colors were ordered in one cycle at ${place}, so there is no change in mix to read yet`
                                 : namedGroups < 2
-                                  ? `The sheet has no colour families for ${lineLabel(line)}, so its mix cannot be broken down`
+                                  ? `The sheet has no color families for ${lineLabel(line)}, so its mix cannot be broken down`
                                   : up && first && last
                                     ? `${up.group} went from ${pct(up.from)} of the ${longMonth(first)} order to ${pct(up.to)} of ${longMonth(last)}'s`
                                     : shifts[0] && first && last
@@ -1296,12 +1289,12 @@ const ColoursTab = ({ model }: TabProps) => {
                             cycles.length >= 2 && namedGroups >= 2
                                 ? `${down && first && last ? `${down.group} fell from ${pct(down.from)} to ${pct(down.to)} over the same cycles. ` : ""}An early signal from ${plural(cycles.length, "order cycle")}, not a proven season: one large or small order moves these shares a lot.`
                                 : cycles.length < 2
-                                  ? "The mix below is that single order. A comparison appears after the next colour order is saved."
-                                  : "Add a colour family to each colour on the polish sheet to see which families are growing."
+                                  ? "The mix below is that single order. A comparison appears after the next color order is saved."
+                                  : "Add a color family to each color on the polish sheet to see which families are growing."
                         }
                         footnote={
                             namedGroups >= 2
-                                ? `Family colours are averaged from the catalogue's swatches.${codeGroup ? ` Grey segments are code groups from the sheet (for example “${codeGroup}”), which mix many shades.` : ""}`
+                                ? `Family colors are averaged from the catalog's swatches.${codeGroup ? ` Gray segments are code groups from the sheet (for example “${codeGroup}”), which mix many shades.` : ""}`
                                 : undefined
                         }
                     >
@@ -1317,19 +1310,19 @@ const ColoursTab = ({ model }: TabProps) => {
 
                     <Card className="flex flex-col gap-4">
                         <CardHeader
-                            title="Most reordered colours"
-                            description={`${plural(rows.length, "colour")} of ${lineLabel(line)} ordered in 2026, by bottles ordered. The forecast is bottles a month if the same pace continues.`}
+                            title="Most reordered colors"
+                            description={`${plural(rows.length, "color")} of ${lineLabel(line)} ordered in 2026, by bottles ordered. The forecast is bottles a month if the same pace continues.`}
                             actions={<RealDataBadge />}
                         />
                         {ranked.length === 0 ? (
                             <NoData>
-                                No {lineLabel(line)} colour ordered in 2026 matches “{query}”.
+                                No {lineLabel(line)} color ordered in 2026 matches “{query}”.
                             </NoData>
                         ) : (
                             <>
                                 <div className="hidden grid-cols-[2rem_minmax(0,1fr)_5rem_5.5rem_11rem_11rem] items-end gap-4 border-b border-secondary pb-2 text-xs font-semibold text-quaternary lg:grid">
                                     <span>No.</span>
-                                    <span>Colour</span>
+                                    <span>Color</span>
                                     <span className="text-right">Ordered</span>
                                     <span>{cycles.map(shortMonth).join(" · ")}</span>
                                     <span>Forecast</span>
@@ -1403,7 +1396,7 @@ const ColoursTab = ({ model }: TabProps) => {
                                     </Button>
                                 )}
                                 <p className="text-xs text-pretty text-tertiary">
-                                    “Not logged as received” means the vendor could not supply it or the delivery was never ticked off: the order forms cannot
+                                    “Not logged as received” means the vendor could not supply it or the delivery was never checked off: the order forms cannot
                                     tell the two apart. Small bars are bottles ordered in {cycles.map(shortMonth).join(", ")}.
                                 </p>
                             </>
@@ -1419,23 +1412,23 @@ const ColoursTab = ({ model }: TabProps) => {
                         model.polishLevels.length === 0
                             ? `No polish stock is on file for ${place}.`
                             : slowAll.length === 0
-                              ? "Every colour with two or more bottles on the shelf was on a recent order."
-                              : `${plural(slowAll.length, "colour")} with two or more bottles on the shelf ${slowAll.length === 1 ? "was" : "were"} left off the last two colour orders: ${plural(sum(slowAll.map((s) => s.onHand)), "bottle")} in all. ${slowAll.filter((s) => s.reason === "never-ordered").length} were not ordered at all in 2026${firstPolishCycle ? `; the rest were last ordered in ${longMonth(firstPolishCycle)}` : ""}.`
+                              ? "Every color with two or more bottles on the shelf was on a recent order."
+                              : `${plural(slowAll.length, "color")} with two or more bottles on the shelf ${slowAll.length === 1 ? "was" : "were"} left off the last two color orders: ${plural(sum(slowAll.map((s) => s.onHand)), "bottle")} in all. ${slowAll.filter((s) => s.reason === "never-ordered").length} were not ordered at all in 2026${firstPolishCycle ? `; the rest were last ordered in ${longMonth(firstPolishCycle)}` : ""}.`
                     }
                     actions={<RealDataBadge />}
                 />
                 {model.polishLevels.length === 0 ? (
-                    <NoData>The polish sheets cover Lynnfield only. Slow colours appear here once {place}'s colours are counted in the app.</NoData>
+                    <NoData>The polish sheets cover Lynnfield only. Slow colors appear here once {place}'s colors are counted in the app.</NoData>
                 ) : slowLine.length === 0 ? (
-                    <NoData>No {lineLabel(line)} colour has two or more bottles sitting without a recent order.</NoData>
+                    <NoData>No {lineLabel(line)} color has two or more bottles sitting without a recent order.</NoData>
                 ) : (
                     <>
                         <p className="text-sm text-pretty text-secondary">
                             {plural(slowLine.length, "is", "are")} {lineLabel(line)}, holding {plural(sum(slowLine.map((s) => s.onHand)), "bottle")}. Treat this
-                            as a list to review, not as waste: some are seasonal shades, some are client favourites that simply last. Retire the ones nobody
-                            asks for and the shelf space goes to colours that move.
+                            as a list to review, not as waste: some are seasonal shades, some are client favorites that simply last. Retire the ones nobody asks
+                            for and the shelf space goes to colors that move.
                         </p>
-                        <ChipRow label="Filter colours not reordered">
+                        <ChipRow label="Filter colors not reordered">
                             {(
                                 [
                                     { id: "all", label: "All" },
@@ -1460,7 +1453,7 @@ const ColoursTab = ({ model }: TabProps) => {
                             ))}
                         </ChipRow>
                         {slowShown.length === 0 ? (
-                            <NoData>No colour in this list matches{q ? ` “${query}”` : " the filter"}.</NoData>
+                            <NoData>No color in this list matches{q ? ` “${query}”` : " the filter"}.</NoData>
                         ) : (
                             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
                                 {slowShown.slice(0, slowVisible).map((s) => {
@@ -1490,8 +1483,7 @@ const ColoursTab = ({ model }: TabProps) => {
                             </Button>
                         )}
                         <p className="text-xs text-pretty text-tertiary">
-                            Bottle counts come from the polish sheets. Swatch colours are approximations worked out from each colour's family, not the real
-                            shade.
+                            Bottle counts come from the polish sheets. Swatch colors are approximations worked out from each color's family, not the real shade.
                         </p>
                     </>
                 )}
@@ -1525,7 +1517,7 @@ const VolumeChart = ({ loc, kind }: { loc: LocationId; kind: "supply" | "polish"
         kind,
         loc,
     ).map((v) => ({ ...v, name: shortMonth(v.cycle) }));
-    if (!data.length) return <NoData>No {kind === "polish" ? "colour" : "supply"} order forms are on file for this location.</NoData>;
+    if (!data.length) return <NoData>No {kind === "polish" ? "color" : "supply"} order forms are on file for this location.</NoData>;
     return (
         <div className="flex flex-col gap-3">
             <ChartLegend
@@ -1642,7 +1634,7 @@ const SeasonalityTab = ({ model }: TabProps) => {
                     }
                     description={
                         season.status === "ok"
-                            ? "Seasonal indices are ready to calculate per product and colour."
+                            ? "Seasonal indices are ready to calculate per product and color."
                             : "A seasonal pattern needs every calendar month at least once. Read from a handful of order cycles it would be noise, so no seasonal index is shown here."
                     }
                     actions={<RealDataBadge />}
@@ -1696,7 +1688,7 @@ const SeasonalityTab = ({ model }: TabProps) => {
                         <li className="rounded-lg bg-secondary p-3 ring-1 ring-secondary ring-inset">
                             <p className="text-sm font-semibold text-primary">What it will show</p>
                             <p className="text-sm text-pretty text-tertiary">
-                                For each product and colour family, which months run above or below an average month, so orders and forecasts follow the
+                                For each product and color family, which months run above or below an average month, so orders and forecasts follow the
                                 calendar.
                             </p>
                         </li>
@@ -1715,8 +1707,8 @@ const SeasonalityTab = ({ model }: TabProps) => {
                         provenance="real"
                         title={
                             biggest
-                                ? `${longMonth(biggest.cycle)} was the largest ${kind === "polish" ? "colour" : "supply"} order of 2026 so far: ${plural(biggest.qty, "unit")} across ${plural(biggest.lines, "line")}`
-                                : `No ${kind === "polish" ? "colour" : "supply"} order forms are on file for ${place}`
+                                ? `${longMonth(biggest.cycle)} was the largest ${kind === "polish" ? "color" : "supply"} order of 2026 so far: ${plural(biggest.qty, "unit")} across ${plural(biggest.lines, "line")}`
+                                : `No ${kind === "polish" ? "color" : "supply"} order forms are on file for ${place}`
                         }
                         why={
                             biggest
@@ -1740,7 +1732,7 @@ const SeasonalityTab = ({ model }: TabProps) => {
                                     Supplies
                                 </ButtonGroupItem>
                                 <ButtonGroupItem id="polish" className="min-h-11 lg:min-h-0">
-                                    Colours
+                                    Colors
                                 </ButtonGroupItem>
                             </ButtonGroup>
                             <VolumeChart loc={model.loc} kind={kind} />
@@ -1748,19 +1740,19 @@ const SeasonalityTab = ({ model }: TabProps) => {
                     </InsightCard>
 
                     <InsightCard
-                        metric={`${line ? lineLabel(line) : "Colour"} family shifts · Early signal`}
+                        metric={`${line ? lineLabel(line) : "Color"} family shifts · Early signal`}
                         provenance="real"
                         title={
                             shifts[0] && firstCycle && lastCycle
-                                ? `${shifts[0].group} ${shifts[0].change > 0 ? "grew" : "shrank"} most between the ${longMonth(firstCycle)} and ${longMonth(lastCycle)} colour orders`
-                                : "No shift in colour families can be read yet"
+                                ? `${shifts[0].group} ${shifts[0].change > 0 ? "grew" : "shrank"} most between the ${longMonth(firstCycle)} and ${longMonth(lastCycle)} color orders`
+                                : "No shift in color families can be read yet"
                         }
                         why={
                             shifts.length
-                                ? `Share of each order taken by a colour family, first cycle against last. With ${plural(mix?.cycles.length ?? 0, "cycle")} this could be one season starting or one unusual order.`
-                                : `Comparing families needs colour orders from at least two cycles at ${place}.`
+                                ? `Share of each order taken by a color family, first cycle against last. With ${plural(mix?.cycles.length ?? 0, "cycle")} this could be one season starting or one unusual order.`
+                                : `Comparing families needs color orders from at least two cycles at ${place}.`
                         }
-                        action={{ label: "See the full mix by cycle", href: tabHref("colours") }}
+                        action={{ label: "See the full mix by cycle", href: tabHref("colors") }}
                     >
                         {shifts.length > 0 && firstCycle && lastCycle && (
                             <ul className="flex flex-col divide-y divide-border-secondary">
@@ -2135,7 +2127,7 @@ const ProfitabilityTab = () => {
                 </dl>
                 <p className="text-sm text-pretty text-tertiary">
                     <span className="font-semibold text-secondary">Left after product is not profit. </span>
-                    Labour, rent and card fees are not included: this is only what remains of the price once the product on the client's hands is paid for.
+                    Labor, rent and card fees are not included: this is only what remains of the price once the product on the client's hands is paid for.
                     {custom && " This service was added here and is not saved in the prototype."}
                 </p>
             </Card>
@@ -2243,7 +2235,7 @@ const PlanningTab = ({ model }: TabProps) => {
     const buckets: { id: string; label: string; hint: string; rows: ReorderEvent[] }[] = [
         { id: "week", label: "This week", hint: `by ${formatDate(week)}`, rows: dated.filter((e) => (e.orderBy as string) <= week) },
         {
-            id: "fortnight",
+            id: "two weeks",
             label: "Next 2 weeks",
             hint: `by ${formatDate(threeWeeks)}`,
             rows: dated.filter((e) => (e.orderBy as string) > week && (e.orderBy as string) <= threeWeeks),
@@ -2519,15 +2511,15 @@ export const InsightsScreen = ({ location: initialLocation = "lynnfield", initia
                 />
 
                 <SampleDataNote>
-                    Cards marked “From your sheets” are built from the catalogue, par levels and 2026 order forms. Cards marked “Sample” use placeholder costs
-                    or on-hand numbers. Nothing here comes from Meevo: service and sales counts are not connected.
+                    Cards marked “From your sheets” are built from the catalog, par levels and 2026 order forms. Cards marked “Sample” use placeholder costs or
+                    on-hand numbers. Nothing here comes from Meevo: service and sales counts are not connected.
                 </SampleDataNote>
 
                 {thin && (
                     <Callout title={`${place} has ${model.cycles.length === 1 ? "one order form" : "no order forms"} on file`}>
                         {model.cycles[0] ? `The only order cycle is ${formatMonth(model.cycles[0])}. ` : ""}
                         {model.estimated ? "Supply forecasts on this screen are borrowed from Lynnfield's usage and marked low confidence. " : ""}
-                        Colour rankings, mix changes and seasonality need more order cycles at this location, and each tab says so where it applies.
+                        Color rankings, mix changes and seasonality need more order cycles at this location, and each tab says so where it applies.
                     </Callout>
                 )}
 
@@ -2564,8 +2556,8 @@ export const InsightsScreen = ({ location: initialLocation = "lynnfield", initia
                         <Tabs.Panel id="products">
                             <ProductsTab key={location} model={model} />
                         </Tabs.Panel>
-                        <Tabs.Panel id="colours">
-                            <ColoursTab key={location} model={model} />
+                        <Tabs.Panel id="colors">
+                            <ColorsTab key={location} model={model} />
                         </Tabs.Panel>
                         <Tabs.Panel id="seasonality">
                             <SeasonalityTab key={location} model={model} />

@@ -403,7 +403,7 @@ begin
   end if;
 
   -- Named events. Worked out before the hidden columns are removed, because "resent" is
-  -- recognised by the token hash changing.
+  -- recognized by the token hash changing.
   if tg_table_name = 'profiles' then
     if tg_op = 'INSERT' then
       v_events := array['profile.created'];
@@ -476,7 +476,7 @@ $$;
 -- policy or trigger from the first migration already says the right thing once is_manager()
 -- and has_location() carry their new meaning (section 2); those are left alone.
 --
---   stock.view        0001  stock_levels, shelves, locations: has_location(); catalogue: any active staff
+--   stock.view        0001  stock_levels, shelves, locations: has_location(); catalog: any active staff
 --   stock.count       0001  count_sessions / count_lines: the assignee, or manager-level
 --   usage.log         0001  stock_movements insert, type = use: any active staff at the location
 --   stock.adjust      0001  stock_movements insert, adjust and transfers: is_manager(); par levels: guard_stock_level()

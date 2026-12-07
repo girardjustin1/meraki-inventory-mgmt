@@ -4,7 +4,7 @@ import { demandMix, mixShifts, pareto, reorderCalendar, seasonality, serviceCost
 
 const cycles = orderCycles("lynnfield", "polish");
 const polish = demandFor("lynnfield", "polish");
-console.log("polish cycles", cycles, "| colours reordered", polish.length, "| top", polish.slice(0, 5).map((r) => `${r.name} ${r.qty} (${r.cycles}c)`));
+console.log("polish cycles", cycles, "| colors reordered", polish.length, "| top", polish.slice(0, 5).map((r) => `${r.name} ${r.qty} (${r.cycles}c)`));
 const fam = demandMix(polish.filter((r) => r.line === "opi"), cycles, (r) => r.family);
 console.log("OPI families", fam.slice(0, 6).map((f) => `${f.group} ${f.qty} ${Math.round(f.share * 100)}%`));
 console.log("shifts", mixShifts(fam, cycles).slice(0, 4).map((s) => `${s.group} ${Math.round(s.from * 100)}→${Math.round(s.to * 100)}%`));

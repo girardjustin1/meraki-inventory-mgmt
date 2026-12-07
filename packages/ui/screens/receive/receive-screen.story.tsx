@@ -13,7 +13,7 @@ type Story = StoryObj<typeof ReceiveScreen>;
 
 /** An open supply order from Nail Supply Store: 15 lines, nothing received yet. */
 const SUPPLY_ORDER = "lynnfield-2026-07-supply-nail-supply-store";
-/** An OPI order where 5 of 64 colours have arrived, some as a different type than ordered. */
+/** An OPI order where 5 of 64 colors have arrived, some as a different type than ordered. */
 const POLISH_ORDER = "lynnfield-2026-07-polish-nail-supply-store";
 
 export const Desktop: Story = { args: { orderId: SUPPLY_ORDER } };

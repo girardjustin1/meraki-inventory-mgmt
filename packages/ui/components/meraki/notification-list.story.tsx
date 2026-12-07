@@ -29,7 +29,7 @@ const everyType: AppNotification[] = [
 
 const meta: Meta<typeof NotificationList> = {
     title: "Components/Operations/Notes & tasks/Notification list",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-notification-list",
     component: NotificationList,
     tags: ["autodocs"],

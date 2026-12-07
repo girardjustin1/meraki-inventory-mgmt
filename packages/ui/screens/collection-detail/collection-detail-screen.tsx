@@ -68,7 +68,7 @@ const coverText = (r: StockRow) => {
     return days > 365 ? "365+ days" : plural(Math.round(days), "day");
 };
 
-/** The short code that finds the item on the shelf: the colour code for polish, the shelf label for supplies that have one. */
+/** The short code that finds the item on the shelf: the color code for polish, the shelf label for supplies that have one. */
 const shelfChip = (r: StockRow) =>
     r.item.kind === "polish" ? r.item.colorCode || r.level.shelf || undefined : r.level.shelf ? `Shelf ${r.level.shelf}` : undefined;
 

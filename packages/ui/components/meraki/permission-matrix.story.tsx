@@ -3,7 +3,7 @@ import { PermissionMatrix, PermissionSummary } from "./permission-matrix";
 
 const meta: Meta<typeof PermissionMatrix> = {
     title: "Components/Operations/Access & team/Permission matrix",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-permission-matrix",
     component: PermissionMatrix,
     parameters: { layout: "padded" },
@@ -23,7 +23,7 @@ const mobile = { viewport: { value: "mobile", isRotated: false } };
 
 export const Default: Story = {};
 
-/** One column emphasised, as on the invite review step. */
+/** One column emphasized, as on the invite review step. */
 export const HighlightFrontDesk: Story = { args: { highlight: { access: "user", role: "front-desk" }, highlightLabel: "This invite" } };
 
 export const HighlightAdmin: Story = { args: { highlight: { access: "admin", role: "manager" }, highlightLabel: "This invite" } };

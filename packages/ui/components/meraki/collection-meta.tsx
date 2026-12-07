@@ -73,7 +73,7 @@ const ruleShort = (rule: CollectionRule) => `${rule.op === "is-not" ? "not " : "
  * A few words describing what a smart collection holds: "Area is Wax Room", or
  * "OPI and Pinks" for two rules. Longer rule sets end with "+2 more".
  */
-export const summariseRules = (collection: Pick<Collection, "rules" | "match">, max = 2): string => {
+export const summarizeRules = (collection: Pick<Collection, "rules" | "match">, max = 2): string => {
     const rules = collection.rules ?? [];
     if (rules.length === 0) return "No rules yet";
     if (rules.length === 1) return ruleText(rules[0] as CollectionRule);

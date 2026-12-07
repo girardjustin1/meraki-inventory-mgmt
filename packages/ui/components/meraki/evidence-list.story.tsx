@@ -3,7 +3,7 @@ import { EvidenceList } from "./evidence-list";
 
 const meta: Meta<typeof EvidenceList> = {
     title: "Components/Operations/Flags & review/Evidence list",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-evidence-list",
     component: EvidenceList,
     tags: ["autodocs"],

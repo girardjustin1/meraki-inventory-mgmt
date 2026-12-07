@@ -5,7 +5,7 @@ import { NumberComparison, NumberStrip } from "./number-strip";
 
 const meta: Meta<typeof NumberStrip> = {
     title: "Components/Operations/Lists & tables/Number strip",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-number-strip",
     component: NumberStrip,
     tags: ["autodocs"],
@@ -46,7 +46,7 @@ export const TwoNumbers: Story = {
     ],
 };
 
-/** Nothing to act on: zeros, no notes, no colour. */
+/** Nothing to act on: zeros, no notes, no color. */
 export const AllClear: Story = {
     args: {
         items: [

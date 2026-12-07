@@ -41,7 +41,7 @@ export const STATUS_ROWS: StatusRow[] = [
         item: "This Storybook's new structure",
         status: "live",
         note: "Start Here, Edge cases and Reviews were added on Dec 1. The repository's README was rewritten to match.",
-        more: "Reviews/Dec 1 · Storybook reorganised/Summary",
+        more: "Reviews/Dec 1 · Storybook reorganized/Summary",
     },
     {
         area: "Screens",
@@ -53,16 +53,16 @@ export const STATUS_ROWS: StatusRow[] = [
     // Data
     {
         area: "Data",
-        item: "Catalogue and 2026 orders",
+        item: "Catalog and 2026 orders",
         status: "live",
-        note: "145 supplies, 1,583 polish colours and 19 tip boxes, imported from the three workbooks.",
+        note: "145 supplies, 1,583 polish colors and 19 tip boxes, imported from the three workbooks.",
         more: "Foundations/Data & sample rules",
     },
     {
         area: "Data",
-        item: "Product photos and swatch colours",
+        item: "Product photos and swatch colors",
         status: "live",
-        note: "Every colour and tip box, and 92 of 145 supplies. Photos are linked from brand sites, not yet approved for public use.",
+        note: "Every color and tip box, and 92 of 145 supplies. Photos are linked from brand sites, not yet approved for public use.",
         more: "Reviews/Nov 14 · Product imagery/Summary",
     },
     { area: "Data", item: "Costs and invoices", status: "waiting-on-meraki", note: "No prices are in the workbooks, so every dollar figure is a sample." },
@@ -76,7 +76,7 @@ export const STATUS_ROWS: StatusRow[] = [
         area: "Data",
         item: "Corrections the photo search found",
         status: "waiting-on-meraki",
-        note: "About 20 wrong colour codes and 130 misspelt names in the sheets, listed for someone to check against the shelf.",
+        note: "About 20 wrong color codes and 130 misspelt names in the sheets, listed for someone to check against the shelf.",
         more: "Research/Product imagery",
     },
 

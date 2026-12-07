@@ -13,7 +13,7 @@ export default meta;
 const { cases } = LIMITS;
 
 export const ItemVeryLongName = { ...show(ItemDetail, "LongName", cases.ItemVeryLongName), name: "Item detail · a very long name" };
-export const StockWholePolishWall = { ...show(Stock, "PolishEveryLine", cases.StockWholePolishWall), name: "Stock · the 1,583-colour polish wall" };
+export const StockWholePolishWall = { ...show(Stock, "PolishEveryLine", cases.StockWholePolishWall), name: "Stock · the 1,583-color polish wall" };
 export const StockPagePastTheEnd = { ...show(Stock, "PagePastTheEnd", cases.StockPagePastTheEnd), name: "Stock · a page number past the last page" };
 export const StockTenRowsPerPage = { ...show(Stock, "TenPerPage", cases.StockTenRowsPerPage), name: "Stock · 10 rows a page" };
 export const StockHundredRowsPerPage = { ...show(Stock, "HundredPerPage", cases.StockHundredRowsPerPage), name: "Stock · 100 rows a page" };

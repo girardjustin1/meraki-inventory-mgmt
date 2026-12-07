@@ -2,8 +2,8 @@
  * Prototype data layer.
  *
  * REAL (imported from Meraki's 2026 workbooks by tools/import):
- *   - the catalogue: 145 supplies, ~1,580 polish colours, Aprés tip sets
- *   - shelves, vendors, par levels, "Order?" ticks, on-hand where the sheet had a number
+ *   - the catalog: 145 supplies, ~1,580 polish colors, Aprés tip sets
+ *   - shelves, vendors, par levels, "Order?" checks, on-hand where the sheet had a number
  *   - the 2026 order cycles: what was ordered, what was received, and when
  *
  * SAMPLE (generated here, deterministic, flagged with isSample / costIsSample):
@@ -203,7 +203,7 @@ export const vendors: Vendor[] = [
         leadTimeIsEstimate: true,
         orderEmail: "orders@nail-supply.example.com",
         contact: "team",
-        note: "Local distributor. Most back-bar supplies and OPI, DND and Chisel colours. Ask whether they take emailed orders.",
+        note: "Local distributor. Most back-bar supplies and OPI, DND and Chisel colors. Ask whether they take emailed orders.",
     },
     {
         id: "costco-bjs",
@@ -505,7 +505,7 @@ const POLISH_META: Record<PolishLine, { category: string; unit: string; cost: nu
     "apres-gel-x": { category: "Aprés Gel-X tips", unit: "Box", cost: 14, vendorId: "nail-supply-store" },
 };
 
-/** Approximate swatch from the colour family. A placeholder until real swatches are loaded. */
+/** Approximate swatch from the color family. A placeholder until real swatches are loaded. */
 const FAMILY_HUE: Record<string, [number, number, number]> = {
     Whites: [40, 20, 95],
     Pinks: [340, 70, 78],
@@ -601,14 +601,14 @@ for (const p of enrichment.products ?? []) {
 const itemMap = new Map(items.map((i) => [i.id, i]));
 export const getItem = (id: string) => itemMap.get(id);
 
-// Product photos and swatch colours found per item id (tools/enrich/merge_images.py). A low-confidence
+// Product photos and swatch colors found per item id (tools/enrich/merge_images.py). A low-confidence
 // match may be the wrong size or finish, so it is kept in the file for a person to review and not shown.
 interface SeedImage {
     imageUrl: string;
     sourceUrl?: string | null;
     confidence: "high" | "medium" | "low";
     colorHex?: string;
-    /** "photo": the colour was estimated from the bottle photo, so it is still approximate. */
+    /** "photo": the color was estimated from the bottle photo, so it is still approximate. */
     colorFrom?: "photo";
     description?: string;
     upc?: string;
@@ -663,7 +663,7 @@ const supplyStock = (loc: LocationId): StockLevel[] =>
             return { ...base, ...counted, ...reorder, onHand: FRACTION[fillLevel], fillLevel, isSample: true };
         }
         if (s.parRule === "paused") return { ...base, ...counted, ...reorder, onHand: 1, isSample: true };
-        // Items ticked "Order?" on the sheet are low by definition, so the sample count reflects that.
+        // Items checked "Order?" on the sheet are low by definition, so the sample count reflects that.
         const flagged = isHome && s.reorderFlag;
         const span: [number, number] = flagged ? [0.05, 0.45] : [0.6, 1.3];
         const raw = par !== undefined ? Math.round(par * between(`oh:${key}`, span[0], span[1])) : Math.round(between(`oh:${key}`, 1, 5));
@@ -672,14 +672,14 @@ const supplyStock = (loc: LocationId): StockLevel[] =>
     });
 
 const polishStock: StockLevel[] = catalog.polishes.map((p) => {
-    // The sheet ticks "In use" for the open bottle on the wall and counts spares separately, so on hand is both together.
+    // The sheet checks "In use" for the open bottle on the wall and counts spares separately, so on hand is both together.
     const open = (inUse?: boolean) => (inUse ? 1 : 0);
     const qty = p.finishes
         ? open(p.finishes.regular.inUse) + (p.finishes.regular.qty ?? 0) + open(p.finishes.gel.inUse) + (p.finishes.gel.qty ?? 0)
         : open(p.inUse) + (p.backstock ?? 0);
     const inUse = p.finishes ? open(p.finishes.regular.inUse) + open(p.finishes.gel.inUse) : open(p.inUse);
-    // OPI colours come as lacquer and gel, counted in separate columns on the sheet. Dip powder is a
-    // separate catalogue item with the same colour code; it is linked in below once all stock exists.
+    // OPI colors come as lacquer and gel, counted in separate columns on the sheet. Dip powder is a
+    // separate catalog item with the same color code; it is linked in below once all stock exists.
     const f = p.finishes;
     const variants: StockVariant[] | undefined =
         f && !p.outOfStock
@@ -736,7 +736,7 @@ const tipStock: StockLevel[] = catalog.tips.map((t) => ({
     isSample: false,
 }));
 
-// Link each OPI colour to its dip powder (a separate item with the same colour code), as a third variant.
+// Link each OPI color to its dip powder (a separate item with the same color code), as a third variant.
 {
     const dipByCode = new Map(catalog.polishes.filter((p) => p.line === "opi-dip").map((p) => [p.colorCode, p.id]));
     const levelById = new Map(polishStock.map((s) => [s.itemId, s]));
@@ -1238,7 +1238,7 @@ export const movements: StockMovement[] = [...receiptMovements, ...sampleAdjustm
 
 /**
  * Ledger for one item: real receipts plus sample weekly usage, with running balances that end at
- * today's on-hand. Generated on demand so the catalogue stays light.
+ * today's on-hand. Generated on demand so the catalog stays light.
  */
 export const itemLedger = (itemId: string, loc: LocationId): StockMovement[] => {
     const level = getStock(itemId, loc);
@@ -1464,7 +1464,7 @@ export const demandFor = (loc: LocationId, kind: Item["kind"]): DemandRow[] => {
 };
 
 /**
- * Forecast per colour, for colours that were reordered in 2026. Kept apart from `forecasts`
+ * Forecast per color, for colors that were reordered in 2026. Kept apart from `forecasts`
  * (supplies) so polish does not flood the reorder list and the stockout flags.
  */
 export const polishForecasts: Forecast[] = demandFor("lynnfield", "polish").map((d) => {
@@ -1513,7 +1513,7 @@ export const serviceRecipes: ServiceRecipe[] = [
         lines: [
             recipeLine("sup-opi-gel-base-coat", 40),
             recipeLine("sup-igel-beauty-non-cleansing-gel-top-coat", 40),
-            { name: "Gel colour (one bottle)", unitCost: POLISH_META.opi.cost, servicesPerUnit: 25 },
+            { name: "Gel color (one bottle)", unitCost: POLISH_META.opi.cost, servicesPerUnit: 25 },
             recipeLine("sup-cnc-acetone", 60),
             recipeLine("sup-cre8tion-nail-file-white-80-100-manicure-files", 50),
         ],
@@ -1879,7 +1879,7 @@ export const notificationsForUser = (userId: string) => notifications.filter((n)
 
 const VARIANT_OF: Record<string, VariantId[]> = { regular: ["regular"], gel: ["gel"], dip: ["dip"], "regular & gel": ["regular", "gel"] };
 
-/** What was ordered per finish for a colour, from the 2026 orders ("Regular & Gel" counts once for each). */
+/** What was ordered per finish for a color, from the 2026 orders ("Regular & Gel" counts once for each). */
 export const variantDemand = (itemId: string, loc: LocationId): Partial<Record<VariantId, number>> => {
     const out: Partial<Record<VariantId, number>> = {};
     for (const po of purchaseOrders) {
@@ -1988,7 +1988,7 @@ export const collections: Collection[] = [
     {
         id: "col-empty",
         name: "Holiday specials",
-        description: "Colours and treatments for the winter menu.",
+        description: "Colors and treatments for the winter menu.",
         kind: "manual",
         purpose: "general",
         itemIds: [],

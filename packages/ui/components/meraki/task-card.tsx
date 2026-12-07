@@ -25,7 +25,7 @@ export const TASK_STATUS: Record<TaskStatus, { label: string; color: "gray" | "b
     "in-progress": { label: "In progress", color: "brand" },
     done: { label: "Done", color: "success" },
     declined: { label: "Declined", color: "warning" },
-    cancelled: { label: "Cancelled", color: "gray" },
+    cancelled: { label: "Canceled", color: "gray" },
 };
 
 export const TaskStatusBadge = ({ status, size = "sm" }: { status: TaskStatus; size?: "sm" | "md" | "lg" }) => (
@@ -37,12 +37,12 @@ export const TaskStatusBadge = ({ status, size = "sm" }: { status: TaskStatus; s
 /** Managers and admins hand out tasks and can reassign or cancel them. Everyone else sees only their own. */
 export const canAssignTasks = (user: Pick<User, "access" | "role">) => isAdmin(user) || user.role === "manager";
 
-/** Still waiting on someone: not done, declined or cancelled. */
+/** Still waiting on someone: not done, declined or canceled. */
 export const isOpenTask = (status: TaskStatus) => status === "assigned" || status === "accepted" || status === "in-progress";
 
 /**
  * Where a pickup run stands.
- * `picked` are lines got in full, `short` are lines ticked with less than was wanted (including none),
+ * `picked` are lines got in full, `short` are lines checked with less than was wanted (including none),
  * `left` have not been touched yet.
  */
 export const pickupProgress = (lines: PickupLine[] = []) => {

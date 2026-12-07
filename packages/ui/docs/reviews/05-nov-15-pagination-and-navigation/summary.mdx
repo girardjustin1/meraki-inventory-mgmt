@@ -30,7 +30,7 @@ import { Points, StatusLine, Where } from "../blocks";
   rows={[
     [
       "Stock in pages, with a page size picker",
-      "Supplies and the polish wall are paged in place of a list that grew with \"Show more\". Sizes are 10, 25, 50 and 100. Ticked rows stay ticked from page to page.",
+      "Supplies and the polish wall are paged in place of a list that grew with \"Show more\". Sizes are 10, 25, 50 and 100. Checked rows stay checked from page to page.",
       <Where
         links={[
           ["Stock list, ten a page", story(SCREEN.stock, "Ten Per Page")],
@@ -60,7 +60,7 @@ import { Points, StatusLine, Where } from "../blocks";
     ],
     [
       "Stacked on a phone",
-      "On a phone the arrows come first and the size picker sits under them. Both are compact and centred.",
+      "On a phone the arrows come first and the size picker sits under them. Both are compact and centered.",
       <Where
         links={[
           ["List pagination, phone", story(component("List pagination"), "Mobile")],

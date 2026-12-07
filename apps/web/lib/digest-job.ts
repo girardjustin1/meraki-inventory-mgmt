@@ -106,7 +106,7 @@ export async function runDigestJob(request: NextRequest, period: string | null):
     const url = request.nextUrl;
     const dryRun = isDryRun(url);
 
-    // Authorise before anything else, including before validating input.
+    // Authorize before anything else, including before validating input.
     const denied = authorizeCron(request, { dryRun });
     if (denied) return denied;
 

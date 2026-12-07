@@ -3,7 +3,7 @@ import { NotificationBell } from "./notification-bell";
 
 const meta: Meta<typeof NotificationBell> = {
     title: "Components/Operations/Shell & navigation/Notification bell",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-notification-bell",
     component: NotificationBell,
     parameters: { layout: "padded" },

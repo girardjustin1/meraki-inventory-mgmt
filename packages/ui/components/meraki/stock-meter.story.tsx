@@ -4,7 +4,7 @@ import { StockMeter } from "./stock-meter";
 
 const meta: Meta<typeof StockMeter> = {
     title: "Components/Operations/Stock/Stock meter",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-stock-meter",
     component: StockMeter,
     tags: ["autodocs"],

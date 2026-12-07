@@ -5,7 +5,7 @@
  * functions in packages/ui/engine. They never know or care which source answered:
  *
  *   prototype mode (Supabase not configured)  ->  packages/ui/data/inventory.ts
- *                                                 real catalogue and 2026 orders, plus a
+ *                                                 real catalog and 2026 orders, plus a
  *                                                 generated sample layer (counts, costs, staff)
  *   live mode (Supabase configured)           ->  lib/state-supabase.ts
  *                                                 the same shapes, read with the service role

@@ -464,7 +464,7 @@ export const ScanScreen = ({
                 title="Last scanned"
                 aside={
                     <Badge type="pill-color" color="warning" size="sm">
-                        Not in the catalogue
+                        Not in the catalog
                     </Badge>
                 }
             >
@@ -477,7 +477,7 @@ export const ScanScreen = ({
                         size="lg"
                         icon={SearchLg}
                         label="Link it to a product"
-                        placeholder="Search by name or colour code"
+                        placeholder="Search by name or color code"
                         value={search}
                         onChange={(v) => {
                             setSearch(v);
@@ -528,8 +528,8 @@ export const ScanScreen = ({
                         </div>
                         <p className="text-sm text-tertiary">
                             Not connected in this prototype. When it is, the app will search a product database for{" "}
-                            <span className="font-mono text-secondary">{current.code}</span> and suggest the name, brand and size, ready to add as a new
-                            catalogue item.
+                            <span className="font-mono text-secondary">{current.code}</span> and suggest the name, brand and size, ready to add as a new catalog
+                            item.
                         </p>
                     </div>
                 )}

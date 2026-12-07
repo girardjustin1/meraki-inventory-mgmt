@@ -49,7 +49,7 @@ const REFUSALS: Record<AcceptError, { status: number; message: string }> = {
     not_signed_in: { status: 401, message: "Sign in with Google first." },
     invalid: { status: 404, message: "This invite link is not valid. Check that you copied all of it, or ask for a new one." },
     expired: { status: 410, message: "This invite has expired. Ask the person who invited you to send it again." },
-    revoked: { status: 410, message: "This invite was cancelled. Ask the person who invited you for a new one." },
+    revoked: { status: 410, message: "This invite was canceled. Ask the person who invited you for a new one." },
     already_accepted: { status: 410, message: "This invite has already been used." },
     email_mismatch: { status: 403, message: "This invite is for a different Google account. Sign out, then sign in with the account it was sent to." },
     email_not_verified: { status: 403, message: "Your email address has not been verified. Sign in with Google and try again." },

@@ -35,7 +35,7 @@ export const Polish: Story = { args: { initialTab: "polish" } };
 /** The wall filtered to one finish: gel bottles only, each count editable in place. */
 export const PolishGel: Story = { args: { initialTab: "polish", initialFinish: "gel" } };
 
-/** Page 3 of the OPI wall at 25 colours a page: the address is /stock?tab=polish&page=3&per=25. */
+/** Page 3 of the OPI wall at 25 colors a page: the address is /stock?tab=polish&page=3&per=25. */
 export const PolishPageThree: Story = { args: { initialTab: "polish", initialPage: 3, initialPageSize: 25 } };
 
 /** Ten supplies a page, on the second page. */
@@ -59,7 +59,7 @@ export const BulkEditing: Story = { args: { initialSelected: SOME, initialBulkEd
 /** The quantity editor open on one row: adjust by or new quantity, a reason, and a note for bigger changes. */
 export const EditingQuantity: Story = { args: { editingItemId: "sup-nugenesis-base-gel-2-pink-bottle" } };
 
-/** The columns popover. Area, vendor, value and the rest are off until ticked. */
+/** The columns popover. Area, vendor, value and the rest are off until checked. */
 export const ColumnsOpen: Story = { args: { initialColumnsOpen: true } };
 
 /** A technician sees plain numbers and can still select rows to export or print labels. */
@@ -83,13 +83,13 @@ export const HundredPerPage: Story = { args: { initialPageSize: 100 } };
 /** A link to page 99 of a three-page list (`?page=99`): the list opens on its last page instead. */
 export const PagePastTheEnd: Story = { args: { initialPage: 99 } };
 
-/** The whole polish wall, every line together: 1,583 colours, 50 to a page. The tab opens on OPI unless a link says otherwise (`?line=all`). */
+/** The whole polish wall, every line together: 1,583 colors, 50 to a page. The tab opens on OPI unless a link says otherwise (`?line=all`). */
 export const PolishEveryLine: Story = { args: { initialTab: "polish", initialLine: "all" } };
 
 /** Every supply at Lynnfield selected, 145 rows across three pages: the bulk bar counts them all. */
 export const EverythingSelected: Story = { args: { initialSelected: stockRows("lynnfield", "supply").map((r) => r.item.id) } };
 
-/** The polish tab at Newburyport, as its manager: no colour sheet is on file there, so the tab explains that and links to Lynnfield's wall. */
+/** The polish tab at Newburyport, as its manager: no color sheet is on file there, so the tab explains that and links to Lynnfield's wall. */
 export const PolishNewburyport: Story = { args: { location: "newburyport", user: userById("u-mgr-nbp"), initialTab: "polish" } };
 
 /**

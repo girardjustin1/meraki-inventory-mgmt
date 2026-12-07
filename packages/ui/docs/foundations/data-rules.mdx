@@ -10,13 +10,13 @@ import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, docs } from "../co
 </Hero>
 
 <Lead>
-  The prototype runs on Meraki's real catalogue and 2026 order history. Where the workbooks hold nothing, the prototype fills the gap with sample values and says so. Nothing sample should ever be read as a real count or a real cost.
+  The prototype runs on Meraki's real catalog and 2026 order history. Where the workbooks hold nothing, the prototype fills the gap with sample values and says so. Nothing sample should ever be read as a real count or a real cost.
 </Lead>
 
 <Facts
   items={[
     { value: "145", label: "Supplies", note: "Real, from the Lynnfield sheet" },
-    { value: "1,583", label: "Polish colours", note: "Real, from the colour sheets" },
+    { value: "1,583", label: "Polish colors", note: "Real, from the color sheets" },
     { value: "19", label: "Gel-X tip boxes", note: "Real, by shape and length" },
     { value: "9", label: "Order cycles", note: "Real, every 2026 order" },
   ]}
@@ -29,8 +29,8 @@ import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, docs } from "../co
   rows={[
     ["Items, shelves, vendors, par levels", "Meraki's workbooks", "Not marked: it is real"],
     ["Orders, received dates and quantities", "Meraki's workbooks", "Not marked: it is real"],
-    ["Polish bottles in use and in backstock at Lynnfield", "Meraki's colour sheets", "Not marked: it is real"],
-    ["Product photos and swatch colours", "Public brand and distributor pages", "Low-confidence photos are held back. Estimated colours say approximate."],
+    ["Polish bottles in use and in backstock at Lynnfield", "Meraki's color sheets", "Not marked: it is real"],
+    ["Product photos and swatch colors", "Public brand and distributor pages", "Low-confidence photos are held back. Estimated colors say approximate."],
     ["Unit costs and every dollar figure", "Made up: the workbooks hold no prices", "A Sample tag beside the number"],
     ["Most supply counts", "Made up: the sheets record a count for few supplies", "A small dot beside the quantity"],
     ["Everything at Newburyport", "Made up: only an order form exists for it", "The sample-data note on the screen"],
@@ -61,10 +61,10 @@ The app keeps one record: every movement of stock, with who, when and why. Every
 
 ## Polish is counted two ways
 
-A polish colour is one product with a row for each finish: Regular, Gel and Dip. Each row has bottles in use on the wall and spares in backstock. Dip powder is its own item, linked to the colour. Supplies that are not counted by the unit, such as a tub of scrub, are tracked by how full they are.
+A polish color is one product with a row for each finish: Regular, Gel and Dip. Each row has bottles in use on the wall and spares in backstock. Dip powder is its own item, linked to the color. Supplies that are not counted by the unit, such as a tub of scrub, are tracked by how full they are.
 
 ## What the search for photos found
 
-Matching every item to a brand page showed mistakes in the sheets themselves: codes that belong to another colour, misspelt names, and a block of colours filed under the wrong line. The catalogue was not changed. The list is on the <DocLink href={docs("Research/Product imagery")}>Product imagery</DocLink> page for someone to check against the shelf.
+Matching every item to a brand page showed mistakes in the sheets themselves: codes that belong to another color, misspelt names, and a block of colors filed under the wrong line. The catalog was not changed. The list is on the <DocLink href={docs("Research/Product imagery")}>Product imagery</DocLink> page for someone to check against the shelf.
 
 </Page>

@@ -11,7 +11,7 @@ import { Points, StatusLine, Where } from "../blocks";
 </Hero>
 
 <Lead>
-  Asked for: the inventory table and detail pages to work the way the Shopify admin's do, with each thing said once and the same controls on every list. Delivered: navigation grouped by job, a Home that fits one screen, item and order pages rebuilt around a main column and a right rail, and one toolbar with one-line rows on six lists. Quantities are edited where they are shown, rows can be acted on in batches, a polish colour holds its finishes as variants, and collections were added. The patterns are borrowed and the look stays Meraki's.
+  Asked for: the inventory table and detail pages to work the way the Shopify admin's do, with each thing said once and the same controls on every list. Delivered: navigation grouped by job, a Home that fits one screen, item and order pages rebuilt around a main column and a right rail, and one toolbar with one-line rows on six lists. Quantities are edited where they are shown, rows can be acted on in batches, a polish color holds its finishes as variants, and collections were added. The patterns are borrowed and the look stays Meraki's.
 </Lead>
 
 <Facts
@@ -89,7 +89,7 @@ import { Points, StatusLine, Where } from "../blocks";
     ],
     [
       "Batch actions",
-      "Ticked rows can be acted on together on Stock, Orders, Counts and Flags. An action that does not apply to some of the rows runs for the rest and says what was skipped and why. Dismissing flags in bulk leaves high-severity ones in the queue unless a box is ticked and a note written, and resolving them asks for the PIN.",
+      "Checked rows can be acted on together on Stock, Orders, Counts and Flags. An action that does not apply to some of the rows runs for the rest and says what was skipped and why. Dismissing flags in bulk leaves high-severity ones in the queue unless a box is checked and a note written, and resolving them asks for the PIN.",
       <Where
         links={[
           ["Stock list, selected", story(SCREEN.stock, "Selected")],
@@ -102,10 +102,10 @@ import { Points, StatusLine, Where } from "../blocks";
     ],
     [
       "Polish finishes as variants",
-      "A colour is one product with a row per finish (Regular, Gel, Dip), each with its bottles in use and in backstock. The polish wall filters by finish, and the product picker nests the finishes under the colour.",
+      "A color is one product with a row per finish (Regular, Gel, Dip), each with its bottles in use and in backstock. The polish wall filters by finish, and the product picker nests the finishes under the color.",
       <Where
         links={[
-          ["Item detail, a polish colour", story(SCREEN.item, "Polish Item")],
+          ["Item detail, a polish color", story(SCREEN.item, "Polish Item")],
           ["Item detail, adjusting a finish", story(SCREEN.item, "Polish Variant Adjusting")],
           ["Stock list, gel only", story(SCREEN.stock, "Polish Gel")],
         ]}
@@ -136,7 +136,7 @@ import { Points, StatusLine, Where } from "../blocks";
       "Exported CSV files were triggered and confirmed on screen. Their contents have not been opened and checked.",
       "Shift-click range selection, and long-press selection on a phone, were not exercised by the automated browser checks.",
       "A collection has no record of who last changed it, and a count is not yet linked to the collection it came from, so \"Used for\" on a collection is an estimate.",
-      "The polish reorder point is worked out in two places, the stock list and the colour forecast, and they can differ by a bottle.",
+      "The polish reorder point is worked out in two places, the stock list and the color forecast, and they can differ by a bottle.",
     ]}
   />
 </Callout>

@@ -13,11 +13,11 @@ const meta: Meta<typeof OrderNewScreen> = {
 export default meta;
 type Story = StoryObj<typeof OrderNewScreen>;
 
-/** Lynnfield reorder builder. Items already on a November draft are listed but left unticked. */
+/** Lynnfield reorder builder. Items already on a November draft are listed but left unchecked. */
 export const Desktop: Story = {};
 export const Mobile: Story = { globals: { viewport: { value: "mobile", isRotated: false } } };
 
-/** Newburyport has no orders in progress, so every suggestion starts ticked. */
+/** Newburyport has no orders in progress, so every suggestion starts checked. */
 export const Newburyport: Story = { args: { location: "newburyport" } };
 
 /** After "Create draft orders": one draft per vendor. */

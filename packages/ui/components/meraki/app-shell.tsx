@@ -161,12 +161,12 @@ interface TabItem {
     label: string;
     href: string;
     icon: FC<{ className?: string }>;
-    /** The centre action: larger, brand-coloured. */
+    /** The center action: larger, brand-colored. */
     primary?: boolean;
 }
 
 /**
- * Mobile bottom tabs. Five labelled tabs with Scan in the centre, per the Mobbin research.
+ * Mobile bottom tabs. Five labeled tabs with Scan in the center, per the Mobbin research.
  * Notifications are reached from the bell in the top bar; everything else lives under More.
  */
 export const MOBILE_TABS: TabItem[] = [

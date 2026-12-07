@@ -334,7 +334,7 @@ describe("flags", () => {
         assert.equal(detectFlags({ ...base, countSessions: [{ ...session, status: "in-progress" }] }).filter((x) => x.type === "count-variance").length, 0);
     });
 
-    it("honours per-location threshold overrides", () => {
+    it("honors per-location threshold overrides", () => {
         const session: CountSession = {
             id: "c3",
             locationId: "lynnfield",
@@ -403,7 +403,7 @@ describe("flags", () => {
 });
 
 describe("digest", () => {
-    it("summarises a location and keeps only that location's flags", () => {
+    it("summarizes a location and keeps only that location's flags", () => {
         const stock = [level("a", { onHand: 2, par: 12 }), level("a", { locationId: "newburyport", onHand: 12 })];
         const orders = [po({ status: "sent", createdAt: "2026-05-21", lines: [{ id: "l1", itemId: "a", name: "a", qtyOrdered: 4, qtyReceived: 0 }] })];
         const flags = detectFlags({ ...base, stock, purchaseOrders: orders });
@@ -523,7 +523,7 @@ describe("insights", () => {
     ];
     const all = [pink, red, blue];
 
-    it("adds up demand per colour and ignores drafts", () => {
+    it("adds up demand per color and ignores drafts", () => {
         const rows = demandByItem(orders, all, { kind: "polish" });
         assert.equal(rows.length, 2);
         const pk = rows.find((r) => r.itemId === "pk");
@@ -533,7 +533,7 @@ describe("insights", () => {
         assert.deepEqual(pk?.byCycle, { "2026-01": 2, "2026-07": 6 });
     });
 
-    it("shows how the colour mix shifts between cycles", () => {
+    it("shows how the color mix shifts between cycles", () => {
         const rows = demandByItem(orders, all, { kind: "polish" });
         const mix = demandMix(rows, ["2026-01", "2026-07"], (r) => r.family);
         const pinks = mix.find((m) => m.group === "Pinks");
@@ -542,7 +542,7 @@ describe("insights", () => {
         assert.equal(mixShifts(mix, ["2026-01", "2026-07"])[0]?.change, 0.5);
     });
 
-    it("lists stocked colours that were never reordered", () => {
+    it("lists stocked colors that were never reordered", () => {
         const stock = [level("pk", { onHand: 2 }), level("bl", { onHand: 3 }), level("rd", { onHand: 0 })];
         const rows = demandByItem(orders, all, { kind: "polish" });
         const slow = slowMovers(stock, all, rows, ["2026-01", "2026-07"], { kind: "polish" });
@@ -614,13 +614,13 @@ describe("insights", () => {
             isExample: true,
             lines: [
                 { name: "Base", unitCost: 10, servicesPerUnit: 40 },
-                { name: "Colour", unitCost: 9, servicesPerUnit: 18 },
+                { name: "Color", unitCost: 9, servicesPerUnit: 18 },
             ],
         });
         assert.equal(c.productCost, 0.75);
         assert.equal(c.productMargin, 44.25);
         assert.equal(c.monthlyProductCost, 75);
-        assert.equal(c.costliest?.name, "Colour");
+        assert.equal(c.costliest?.name, "Color");
     });
 
     it("reports which data is missing and what it would unlock", () => {

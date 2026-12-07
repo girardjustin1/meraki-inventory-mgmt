@@ -6,12 +6,12 @@ import { reshow } from "../../components";
 
 /**
  * The imagery pass changed data, not story files, so no story was added. These are the existing
- * stories where the new photos and swatch colours show. Each one is the original story shown again.
+ * stories where the new photos and swatch colors show. Each one is the original story shown again.
  */
 const meta: Meta = { title: "Reviews/Nov 14 · Product imagery/Edits", parameters: { layout: "fullscreen" } };
 export default meta;
 
-export const PolishWall: StoryObj = { ...reshow(Stock, "Polish"), name: "Stock list · the brand's own swatch colours" };
+export const PolishWall: StoryObj = { ...reshow(Stock, "Polish"), name: "Stock list · the brand's own swatch colors" };
 export const PolishPage: StoryObj = { ...reshow(ItemDetail, "PolishItem"), name: "Item detail · the bottle photo with the swatch beside the title" };
 export const DipPowderPage: StoryObj = { ...reshow(ItemDetail, "DipPowderItem"), name: "Item detail · a dip powder with its photo" };
 export const SupplyList: StoryObj = { ...reshow(Stock, "Desktop"), name: "Stock list · supply photos in the table" };

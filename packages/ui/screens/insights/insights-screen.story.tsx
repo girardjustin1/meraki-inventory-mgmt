@@ -16,13 +16,13 @@ const mobile = { viewport: { value: "mobile", isRotated: false } };
 export const Desktop: Story = {};
 export const Mobile: Story = { globals: mobile };
 
-/** Forecast per product. Select a row on desktop to open the chart and the reorder maths. */
+/** Forecast per product. Select a row on desktop to open the chart and the reorder math. */
 export const Products: Story = { args: { initialTab: "products" } };
 export const ProductsMobile: Story = { args: { initialTab: "products" }, globals: mobile };
 
-/** Demand and forecast per colour, the family mix by order cycle, and colours left off recent orders. */
-export const Colours: Story = { args: { initialTab: "colours" } };
-export const ColoursMobile: Story = { args: { initialTab: "colours" }, globals: mobile };
+/** Demand and forecast per color, the family mix by order cycle, and colors left off recent orders. */
+export const Colors: Story = { args: { initialTab: "colors" } };
+export const ColorsMobile: Story = { args: { initialTab: "colors" }, globals: mobile };
 
 /** Seasonality cannot be measured from five order cycles, and the tab says so. */
 export const Seasonality: Story = { args: { initialTab: "seasonality" } };
@@ -34,5 +34,5 @@ export const Profitability: Story = { args: { initialTab: "profitability" } };
 export const Planning: Story = { args: { initialTab: "planning" } };
 export const PlanningMobile: Story = { args: { initialTab: "planning" }, globals: mobile };
 
-/** Newburyport has one order form on file: forecasts are borrowed from Lynnfield and most colour insights explain what is missing. */
+/** Newburyport has one order form on file: forecasts are borrowed from Lynnfield and most color insights explain what is missing. */
 export const Newburyport: Story = { args: { location: "newburyport" } };

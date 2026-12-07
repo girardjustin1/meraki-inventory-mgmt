@@ -16,7 +16,7 @@ export const parameters = {
         storySort: {
             // Six folders, top to bottom:
             //   Start Here    what this is, the status board, how to review, the plan, the rules
-            //   Foundations   brand, colour, type, and the rules the data and the roles follow
+            //   Foundations   brand, color, type, and the rules the data and the roles follow
             //   Components    Operations (ours, grouped by job) and Untitled UI (the vendored library)
             //   Screens       every screen of the app, grouped the way the app's navigation is
             //   Edge cases    the awkward situations, gathered by kind
@@ -66,7 +66,7 @@ export const parameters = {
                 ["Overview", "Empty & first use", "Roles & permissions", "Data gaps", "Limits & extremes", "Safeguards", "Errors & recovery", "On a phone"],
                 "Reviews",
                 [
-                    "Dec 1 · Storybook reorganised",
+                    "Dec 1 · Storybook reorganized",
                     ["Summary", "Edits"],
                     "Nov 15 · Pagination & navigation",
                     ["Summary", "Edits"],

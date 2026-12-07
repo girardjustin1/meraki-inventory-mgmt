@@ -40,7 +40,7 @@ export interface InviteEmailProps {
 }
 
 // Kept here, not imported from packages/ui/data/inventory.ts: that module loads the whole
-// sample catalogue, which an email template has no business pulling in.
+// sample catalog, which an email template has no business pulling in.
 const ROLE_LABEL: Record<Role, string> = { owner: "Owner", manager: "Manager", "front-desk": "Front desk", technician: "Technician" };
 
 /** What the access level means for this person, in one sentence. */

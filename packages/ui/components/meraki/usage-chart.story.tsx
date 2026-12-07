@@ -7,7 +7,7 @@ const pick = (confidence: Forecast["confidence"]) => forecasts.find((f) => f.loc
 
 const meta: Meta<typeof UsageChart> = {
     title: "Components/Operations/Insights & charts/Usage chart",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-usage-chart",
     component: UsageChart,
     tags: ["autodocs"],

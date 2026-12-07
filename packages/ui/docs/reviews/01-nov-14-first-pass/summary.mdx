@@ -17,7 +17,7 @@ import { Points, StatusLine, Where } from "../blocks";
 <Facts
   items={[
     { value: "27", label: "Screens", note: "21 in the first set and 6 more the same day, each at desktop and phone widths." },
-    { value: "1,583", label: "Polish colours imported", note: "With 145 supplies, 19 tip sets and 9 order cycles." },
+    { value: "1,583", label: "Polish colors imported", note: "With 145 supplies, 19 tip sets and 9 order cycles." },
     { value: "46", label: "Engine tests", note: "26 after the first set of work." },
     { value: "350", label: "Database rule checks", note: "Run in an in-memory Postgres, not on a live database." },
   ]}
@@ -30,7 +30,7 @@ import { Points, StatusLine, Where } from "../blocks";
   rows={[
     [
       "The three workbooks brought in as they are",
-      "An importer turns the three Excel workbooks into the catalogue the app starts from: 145 supplies, 1,583 polish colours, 19 tip sets and 9 order cycles. Staff names are replaced by roles and are not written to the repository.",
+      "An importer turns the three Excel workbooks into the catalog the app starts from: 145 supplies, 1,583 polish colors, 19 tip sets and 9 order cycles. Staff names are replaced by roles and are not written to the repository.",
       <Where
         links={[
           ["Stock list, supplies", story(SCREEN.stock, "Desktop")],
@@ -53,7 +53,7 @@ import { Points, StatusLine, Where } from "../blocks";
     ],
     [
       "A design system that matches the website",
-      "Untitled UI themed with the website's type and colours: Figtree for text, an Instrument Serif italic accent, aqua primary buttons with ink text, and deep teal controls.",
+      "Untitled UI themed with the website's type and colors: Figtree for text, an Instrument Serif italic accent, aqua primary buttons with ink text, and deep teal controls.",
       <Where
         links={[
           ["Foundations, introduction", docs("Foundations/Introduction")],
@@ -99,11 +99,11 @@ import { Points, StatusLine, Where } from "../blocks";
     ],
     [
       "Second round: search, and links that open a screen in a given state",
-      "A command menu on Cmd+K that finds products, colour codes, orders, flags and pages. Screens mirror their tabs and filters into the address, so any view can be linked.",
+      "A command menu on Cmd+K that finds products, color codes, orders, flags and pages. Screens mirror their tabs and filters into the address, so any view can be linked.",
       <Where
         links={[
           ["Command menu, a product", story(component("Command menu"), "Product Search")],
-          ["Command menu, a colour code", story(component("Command menu"), "Colour Code")],
+          ["Command menu, a color code", story(component("Command menu"), "Color Code")],
         ]}
       />,
     ],
@@ -153,11 +153,11 @@ import { Points, StatusLine, Where } from "../blocks";
     ],
     [
       "Second round: an Insights tab",
-      "Demand per colour, how ready the data is for seasonality, a reorder calendar and cost per service.",
+      "Demand per color, how ready the data is for seasonality, a reorder calendar and cost per service.",
       <Where
         links={[
           ["Insights", story(SCREEN.insights, "Desktop")],
-          ["Insights, colours", story(SCREEN.insights, "Colours")],
+          ["Insights, colors", story(SCREEN.insights, "Colors")],
           ["Insights, planning", story(SCREEN.insights, "Planning")],
         ]}
       />,
@@ -186,8 +186,8 @@ import { Points, StatusLine, Where } from "../blocks";
       "The scanner's fallback was exercised in desktop Chrome with a made-up barcode video. The scanner and mentions have not been tested on a physical iPhone.",
       "The scanner's fallback decoder is downloaded from a public CDN when it is needed. For production it should be hosted with the app.",
       "Screens keep their state to themselves. Saving a count, a receipt or an adjustment updates that screen only, and choosing a salon does not carry to the next page.",
-      "The workbooks hold no costs, and no usage beyond orders. Costs, staff and counts on screen are sample values and are labelled as such.",
-      "Polish swatch colours were approximations from the colour family at this point. The product imagery round replaced most of them.",
+      "The workbooks hold no costs, and no usage beyond orders. Costs, staff and counts on screen are sample values and are labeled as such.",
+      "Polish swatch colors were approximations from the color family at this point. The product imagery round replaced most of them.",
       "Vendor lead times are assumptions. The measured figure is the whole cycle from count to receipt, about 48 days.",
       "The flag thresholds shown in Settings are not yet read from the database.",
     ]}

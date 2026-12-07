@@ -26,13 +26,13 @@ export const Desktop: Story = {};
 /** Phone: two-line cards. Tapping one opens the flag as its own page with a back link. */
 export const Mobile: Story = { globals: mobile };
 
-/** Rows ticked: the bulk bar lies over the column headers with what can be done to them. */
+/** Rows checked: the bulk bar lies over the column headers with what can be done to them. */
 export const Selected: Story = { args: { initialSelected: MIXED } };
 
 /** Phone, selecting: the bar docks above the tab bar. */
 export const MobileSelected: Story = { args: { initialSelected: MIXED.slice(0, 2) }, globals: mobile };
 
-/** Dismissing a selection that holds high-severity flags: they are named, and stay in the queue unless the box is ticked. */
+/** Dismissing a selection that holds high-severity flags: they are named, and stay in the queue unless the box is checked. */
 export const DismissHighSeverity: Story = { args: { initialSelected: MIXED, initialDialog: "dismiss" } };
 
 /** Resolving several flags with one outcome and one note. */

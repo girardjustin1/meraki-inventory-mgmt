@@ -41,7 +41,7 @@ interface SendOptionListProps {
 
 /**
  * The ways an order can reach this vendor, best first, as a single-choice list.
- * Options the vendor record is not ready for stay in the list, greyed out, with the reason.
+ * Options the vendor record is not ready for stay in the list, grayed out, with the reason.
  */
 export const SendOptionList = ({ vendor, value, onChange, isDisabled, label = "How to send this order", className }: SendOptionListProps) => {
     const options = sendOptions(vendor);

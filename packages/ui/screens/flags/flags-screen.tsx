@@ -132,12 +132,12 @@ const FLAG_RULES: { type: FlagType; when: string; severity: string }[] = [
     },
     {
         type: "repeat-out-of-stock",
-        when: "The vendor could not supply the same colour in two or more order cycles.",
+        when: "The vendor could not supply the same color in two or more order cycles.",
         severity: "Always low.",
     },
     {
         type: "data-quality",
-        when: "The catalogue has a gap that hides real numbers: the same product on two rows, or an item with no par level.",
+        when: "The catalog has a gap that hides real numbers: the same product on two rows, or an item with no par level.",
         severity: "Always low.",
     },
 ];
@@ -197,7 +197,7 @@ interface FlagRow {
     itemName?: string;
     order?: PurchaseOrder;
     size?: FlagSize;
-    /** Everything the search box looks through, already normalised. */
+    /** Everything the search box looks through, already normalized. */
     haystack: string[];
 }
 
@@ -649,7 +649,7 @@ const DismissDialog = ({
                                     {high.length > 4 && <li className="text-tertiary">and {high.length - 4} more</li>}
                                 </ul>
                                 <p className="text-sm text-tertiary">
-                                    {high.length === 1 ? "It stays" : "They stay"} in the queue unless you tick the box. Dismissing{" "}
+                                    {high.length === 1 ? "It stays" : "They stay"} in the queue unless you check the box. Dismissing{" "}
                                     {high.length === 1 ? "it" : "them"} needs a note.
                                 </p>
                             </div>

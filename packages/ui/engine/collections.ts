@@ -3,7 +3,7 @@
  *
  * A manual collection is a hand-picked list ("Pedicure station"). A smart collection is a set of
  * rules ("everything in the Wax Room", "OPI pinks", "class A items") that stays up to date as the
- * catalogue changes. Collections drive count lists, service kits and bulk actions.
+ * catalog changes. Collections drive count lists, service kits and bulk actions.
  */
 import type { Collection, CollectionRule, Item, StockLevel, StockStatus } from "@/data/types";
 
@@ -22,7 +22,7 @@ export const RULE_FIELD_LABEL: Record<CollectionRule["field"], string> = {
     vendor: "Vendor",
     brand: "Brand",
     line: "Polish line",
-    family: "Colour family",
+    family: "Color family",
     status: "Stock status",
     abc: "ABC class",
     kind: "Type",

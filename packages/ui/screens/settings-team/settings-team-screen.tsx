@@ -78,7 +78,7 @@ interface Member extends User {
     status: "active" | "removed";
 }
 
-const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const firstName = (name: string) => name.split(" ")[0] ?? name;
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 const sameEmail = (a?: string, b?: string) => Boolean(a && b) && a?.trim().toLowerCase() === b?.trim().toLowerCase();
@@ -87,7 +87,7 @@ const lastActive = (member: Member) => {
     if (member.status === "removed") return "Access removed";
     if (!member.lastActiveAt) return "Has not signed in yet";
     const day = member.lastActiveAt.slice(0, 10);
-    return daysBetween(day, TODAY) === 0 ? `Today, ${formatTime(member.lastActiveAt)}` : capitalise(relativeDays(day, TODAY));
+    return daysBetween(day, TODAY) === 0 ? `Today, ${formatTime(member.lastActiveAt)}` : capitalize(relativeDays(day, TODAY));
 };
 
 const TOKEN_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -823,7 +823,7 @@ const LocationsDialog = ({ member, onClose, onSave }: { member: Member; onClose:
             description={
                 isAdmin(member)
                     ? "As an admin they can already see and act at every location. These are the locations they work at day to day."
-                    : "They can only see and count stock at the locations ticked here."
+                    : "They can only see and count stock at the locations checked here."
             }
             onClose={onClose}
             actions={
