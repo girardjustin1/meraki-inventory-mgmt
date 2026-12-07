@@ -12,8 +12,8 @@ import {
     DocLink,
     DocTable,
     KeyLines,
+    MockupRow,
     PageHeader,
-    PhoneFrames,
     SCREEN,
     StoryFrame,
     TimeCards,
@@ -58,15 +58,18 @@ export const HomeFrame = () => (
     />
 );
 
-/** Three phone screens, live. */
+/** Three phone screens as device mockups. */
 export const PhoneRow = () => (
-    <PhoneFrames
+    <MockupRow
         items={[
-            { id: "screens-overview-home--mobile", title: "Home on a phone" },
-            { id: "screens-counts-count-session--mobile", title: "A count in progress on a phone" },
-            { id: "screens-scan-scan--mobile", title: "The scanner on a phone" },
+            {
+                src: "./case-study/phone-home.jpg",
+                alt: "Phone showing the Home screen: totals to reorder, review and receive, and today’s tasks.",
+            },
+            { src: "./case-study/phone-count.jpg", alt: "Phone showing a blind count of the cleaning closet, 5 of 12 items counted." },
+            { src: "./case-study/phone-scan.jpg", alt: "Phone showing the Scan screen with Look up, Count, Use and Receive modes." },
         ]}
-        caption="Home, a count in progress and the scanner at 390 pixels wide. Each of the 29 screens has a phone story."
+        caption="Home, a count in progress and the scanner on a phone. Each of the 29 screens has a phone story."
     />
 );
 
@@ -135,12 +138,13 @@ export const WhereToLook = () => (
             {
                 time: "15 minutes",
                 title: "The case study",
-                text: "Problem, solution, structure, mediums, and the project from start to finish.",
+                text: "Problem, solution, site map and user flows, mediums, and the project from start to finish.",
                 href: docs("Case study/Problem"),
                 label: "Problem",
                 links: [
                     ["Solution", docs("Case study/Solution")],
-                    ["Information architecture", docs("Case study/Information architecture")],
+                    ["Site map", docs("Case study/Information architecture")],
+                    ["User flows", docs("Case study/User flows")],
                     ["Start to finish", docs("Case study/Start to finish")],
                 ],
             },
@@ -197,7 +201,7 @@ const FOLDERS: { root: string; holds: string; open: string; label: string }[] = 
     { root: "Start Here", holds: "The case on one page, and this list.", open: docs("Start Here/Overview"), label: "Overview" },
     {
         root: "Case study",
-        holds: "The problem, the solution, how the app is organized, the mediums it lives on, and the project from start to finish.",
+        holds: "The problem, the solution, the site map and object map, user flows, the mediums it lives on, and the project from start to finish.",
         open: docs("Case study/Problem"),
         label: "Problem",
     },

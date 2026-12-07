@@ -16,7 +16,7 @@ export const parameters = {
         storySort: {
             // Top to bottom, the order an outside reader needs:
             //   Start Here      the case in one page, and what is in each folder
-            //   Case study      problem, solution, information architecture, mediums, start to finish
+            //   Case study      problem, solution, information architecture, user flows, mediums, start to finish
             //   Screens         every screen of the app, grouped the way the app's navigation is
             //   Edge cases      the awkward situations, gathered by kind
             //   Foundations     the design system's rules: color, type, space, shape, icons, access
@@ -27,7 +27,7 @@ export const parameters = {
                 "Start Here",
                 ["Overview", "What’s inside"],
                 "Case study",
-                ["Problem", "Solution", "Information architecture", "Mediums", "Start to finish"],
+                ["Problem", "Solution", "Information architecture", "User flows", "Mediums", "Start to finish"],
                 "Screens",
                 [
                     "Screen index",

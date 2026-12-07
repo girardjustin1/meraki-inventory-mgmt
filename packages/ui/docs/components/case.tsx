@@ -125,22 +125,19 @@ export const StoryFrame = ({
     );
 };
 
-/** Phone-width stories side by side, each in a plain phone outline. */
-export const PhoneFrames = ({ items, caption }: { items: { id: string; title: string }[]; caption?: ReactNode }) => (
+/**
+ * Device mockups side by side on one backdrop: three phones in a row. The pictures are rendered
+ * with ls.graphics from screenshots of the stories, on the same scene, so they join without a seam.
+ */
+export const MockupRow = ({ items, caption }: { items: { src: string; alt: string }[]; caption?: ReactNode }) => (
     <figure className="sb-unstyled my-6">
-        <div className="flex flex-wrap justify-center gap-5 rounded-xl bg-secondary p-5 ring-1 ring-secondary ring-inset">
+        <div
+            className="grid overflow-hidden rounded-xl ring-1 ring-secondary ring-inset"
+            style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+        >
             {items.map((item) => (
-                <div key={item.id} className="overflow-hidden rounded-[28px] bg-primary ring-4 ring-brand-900" style={{ width: 234, height: 506 }}>
-                    <iframe
-                        title={item.title}
-                        src={`./iframe.html?id=${encodeURIComponent(item.id)}&viewMode=story`}
-                        loading="lazy"
-                        width={390}
-                        height={844}
-                        className="origin-top-left border-0"
-                        style={{ transform: "scale(0.6)" }}
-                    />
-                </div>
+                // The scene leaves empty backdrop above and below the device; the frame trims some of it.
+                <img key={item.src} src={item.src} alt={item.alt} loading="lazy" className="block aspect-[4/5] w-full object-cover" />
             ))}
         </div>
         {caption && <figcaption className="mt-2 text-sm text-tertiary">{caption}</figcaption>}
@@ -280,34 +277,4 @@ export const Decision = ({
             </p>
         )}
     </section>
-);
-
-/** A tree of boxes, for the navigation map: groups across, their screens under each. */
-export const SiteMap = ({ groups }: { groups: { name: string; note?: string; items: { label: string; href?: string; note?: string }[] }[] }) => (
-    <div className="sb-unstyled my-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {groups.map((group) => (
-            <div key={group.name} className="rounded-xl bg-primary p-4 ring-1 ring-secondary ring-inset">
-                <p className="text-xs font-semibold tracking-wide text-brand-secondary uppercase">{group.name}</p>
-                {group.note && <p className="mt-0.5 text-xs text-tertiary">{group.note}</p>}
-                <ul className="mt-3 flex flex-col gap-1.5">
-                    {group.items.map((item) => (
-                        <li key={item.label} className="text-sm">
-                            {item.href ? (
-                                <a
-                                    href={item.href}
-                                    target="_top"
-                                    className="font-medium text-primary underline decoration-brand-300 underline-offset-2 hover:decoration-brand-600"
-                                >
-                                    {item.label}
-                                </a>
-                            ) : (
-                                <span className="font-medium text-primary">{item.label}</span>
-                            )}
-                            {item.note && <span className="text-tertiary"> · {item.note}</span>}
-                        </li>
-                    ))}
-                </ul>
-            </div>
-        ))}
-    </div>
 );

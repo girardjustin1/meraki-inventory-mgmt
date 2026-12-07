@@ -1,0 +1,43 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, Lead, Page, PageHeader, docs } from "../components";
+import { CountFlow, FlagFlow, JoinFlow, OrderFlow } from "./case-maps";
+import { NextPage } from "./case-sections";
+
+<Meta title="Case study/User flows" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Case study · 4 of 6"
+  title="User flows:"
+  accent="who does what, and where the work changes hands"
+  lead="Four flows, each drawn in lanes: one row for each person and one for the app. A line that changes row is a hand-off, and that is where the safeguards sit."
+/>
+
+<Lead>
+  Read each map left to right. Every box opens the screen where that step happens. Aqua boxes are steps the app takes by itself.
+</Lead>
+
+## Counting a shelf
+
+<CountFlow />
+
+## From a suggestion to stock on the shelf
+
+<OrderFlow />
+
+## Reviewing a flag
+
+<FlagFlow />
+
+## Joining the team
+
+<JoinFlow />
+
+<Callout tone="note" title="Why lanes">
+  The salons’ rule is that nobody checks their own work: the person who counts does not approve the count, and the person who builds an order does not approve or receive it. Lanes make that visible. In every flow, the step that approves sits in a different row from the step that did the work. The rules themselves are on <DocLink href={docs("Foundations/Roles & permissions")}>Roles & permissions</DocLink>, and the screens that enforce them are under <DocLink href={docs("Edge cases/Overview")}>Edge cases › Safeguards</DocLink>.
+</Callout>
+
+<NextPage back={["Information architecture", "Case study/Information architecture"]} next={["Mediums", "Case study/Mediums"]} />
+
+</Page>

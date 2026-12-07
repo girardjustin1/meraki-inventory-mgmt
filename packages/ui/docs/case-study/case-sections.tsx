@@ -2,10 +2,10 @@
 
 /**
  * The Case study pages: problem, solution, information architecture, mediums, start to finish.
+ * The drawn maps (site map, object map, user flows) are in case-maps.tsx.
  * Facts come from docs/PRD.md (the findings and goals), the code (navigation, roles, types) and the
  * project's own history (the rounds). Change a fact there first, then here.
  */
-import type { ReactNode } from "react";
 import { PermissionMatrix } from "@/components/meraki/permission-matrix";
 import {
     Callout,
@@ -15,9 +15,8 @@ import {
     Facts,
     Figure,
     KeyLines,
-    PhoneFrames,
+    MockupRow,
     SCREEN,
-    SiteMap,
     StatusTag,
     Steps,
     StoryFrame,
@@ -322,92 +321,18 @@ export const NotYet = () => (
 
 /* -------------------------------------------------- Information architecture --- */
 
-const s = (path: string, name = "Desktop") => story(path, name);
-
-export const NavMap = () => (
-    <SiteMap
-        groups={[
-            {
-                name: "Home",
-                note: "What needs doing today",
-                items: [
-                    { label: "Home", href: s(SCREEN.home) },
-                    { label: "Notifications", href: s(SCREEN.notifications) },
-                ],
-            },
-            {
-                name: "Inventory",
-                note: "What is on the shelf",
-                items: [
-                    { label: "Stock", href: s(SCREEN.stock), note: "supplies, polish, tips" },
-                    { label: "Item detail", href: s(SCREEN.item) },
-                    { label: "Collections", href: s(SCREEN.collections) },
-                    { label: "Collection detail", href: s(SCREEN.collection) },
-                    { label: "Counts", href: s(SCREEN.counts) },
-                    { label: "Count session", href: s(SCREEN.countSession, "Mobile") },
-                    { label: "Count review", href: s(SCREEN.countReview) },
-                    { label: "Scan", href: s(SCREEN.scan, "Mobile") },
-                ],
-            },
-            {
-                name: "Purchasing",
-                note: "What is on its way",
-                items: [
-                    { label: "Orders", href: s(SCREEN.orders) },
-                    { label: "Order detail", href: s(SCREEN.order) },
-                    { label: "New order", href: s(SCREEN.newOrder) },
-                    { label: "Send orders", href: s(SCREEN.sendOrders) },
-                    { label: "Receive", href: s(SCREEN.receive) },
-                    { label: "Tasks", href: s(SCREEN.tasks) },
-                    { label: "Pickup run", href: s(SCREEN.pickupRun, "Mobile") },
-                ],
-            },
-            {
-                name: "Review",
-                note: "What does not add up",
-                items: [
-                    { label: "Flags", href: s(SCREEN.flags) },
-                    { label: "Flag detail", href: s(SCREEN.flag) },
-                    { label: "Activity", href: s(SCREEN.activity) },
-                ],
-            },
-            {
-                name: "Insights",
-                note: "The trend",
-                items: [
-                    { label: "Insights", href: s(SCREEN.insights) },
-                    { label: "Reports", href: s(SCREEN.reports) },
-                    { label: "Digests", href: s(SCREEN.digest) },
-                ],
-            },
-            {
-                name: "Admin",
-                note: "Who can do what",
-                items: [
-                    { label: "Team", href: s(SCREEN.team) },
-                    { label: "Settings", href: s(SCREEN.settings), note: "admins only" },
-                ],
-            },
-            {
-                name: "Access",
-                note: "Getting in",
-                items: [
-                    { label: "Sign in", href: s(SCREEN.signIn) },
-                    { label: "Accept invite", href: s(SCREEN.invite) },
-                    { label: "PIN lock", href: s(SCREEN.pinLock, "Mobile") },
-                ],
-            },
-            { name: "On a phone only", note: "The fifth tab", items: [{ label: "More", href: s(SCREEN.more, "Mobile"), note: "everything not on a tab" }] },
-        ]}
-    />
-);
-
 export const PhoneNav = () => (
-    <PhoneFrames
+    <MockupRow
         items={[
-            { id: "screens-overview-home--mobile", title: "Home on a phone, with the five tabs" },
-            { id: "screens-stock-stock-list--mobile", title: "Stock on a phone" },
-            { id: "screens-overview-more--mobile", title: "The More screen on a phone" },
+            {
+                src: "./case-study/phone-home.jpg",
+                alt: "Phone showing the Home screen with five tabs along the bottom: Home, Stock, Scan, Orders and More.",
+            },
+            { src: "./case-study/phone-stock.jpg", alt: "Phone showing the Stock list, with the Stock tab selected." },
+            {
+                src: "./case-study/phone-more.jpg",
+                alt: "Phone showing the More screen: notifications, tasks, collections, counts, receiving and flags.",
+            },
         ]}
         caption="On a phone the sidebar becomes five tabs: Home, Stock, Scan, Orders and More. Scan sits in the center because it is the action most often started standing at a shelf."
     />
@@ -441,59 +366,6 @@ export const Objects = () => (
             ["Person", "A role (owner, manager, front desk, technician), an access level and the salons they belong to.", "Team"],
         ]}
     />
-);
-
-const Box = ({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "brand" }) => (
-    <span
-        className={`rounded-lg px-3 py-1.5 text-sm font-semibold ring-1 ring-inset ${tone === "brand" ? "bg-brand-50 text-brand-secondary ring-brand-200" : "bg-primary text-primary ring-secondary"}`}
-    >
-        {children}
-    </span>
-);
-const Arrow = () => (
-    <span aria-hidden="true" className="text-tertiary">
-        →
-    </span>
-);
-
-/** How the record turns into everything else the app shows. */
-export const Flow = () => (
-    <figure className="sb-unstyled my-5 rounded-xl bg-secondary p-5 ring-1 ring-secondary ring-inset">
-        <div className="flex flex-wrap items-center gap-2">
-            <Box>Count</Box>
-            <Box>Receive</Box>
-            <Box>Use</Box>
-            <Box>Adjust</Box>
-            <Arrow />
-            <Box tone="brand">Movement (who, when, why)</Box>
-            <Arrow />
-            <Box>Stock level</Box>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Box>Stock level</Box>
-            <Arrow />
-            <Box>Forecast</Box>
-            <Arrow />
-            <Box>Suggested order</Box>
-            <Arrow />
-            <Box>Purchase order</Box>
-            <Arrow />
-            <Box>Receive</Box>
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Box tone="brand">Movements and orders</Box>
-            <Arrow />
-            <Box>Rules</Box>
-            <Arrow />
-            <Box>Flags</Box>
-            <Arrow />
-            <Box>Digest</Box>
-        </div>
-        <figcaption className="mt-4 text-sm text-tertiary">
-            Everything is worked out from the record of movements. Nothing on a screen is typed in twice, and receiving an order writes the next movement, which
-            closes the loop.
-        </figcaption>
-    </figure>
 );
 
 export const Addresses = () => (
