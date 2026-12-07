@@ -460,11 +460,12 @@ export const ShelfFigure = () => (
 export const ScanFigure = () => (
     <Figure
         src={mockup("stock-and-scan-iphones")}
-        alt="Two phones, one showing the Stock list and one showing the Scan screen with Look up, Count, Use and Receive modes."
+        alt="Two phones, one showing the Stock list and one showing the Scan screen with a barcode on a bottle inside the scanner frame, and Look up, Count, Use and Receive modes under it."
         title="Through the camera"
     >
-        Scanning runs in the browser, with no app-store install. The prototype shows a demo scanner and says so on screen; it has been tried with a test video
-        in a desktop browser, and not yet on a phone in the salon.
+        Scanning runs in the browser, with no app-store install. The camera view in this picture is staged: a generated photo of an unbranded bottle stands in
+        for the camera, and its barcode is invented. In the prototype that pane is a demo scanner and says so; it has been tried with a test video in a desktop
+        browser, and not yet on a phone in the salon.
     </Figure>
 );
 
