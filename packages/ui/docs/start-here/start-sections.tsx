@@ -63,11 +63,11 @@ export const PhoneRow = () => (
     <MockupRow
         items={[
             {
-                src: "./case-study/phone-home.jpg",
+                src: "./case-study/iphone-home.png",
                 alt: "Phone showing the Home screen: totals to reorder, review and receive, and today’s tasks.",
             },
-            { src: "./case-study/phone-count.jpg", alt: "Phone showing a blind count of the cleaning closet, 5 of 12 items counted." },
-            { src: "./case-study/phone-scan.jpg", alt: "Phone showing the Scan screen with Look up, Count, Use and Receive modes." },
+            { src: "./case-study/iphone-count.png", alt: "Phone showing a blind count of the cleaning closet, 5 of 12 items counted." },
+            { src: "./case-study/iphone-scan.png", alt: "Phone showing the Scan screen with Look up, Count, Use and Receive modes." },
         ]}
         caption="Home, a count in progress and the scanner on a phone. Each of the 29 screens has a phone story."
     />

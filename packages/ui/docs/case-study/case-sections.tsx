@@ -325,12 +325,12 @@ export const PhoneNav = () => (
     <MockupRow
         items={[
             {
-                src: "./case-study/phone-home.jpg",
+                src: "./case-study/iphone-home.png",
                 alt: "Phone showing the Home screen with five tabs along the bottom: Home, Stock, Scan, Orders and More.",
             },
-            { src: "./case-study/phone-stock.jpg", alt: "Phone showing the Stock list, with the Stock tab selected." },
+            { src: "./case-study/iphone-stock.png", alt: "Phone showing the Stock list, with the Stock tab selected." },
             {
-                src: "./case-study/phone-more.jpg",
+                src: "./case-study/iphone-more.png",
                 alt: "Phone showing the More screen: notifications, tasks, collections, counts, receiving and flags.",
             },
         ]}

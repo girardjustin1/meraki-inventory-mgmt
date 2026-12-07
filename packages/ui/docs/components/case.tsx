@@ -126,18 +126,15 @@ export const StoryFrame = ({
 };
 
 /**
- * Device mockups side by side on one backdrop: three phones in a row. The pictures are rendered
- * with ls.graphics from screenshots of the stories, on the same scene, so they join without a seam.
+ * Isolated device mockups side by side: phones cut out of their scene, standing on the page's own
+ * panel. The pictures are ls.graphics renders with a transparent background, made from screenshots
+ * of the stories; the soft shadow under each is drawn here, since a cut-out carries none.
  */
 export const MockupRow = ({ items, caption }: { items: { src: string; alt: string }[]; caption?: ReactNode }) => (
     <figure className="sb-unstyled my-6">
-        <div
-            className="grid overflow-hidden rounded-xl ring-1 ring-secondary ring-inset"
-            style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
-        >
+        <div className="flex items-end justify-center gap-6 rounded-xl bg-brand-50 px-6 py-10 ring-1 ring-brand-200 ring-inset sm:gap-10 lg:gap-14">
             {items.map((item) => (
-                // The scene leaves empty backdrop above and below the device; the frame trims some of it.
-                <img key={item.src} src={item.src} alt={item.alt} loading="lazy" className="block aspect-[4/5] w-full object-cover" />
+                <img key={item.src} src={item.src} alt={item.alt} loading="lazy" className="h-auto w-[28%] max-w-[232px] drop-shadow-2xl" />
             ))}
         </div>
         {caption && <figcaption className="mt-2 text-sm text-tertiary">{caption}</figcaption>}
