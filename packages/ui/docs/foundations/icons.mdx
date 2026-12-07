@@ -1,0 +1,52 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocTable, Hero, Lead, Page } from "../components";
+import { ActionIcons, IconAlone, IconSizes, NavigationIcons } from "./icons";
+
+<Meta title="Foundations/Icons" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Icons" accent="with words">
+  One line-drawn set, four sizes, and a name for every icon that stands alone.
+</Hero>
+
+<Lead>
+  Icons come from the Untitled UI set that ships with the base library: line icons on a 24 px grid with a 2 px stroke. The app’s own screens and components use 112 of them. An icon helps someone find a place or an action faster; it does not replace the word.
+</Lead>
+
+## Navigation
+
+Each place in the app has one icon, the same in the sidebar and in the phone tab bar.
+
+<NavigationIcons />
+
+## The ones used most
+
+<ActionIcons />
+
+## Sizes
+
+<IconSizes />
+
+## Alone or beside words
+
+<IconAlone />
+
+## Rules
+
+<DocTable
+  columns={["Rule", "Why"]}
+  rows={[
+    ["An icon beside its words is hidden from screen readers", "The words already say it."],
+    ["An icon on its own is a button with a tooltip", "The tooltip is what a pointer sees and what a screen reader reads."],
+    ["One icon per place", "Stock is always the box, Orders the cart, Flags the flag, wherever they appear."],
+    ["Line icons only", "One style, so no icon looks more important than the rest."],
+    ["A colored icon still has its words", "A warning triangle is amber and sits beside the sentence that says what to check."],
+  ]}
+/>
+
+<Callout tone="note" title="Product pictures are not icons">
+  A supply or a polish shows its photo or its color swatch. Where there is no photo, the row shows a plain box icon in its place.
+</Callout>
+
+</Page>

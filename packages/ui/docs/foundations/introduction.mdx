@@ -1,60 +1,85 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { Callout, DocLink, DocTable, Hero, Lead, LinkCards, Page, docs } from "../components";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, docs } from "../components";
+import { Layers } from "./tokens";
 
 <Meta title="Foundations/Introduction" />
 
 <Page>
 
-<Hero eyebrow="Foundations" title="How it is" accent="built">
-  What the app is made of, and the rules a new screen or component has to follow.
+<Hero eyebrow="Design system" title="One system," accent="five layers">
+  What every screen of the inventory app is made from, and the rules that keep 29 screens looking and behaving like one product.
 </Hero>
 
 <Lead>
-  The app is built on Untitled UI React, an open-source component library, themed to match Meraki's website. The library's components are copied into this project, so they are ours to change. Everything Meraki-specific is built from them.
+  The system starts from an open-source component library, takes its look from Meraki’s website, and adds the parts an inventory app needs. Each layer is built only from the layers under it, so a change to a color or a button is made once and shows up everywhere.
 </Lead>
+
+<Facts
+  items={[
+    { value: "50", label: "Operations components", note: "Written for this app, in 8 groups by job" },
+    { value: "29", label: "Screens", note: "Each at desktop and phone width" },
+    { value: "12", label: "Steps in each color scale", note: "Aqua brand and cool slate neutrals" },
+    { value: "2", label: "Typefaces", note: "Figtree, and one italic serif accent" },
+  ]}
+/>
+
+## The layers
+
+Read from the bottom up.
+
+<Layers
+  items={[
+    { name: "Base library", count: "Untitled UI React", text: "Buttons, inputs, selects, tables, badges, tooltips and charts, built on React Aria so keyboard and screen-reader behavior comes with them. The library is copied into the project, so it is ours to change; changes are few and marked in the code.", where: "components/base · components/application" },
+    { name: "Theme", count: "Tokens", text: "Color, type, shadow and breakpoint values taken from Meraki’s website, each given a role such as text-primary or bg-secondary. Screens name the role and never the value.", where: "styles/theme.css" },
+    { name: "Operations components", count: "50 components", text: "The parts written for this app: the app shell, the list toolbar and one-line table, the stock meter, the quantity editor, the scanner, the flag card and the rest.", where: "components/meraki" },
+    { name: "Patterns", count: "2 page shapes", text: "A list is one toolbar, a one-line table and a bar for acting on checked rows. A detail page is a main column of cards, a plain right rail and one save bar. Every list and every detail page uses the same parts.", where: "list-table · data-table-toolbar · save-bar · detail-rail" },
+    { name: "Screens", count: "29 screens", text: "Full pages put together from the layers below, each with stories for desktop, phone and its awkward states.", where: "screens" },
+  ]}
+/>
+
+## The principles
+
+Nine rules, agreed after the first pass was compared with the Shopify admin, whose inventory table and detail pages Meraki prefers. The patterns are borrowed; the look stays Meraki’s own.
+
+<DocTable
+  columns={["Principle", "What it rules out"]}
+  rows={[
+    ["Say each thing once", "A colored number, a meter and a badge all reporting the same status."],
+    ["One line per table row", "Rows that wrap, and numbers that cannot be compared down a column."],
+    ["Edit where you look", "Opening another page to change a quantity."],
+    ["One search-and-filter bar per list", "Filters scattered above, beside and inside a table."],
+    ["Headers explain themselves", "Paragraphs on a page describing its own table."],
+    ["Main column, plain right rail", "Detail pages where every card competes for attention."],
+    ["Optional fields are chips", "Forms full of empty inputs."],
+    ["One action cluster, one save bar", "A save button on every card."],
+    ["Navigation follows the job", "A menu organized by what the data is, not by what someone is doing."],
+  ]}
+  caption="Each rule in practice, and the writing rules that go with them, are in the style guide."
+/>
+
+<DocLink href={docs("Foundations/Style guide")}>Open the style guide</DocLink>
+
+## The pages in this section
 
 <LinkCards
   items={[
-    { title: "Colors", text: "The palette and what each color is for.", href: docs("Foundations/Colors") },
-    { title: "Typography", text: "Two typefaces and the sizes used.", href: docs("Foundations/Typography") },
+    { title: "Style guide", text: "The layout, writing and safeguard rules every screen follows.", href: docs("Foundations/Style guide") },
+    { title: "Colors", text: "The two scales, the roles screens use, and what each status color means.", href: docs("Foundations/Colors") },
+    { title: "Typography", text: "Every size and weight in use, set in the real classes.", href: docs("Foundations/Typography") },
+    { title: "Spacing & layout", text: "The spacing steps, the app frame on a desktop and a phone, row heights.", href: docs("Foundations/Spacing & layout") },
+    { title: "Shape & motion", text: "Corners, edges, shadows and the one transition almost everything uses.", href: docs("Foundations/Shape & motion") },
+    { title: "Icons", text: "The icon set, its sizes, and when an icon needs a name.", href: docs("Foundations/Icons") },
+    { title: "Accessibility", text: "What is built in, measured contrast, and what is not done yet.", href: docs("Foundations/Accessibility") },
     { title: "Data & sample rules", text: "What is real, what is sample, and how numbers are worked out.", href: docs("Foundations/Data & sample rules") },
     { title: "Roles & permissions", text: "Who can see and do what.", href: docs("Foundations/Roles & permissions") },
     { title: "Links & addresses", text: "Every view has an address that can be shared.", href: docs("Foundations/Links & addresses") },
+    { title: "Tech stack", text: "What it is built with, and why.", href: docs("Foundations/Tech stack") },
+    { title: "Components", text: "The 50 Operations components by job, and the library underneath.", href: docs("Components/Overview"), label: "Open the overview" },
   ]}
 />
 
-## What it is made of
-
-<DocTable
-  columns={["Part", "What it is", "Where"]}
-  rows={[
-    ["Untitled UI React", "Buttons, inputs, tables, charts and navigation, built on React Aria for keyboard and screen-reader support.", "components/base, components/application"],
-    ["Operations components", "Our own parts: the app shell, list toolbar, stock meter, scanner, flag card and the rest.", "components/meraki"],
-    ["Screens", "Full pages built from those parts, each with desktop and phone stories.", "screens"],
-    ["Engines", "The rules: forecasting, reorder suggestions, flags, digests, permissions. Plain code with tests, no screen attached.", "engine"],
-    ["Data layer", "The catalog and orders from Meraki's workbooks, plus a marked sample layer.", "data"],
-    ["The app", "A Next.js app that shows the same screens at real addresses.", "apps/web"],
-  ]}
-  caption="Paths are inside packages/ui unless they start with apps."
-/>
-
-## Working on a screen
-
-<DocTable
-  columns={["Step", "Detail"]}
-  rows={[
-    ["1. Put it in the right place", "A screen lives in screens/<name>/<name>-screen.tsx with a story file beside it."],
-    ["2. Build from what exists", "Wrap it in the app shell and use the Operations components before writing anything new. Lists use the shared toolbar, table and bulk bar."],
-    ["3. Mark sample values", "Keep the sample-data note on any screen that shows values the workbooks did not supply."],
-    ["4. Give every view an address", "Tabs, filters, search and page number go in the address bar, so a view can be shared."],
-    ["5. Show the awkward cases", "Add stories for empty, no-access and error states, and re-show the important ones under Edge cases."],
-  ]}
-/>
-
-<Callout tone="note" title="Conventions">
-  Files are named in kebab-case. Stories are named `*.story.tsx` and sit next to what they show. Colors come from named tokens, never raw values, so light and dark themes both work. The full list for people writing code is in `CLAUDE.md` at the top of the repository.
+<Callout tone="note" title="Stage">
+  This is the system behind a working prototype. The screens run on sample data and are not in use at the salons yet.
 </Callout>
-
-How the sidebar is organized is on the <DocLink href={docs("Start Here/Overview")}>Overview</DocLink> page.
 
 </Page>

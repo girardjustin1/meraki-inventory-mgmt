@@ -1,0 +1,90 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, docs } from "../components";
+
+<Meta title="Foundations/Tech stack" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Tech" accent="stack">
+  What the app is built with, why each piece was chosen, and what is written but not switched on.
+</Hero>
+
+<Lead>
+  The screens are real code, not drawings: the same components run in this Storybook and in the clickable prototype. The prototype needs no accounts and no keys, so it can be reviewed and changed freely.
+</Lead>
+
+## What it is built with
+
+<DocTable
+  columns={["Piece", "What it does here", "Why this one"]}
+  rows={[
+    ["Untitled UI React", "The base components: buttons, inputs, tables, badges, charts.", "Open source and copied into the project, so nothing is locked behind a package update."],
+    ["React Aria Components", "Keyboard, focus and screen-reader behavior under those components.", "Accessibility is part of the part, not added screen by screen."],
+    ["Tailwind CSS 4", "Styling, through named tokens in one theme file.", "A screen names a role such as text-primary; the value lives in one place."],
+    ["React 19 and TypeScript", "The components and the rules, with types shared by both.", "A status or a role is spelled one way everywhere, and a typo fails the build."],
+    ["Storybook 10", "Every component and screen on its own, in each state, at each width.", "A screen can be reviewed before any service is connected."],
+    ["Next.js 16", "The prototype: the same screens at real addresses.", "One codebase serves the clickable prototype now and the signed-in app later."],
+    ["Recharts", "The charts on Insights, Reports and item pages.", "Plain React charts that take the theme’s colors."],
+  ]}
+/>
+
+## Where things live
+
+<DocTable
+  columns={["Part", "What it is", "Where"]}
+  rows={[
+    ["Base library", "Untitled UI components, built on React Aria.", "components/base, components/application"],
+    ["Operations components", "Our own parts: the app shell, list toolbar, stock meter, scanner, flag card and the rest.", "components/meraki"],
+    ["Screens", "Full pages built from those parts, each with desktop and phone stories.", "screens"],
+    ["Engines", "The rules: forecasting, reorder suggestions, flags, digests, permissions. Plain code with tests, no screen attached.", "engine"],
+    ["Data layer", "The catalog and orders from Meraki’s workbooks, plus a marked sample layer.", "data"],
+    ["The app", "A Next.js app that shows the same screens at real addresses.", "apps/web"],
+  ]}
+  caption="Paths are inside packages/ui unless they start with apps."
+/>
+
+## Written, not connected
+
+<DocTable
+  columns={["Service", "What it is for", "Where it stands"]}
+  rows={[
+    ["Clerk", "Sign-in with Google, then a PIN on shared devices.", "Code written. No account connected."],
+    ["Supabase", "The database, with rules that enforce who can read and change each row.", "Schema and rules written and tested against an in-memory database. No project connected."],
+    ["Resend", "Invites, flag alerts and the weekly and monthly digest by email.", "Templates written. No account connected."],
+  ]}
+/>
+
+<Callout tone="note" title="What is published today">
+  The prototype and this Storybook are built as static files and served from GitHub Pages, rebuilt on every merge. Nothing a visitor changes is saved. Connecting the three services above is the next milestone, and waits on Meraki’s decisions listed on the <DocLink href={docs("Project record/Status board")}>status board</DocLink>.
+</Callout>
+
+## What is tested
+
+<DocTable
+  columns={["What", "How"]}
+  rows={[
+    ["The rules: forecast, reorder quantity, flags, digest, permissions", "48 tests that run with no screen and no database."],
+    ["The database schema and its access rules", "350 checks against an in-memory Postgres, including that the rules in code and in SQL agree."],
+    ["Types across both packages", "The TypeScript compiler, on every build."],
+    ["Every docs page and story", "Opened in a browser when it is written. There is no automated visual or accessibility test yet."],
+  ]}
+/>
+
+## Working on a screen
+
+<DocTable
+  columns={["Step", "Detail"]}
+  rows={[
+    ["1. Put it in the right place", "A screen lives in its own folder under screens, with a story file beside it."],
+    ["2. Build from what exists", "Wrap it in the app shell and use the Operations components before writing anything new. Lists use the shared toolbar, table and bulk bar."],
+    ["3. Mark sample values", "Keep the sample-data note on any screen that shows values the workbooks did not supply."],
+    ["4. Give every view an address", "Tabs, filters, search and page number go in the address bar, so a view can be shared."],
+    ["5. Show the awkward cases", "Add stories for empty, no-access and error states, and re-show the important ones under Edge cases."],
+  ]}
+/>
+
+<Callout tone="note" title="Conventions">
+  Files are named in kebab-case. Stories are named `*.story.tsx` and sit next to what they show. Colors come from named tokens, never raw values. The full list for people writing code is in `CLAUDE.md` at the top of the repository.
+</Callout>
+
+</Page>
