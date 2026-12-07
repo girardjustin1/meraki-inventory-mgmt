@@ -23,7 +23,13 @@ export const movedDocs: Record<string, string> = {
 };
 
 /** Dec 6, 2026: stories renamed with the American spelling of the word they show. */
-export const movedStories: Record<string, string> = {};
+export const movedStories: Record<string, string> = {
+    "meraki-command-menu--colour-code": "meraki-command-menu--color-code",
+    "meraki-cycle-mix-chart--colour-families": "meraki-cycle-mix-chart--color-families",
+    "meraki-forecast-sparkline--polish-colour": "meraki-forecast-sparkline--polish-color",
+    "screens-insights-insights--colours": "screens-insights-insights--colors",
+    "screens-insights-insights--colours-mobile": "screens-insights-insights--colors-mobile",
+};
 
 /** The new `path` for an old one, or undefined when nothing moved. */
 export function redirectedPath(path: string | null): string | undefined {

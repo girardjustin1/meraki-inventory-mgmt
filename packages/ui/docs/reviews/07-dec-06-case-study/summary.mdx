@@ -1,0 +1,57 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, StatusTag, docs } from "../../components";
+
+<Meta title="Project record/Dec 6 · Case study/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Dec 6 ·" accent="Case study">
+  The Storybook reframed for someone outside the project, a fuller design system section, and American spelling throughout.
+</Hero>
+
+<Lead>
+  Asked for: make this Storybook and its design system documentation presentable as a case study for a design manager or a recruiter, with the project from start to finish, the information architecture, the problem, the solution, the mediums, and the design system and foundations. Delivered: a new front door, a Case study folder of five pages, more Foundations pages, and the working pages moved into a Project record that starts closed. No screen was redesigned in this round.
+</Lead>
+
+<StatusTag status="in-review" />
+
+<Facts
+  items={[
+    { value: "5", label: "Case study pages", note: "Problem to start to finish" },
+    { value: "13", label: "Foundations pages", note: "Seven before this round" },
+    { value: "6", label: "Device mockups", note: "Laptop and phone" },
+    { value: "163", label: "Files respelled", note: "British to American" },
+  ]}
+/>
+
+## What was asked and what changed
+
+<DocTable
+  columns={["Asked for", "What changed", "Where to look"]}
+  rows={[
+    ["A case study an outside reader can follow", "Start Here › Overview is now the case on one page: five lines, where to look, a live screen, and what is real. What’s inside lists every folder with live counts.", <DocLink key="1" href={docs("Start Here/Overview")}>Overview</DocLink>],
+    ["Problem statement", "The situation, the eleven findings from the workbooks, the problem in one paragraph, who it is for, the goals and the constraints.", <DocLink key="2" href={docs("Case study/Problem")}>Problem</DocLink>],
+    ["Solution", "The loop the app runs, the nine interface principles, and eight decisions, each tied to a finding and to the screen where it shows.", <DocLink key="3" href={docs("Case study/Solution")}>Solution</DocLink>],
+    ["Information architecture", "A map of all 29 screens by group, the phone tabs, the things in the app and how they connect, what each role can reach, and the address scheme.", <DocLink key="4" href={docs("Case study/Information architecture")}>Information architecture</DocLink>],
+    ["Mediums", "Desk, shelf, camera, inbox and paper: what each is for and where it stands.", <DocLink key="5" href={docs("Case study/Mediums")}>Mediums</DocLink>],
+    ["Progress from start to finish", "A timeline of the seven rounds, how a round works, what the project showed, the known gaps and the next milestones.", <DocLink key="6" href={docs("Case study/Start to finish")}>Start to finish</DocLink>],
+    ["Design system and foundations", "Foundations opens with the system in layers. New pages for spacing and layout, shape and motion, icons, accessibility and the tech stack; colors and typography filled out.", <DocLink key="7" href={docs("Foundations/Introduction")}>Foundations</DocLink>],
+    ["A cleaner sidebar", "The status board, how to review, the process page and the rounds moved into Project record, which starts closed. Old addresses redirect.", <DocLink key="8" href={docs("Project record/About this record")}>About this record</DocLink>],
+    ["American spelling", "Color, catalog, organize, canceled, labeled, center, gray, and “check” in place of “tick”, across the app, its documents and these pages.", <DocLink key="9" href={docs("Screens/Screen index")}>Screen index</DocLink>],
+  ]}
+/>
+
+<Callout tone="note" title="Links that changed">
+  Five stories were renamed with the word they show (for example Insights › Colours became Colors). Their old addresses, and the addresses of the pages that moved, redirect to the new ones.
+</Callout>
+
+## Still open
+
+<DocTable
+  columns={["Open", "Who decides"]}
+  rows={[
+    ["Whether these pages should say anything about the tools used to build the app.", "Justin"],
+  ]}
+/>
+
+</Page>

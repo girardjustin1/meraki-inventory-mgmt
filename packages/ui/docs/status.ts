@@ -1,7 +1,7 @@
 import type { Status } from "./components/doc";
 
 /**
- * Where each part of the project stands. Feeds Start Here › Status board.
+ * Where each part of the project stands. Feeds Project record › Status board.
  * When work merges or something is decided, change its row here: the page reads this file.
  */
 export interface StatusRow {
@@ -42,6 +42,13 @@ export const STATUS_ROWS: StatusRow[] = [
         status: "live",
         note: "Start Here, Edge cases and Reviews were added on Dec 1. The repository's README was rewritten to match.",
         more: "Project record/Dec 1 · Storybook reorganized/Summary",
+    },
+    {
+        area: "Screens",
+        item: "The case study and the fuller design system pages",
+        status: "in-review",
+        note: "A front door for an outside reader, five case-study pages, more Foundations pages, and American spelling. On a branch, not published.",
+        more: "Project record/Dec 6 · Case study/Summary",
     },
     {
         area: "Screens",

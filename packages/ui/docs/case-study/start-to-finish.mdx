@@ -1,0 +1,48 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocLink, Lead, Page, PageHeader, docs } from "../components";
+import { HowARoundWorks, KnownGaps, Lessons, Next, NextPage, ProjectFacts, Published, Rounds } from "./case-sections";
+
+<Meta title="Case study/Start to finish" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Case study · 5 of 5"
+  title="Start to finish:"
+  accent="from three workbooks to a published prototype"
+  lead="The project in order, with the write-up of each round. It is a working prototype on sample data, and it is not in use at the salons."
+/>
+
+<ProjectFacts />
+
+## The timeline
+
+<Rounds />
+
+## How a round works
+
+<HowARoundWorks />
+
+<Lead>
+  Each round is kept in the <DocLink href={docs("Project record/About this record")}>Project record</DocLink>, written for the client at the time. Those pages are left as they were.
+</Lead>
+
+## What the project showed
+
+<Lessons />
+
+## What is still wrong
+
+Found while writing the edge cases, and not fixed yet.
+
+<KnownGaps />
+
+## What comes next
+
+<Next />
+
+<Published />
+
+<NextPage back={["Mediums", "Case study/Mediums"]} />
+
+</Page>

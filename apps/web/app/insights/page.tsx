@@ -11,7 +11,8 @@ export default function Page() {
         <InsightsScreen
             location={location}
             user={user}
-            initialTab={oneOf(params.tab, ["overview", "products", "colors", "seasonality", "profitability", "planning"])}
+            // "colours" was this tab's name in links shared before Dec 6, 2026.
+            initialTab={oneOf(params.tab === "colours" ? "colors" : params.tab, ["overview", "products", "colors", "seasonality", "profitability", "planning"])}
         />
     );
 }

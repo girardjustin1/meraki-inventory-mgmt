@@ -63,17 +63,20 @@ These apply to the owner too.
 
 ## The Storybook
 
-The [Storybook](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) is where the app is designed, reviewed and agreed. It holds every screen in every state, the rules the screens follow, and a record of each round of changes. It is written for someone reviewing the app, not only for developers.
+The [Storybook](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) holds the whole project as a case study: the problem, the solution, every screen in every state, the design system the screens are made from, and a record of each round of changes.
 
 | Section | What is in it |
 | --- | --- |
-| [**Start Here**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) | What the app is, a [status board](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-status-board--docs) of what is live, in review or waiting on a decision, and [how to review a change](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-how-to-review--docs) in ten minutes. |
-| [**Foundations**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/foundations-introduction--docs) | Colors, type and logo, taken from Meraki's website. The rules for sample data, roles and permissions, and links. |
-| [**Components**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/components-overview--docs) | The parts screens are built from: 50 of our own, grouped by the job they do, and the Untitled UI library underneath. |
+| [**Start Here**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) | The case on one page: five lines, where to look, a live screen, and what is real. |
+| [**Case study**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-problem--docs) | [The problem](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-problem--docs), [the solution](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-solution--docs), [the information architecture](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-information-architecture--docs), [the mediums](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-mediums--docs) it lives on, and the project from [start to finish](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-start-to-finish--docs). |
 | [**Screens**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/screens-screen-index--docs) | All 29 screens, grouped like the app's own navigation, each at desktop and phone width. |
 | [**Edge cases**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/edge-cases-overview--docs) | 70 situations where the usual screen does not fit, each with one sentence saying what should happen: empty lists, roles without access, missing data, limits, safeguards, errors, and the same on a phone. |
-| [**Reviews**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/reviews-dec-1-%C2%B7-storybook-reorganized-summary--docs) | One folder per round of changes. A summary of what was asked for and what changed, then the changed screens shown again. |
+| [**Foundations**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/foundations-introduction--docs) | The design system's rules: color, type, spacing, shape and motion, icons and accessibility, plus the rules for sample data, roles and links. |
+| [**Components**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/components-overview--docs) | The parts screens are built from: 50 of our own, grouped by the job they do, and the Untitled UI library underneath. |
 | [**Research**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/research-overview--docs) | The requirements, the research behind them, and how the app is put together. |
+| [**Project record**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/project-record-about-this-record--docs) | The working pages written for the client ([status board](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/project-record-status-board--docs), [how to review](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/project-record-how-to-review--docs)) and one folder per round of changes. |
+
+The salons' website is a separate project with its own design system and Storybook: [A nail salon's website, rebuilt around booking](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/start-here-overview--docs).
 
 ## What is real and what is sample
 
