@@ -310,7 +310,10 @@ export const NotYet = () => (
     <DocTable
         columns={["Not done", "Where it stands"]}
         rows={[
-            ["Use by the salons", "The walkthrough with the owner is the next step. Nothing here has been tested with staff."],
+            [
+                "Use by the salons",
+                "Staff have tried the prototype on their own phones, and some changes came from what they did. It is not in use at the salons; the walkthrough with the owner is the next step.",
+            ],
             ["Real accounts and saved data", "Sign-in, the database and email are written and tested, and not connected."],
             ["The scanner on a real phone in the salon", "It works in a desktop browser with a test video. Read rates on small polish bottles are not known."],
             ["Real costs", "They wait on invoices or a price list."],
