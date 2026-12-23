@@ -29,7 +29,7 @@ import { ROOM_LABEL, Tag, containerOf } from "./room-walk";
  * the reading of it. No camera and no recognition service is connected.
  */
 
-interface Row {
+export interface LookUpRow {
     item: Item;
     level: StockLevel;
     /** What the last count recorded: spare bottles for polish, units on hand for everything else. */
@@ -41,6 +41,7 @@ interface Row {
     /** Everything else worth matching on, lower-cased. */
     hay: string;
 }
+type Row = LookUpRow;
 type Entry = { qty?: number; fill?: FillLevel };
 export type LookUpStep = "home" | "camera" | "reading" | "pick" | "unread" | "entry" | "saved";
 
@@ -50,16 +51,16 @@ const norm = (s: string) =>
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
 
-const lineOf = (item: Item) => (item.line && item.kind === "polish" ? POLISH_LINE_LABEL[item.line] : (item.brand ?? ""));
-const titleOf = (item: Item) => (item.kind === "polish" && item.colorCode ? `${item.colorCode} · ${item.name}` : item.name);
+export const lineOf = (item: Item) => (item.line && item.kind === "polish" ? POLISH_LINE_LABEL[item.line] : (item.brand ?? ""));
+export const titleOf = (item: Item) => (item.kind === "polish" && item.colorCode ? `${item.colorCode} · ${item.name}` : item.name);
 /** Room, then container. Polish is filed by color family on the wall; its brand line is already shown beside the name. */
-const whereOf = (row: Row) =>
+export const whereOf = (row: Row) =>
     row.item.kind === "polish"
         ? [row.level.area, row.item.colorFamily].filter(Boolean).join(" · ")
         : `${ROOM_LABEL[row.level.area] ?? row.level.area} · ${containerOf(row.item, row.level)}`;
-const lastOf = (row: Row) => (row.level.fillLevel ? FILL_LABEL[row.level.fillLevel].toLowerCase() : `${row.last} ${unitWord(row.last, row.unit)}`);
+export const lastOf = (row: Row) => (row.level.fillLevel ? FILL_LABEL[row.level.fillLevel].toLowerCase() : `${row.last} ${unitWord(row.last, row.unit)}`);
 
-const buildRows = (location: LocationId): Row[] => {
+export const buildRows = (location: LocationId): Row[] => {
     const rows: Row[] = [];
     for (const level of stock) {
         if (level.locationId !== location) continue;
@@ -90,7 +91,7 @@ const buildRows = (location: LocationId): Row[] => {
 };
 
 /** Typed text: the same scored search the command menu uses, supplies and polish in one list. */
-const findTyped = (rows: Row[], byId: Map<string, Row>, query: string, limit = 6): Row[] => {
+export const findTyped = (rows: Row[], byId: Map<string, Row>, query: string, limit = 6): Row[] => {
     const hits = search(
         rows.map((r) => r.doc),
         query,
@@ -162,13 +163,13 @@ const StagedPicture = ({ shot, className }: { shot: ShotId; className?: string }
     );
 };
 
-const primaryButton =
+export const primaryButton =
     "flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-400 px-5 text-lg font-semibold text-ink outline-focus-ring transition duration-100 ease-linear hover:bg-brand-300 focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50";
-const quietButton =
+export const quietButton =
     "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 text-md font-semibold text-secondary ring-1 ring-primary outline-focus-ring transition duration-100 ease-linear ring-inset hover:bg-primary_hover focus-visible:outline-2";
 
 /** One item in a list: its picture, its code and name, and where it is kept. */
-const ItemRow = ({ row, onPress, trailing }: { row: Row; onPress?: () => void; trailing?: ReactNode }) => {
+export const ItemRow = ({ row, onPress, trailing }: { row: Row; onPress?: () => void; trailing?: ReactNode }) => {
     const body = (
         <>
             <ItemThumb item={row.item} size="lg" />

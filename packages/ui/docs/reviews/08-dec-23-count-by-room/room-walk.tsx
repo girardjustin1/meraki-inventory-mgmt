@@ -23,7 +23,7 @@ import { cx } from "@/utils/cx";
  * where the sheet gives no shelf; on the polish wall it is a brand line and a color family.
  */
 
-interface Line {
+export interface WalkLine {
     key: string;
     item: Item;
     level: StockLevel;
@@ -31,18 +31,21 @@ interface Line {
     last: number;
     unit: string;
 }
-interface Container {
+type Line = WalkLine;
+export interface WalkContainer {
     id: string;
     label: string;
     lines: Line[];
 }
-interface Room {
+type Container = WalkContainer;
+export interface WalkRoom {
     id: string;
     label: string;
     icon: FC<{ className?: string }>;
     containers: Container[];
     total: number;
 }
+type Room = WalkRoom;
 /** What was entered for one thing in a walk: a number, or a fill level for a thing checked by eye. */
 export type CountEntry = { qty?: number; fill?: FillLevel };
 type Entry = CountEntry;
@@ -85,7 +88,7 @@ const split = (id: string, label: string, lines: Line[]): Container[] => {
     return runs;
 };
 
-const buildRooms = (location: LocationId, kinds?: Item["kind"][]): Room[] => {
+export const buildRooms = (location: LocationId, kinds?: Item["kind"][]): Room[] => {
     const rooms = new Map<string, Map<string, Line[]>>();
     for (const level of stock) {
         if (level.locationId !== location) continue;

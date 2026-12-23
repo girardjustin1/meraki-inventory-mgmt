@@ -10,19 +10,22 @@ import { SampleDataNote } from "@/components/meraki/app-shell";
 import { ItemThumb } from "@/components/meraki/item-thumb";
 import { QuantityStepper, unitWord } from "@/components/meraki/quantity-stepper";
 import { locations, orderTotal, stockRows, vendors } from "@/data/inventory";
-import type { StockRow } from "@/data/inventory";
 import { ORDER_CHANNEL_LABEL } from "@/data/labels";
 import type { LocationId, PurchaseOrder, Vendor } from "@/data/types";
-import { fillLevelOrderQty, suggestOrderQty } from "@/engine/forecast";
 import { draftOrderEmail, draftPickList, sendOptions } from "@/engine/order-send";
 import type { SendMethod } from "@/engine/order-send";
 import { search } from "@/engine/search";
 import type { SearchDoc } from "@/engine/search";
-import { FILL_LABEL, formatCount, formatCurrency, stockStatus } from "@/engine/stock";
+import { formatCount, formatCurrency } from "@/engine/stock";
 import { cx } from "@/utils/cx";
 import { useViewer } from "@/utils/viewer";
+import { addDays, needOf, planOrderDay } from "./order-day";
+import type { OrderLine } from "./order-day";
+import { OrderDayReview } from "./order-day-review";
 import { RoomWalk, Tag } from "./room-walk";
 import type { CountEntry } from "./room-walk";
+import { sampleLog, useWeeklyLog } from "./weekly-log";
+import type { WeeklyLog } from "./weekly-log";
 
 /**
  * An exploration for the Dec 23 review, not a screen of the app.
@@ -56,7 +59,24 @@ export const RUN_STEPS = [
     },
     { id: "send", label: "Send", help: "Each vendor takes an order its own way. This page prepares it; you send it." },
 ] as const;
-export type RunStep = (typeof RUN_STEPS)[number]["id"];
+
+/**
+ * The manager's order day: the same last four steps, started from a review of what was flagged
+ * this week and what the order history says will run low, in place of a count.
+ */
+export const ORDER_DAY_STEPS = [
+    {
+        id: "review",
+        label: "Review",
+        help: "Pick the order day, then go through what might need ordering: what was flagged this week first, then what the order history says will run low.",
+    },
+    { id: "list", label: "List", help: "Everything going on the order. Change a quantity, untick a line, or add something." },
+    RUN_STEPS[2],
+    RUN_STEPS[3],
+    RUN_STEPS[4],
+] as const;
+export type RunStep = (typeof RUN_STEPS)[number]["id"] | "review";
+const ALL_STEPS: readonly { id: RunStep }[] = [...RUN_STEPS, ...ORDER_DAY_STEPS];
 
 interface Saved {
     step: RunStep;
@@ -72,6 +92,8 @@ interface Saved {
     /** How each vendor's order is going out. */
     method: Record<string, SendMethod>;
     sent: Record<string, { method: SendMethod; at: string }>;
+    /** The day the bulk order goes in (order-day mode). */
+    orderDay: string;
 }
 
 const LOC_CODE: Record<LocationId, string> = { lynnfield: "LYN", newburyport: "NBP" };
@@ -86,40 +108,10 @@ const load = (key: string): Partial<Saved> | null => {
     try {
         const raw = window.localStorage.getItem(key);
         const saved = raw ? (JSON.parse(raw) as Partial<Saved>) : null;
-        return saved && RUN_STEPS.some((s) => s.id === saved.step) ? saved : null;
+        return saved && ALL_STEPS.some((s) => s.id === saved.step) ? saved : null;
     } catch {
         return null;
     }
-};
-
-/**
- * What one supply needs, with today's count where there is one.
- * The quantity comes from the app's reorder rule; a tick in the sheet's "Order?" column also puts a thing on the list,
- * the same two conditions `reorderSuggestions` uses for the last count.
- */
-const needOf = (row: StockRow, entry: CountEntry | undefined) => {
-    const { level, forecast, vendor } = row;
-    const fill = entry?.fill ?? level.fillLevel;
-    const onHand = entry?.qty ?? level.onHand;
-    let suggested = forecast?.suggestedOrderQty ?? 0;
-    if (entry)
-        suggested = fill
-            ? fillLevelOrderQty(fill)
-            : suggestOrderQty({
-                  onHand,
-                  par: level.par,
-                  dailyUsage: forecast?.dailyUsage ?? 0,
-                  leadTimeDays: vendor.leadTimeDays,
-                  safetyStock: forecast?.safetyStock ?? 0,
-                  reorderPoint: forecast?.reorderPoint ?? 0,
-              });
-    return {
-        include: suggested > 0 || level.reorderRequested,
-        qty: Math.max(suggested, level.reorderQty ?? 0, 1),
-        status: stockStatus({ ...level, onHand, fillLevel: fill }, forecast),
-        counted: Boolean(entry),
-        onHandText: fill ? FILL_LABEL[fill].toLowerCase() : `${formatCount(onHand, row.item.unit)} on hand`,
-    };
 };
 
 /** A price typed over a placeholder, or nothing when the field is empty or not a number. */
@@ -137,23 +129,36 @@ const secondary = cx(button, "bg-primary text-secondary ring-1 ring-primary ring
 
 export interface RunThroughProps {
     location?: LocationId;
-    /** Open on this step. */
+    /**
+     * "count" starts from a walk of the rooms. "order-day" is the manager's page: it starts from a review of what
+     * the checker flagged this week and what the order history says will run low by the order day.
+     */
+    mode?: "count" | "order-day";
+    /** Open on this step. The first step of the mode when left out. */
     initialStep?: RunStep;
+    /** Order-day mode with `persist` off: the week's flags to start from. */
+    initialLog?: WeeklyLog;
     /** Counts already entered, as if the walk were under way. */
     initialEntries?: Record<string, CountEntry>;
     /** Keep progress in this browser so a reload does not lose it. Turned off in the fixed stories. */
     persist?: boolean;
 }
 
-export const RunThrough = ({ location = "lynnfield", initialStep = "count", initialEntries, persist = true }: RunThroughProps) => {
+export const RunThrough = ({ location = "lynnfield", mode = "count", initialStep, initialEntries, initialLog, persist = true }: RunThroughProps) => {
+    const orderDayMode = mode === "order-day";
+    const steps: readonly { id: RunStep; label: string; help: string }[] = orderDayMode ? ORDER_DAY_STEPS : RUN_STEPS;
+    const firstStep = steps[0]?.id ?? "count";
     const viewer = useViewer();
     const place = locations.find((l) => l.id === location) ?? locations[0];
     const [today] = useState(localToday);
-    const storageKey = `meraki:run-through:v1:${location}`;
+    const storageKey = `meraki:${orderDayMode ? "order-day" : "run-through"}:v1:${location}`;
+    const weekly = useWeeklyLog(location, persist && orderDayMode, initialLog);
+    const log = weekly.log;
 
     const fresh = (): Saved => ({
-        step: initialStep,
+        step: initialStep ?? firstStep,
         entries: initialEntries ?? {},
+        orderDay: addDays(today, 7),
         listName: `${monthName(today)} order · ${place?.shortName ?? ""}`,
         picks: {},
         added: [],
@@ -180,18 +185,33 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
 
     const rows = useMemo(() => stockRows(location, "supply").filter((r) => !r.item.discontinued), [location]);
 
-    const lines = useMemo(() => {
+    const lines = useMemo((): OrderLine[] => {
         const rank: Record<string, number> = { out: 0, low: 1 };
-        return rows
-            .map((row) => ({ row, need: needOf(row, s.entries[row.item.id]) }))
-            .filter((l) => l.need.include || s.added.includes(l.row.item.id))
+        const plan = orderDayMode ? planOrderDay({ rows, log, today, orderDay: s.orderDay }) : [];
+        const planned = new Set(plan.map((p) => p.row.item.id));
+        // Count mode: whatever the reorder rule asks for, with today's count. Order-day mode: the plan, plus anything added by hand.
+        const base = orderDayMode
+            ? [
+                  ...plan.map((p) => ({ row: p.row, need: p.need, plan: p })),
+                  ...rows
+                      .filter((row) => s.added.includes(row.item.id) && !planned.has(row.item.id))
+                      .map((row) => ({ row, need: { ...needOf(row, undefined), include: false }, plan: undefined })),
+              ]
+            : rows
+                  .map((row) => ({ row, need: needOf(row, s.entries[row.item.id]), plan: undefined }))
+                  .filter((l) => l.need.include || s.added.includes(l.row.item.id));
+        return base
             .map((l) => {
                 const pick = s.picks[l.row.item.id];
-                return { ...l, id: l.row.item.id, on: pick?.on ?? true, qty: pick?.qty ?? (l.need.include ? l.need.qty : 1), byHand: !l.need.include };
+                // Adding a thing by hand that the plan had left off turns it on.
+                const on = pick?.on ?? (l.plan ? l.plan.on || s.added.includes(l.row.item.id) : true);
+                return { ...l, id: l.row.item.id, on, qty: pick?.qty ?? (l.need.include ? l.need.qty : 1), byHand: !l.need.include };
             })
             .sort((a, b) => (rank[a.need.status] ?? 2) - (rank[b.need.status] ?? 2) || a.row.item.name.localeCompare(b.row.item.name, "en-US"));
-    }, [rows, s.entries, s.added, s.picks]);
-    type ListLine = (typeof lines)[number];
+    }, [rows, s.entries, s.added, s.picks, s.orderDay, orderDayMode, log, today]);
+    type ListLine = OrderLine;
+    /** The list step shows every line in count mode. In order-day mode it leaves out what the review never ticked. */
+    const listed = orderDayMode ? lines.filter((l) => l.on || s.picks[l.id] !== undefined) : lines;
 
     const typedPrice = (id: string) => parsePrice(s.prices[id]);
 
@@ -235,14 +255,18 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
     const allSent = orders.length > 0 && sentCount === orders.length;
     const countedCount = Object.keys(s.entries).length;
 
-    const stepIndex = RUN_STEPS.findIndex((x) => x.id === s.step);
-    const step = RUN_STEPS[stepIndex] ?? RUN_STEPS[0];
+    const stepIndex = Math.max(
+        0,
+        steps.findIndex((x) => x.id === s.step),
+    );
+    const step = steps[stepIndex] ?? RUN_STEPS[0];
+    const current = step.id;
     const go = (id: RunStep) => {
         patch({ step: id });
         window.scrollTo({ top: 0 });
     };
     const reset = () => {
-        setS({ ...fresh(), step: "count", entries: {} });
+        setS({ ...fresh(), step: firstStep, entries: {} });
         setQuery("");
         setConfirmReset(false);
         window.scrollTo({ top: 0 });
@@ -252,7 +276,7 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
         patch((all) => ({ picks: { ...all.picks, [id]: { ...all.picks[id], ...change } } }));
 
     const addable = useMemo(() => {
-        const taken = new Set(lines.map((l) => l.id));
+        const taken = new Set(listed.map((l) => l.id));
         const docs: SearchDoc[] = rows
             .filter((r) => !taken.has(r.item.id))
             .map((r) => ({
@@ -266,7 +290,7 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
             }));
         const byId = new Map(rows.map((r) => [r.item.id, r]));
         return (search(docs, query, 6).supply ?? []).flatMap((h) => byId.get(h.doc.id) ?? []);
-    }, [rows, lines, query]);
+    }, [rows, listed, query]);
 
     const copy = async (key: string, text: string) => {
         try {
@@ -299,6 +323,12 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
             status: countedCount === 0 ? "Nothing counted yet: the list will use the last count." : `${countedCount} counted today`,
             ready: true,
         },
+        review: {
+            to: "list",
+            label: "Build the list",
+            status: `${onList.length} ticked for the order`,
+            ready: true,
+        },
         list: {
             to: "orders",
             label: "Split into orders",
@@ -309,7 +339,7 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
         prices: { to: "send", label: "Send the orders", status: `About ${formatCurrency(total, true)}`, ready: orders.length > 0 },
         send: { status: `${sentCount} of ${orders.length} sent`, ready: false },
     };
-    const bar = next[s.step];
+    const bar = next[current];
 
     const nothing = (
         <div className={cx(card, "px-5 py-8 text-center")}>
@@ -323,9 +353,10 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
 
     const note = (
         <SampleDataNote>
-            An exploration, not a screen of the app. The catalog, the rooms, the vendors and the reorder rule are the prototype’s own. The quantities and every
-            price are sample values, and the one vendor email address is a placeholder. Nothing is sent from this page: “Open in my email app” opens a draft in
-            your own mail app, and “Mark as sent” only records it here. Progress is kept in this browser until you start over.
+            An exploration, not a screen of the app. The catalog, the rooms, the vendors and the reorder rule are the prototype’s own.{" "}
+            {orderDayMode && "The flags are whatever was tapped on the checker’s page in this browser, by sample people. "}The quantities and every price are
+            sample values, and the one vendor email address is a placeholder. Nothing is sent from this page: “Open in my email app” opens a draft in your own
+            mail app, and “Mark as sent” only records it here. Progress is kept in this browser until you start over.
         </SampleDataNote>
     );
 
@@ -334,8 +365,10 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
             <header className="border-b border-secondary bg-primary px-4 pt-4 pb-3 lg:px-6">
                 <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                        <p className="text-sm font-medium text-tertiary">{place?.shortName} · run-through</p>
-                        <h1 className="text-display-xs font-semibold">From the count to the order</h1>
+                        <p className="text-sm font-medium text-tertiary">
+                            {place?.shortName} · {orderDayMode ? "manager" : "run-through"}
+                        </p>
+                        <h1 className="text-display-xs font-semibold">{orderDayMode ? "Order day" : "From the count to the order"}</h1>
                     </div>
                     <AriaButton
                         onPress={() => (confirmReset ? reset() : setConfirmReset(true))}
@@ -352,11 +385,11 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
 
                 <nav aria-label="Steps" className="mt-3">
                     <ol className="grid grid-cols-5 gap-1.5">
-                        {RUN_STEPS.map((x, i) => (
+                        {steps.map((x, i) => (
                             <li key={x.id}>
                                 <AriaButton
                                     onPress={() => go(x.id)}
-                                    aria-current={x.id === s.step ? "step" : undefined}
+                                    aria-current={x.id === current ? "step" : undefined}
                                     className="group flex w-full cursor-pointer flex-col gap-1.5 rounded-lg pb-1 text-left outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
                                 >
                                     <span
@@ -387,7 +420,24 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
             </header>
 
             <main aria-label={step.label} className="flex flex-1 flex-col">
-                {s.step === "count" && (
+                {current === "review" && (
+                    <>
+                        <OrderDayReview
+                            lines={lines}
+                            log={log}
+                            today={today}
+                            orderDay={s.orderDay}
+                            onOrderDay={(orderDay) => patch({ orderDay })}
+                            onToggle={(id, on) => setPick(id, { on })}
+                            supplyCount={rows.length}
+                            historyCount={rows.filter((r) => (r.forecast?.dailyUsage ?? 0) > 0).length}
+                            onLoadSample={() => weekly.replace(sampleLog())}
+                        />
+                        <div className="mx-auto w-full max-w-3xl px-4 pb-4 lg:px-6 lg:pb-6">{note}</div>
+                    </>
+                )}
+
+                {current === "count" && (
                     <RoomWalk
                         embedded
                         location={location}
@@ -398,18 +448,22 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
                     />
                 )}
 
-                {s.step === "list" && (
+                {current === "list" && (
                     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 lg:p-6">
                         <Input label="Name of this list" size="md" value={s.listName} onChange={(listName) => patch({ listName })} />
 
-                        {lines.length === 0 ? (
+                        {listed.length === 0 ? (
                             <div className={cx(card, "px-5 py-8 text-center")}>
-                                <p className="text-lg font-semibold">Nothing needs ordering</p>
-                                <p className="mt-1 text-md text-secondary">Everything is above its reorder point. Add something below if you want it anyway.</p>
+                                <p className="text-lg font-semibold">{orderDayMode ? "Nothing is ticked for the order" : "Nothing needs ordering"}</p>
+                                <p className="mt-1 text-md text-secondary">
+                                    {orderDayMode
+                                        ? "Go back to the review and tick what to order, or add something below."
+                                        : "Everything is above its reorder point. Add something below if you want it anyway."}
+                                </p>
                             </div>
                         ) : (
                             <ul className={card}>
-                                {lines.map((l) => (
+                                {listed.map((l) => (
                                     <li key={l.id} className={cx("border-b border-secondary px-4 py-3 last:border-b-0", !l.on && "bg-secondary")}>
                                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                                             <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -429,10 +483,14 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
                                                         {l.need.status === "out" && <Tag tone="error">Out</Tag>}
                                                         {l.need.status === "low" && <Tag tone="warning">Low</Tag>}
                                                         {l.need.counted && <Tag tone="success">Counted today</Tag>}
-                                                        {l.byHand && <span className="font-medium text-secondary">Added by you</span>}
-                                                        {!l.byHand && l.row.level.reorderRequested && l.need.status !== "out" && l.need.status !== "low" && (
-                                                            <span className="font-medium text-secondary">Ticked on the sheet</span>
+                                                        {(l.byHand || (l.plan?.source === "last-count" && s.added.includes(l.id))) && (
+                                                            <span className="font-medium text-secondary">Added by you</span>
                                                         )}
+                                                        {!l.byHand &&
+                                                            !l.plan &&
+                                                            l.row.level.reorderRequested &&
+                                                            l.need.status !== "out" &&
+                                                            l.need.status !== "low" && <span className="font-medium text-secondary">Ticked on the sheet</span>}
                                                     </p>
                                                 </div>
                                             </div>
@@ -490,7 +548,7 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
                     </div>
                 )}
 
-                {s.step === "orders" && (
+                {current === "orders" && (
                     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 lg:p-6">
                         <p className="text-md text-secondary">
                             <span className="font-semibold text-primary">{s.listName.trim() || "This list"}</span> makes {orders.length}{" "}
@@ -515,7 +573,7 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
                     </div>
                 )}
 
-                {s.step === "prices" && (
+                {current === "prices" && (
                     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 lg:p-6">
                         {orders.length === 0 ? (
                             nothing
@@ -583,7 +641,7 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
                     </div>
                 )}
 
-                {s.step === "send" && (
+                {current === "send" && (
                     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 lg:p-6">
                         {orders.length === 0 && nothing}
                         {allSent && (
@@ -744,11 +802,7 @@ export const RunThrough = ({ location = "lynnfield", initialStep = "count", init
             <footer className="sticky bottom-0 z-20 border-t border-secondary bg-primary px-4 py-3 lg:px-6">
                 <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
                     {stepIndex > 0 && (
-                        <AriaButton
-                            onPress={() => go((RUN_STEPS[stepIndex - 1] ?? RUN_STEPS[0]).id)}
-                            aria-label="Back one step"
-                            className={cx(secondary, "px-3.5")}
-                        >
+                        <AriaButton onPress={() => go(steps[stepIndex - 1]?.id ?? firstStep)} aria-label="Back one step" className={cx(secondary, "px-3.5")}>
                             <ArrowLeft className="size-5" aria-hidden="true" />
                             <span className="max-sm:hidden">Back</span>
                         </AriaButton>

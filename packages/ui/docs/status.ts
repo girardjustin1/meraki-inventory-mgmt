@@ -73,6 +73,20 @@ export const STATUS_ROWS: StatusRow[] = [
     },
     {
         area: "Screens",
+        item: "A weekly check with no counting: look at a room and flag only what is half, low or out, with who flagged it and when",
+        status: "in-review",
+        note: "An exploration: rooms, shelves and items are the prototype’s own; the people are sample people and the flags stay in the browser. It carries a menu behind a hamburger, with entries shown by role.",
+        more: "Reviews/Dec 23 · Count by room/Summary",
+    },
+    {
+        area: "Screens",
+        item: "A manager’s order day: what was flagged this week, what the order history says will run low, then the list, orders, prices and send",
+        status: "in-review",
+        note: "An exploration: the reorder rule and the vendors are the prototype’s own; the flags, the quantities and every price are sample values. Only 44 of 145 supplies have enough order history for a forecast. Nothing is sent from the page.",
+        more: "Reviews/Dec 23 · Count by room/Summary",
+    },
+    {
+        area: "Screens",
         item: "Barcode scanner on a real iPhone",
         status: "planned",
         note: "Works in desktop Chrome with a test video. Not yet tried on a phone in the salon.",

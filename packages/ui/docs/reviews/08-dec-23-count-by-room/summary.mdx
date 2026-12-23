@@ -25,7 +25,7 @@ import { Callout, DocLink, DocTable, Facts, Hero, KeyLines, Lead, LinkCards, Pag
 />
 
 <Callout tone="note" title="What is real on this page">
-  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk, the look-up and the run-through further down are explorations built on the shelves and items already in the prototype, with sample quantities and sample prices. In the look-up, the pictures are drawn stand-ins and the reading of them is staged: no camera and no recognition service is connected. In the run-through, nothing is sent to a vendor. None of the three is a screen of the app, and nobody at the salon has used them.
+  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk, the look-up and the run-through further down are explorations built on the shelves and items already in the prototype, with sample quantities and sample prices. In the look-up, the pictures are drawn stand-ins and the reading of them is staged: no camera and no recognition service is connected. In the run-through and on the manager’s order day, nothing is sent to a vendor. On the page that flags what is low, the people are sample people and the flags stay in the browser. None of these is a screen of the app, and nobody at the salon has used them.
 </Callout>
 
 ## What was heard
@@ -115,7 +115,7 @@ Proposed, for the owner to correct.
 
 ## Versions to compare
 
-The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen. A fourth version, the look-up, and a fifth, the run-through from the count to a sent order, each have their own section below.
+The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen. A fourth version, the look-up, and a fifth, the run-through from the count to a sent order, each have their own section below. So do the sixth and seventh, which came from trying the first five: a checker who counts nothing and only flags what is low, and the manager’s order day that reads those flags.
 
 <LinkCards
   items={[
@@ -275,6 +275,84 @@ Added the same day, on request: one page to go from the shelf to a sent order. T
   Only one vendor on the list offers a way to order from an app: Amazon, through Amazon Business, and only after Amazon approves the account. The run-through shows that option switched off, with the reason. Two brand stores could take a pre-filled cart once their product links are saved, and that option is shown switched off too. For everyone else the path is the one shown: the app prepares the order and a person sends it.
 </Callout>
 
+## Look, and flag only what is low
+
+Added the same day, after the first versions were tried. Asking one person to mark every item, every week, is too much. In this version nobody counts. The checker looks at a room and taps only what is running low: Half, Low or Out. Anything left alone is taken as fine. Each flag records who made it and when, and the list goes to whoever builds the order.
+
+<Steps
+  items={[
+    { title: "Look at a room", text: "Rooms, then shelves and bins, as in the room walk. Nothing asks for a number." },
+    { title: "Tap what is low", text: "Three buttons beside each thing: Half, Low, Out. A bottle of polish gets two, Low and Out. Tap the same button again to take the flag off." },
+    { title: "“I looked · the rest is fine”", text: "One button at the bottom of a room. It marks the room with who looked and when, so a room nobody has checked is easy to tell from a room with nothing low." },
+    { title: "Find one thing", text: "One field. Type a name or the code on a label, or tap the scan icon at the end of the field. The scanner opens as its own screen, names the thing it read, and asks how it is." },
+    { title: "Flagged this week", text: "What has been flagged, grouped by Out, Low and Half, with who and when, and which rooms have been looked at." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "6 · Try it", text: "Flag a few things. They show up on the manager’s order day in the same browser.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Try It"), label: "Open" },
+    { title: "6 · Rooms", text: "A week under way: three rooms looked at, seven things flagged.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Rooms"), label: "Open" },
+    { title: "6 · A room", text: "Half, Low and Out beside each thing, and “I looked” at the bottom.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Room"), label: "Open" },
+    { title: "6 · Find a thing", text: "Typed text, and a flag made straight from the result.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Find"), label: "Open" },
+    { title: "6 · Scan", text: "The scanner as its own screen. Sample codes stand in for the camera.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Scan"), label: "Open" },
+    { title: "6 · Flagged", text: "The list, who flagged each thing, and the rooms looked at.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Flagged"), label: "Open" },
+    { title: "6 · The menu", text: "Behind the hamburger: the person, then the sections.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Menu"), label: "Open" },
+    { title: "6 · At a desk", text: "Rooms, one room and the flagged list side by side.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Desktop"), label: "Open" },
+  ]}
+/>
+
+### The menu behind the hamburger
+
+A hamburger at the top left slides a menu in from the left. The person is at the top, with their role and salon. Under them are the app’s sections in the order of a week. The app’s own sidebar has sixteen entries; this menu has ten, with plainer names, and each entry shows only to a person whose role allows it, by the same rule the app uses.
+
+<DocTable
+  columns={["Section", "Entries", "Who sees them"]}
+  rows={[
+    ["This week", "Rooms. Flagged this week. Scan a thing.", "Everyone. This is the job on the page."],
+    ["Inventory", "Everything in stock. Full count.", "Everyone sees the stock list. A full count shows to people who may count."],
+    ["Ordering", "Order day. Orders. Receive a delivery.", "Order day shows to people who may create an order: a manager and the owner. The other two follow the same rule for seeing orders and receiving them."],
+    ["Salon", "Team. Settings.", "Everyone sees the team. Settings shows to an admin."],
+  ]}
+/>
+
+Left out of this menu for now, and still in the app: collections, tasks, the review queue, the activity log, insights, reports, digests and notifications.
+
+## The manager’s order day
+
+The manager knows which day the bulk order goes in. This page starts from that day and lists what might need ordering, most certain first. After the review it runs the same last four steps as the run-through: the list, one order per vendor, prices, send.
+
+<Steps
+  items={[
+    { title: "Pick the order day", text: "The page says how many days away it is, and when the order after it would be, because this order has to cover until then." },
+    { title: "Flagged this week", text: "What the checker flagged, with who and when, and which rooms have and have not been looked at. These start ticked." },
+    { title: "Likely to run low", text: "What the order history says will reach its reorder point before the order after this one, with a mark on anything that would run out before this order arrives. A line starts unticked when somebody looked at its room this week and left the thing alone." },
+    { title: "Low on the last full count", text: "What the last full count had as low and nobody has flagged since. Closed by default, and left off the order unless ticked." },
+    { title: "List, orders, prices, send", text: "The run-through’s steps, with the ticked lines." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "7 · Try it", text: "Reads the flags made on the checker’s page in the same browser.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Try It"), label: "Open" },
+    { title: "7 · A week under way", text: "Seven things flagged, three rooms looked at, one not yet.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Review"), label: "Open" },
+    { title: "7 · On a phone", text: "The same review at phone width.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Phone Review"), label: "Open" },
+    { title: "7 · Nothing flagged yet", text: "Only the order history has something to say.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Nothing Flagged"), label: "Open" },
+    { title: "7 · The list", text: "What the review makes: flagged things, and things likely to run low.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "List"), label: "Open" },
+    { title: "7 · Send", text: "The run-through’s last step, with these orders.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Send"), label: "Open" },
+  ]}
+/>
+
+<StoryFrame
+  id="reviews-dec-23-·-count-by-room-manager-·-order-day--review"
+  title="The manager’s order day, with a week of flags"
+  caption="The review step, live: the order day, what was flagged this week and by whom, then what the order history says will run low. An exploration with sample people, sample quantities and sample prices."
+/>
+
+<Callout tone="note" title="What is real in these two pages, and what is not">
+  Real: the rooms, shelves and items, the vendors, the reorder rule that sets each quantity, and the rule that decides which menu entries a role sees, all of which are the prototype’s own. Sample: the people, the quantities on hand and every price. The flags are whatever was tapped on the checker’s page, kept in that browser only; the two pages share them when they are open in the same browser, and a new week starts empty. In the scanner, sample codes stand in for the camera unless “Use this device’s camera” is chosen, and the camera reads barcodes, not a code printed on a cap. A flag is a look, not a count, so the page has to turn it into a number before the reorder rule can use it: Out is taken as none, Low as the reorder point, Half as half the usual level. Those three readings are a first guess. Only 44 of the 145 supplies have enough order history for “likely to run low”; the rest reach the order only when somebody flags them.
+</Callout>
+
 ## Still open
 
 <DocTable
@@ -291,6 +369,12 @@ Added the same day, on request: one page to go from the shelf to a sent order. T
     ["Which phone will the checker use?", "The browser’s own barcode reader is on in Chrome on Android and off by default in Safari on an iPhone."],
     ["Where do real prices come from: typed in from each invoice, or sent by the vendor?", "The run-through’s prices are placeholders. Typed from invoices needs nothing new; a price list from a vendor needs that vendor to send one."],
     ["Which vendors take an emailed order, and at what address?", "The email is written for every vendor, but only a placeholder address is on file."],
+    ["Are Half, Low and Out the right three words?", "Lynnfield reorders a color when it is about half gone, so Half means “order” there. At Newburyport the line is two spares."],
+    ["What does each flag mean in numbers?", "The order page reads Out as none, Low as the reorder point and Half as half the usual level, then lets the reorder rule set the quantity. The owner may want fixed quantities per item."],
+    ["When a room was looked at and a thing was left alone, does that beat the order history?", "Today the page unticks such a line and leaves it for the manager to decide."],
+    ["If nobody counts each week, how often is there a full count?", "Flags never correct the numbers on file. The menu keeps a full count for a few times a year."],
+    ["Should a thing flagged Out reach the manager at once, or wait for order day?", "At once needs a notification. Waiting needs nothing new."],
+    ["Which of the app’s other sections belong in the phone menu?", "Ten entries are in it. Collections, tasks, the review queue, activity, insights, reports, digests and notifications are not."],
     ["Is the look-up a second way into the room walk, or its own job?", "As a way in, a picture of a shelf label could open that shelf. On its own, it suits a quick fix between counts: one thing ran out, update it now."],
   ]}
 />
