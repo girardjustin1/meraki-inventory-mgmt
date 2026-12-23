@@ -183,7 +183,7 @@ const ItemRow = ({ row, onPress, trailing }: { row: Row; onPress?: () => void; t
     return (
         <AriaButton
             onPress={onPress}
-            className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover focus-visible:outline-2 focus-visible:-outline-offset-2"
+            className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-focus-ring transition duration-100 ease-linear hover:bg-secondary_hover focus-visible:outline-2 focus-visible:-outline-offset-2"
         >
             {body}
         </AriaButton>
@@ -322,7 +322,7 @@ export const LookUp = ({ location = "lynnfield", initialStep = "home", initialQu
                     />
 
                     {query.trim() !== "" && (
-                        <div className="overflow-hidden rounded-2xl bg-primary ring-1 ring-secondary ring-inset" aria-live="polite">
+                        <div className="overflow-hidden rounded-2xl border border-secondary bg-primary" aria-live="polite">
                             {results.length === 0 ? (
                                 <p className="px-4 py-4 text-md text-secondary">
                                     Nothing matches “{query.trim()}”. Check the code, or take a picture of the label.
@@ -342,7 +342,7 @@ export const LookUp = ({ location = "lynnfield", initialStep = "home", initialQu
                     {query.trim() === "" && savedRows.length > 0 && (
                         <section aria-label="Updated today">
                             <h2 className="mb-2 text-sm font-semibold text-secondary">Updated today · {savedRows.length}</h2>
-                            <ul className="overflow-hidden rounded-2xl bg-primary ring-1 ring-secondary ring-inset">
+                            <ul className="overflow-hidden rounded-2xl border border-secondary bg-primary">
                                 {savedRows.map((r) => {
                                     const entry = saved[r.item.id];
                                     return (
@@ -432,7 +432,7 @@ export const LookUp = ({ location = "lynnfield", initialStep = "home", initialQu
                                         The picture says “{SHOTS[shot].text}”. {candidates.length} things carry that code.
                                     </p>
                                 </div>
-                                <ul className="overflow-hidden rounded-2xl bg-primary ring-1 ring-secondary ring-inset">
+                                <ul className="overflow-hidden rounded-2xl border border-secondary bg-primary">
                                     {candidates.map((r) => (
                                         <li key={r.item.id} className="border-b border-secondary last:border-b-0">
                                             <ItemRow row={r} onPress={() => open(r, "picture")} />

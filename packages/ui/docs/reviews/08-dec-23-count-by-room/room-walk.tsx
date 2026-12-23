@@ -225,7 +225,7 @@ export const RoomWalk = ({ location = "lynnfield", showLast = true, initialRoom,
                                     onPress={() => openRoom(r)}
                                     aria-current={r.id === roomId ? "true" : undefined}
                                     className={cx(
-                                        "flex w-full cursor-pointer items-center gap-3 rounded-2xl bg-primary p-4 text-left ring-1 ring-secondary outline-focus-ring transition duration-100 ease-linear ring-inset hover:bg-primary_hover focus-visible:outline-2",
+                                        "flex w-full cursor-pointer items-center gap-3 rounded-2xl bg-primary p-4 text-left ring-1 ring-secondary outline-focus-ring transition duration-100 ease-linear ring-inset hover:bg-secondary_hover focus-visible:outline-2 lg:hover:bg-primary_hover",
                                         r.id === roomId && "lg:ring-2 lg:ring-brand",
                                     )}
                                 >
@@ -300,11 +300,11 @@ export const RoomWalk = ({ location = "lynnfield", showLast = true, initialRoom,
                                 const open = c.id === openId;
                                 const next = room.containers[index + 1];
                                 return (
-                                    <li key={c.id} className="overflow-hidden rounded-2xl bg-primary ring-1 ring-secondary ring-inset">
+                                    <li key={c.id} className="overflow-hidden rounded-2xl border border-secondary bg-primary">
                                         <AriaButton
                                             onPress={() => setOpenId(open ? null : c.id)}
                                             aria-expanded={open}
-                                            className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                            className="flex min-h-16 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-focus-ring transition duration-100 ease-linear hover:bg-secondary_hover focus-visible:outline-2 focus-visible:-outline-offset-2"
                                         >
                                             <span
                                                 className={cx(
@@ -329,7 +329,7 @@ export const RoomWalk = ({ location = "lynnfield", showLast = true, initialRoom,
                                         {open && (
                                             <div className="border-t border-secondary">
                                                 {showLast && !complete && (
-                                                    <div className="border-b border-secondary bg-secondary px-4 py-3">
+                                                    <div className="border-b border-secondary px-4 py-3">
                                                         <AriaButton
                                                             onPress={() => confirmAll(c)}
                                                             className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-md font-semibold text-secondary ring-1 ring-primary outline-focus-ring transition duration-100 ease-linear ring-inset hover:bg-primary_hover focus-visible:outline-2"
@@ -408,7 +408,7 @@ export const RoomWalk = ({ location = "lynnfield", showLast = true, initialRoom,
                                                     })}
                                                 </ul>
                                                 {complete && (
-                                                    <div className="border-t border-secondary bg-secondary px-4 py-3">
+                                                    <div className="border-t border-secondary px-4 py-3">
                                                         <AriaButton
                                                             onPress={() => (next ? setOpenId(next.id) : setRoomId(null))}
                                                             className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-400 px-4 text-md font-semibold text-ink outline-focus-ring transition duration-100 ease-linear hover:bg-brand-300 focus-visible:outline-2"
