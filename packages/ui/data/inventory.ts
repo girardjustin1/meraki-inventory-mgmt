@@ -19,7 +19,7 @@ import { resolveCollection } from "@/engine/collections";
 import { addDays, daysBetween } from "@/engine/dates";
 import { buildDigest } from "@/engine/digest";
 import { detectFlags } from "@/engine/flags";
-import { forecastItem } from "@/engine/forecast";
+import { fillLevelOrderQty, forecastItem } from "@/engine/forecast";
 import { cyclesOf, demandByItem as demandRowsByItem } from "@/engine/insights";
 import type { DemandRow, ServiceRecipe } from "@/engine/insights";
 import { REASON_LABEL } from "@/engine/reasons";
@@ -890,7 +890,7 @@ export const forecasts: Forecast[] = stock
             return {
                 ...f,
                 onHand: s.onHand,
-                suggestedOrderQty: s.fillLevel === "half" || s.fillLevel === "quarter" || s.fillLevel === "empty" ? 1 : 0,
+                suggestedOrderQty: fillLevelOrderQty(s.fillLevel),
                 explanation: "Tracked by fill level. Reorder one when it reaches half.",
             };
         if (borrowed && f.confidence !== "none")

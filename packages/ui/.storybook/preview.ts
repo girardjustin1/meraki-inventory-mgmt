@@ -30,7 +30,7 @@ export const parameters = {
                 "Case study",
                 ["Problem", "Solution", "Information architecture", "User flows", "Mediums", "Start to finish"],
                 "Reviews",
-                ["Dec 23 · Count by room", ["Summary", "Checker · Room walk", "Checker · Look up", "Today · the count as built"]],
+                ["Dec 23 · Count by room", ["Summary", "Checker · Room walk", "Checker · Look up", "Run-through · count to order", "Today · the count as built"]],
                 "Screens",
                 [
                     "Screen index",

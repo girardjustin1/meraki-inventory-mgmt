@@ -25,7 +25,7 @@ import { Callout, DocLink, DocTable, Facts, Hero, KeyLines, Lead, LinkCards, Pag
 />
 
 <Callout tone="note" title="What is real on this page">
-  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk and the look-up further down are explorations built on the shelves and items already in the prototype, with sample quantities. In the look-up, the pictures are drawn stand-ins and the reading of them is staged: no camera and no recognition service is connected. Neither is a screen of the app, and nobody at the salon has used them.
+  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk, the look-up and the run-through further down are explorations built on the shelves and items already in the prototype, with sample quantities and sample prices. In the look-up, the pictures are drawn stand-ins and the reading of them is staged: no camera and no recognition service is connected. In the run-through, nothing is sent to a vendor. None of the three is a screen of the app, and nobody at the salon has used them.
 </Callout>
 
 ## What was heard
@@ -115,7 +115,7 @@ Proposed, for the owner to correct.
 
 ## Versions to compare
 
-The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen. A fourth version, the look-up, has its own section below.
+The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen. A fourth version, the look-up, and a fifth, the run-through from the count to a sent order, each have their own section below.
 
 <LinkCards
   items={[
@@ -242,6 +242,39 @@ Checked on December 23, 2026, on each provider’s own pricing or documentation 
   Taking the picture is the easy part: a plain file field marked for the camera opens the phone’s camera in Safari on an iPhone and Chrome on Android, with no camera view to build. The rest needs decisions that are not made: which service and who holds its account, a line in the privacy notes saying pictures leave the phone (and that a person may be in the frame), and what the app does with no signal in a back room.
 </Callout>
 
+## From the count to the order, on one page
+
+Added the same day, on request: one page to go from the shelf to a sent order. The app already has a count, a reorder list, purchase orders and a send step, each on its own screen with its own sample data. Here what is entered in one step is what the next step uses.
+
+<Steps
+  items={[
+    { title: "Count", text: "The room walk, for supplies. Count as much or as little as you like: anything skipped keeps its last count." },
+    { title: "List", text: "Everything that needs ordering, from today’s count and the last one, with how many. Untick a line, change a quantity, or add a supply by name." },
+    { title: "Orders", text: "An order goes to one vendor, so the list is split into one order for each, with an order number and how long that vendor takes." },
+    { title: "Prices", text: "A price beside each line and a total. Every price is a placeholder until one is typed over it." },
+    { title: "Send", text: "Each vendor is offered the ways it can take an order: an email, a pick list for an in-store run, a pre-filled cart, or an ordering service. The page writes the email or the list; a person sends it, then marks the order as sent." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "5 · Try it", text: "Start at the count and go through to the send step. Progress is kept in the browser until “Start over”.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Try It"), label: "Open" },
+    { title: "5 · The list", text: "After two things were counted: one came up empty, one came up low.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "List"), label: "Open" },
+    { title: "5 · One order per vendor", text: "The same list, split by where each thing is bought.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Orders"), label: "Open" },
+    { title: "5 · Prices", text: "Placeholder prices in gray, and a field to type the real one.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Prices"), label: "Open" },
+    { title: "5 · Send", text: "The ways each vendor takes an order, and the email or pick list written for it.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Send"), label: "Open" },
+    { title: "5 · Send, on a phone", text: "The same step at phone width.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Phone Send"), label: "Open" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real in the run-through, and what is not">
+  Real: the supplies and where each is kept, the vendors, the reorder rule that turns a count into a quantity, and the wording of the email and the pick list, which are the prototype’s own. Sample: the quantities on hand and every price. No vendor price is on file, and the one vendor email address is a placeholder. Nothing is sent from the page: the email button opens a draft in the person’s own mail app, and “Mark as sent” only records it in the browser. Polish and nail tips are left out, because the reorder rule covers supplies.
+</Callout>
+
+<Callout tone="note" title="A button that places the order">
+  Only one vendor on the list offers a way to order from an app: Amazon, through Amazon Business, and only after Amazon approves the account. The run-through shows that option switched off, with the reason. Two brand stores could take a pre-filled cart once their product links are saved, and that option is shown switched off too. For everyone else the path is the one shown: the app prepares the order and a person sends it.
+</Callout>
+
 ## Still open
 
 <DocTable
@@ -256,6 +289,8 @@ Checked on December 23, 2026, on each provider’s own pricing or documentation 
     ["During the pilot, which is right when they differ: the sheet or the app?", "The two run side by side at Lynnfield for the first month."],
     ["What is printed on the bins, bottles and tubs today: a code, a name, or both?", "A picture can only be matched on what the label says. Where a label has no code, the look-up leans on the name, or on a new printed label."],
     ["Which phone will the checker use?", "The browser’s own barcode reader is on in Chrome on Android and off by default in Safari on an iPhone."],
+    ["Where do real prices come from: typed in from each invoice, or sent by the vendor?", "The run-through’s prices are placeholders. Typed from invoices needs nothing new; a price list from a vendor needs that vendor to send one."],
+    ["Which vendors take an emailed order, and at what address?", "The email is written for every vendor, but only a placeholder address is on file."],
     ["Is the look-up a second way into the room walk, or its own job?", "As a way in, a picture of a shelf label could open that shelf. On its own, it suits a quick fix between counts: one thing ran out, update it now."],
   ]}
 />

@@ -66,6 +66,13 @@ export const STATUS_ROWS: StatusRow[] = [
     },
     {
         area: "Screens",
+        item: "One page from the count to a sent order: count, list, one order per vendor, prices, send",
+        status: "in-review",
+        note: "An exploration: the reorder rule, the vendors and the wording of the email and the pick list are the prototype’s own; the quantities and every price are sample values. Nothing is sent from the page.",
+        more: "Reviews/Dec 23 · Count by room/Summary",
+    },
+    {
+        area: "Screens",
         item: "Barcode scanner on a real iPhone",
         status: "planned",
         note: "Works in desktop Chrome with a test video. Not yet tried on a phone in the salon.",

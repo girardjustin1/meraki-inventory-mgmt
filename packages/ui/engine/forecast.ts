@@ -10,7 +10,7 @@
  * time is a fair proxy for consumption. Once counts and usage are logged in the app, the same
  * functions take the movement ledger instead (`method: "movement-ledger"`), which is far better.
  */
-import type { Forecast, ForecastConfidence, LocationId, UsagePoint } from "@/data/types";
+import type { FillLevel, Forecast, ForecastConfidence, LocationId, UsagePoint } from "@/data/types";
 import { addDays, addMonths, daysBetween, monthKey } from "./dates";
 
 export interface UsageObservation {
@@ -116,6 +116,9 @@ export const suggestOrderQty = ({ onHand, par, dailyUsage, leadTimeDays, safetyS
     const orderUpTo = Math.max(par ?? 0, Math.ceil(dailyUsage * (reviewPeriodDays + leadTimeDays) + safety));
     return Math.max(0, Math.ceil(orderUpTo - onHand));
 };
+
+/** A thing tracked by fill level has no number to forecast from: order one once it is down to half. */
+export const fillLevelOrderQty = (fill: FillLevel) => (fill === "half" || fill === "quarter" || fill === "empty" ? 1 : 0);
 
 export const forecastItem = (input: ForecastInput): Forecast => {
     const { itemId, locationId, onHand, par, leadTimeDays, observations, windowStart, windowEnd, today } = input;

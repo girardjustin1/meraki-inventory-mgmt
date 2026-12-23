@@ -43,7 +43,9 @@ interface Room {
     containers: Container[];
     total: number;
 }
-type Entry = { qty?: number; fill?: FillLevel };
+/** What was entered for one thing in a walk: a number, or a fill level for a thing checked by eye. */
+export type CountEntry = { qty?: number; fill?: FillLevel };
+type Entry = CountEntry;
 
 const ROOM_ICON: Record<string, FC<{ className?: string }>> = {
     "Polish wall": Palette,
@@ -83,12 +85,13 @@ const split = (id: string, label: string, lines: Line[]): Container[] => {
     return runs;
 };
 
-const buildRooms = (location: LocationId): Room[] => {
+const buildRooms = (location: LocationId, kinds?: Item["kind"][]): Room[] => {
     const rooms = new Map<string, Map<string, Line[]>>();
     for (const level of stock) {
         if (level.locationId !== location) continue;
         const item = getItem(level.itemId);
         if (!item || item.discontinued) continue;
+        if (kinds && !kinds.includes(item.kind)) continue;
         const polish = item.kind === "polish";
         const line: Line = { key: item.id, item, level, last: polish ? (level.backstock ?? level.onHand) : level.onHand, unit: polish ? "spare" : item.unit };
         const containers = rooms.get(level.area) ?? new Map<string, Line[]>();
@@ -162,27 +165,57 @@ export interface RoomWalkProps {
     initialContainer?: string;
     /** Start with this many containers already checked, as if the walk were under way. */
     containersDone?: number;
+    /** Count only these kinds of thing. All of them when left out. */
+    kinds?: Item["kind"][];
+    /** What has been entered, when another page keeps it (the run-through does). Left out, the walk keeps its own. */
+    entries?: Record<string, CountEntry>;
+    onEntriesChange?: (entries: Record<string, CountEntry>) => void;
+    /** Sits inside another page: fills the space it is given in place of the whole window. */
+    embedded?: boolean;
+    /** The small line above "Pick a room". */
+    eyebrow?: string;
 }
 
-export const RoomWalk = ({ location = "lynnfield", showLast = true, initialRoom, initialContainer, containersDone = 0 }: RoomWalkProps) => {
-    const rooms = useMemo(() => buildRooms(location), [location]);
+export const RoomWalk = ({
+    location = "lynnfield",
+    showLast = true,
+    initialRoom,
+    initialContainer,
+    containersDone = 0,
+    kinds,
+    entries: kept,
+    onEntriesChange,
+    embedded = false,
+    eyebrow = "Lynnfield · December count",
+}: RoomWalkProps) => {
+    const kindsKey = kinds?.join(",");
+    const rooms = useMemo(() => buildRooms(location, kindsKey ? (kindsKey.split(",") as Item["kind"][]) : undefined), [location, kindsKey]);
     const [roomId, setRoomId] = useState<string | null>(initialRoom ?? null);
     const [openId, setOpenId] = useState<string | null>(() => {
         if (!initialRoom) return null;
         return initialContainer ? `${initialRoom}/${initialContainer}` : (rooms.find((r) => r.id === initialRoom)?.containers[0]?.id ?? null);
     });
-    const [entries, setEntries] = useState<Record<string, Entry>>(() => {
+    const [own, setOwn] = useState<Record<string, Entry>>(() => {
         const seeded: Record<string, Entry> = {};
         const small = rooms.flatMap((r) => (r.id === "Polish wall" ? [] : r.containers)).slice(0, containersDone);
         for (const c of small) for (const l of c.lines) seeded[l.key] = l.level.fillLevel ? { fill: l.level.fillLevel } : { qty: l.last };
         return seeded;
     });
 
+    const entries = kept ?? own;
+    const setEntries = (change: (all: Record<string, Entry>) => Record<string, Entry>) => {
+        if (kept && onEntriesChange) onEntriesChange(change(kept));
+        else setOwn(change);
+    };
+
     const set = (key: string, entry: Entry) => setEntries((all) => ({ ...all, [key]: entry }));
     const doneIn = (lines: Line[]) => lines.filter((l) => entries[l.key]).length;
     const room = rooms.find((r) => r.id === roomId) ?? null;
     const total = rooms.reduce((n, r) => n + r.total, 0);
-    const done = Object.keys(entries).length;
+    const done = rooms.reduce((n, r) => n + r.containers.reduce((m, c) => m + doneIn(c.lines), 0), 0);
+
+    // Inside another page that page owns the h1.
+    const Heading = embedded ? "h2" : "h1";
 
     const openRoom = (r: Room) => {
         setRoomId(r.id);
@@ -197,15 +230,15 @@ export const RoomWalk = ({ location = "lynnfield", showLast = true, initialRoom,
         });
 
     return (
-        <div className="flex min-h-dvh bg-secondary font-body text-primary">
+        <div className={cx("flex bg-secondary font-body text-primary", embedded ? "min-h-0 flex-1" : "min-h-dvh")}>
             {/* Rooms. The whole page on a phone until a room is opened; the left column on a desk. */}
             <section
                 aria-label="Rooms"
                 className={cx("flex w-full flex-col lg:w-96 lg:shrink-0 lg:border-r lg:border-secondary lg:bg-primary", room && "max-lg:hidden")}
             >
                 <header className="bg-primary px-4 pt-5 pb-4 lg:px-5">
-                    <p className="text-sm font-medium text-tertiary">Lynnfield · December count</p>
-                    <h1 className="mt-0.5 text-display-xs font-semibold">Pick a room</h1>
+                    <p className="text-sm font-medium text-tertiary">{eyebrow}</p>
+                    <Heading className="mt-0.5 text-display-xs font-semibold">Pick a room</Heading>
                     <div className="mt-3 flex items-center gap-3">
                         <Progress done={done} total={total} />
                         <span className="shrink-0 text-sm font-medium text-secondary tabular-nums">
