@@ -17,6 +17,7 @@ export const parameters = {
             // Top to bottom, the order an outside reader needs:
             //   Start Here      the case in one page, and what is in each folder
             //   Case study      problem, solution, information architecture, user flows, mediums, start to finish
+            //   Reviews         the round being worked on now: what was heard, the versions to compare, the open questions
             //   Screens         every screen of the app, grouped the way the app's navigation is
             //   Edge cases      the awkward situations, gathered by kind
             //   Foundations     the design system's rules: color, type, space, shape, icons, access
@@ -28,6 +29,8 @@ export const parameters = {
                 ["Overview", "What’s inside"],
                 "Case study",
                 ["Problem", "Solution", "Information architecture", "User flows", "Mediums", "Start to finish"],
+                "Reviews",
+                ["Dec 23 · Count by room", ["Summary", "Checker · Room walk", "Today · the count as built"]],
                 "Screens",
                 [
                     "Screen index",

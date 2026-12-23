@@ -52,6 +52,13 @@ export const STATUS_ROWS: StatusRow[] = [
     },
     {
         area: "Screens",
+        item: "A count done room by room on a phone",
+        status: "in-review",
+        note: "An exploration beside the count as built: rooms, then shelves and bins, one tap for each thing. Sample quantities; not a screen of the app yet.",
+        more: "Reviews/Dec 23 · Count by room/Summary",
+    },
+    {
+        area: "Screens",
         item: "Barcode scanner on a real iPhone",
         status: "planned",
         note: "Works in desktop Chrome with a test video. Not yet tried on a phone in the salon.",

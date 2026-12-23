@@ -595,6 +595,13 @@ export const Rounds = () => (
                 links: [["Round summary", round("Dec 6 · Case study")]],
             },
             {
+                date: "Dec 23",
+                title: "Count by room",
+                body: "A walk through the Lynnfield salon, room by room, showed where stock is kept and how it is labeled. The round in progress turns the count into that walk: a room, a shelf or bin, one tap for each thing. A first version is up to compare with the count as built.",
+                status: "in-review",
+                links: [["Round summary", docs("Reviews/Dec 23 · Count by room/Summary")]],
+            },
+            {
                 date: "Next",
                 title: "Walk the screens with the owner",
                 body: "Settle the open questions, then connect real accounts and load the cleaned supply list.",

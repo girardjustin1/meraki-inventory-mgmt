@@ -1,0 +1,156 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, KeyLines, Lead, LinkCards, Page, StatusTag, Steps, StoryFrame, docs, newStory } from "../../components";
+
+<Meta title="Reviews/Dec 23 · Count by room/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Dec 23 ·" accent="Count by room">
+  Make the count a walk: pick a room, open a shelf or a bin, and tap what is there.
+</Hero>
+
+<Lead>
+  Asked for: a simpler app, above all on a phone. Go to each room, see what is kept there, and update the quantity in each container without thinking about the software. Three people to design for on a phone: the person who checks inventory, a manager, and a super admin. This page records what was heard in a December walk through the Lynnfield salon, the ideas that came from it, and a first version to try. Nothing in the app’s own screens has changed yet.
+</Lead>
+
+<StatusTag status="in-review" />
+
+<Facts
+  items={[
+    { value: "13", label: "Places stock is kept", note: "Named in the walk through Lynnfield" },
+    { value: "5", label: "Rooms in the data today", note: "Three more in part, five not at all" },
+    { value: "1", label: "Tap for “nothing changed”", note: "Per thing, or per shelf" },
+    { value: "3", label: "People on a phone", note: "Checker, manager, super admin" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real on this page">
+  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk further down is an exploration built on the shelves and items already in the prototype, with sample quantities. It is not a screen of the app, and nobody at the salon has used it.
+</Callout>
+
+## What was heard
+
+<DocTable
+  columns={["Heard", "What it means for the app"]}
+  rows={[
+    ["One person counts the whole salon about once a month, working from the sheets and carrying a laptop from room to room.", "The count has to work in one hand, on a phone, standing at a shelf."],
+    ["Everything is already labeled: a code on each polish bottle, a number on each box of spares, a name on each bin and drawer.", "The app uses the words on the labels. No second set of names to learn."],
+    ["Stock lives in rooms, and inside a room in shelves, bins, drawers and boxes.", "Room, then container, then thing. That is the whole path."],
+    ["On polish, the number that matters is how many spare bottles there are of each color, in gel, regular and dip.", "The polish wall counts spares. Open bottles on the wall are not the question."],
+    ["The two salons reorder differently: Newburyport keeps at least two spares of every color; Lynnfield reorders a color when it is about half gone.", "The “low” rule is set per salon, once, by a manager. The person counting never decides it."],
+    ["After a count, the wish is one step that turns everything low into the order form.", "One button at the end of a count: send what is low to the order list."],
+    ["Supplies are used through the day without being written down, and the sheet’s formulas break when several people edit it.", "Nobody is asked to log use. A count finds the difference, and only the people named can change a number."],
+    ["Start with one person and one salon, beside the sheet, and open it to more people later.", "The first pilot is the checker’s walk at Lynnfield. Technicians are not users of it."],
+    ["Typing is slow; saying it would be easier.", "A later idea: say “base gel, four” and see it filled in."],
+    ["When something runs out, staff say so in the team’s chat.", "A later idea: a “something is missing” note that lands on the right shelf in the app."],
+    ["The simpler the better.", "One job per screen, and a home screen that differs by who is holding the phone."],
+  ]}
+/>
+
+## Where stock is kept at Lynnfield
+
+Read from the photos taken on the walk. The last column says whether the prototype’s data has the place yet. That match is a first reading, and the names still need the owner’s check.
+
+<DocTable
+  columns={["Place", "What is there", "How it is labeled", "In the data today"]}
+  rows={[
+    ["Polish wall", "Open bottles a customer chooses from, by brand, then by color family.", "A code on every bottle, such as PK01 or RD12.", "Yes: 1,583 colors"],
+    ["Display shelf", "Retail items and the season’s collection displays.", "A collection code on each display bottle.", "No"],
+    ["Cabinets under the wall", "Spare polish in boxes, and jars of dip powder.", "A number on every box.", "Partly: spares are a number on each color"],
+    ["Work stations", "Refill bottles and jars in clear bins.", "Bin names such as “Base gel”, and numbered bins.", "Partly: nail area shelves 1A to 3A"],
+    ["Working-supply shelves", "Nail tips in drawers by shape and size; files, buffers, bibs and gloves.", "A label on every drawer.", "Yes: tips and nail area supplies"],
+    ["Pedicure supplies", "Slippers, scrub cups and files in white bins.", "Some bins.", "Partly"],
+    ["Backstock room", "Wire racks of baskets and bins.", "A label on each basket.", "Yes: likely the “Supply closet”"],
+    ["Bulk boxes", "Unopened cases from bulk orders, opened to refill backstock or sent to Newburyport.", "The printed case label.", "No"],
+    ["Maintenance closet", "Paper goods, water and cleaners.", "None.", "Yes: likely the “Cleaning closet”"],
+    ["Wax room", "Strips, sticks and wax in a drawer unit and cabinets.", "Drawer labels by size.", "Yes"],
+    ["Facial room", "Treatment products and linens, looked after by one specialist.", "Some shelves.", "No"],
+    ["Massage room", "Massage oil.", "None.", "No"],
+    ["Office supplies", "Bags, cards and paper in small drawers.", "Drawer labels.", "No"],
+  ]}
+/>
+
+## What is hard about the count today
+
+<DocTable
+  columns={["Today", "Why it gets in the way"]}
+  rows={[
+    ["Everyone gets the same five tabs and 29 screens.", "The person counting needs a few of them."],
+    ["On a phone, Counts sits under More, and a count is a session picked from a list.", "Three screens come before the first number."],
+    ["An area is one long list. The supply closet is 37 lines.", "No sense of “this shelf is done”."],
+    ["Counts are blind: the last number is hidden so it cannot be copied.", "Careful, and slow. Most things have not changed since last month."],
+    ["Every count ends in a submit step and waits for a manager’s review.", "Right for a surprise, heavy for a routine month."],
+  ]}
+/>
+
+## The ideas
+
+<Steps
+  items={[
+    { title: "Rooms are the home screen", text: "The checker opens the app to a list of rooms. Each shows how much of it is checked, and how many things in it are low or out. That bar is the status of the room." },
+    { title: "A container is the label on the shelf", text: "Inside a room: shelves, bins, drawers and boxes, named as their labels read. One is open at a time, and each closes with a green check." },
+    { title: "One tap when nothing changed", text: "Each thing shows its last count. Tap the check and it is confirmed. A shelf where nothing moved takes one tap: “Nothing changed here”." },
+    { title: "Big minus and plus, or five levels by eye", text: "A number for things that are counted. Empty, a quarter, half, three quarters or full for tubs, gallons and bins of loose things." },
+    { title: "Low and out show themselves", text: "The moment a number goes under its rule the line says Low or Out. The checker decides nothing about ordering." },
+    { title: "One button at the end", text: "“Send what is low to the order list.” It lands with the manager, grouped by vendor." },
+    { title: "A different home for each person", text: "Checker: rooms. Manager: what the count found, and what to order. Super admin: rooms, people and rules. The tabs follow from that, three or four in place of five." },
+    { title: "Scan a container, not just a product", text: "Later: a printed code on each shelf and bin. Point the phone at it and that container opens, ready to check." },
+    { title: "Say it", text: "Later: hold a button and say “base gel, four”. The number fills in and the line is checked." },
+    { title: "“Something is missing”", text: "Later: one box anyone can use, or a message in the team’s chat, that puts a note on the right shelf for the next walk." },
+  ]}
+/>
+
+## Three people on a phone
+
+Proposed, for the owner to correct.
+
+<KeyLines
+  items={[
+    ["Inventory checker", "Sees rooms, a room and a container. Enters counts, marks a thing as not found, adds a note or a photo. Does not see costs, change a rule or place an order. One person at Lynnfield to begin with."],
+    ["Manager", "Sees what the last walk found: what changed more than expected, and what is low, by room. Approves a count, sets how many spares to keep, turns the low list into orders, and moves stock between the salons."],
+    ["Super admin", "Sees both salons. Sets up rooms and containers, the list of items, who is on the team and what each person may do, and reads the full record of changes. In the app’s terms this is an admin; today that is the owner."],
+    ["Not yet", "Technicians and the front desk. They keep reporting in the team’s chat until the pilot shows the walk works."],
+  ]}
+/>
+
+## Versions to compare
+
+The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen.
+
+<LinkCards
+  items={[
+    { title: "1 · At a desk, as built", text: "The list of counts, counting an area, and the manager’s review.", href: newStory("Reviews/Dec 23 · Count by room/Today · the count as built", "Desk Counts"), label: "Open" },
+    { title: "2 · On a phone, as built", text: "More, then Counts, then a session, then the submit step.", href: newStory("Reviews/Dec 23 · Count by room/Today · the count as built", "Phone More"), label: "Open" },
+    { title: "3 · On a phone, by room", text: "Pick a room, open a shelf, tap the check or change the number.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Phone Rooms"), label: "Open" },
+    { title: "3 · A shelf", text: "One shelf open, with “Nothing changed here” at the top.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Phone Shelf"), label: "Open" },
+    { title: "3 · Counted blind", text: "The same walk with the last number hidden.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Phone Blind"), label: "Open" },
+    { title: "3 · At a desk, by room", text: "Rooms stay on the left while a room is open.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Desktop"), label: "Open" },
+  ]}
+/>
+
+<StoryFrame
+  id="reviews-dec-23-·-count-by-room-checker-·-room-walk--desktop"
+  title="The room walk at desktop width, with the cleaning closet open"
+  caption="The room walk, live: rooms on the left with their progress and what is low, one room open on the right. An exploration with sample quantities."
+/>
+
+## Still open
+
+<DocTable
+  columns={["Question", "Why it changes the design"]}
+  rows={[
+    ["Show the last count and allow “nothing changed”, or keep counts blind?", "One tap a thing against a number typed for every thing. The first is faster; the second is harder to wave through. A middle way: blind only for the expensive items."],
+    ["Are these the rooms, and are these their names?", "The app should read like the labels on the wall. Five of the thirteen places are not in the data, and three only in part."],
+    ["On polish, count spares only, or open bottles too?", "1,583 colors is most of the walk. Spares only is one number a color; both is two or more."],
+    ["How should the polish wall be split up?", "The first version cuts each brand into runs of 24 color codes, which makes about 80 containers in one room. A brand level above them, or the numbered boxes themselves, would read better."],
+    ["Who is the super admin: the owner alone, or the owner and one manager?", "It decides who can add a room, change a rule and invite people."],
+    ["Does a routine month still need a manager’s approval, or only the lines that changed a lot?", "Approving every count keeps control; approving the surprises keeps the manager’s list short."],
+    ["During the pilot, which is right when they differ: the sheet or the app?", "The two run side by side at Lynnfield for the first month."],
+  ]}
+/>
+
+<Callout tone="note" title="Earlier rounds">
+  The seven rounds before this one are in <DocLink href={docs("Project record/About this record")}>Project record</DocLink>.
+</Callout>
+
+</Page>
