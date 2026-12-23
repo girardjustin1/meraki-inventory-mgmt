@@ -59,6 +59,13 @@ export const STATUS_ROWS: StatusRow[] = [
     },
     {
         area: "Screens",
+        item: "Look up one thing by typing or by picture, then enter how many or how full",
+        status: "in-review",
+        note: "An exploration: the typed search and the matching run on the real catalog; the picture and the reading of it are staged. No camera or recognition service is connected.",
+        more: "Reviews/Dec 23 · Count by room/Summary",
+    },
+    {
+        area: "Screens",
         item: "Barcode scanner on a real iPhone",
         status: "planned",
         note: "Works in desktop Chrome with a test video. Not yet tried on a phone in the salon.",

@@ -25,7 +25,7 @@ import { Callout, DocLink, DocTable, Facts, Hero, KeyLines, Lead, LinkCards, Pag
 />
 
 <Callout tone="note" title="What is real on this page">
-  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk further down is an exploration built on the shelves and items already in the prototype, with sample quantities. It is not a screen of the app, and nobody at the salon has used it.
+  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk and the look-up further down are explorations built on the shelves and items already in the prototype, with sample quantities. In the look-up, the pictures are drawn stand-ins and the reading of them is staged: no camera and no recognition service is connected. Neither is a screen of the app, and nobody at the salon has used them.
 </Callout>
 
 ## What was heard
@@ -115,7 +115,7 @@ Proposed, for the owner to correct.
 
 ## Versions to compare
 
-The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen.
+The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen. A fourth version, the look-up, has its own section below.
 
 <LinkCards
   items={[
@@ -134,6 +134,114 @@ The count as it is built today, at a desk and on a phone, and the room walk as a
   caption="The room walk, live: rooms on the left with their progress and what is low, one room open on the right. An exploration with sample quantities."
 />
 
+## A second way in: look it up
+
+Added the same day, on request: start from the thing in your hand. Type its name or the code on its label, or take a picture of it. The app answers with one item and one question: how many, or how full.
+
+<Steps
+  items={[
+    { title: "Take a picture, or type", text: "One big button for the camera and one field for typing. A code such as PK01 or a few letters of a name are both enough." },
+    { title: "The app never guesses", text: "One match opens the item. Two or more and it asks “Which one is it?”, each with where it is kept. No match and it says so, and offers typing." },
+    { title: "One question", text: "A number with a big minus and plus for things that are counted. Empty, a quarter, half, three quarters or full for tubs and gallons. The last count is already filled in." },
+    { title: "Saved, and on to the next", text: "A receipt with what was saved and where the thing is kept, then the camera again. What was updated today stays listed on the first screen." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "4 · Start", text: "The camera button, the field, and what was updated today.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Start"), label: "Open" },
+    { title: "4 · Typed a code", text: "“PK01” is on two things, so both are offered.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Typed"), label: "Open" },
+    { title: "4 · Take a picture", text: "The camera step, drawn, with four sample pictures to try.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Camera"), label: "Open" },
+    { title: "4 · Enter a quantity", text: "One match from a picture, and a number to confirm or change.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Quantity"), label: "Open" },
+    { title: "4 · Enter a level", text: "A tub, checked by eye in five levels.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Level"), label: "Open" },
+    { title: "4 · Which one is it", text: "The same code on two things: the person picks.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Which One"), label: "Open" },
+    { title: "4 · Could not read it", text: "A blurry picture: try again, or type the code.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Unread"), label: "Open" },
+    { title: "4 · At a desk", text: "Search on the left, the item on the right.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Desktop"), label: "Open" },
+  ]}
+/>
+
+<StoryFrame
+  id="reviews-dec-23-·-count-by-room-checker-·-look-up--desktop"
+  title="The look-up at desktop width, with one item open"
+  caption="The look-up, live: type in the field or press Take a picture. The typed search and the matching run on the real catalog; the pictures are drawn and the reading of them is staged."
+/>
+
+<Callout tone="note" title="What is real in the look-up, and what is staged">
+  Real: the 1,746 lines stocked at Lynnfield, where each is kept, the search as you type, and the matching of text against the catalog. Staged: the picture itself, and the step that turns a picture into text. Each sample picture hands the app a fixed line of text, as a reader would, and the app does the rest.
+</Callout>
+
+## What can read a picture today
+
+Checked on December 23, 2026, on each provider’s own pricing or documentation page. Prices change; each name links to its source. None of these is connected, and no account or key has been created.
+
+<DocTable
+  columns={["Way to read it", "What it reads", "Cost", "The catch"]}
+  rows={[
+    [
+      <DocLink href="https://developer.mozilla.org/en-US/docs/Web/API/BarcodeDetector">The browser’s own barcode reader</DocLink>,
+      "A manufacturer’s barcode or a QR code, live in the camera view.",
+      "Free. Nothing leaves the phone.",
+      "Works in Chrome on Android. In Safari on an iPhone it is off unless a setting is switched on, so the prototype’s scanner already carries its own reader for those phones. The browser’s text reader is experimental and cannot be relied on.",
+    ],
+    [
+      <DocLink href="https://github.com/naptha/tesseract.js">Tesseract.js</DocLink>,
+      "Printed text, read inside the browser.",
+      "Free. Nothing leaves the phone.",
+      "It is the open-source Tesseract reader running in a web page. How well it reads a small label in salon light is unknown until it is tried.",
+    ],
+    [
+      <DocLink href="https://cloud.google.com/vision/pricing">Google Cloud Vision, text detection</DocLink>,
+      "Text in a photo.",
+      "First 1,000 pictures a month free, then $1.50 per 1,000.",
+      "The picture is sent to Google. Returns text only: the app still has to work out which item it means.",
+    ],
+    [
+      <DocLink href="https://azure.microsoft.com/en-us/pricing/details/computer-vision/">Azure Vision, Read</DocLink>,
+      "Text in a photo.",
+      "A free tier of 5,000 a month, at most 20 a minute. About $1 per 1,000 on the standard tier.",
+      "The picture is sent to Microsoft. Text only, as above.",
+    ],
+    [
+      <DocLink href="https://aws.amazon.com/rekognition/pricing/">Amazon Rekognition, text in image</DocLink>,
+      "Text in a photo.",
+      "$0.001 a picture, so $1 per 1,000, for the first million a month.",
+      "The picture is sent to Amazon. Text only, as above.",
+    ],
+    [
+      <>
+        A vision model: <DocLink href="https://platform.claude.com/docs/en/build-with-claude/vision">Claude</DocLink> or{" "}
+        <DocLink href="https://ai.google.dev/gemini-api/docs/pricing">Gemini</DocLink>
+      </>,
+      "The label, and the product itself when there is no label: a brand, a product name, a color, a size.",
+      "A 1,000 by 1,000 pixel picture is about 1,300 tokens for Claude; Anthropic’s own example, at $1 per million input tokens, comes to about $1.30 per 1,000 pictures. Gemini 3.5 Flash-Lite lists $0.30 per million input tokens and has a free tier.",
+      "It answers in words and can be wrong with confidence. Every answer has to be checked against the catalog, and the person asked when two things fit.",
+    ],
+    [
+      <DocLink href="https://devs.upcitemdb.com/">UPCitemdb</DocLink>,
+      "Nothing in a picture: it turns a barcode number into a product name.",
+      "Free for 100 look-ups a day. Paid plans from $99 a month.",
+      "Only helps when adding a product the catalog does not have. The salon’s own codes are in no public database.",
+    ],
+  ]}
+/>
+
+### What this points to
+
+<Steps
+  items={[
+    { title: "Typing ships first", text: "It needs no service and no account, and it already works in the exploration above." },
+    { title: "Read the code, not the product", text: "A bottle of pink polish looks like forty other bottles. The code on its label does not. Read the text in the picture, then match it against the salon’s own catalog, which is what the exploration does." },
+    { title: "Let the catalog be the safety net", text: "Whatever reads the picture, the app only ever offers things that are in the catalog. One match opens it, several ask, none says so. A wrong reading cannot invent an item." },
+    { title: "Try it on real labels before choosing", text: "Take about fifty pictures of real bins, bottles and tubs in the salon’s own light, run them through one in-browser reader, one cloud text reader and one vision model, and count four things: right the first time, asked to choose, could not read, and wrong." },
+    { title: "Cost is not the constraint", text: "Lynnfield stocks 1,746 lines. If every one were a picture in a monthly count, at $1 to $1.50 per 1,000 that is under $3 a month for the salon. What decides it is how often the reading is right." },
+    { title: "A printed code beats any picture", text: "A QR code on each shelf, bin and bottle label is the easiest thing for a phone to read. The prototype’s scanner already reads QR codes and already understands a code that stands for a shelf. Printing the labels is not built." },
+  ]}
+/>
+
+<Callout tone="note" title="Before a real picture can be read">
+  Taking the picture is the easy part: a plain file field marked for the camera opens the phone’s camera in Safari on an iPhone and Chrome on Android, with no camera view to build. The rest needs decisions that are not made: which service and who holds its account, a line in the privacy notes saying pictures leave the phone (and that a person may be in the frame), and what the app does with no signal in a back room.
+</Callout>
+
 ## Still open
 
 <DocTable
@@ -146,6 +254,9 @@ The count as it is built today, at a desk and on a phone, and the room walk as a
     ["Who is the super admin: the owner alone, or the owner and one manager?", "It decides who can add a room, change a rule and invite people."],
     ["Does a routine month still need a manager’s approval, or only the lines that changed a lot?", "Approving every count keeps control; approving the surprises keeps the manager’s list short."],
     ["During the pilot, which is right when they differ: the sheet or the app?", "The two run side by side at Lynnfield for the first month."],
+    ["What is printed on the bins, bottles and tubs today: a code, a name, or both?", "A picture can only be matched on what the label says. Where a label has no code, the look-up leans on the name, or on a new printed label."],
+    ["Which phone will the checker use?", "The browser’s own barcode reader is on in Chrome on Android and off by default in Safari on an iPhone."],
+    ["Is the look-up a second way into the room walk, or its own job?", "As a way in, a picture of a shelf label could open that shelf. On its own, it suits a quick fix between counts: one thing ran out, update it now."],
   ]}
 />
 

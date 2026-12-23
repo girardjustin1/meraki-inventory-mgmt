@@ -53,14 +53,14 @@ const ROOM_ICON: Record<string, FC<{ className?: string }>> = {
     "Wax Room": Stars01,
 };
 const ROOM_ORDER = ["Polish wall", "Nail Area", "Supply Closet", "Cleaning Closet", "Wax Room"];
-const ROOM_LABEL: Record<string, string> = {
+export const ROOM_LABEL: Record<string, string> = {
     "Nail Area": "Nail area",
     "Supply Closet": "Supply closet",
     "Cleaning Closet": "Cleaning closet",
     "Wax Room": "Wax room",
 };
 
-const containerOf = (item: Item, level: StockLevel) => {
+export const containerOf = (item: Item, level: StockLevel) => {
     if (item.kind === "polish") {
         const line = item.line ? POLISH_LINE_LABEL[item.line] : (item.brand ?? "Polish");
         return item.colorFamily ? `${line} · ${item.colorFamily}` : line;
@@ -136,7 +136,7 @@ const Progress = ({ done, total, className }: { done: number; total: number; cla
     </span>
 );
 
-const Tag = ({ tone, children }: { tone: "error" | "warning" | "success"; children: string }) => (
+export const Tag = ({ tone, children }: { tone: "error" | "warning" | "success"; children: string }) => (
     <span
         className={cx(
             "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset",
