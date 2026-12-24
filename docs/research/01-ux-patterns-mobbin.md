@@ -59,7 +59,7 @@ References
 - [Xero — Purchase order: approve button, Draft status, history and notes](https://mobbin.com/screens/766554ee-3bc1-4a98-9939-bbf3e517dd7f)
 
 Also seen in this pass
-- [Shopify — "Creating a purchase order" flow: empty state, supplier and destination pickers in the header, line items, reference number, note to supplier, tags, then a Draft order with "Mark as ordered" and a staff-only comment timeline](https://mobbin.com/flows/bdbc79e6-cbf8-45a8-b3a6-86ae24bf1827?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify — "Creating a purchase order" flow: empty state, supplier and destination pickers in the header, line items, reference number, note to supplier, tags, then a Draft order with "Mark as ordered" and a staff-only comment timeline](https://mobbin.com/flows/bdbc79e6-cbf8-45a8-b3a6-86ae24bf1827?tab=screens)
 
 What it does well
 - Shopify reads as a sentence at the top: supplier, arrow, destination. Both are required before lines can be added.
@@ -78,9 +78,9 @@ Apply to Meraki
 ## 4. Stocktake / inventory count flow
 
 References
-- [Fresha (web) — "Adding a stocktake" flow, 10 screens: intro, count screen, review, completed summary](https://mobbin.com/flows/fef047c4-690f-473a-8f7f-e4b06044e36c?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Shopify (iOS) — "Inventory" flow: list of variants with a tappable quantity pill per row, filter chips All / Incoming / Not Fulfillable, scan icon top right](https://mobbin.com/flows/abc432e3-ee29-4b98-b03a-bb3eee40c098?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) (an older version of the same list, with the location named above the rows, appears in the [Shopify "Inventory scanner" flow](https://mobbin.com/flows/89f70bf3-677a-4bdc-9490-97d1a83468cc?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp); flow previews do not label which step belongs to which flow, so treat the split between these two Shopify flows as approximate)
-- [Wix (web) — Inventory list with an inline quantity field per row, or an "In stock" dropdown for untracked items](https://mobbin.com/screens/25d37e90-93d4-415c-8969-ef0f674f9a19?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Fresha (web) — "Adding a stocktake" flow, 10 screens: intro, count screen, review, completed summary](https://mobbin.com/flows/fef047c4-690f-473a-8f7f-e4b06044e36c?tab=screens)
+- [Shopify (iOS) — "Inventory" flow: list of variants with a tappable quantity pill per row, filter chips All / Incoming / Not Fulfillable, scan icon top right](https://mobbin.com/flows/abc432e3-ee29-4b98-b03a-bb3eee40c098?tab=screens) (an older version of the same list, with the location named above the rows, appears in the [Shopify "Inventory scanner" flow](https://mobbin.com/flows/89f70bf3-677a-4bdc-9490-97d1a83468cc?tab=screens); flow previews do not label which step belongs to which flow, so treat the split between these two Shopify flows as approximate)
+- [Wix (web) — Inventory list with an inline quantity field per row, or an "In stock" dropdown for untracked items](https://mobbin.com/screens/25d37e90-93d4-415c-8969-ef0f674f9a19)
 
 What is on screen (Fresha)
 - Intro page sells four behaviors: count with a barcode scanner, pause and resume later, inventory updates only on completion, notes on the stocktake.
@@ -107,9 +107,9 @@ Apply to Meraki
 ## 5. Receiving an order, including partial receipts
 
 References
-- [Shopify (web) — "Receiving inventory" flow, 4 screens: order page with progress, Receive items page, received state](https://mobbin.com/flows/7fb1788e-8f30-42a7-aacb-be61fffa681b?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Fresha (web) — "Receiving a stock order" flow, 7 screens: order drawer, Receive order page, list with Partial status](https://mobbin.com/flows/1a90cfcb-b4ce-47d5-af30-1be47b9fe9cc?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Fresha (web) — Receive order: Ordered, Received input, Unit cost, Total cost per line; "Auto-fill quantities"; "Add more products"; supplier, deliver-to, expected-by and fees in a side panel](https://mobbin.com/screens/a105efa0-23b4-45ec-88ce-13f550f7d8a7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify (web) — "Receiving inventory" flow, 4 screens: order page with progress, Receive items page, received state](https://mobbin.com/flows/7fb1788e-8f30-42a7-aacb-be61fffa681b?tab=screens)
+- [Fresha (web) — "Receiving a stock order" flow, 7 screens: order drawer, Receive order page, list with Partial status](https://mobbin.com/flows/1a90cfcb-b4ce-47d5-af30-1be47b9fe9cc?tab=screens)
+- [Fresha (web) — Receive order: Ordered, Received input, Unit cost, Total cost per line; "Auto-fill quantities"; "Add more products"; supplier, deliver-to, expected-by and fees in a side panel](https://mobbin.com/screens/a105efa0-23b4-45ec-88ce-13f550f7d8a7)
 
 What is on screen
 - Shopify order page: status pill "Ordered", supplier and destination side by side, one overall progress bar ("Total received: 0 of 3"), a small progress bar per line ("0 of 1"), and a "Receive inventory" button.
@@ -132,11 +132,11 @@ Apply to Meraki
 ## 6. Stock adjustment with reason codes
 
 References
-- [Shopify (web) — Product inventory card: "Set to" quantity, state "Damaged", and an "Add reason" menu with Correction, Count, Received, Return restock, Damaged, Theft or loss, Promotion or donation; the row previews "0 → 10" and "100 → 110"](https://mobbin.com/screens/9628dd30-7311-4334-b9d2-6b93bd89eecc?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Shopify (web) — "Updating inventory" flow: inline popover with "Adjust by", "(Original quantity: 0)", Reason "Correction (default)"; a second popover "Add Damaged"; Discard / Save bar; "Quantities updated" toast](https://mobbin.com/flows/6f31b520-0460-4338-962d-0805d862e1c5?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Deel (web) — Archive asset modal: required Reason dropdown ("Broken by user"), optional notes, one confirm button](https://mobbin.com/screens/bff44042-5f07-4ef1-8bdc-e520cf1a4dae?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Stripe (web) — Credit balance adjustment: starting balance and new balance side by side, adjustment type, amount, internal note](https://mobbin.com/screens/bd229058-a354-43cf-a92f-2680531ba5a8?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Square (web) — Settings navigation with a dedicated "Adjustment reasons" page next to Inventory settings](https://mobbin.com/flows/934645c4-0752-4808-98e6-147a9afdc50e?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify (web) — Product inventory card: "Set to" quantity, state "Damaged", and an "Add reason" menu with Correction, Count, Received, Return restock, Damaged, Theft or loss, Promotion or donation; the row previews "0 → 10" and "100 → 110"](https://mobbin.com/screens/9628dd30-7311-4334-b9d2-6b93bd89eecc)
+- [Shopify (web) — "Updating inventory" flow: inline popover with "Adjust by", "(Original quantity: 0)", Reason "Correction (default)"; a second popover "Add Damaged"; Discard / Save bar; "Quantities updated" toast](https://mobbin.com/flows/6f31b520-0460-4338-962d-0805d862e1c5?tab=screens)
+- [Deel (web) — Archive asset modal: required Reason dropdown ("Broken by user"), optional notes, one confirm button](https://mobbin.com/screens/bff44042-5f07-4ef1-8bdc-e520cf1a4dae)
+- [Stripe (web) — Credit balance adjustment: starting balance and new balance side by side, adjustment type, amount, internal note](https://mobbin.com/screens/bd229058-a354-43cf-a92f-2680531ba5a8)
+- [Square (web) — Settings navigation with a dedicated "Adjustment reasons" page next to Inventory settings](https://mobbin.com/flows/934645c4-0752-4808-98e6-147a9afdc50e?tab=screens)
 
 What it does well
 - Shopify and Stripe both show before and after before the change is saved. The user sees the result of the adjustment, not just the delta.
@@ -154,12 +154,12 @@ Apply to Meraki
 ## 7. Activity / audit log
 
 References
-- [7shifts (web) — Activity Log: month stepper, "All Audit Types" and "All Employees" filters, rows of avatar, name, colored verb pill (Added / Deleted / Declined), object, timestamp, "Show Details"](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Deputy (web) — Timesheet history: grouped by day; each entry "name + action" with time; changed fields expand into a before → after row (Cost 90 → 0)](https://mobbin.com/screens/fd1a02ca-3bc4-47eb-bd05-a63926f531a3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Xero (web) — "History and notes" table on a record: Date, User, Action, Detail ("Total changed from 120.00 to 292.00"), with "Add note"](https://mobbin.com/screens/002c8c1f-505c-4bbf-a2de-54ac2578e2d7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Zendesk (web) — History: vertical timeline with a left rail to filter by user and by event type](https://mobbin.com/screens/22634310-09c4-4031-955f-b19edae488a0?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [7shifts (web) — Activity Log: month stepper, "All Audit Types" and "All Employees" filters, rows of avatar, name, colored verb pill (Added / Deleted / Declined), object, timestamp, "Show Details"](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378)
+- [Deputy (web) — Timesheet history: grouped by day; each entry "name + action" with time; changed fields expand into a before → after row (Cost 90 → 0)](https://mobbin.com/screens/fd1a02ca-3bc4-47eb-bd05-a63926f531a3)
+- [Xero (web) — "History and notes" table on a record: Date, User, Action, Detail ("Total changed from 120.00 to 292.00"), with "Add note"](https://mobbin.com/screens/002c8c1f-505c-4bbf-a2de-54ac2578e2d7)
+- [Zendesk (web) — History: vertical timeline with a left rail to filter by user and by event type](https://mobbin.com/screens/22634310-09c4-4031-955f-b19edae488a0)
 
-Also returned: [Basecamp — "History of changes" as a simple dotted timeline beside the item](https://mobbin.com/screens/07446502-ce66-4714-a13d-fd4d6b9707a9?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Better Stack — incident timeline mixing system events and human comments](https://mobbin.com/screens/f155b080-db3d-49b2-ba36-f47a0570db1f?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
+Also returned: [Basecamp — "History of changes" as a simple dotted timeline beside the item](https://mobbin.com/screens/07446502-ce66-4714-a13d-fd4d6b9707a9), [Better Stack — incident timeline mixing system events and human comments](https://mobbin.com/screens/f155b080-db3d-49b2-ba36-f47a0570db1f).
 
 What it does well
 - 7shifts leads with the person and a colored verb. The log can be skimmed for "Deleted" without reading.
@@ -178,11 +178,11 @@ Apply to Meraki
 ## 8. Low stock and reorder suggestions
 
 References
-- [Fresha (web) — Stock on hand report with a "Low stock level" column beside "Stock on hand"](https://mobbin.com/screens/17fb76f9-8b9d-4365-a4e3-dae35775780a?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Shopify (web) — Inventory table: Unavailable, Committed, Available, On hand, Incoming](https://mobbin.com/screens/d9deb551-88bf-4c93-91b3-43ef6659ccef?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Square (web) — Item library with a "Stock quantity" filter panel (operator such as "Greater than" plus an amount)](https://mobbin.com/screens/cf4e94c4-e74e-4c25-8bba-d47898ccd2ff?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Instacart (web) — "Buy it again": chips All items / Your aisles / Past orders / Saved, one-tap Add, and a "Likely out of stock" tag](https://mobbin.com/screens/f4b759b4-52a6-4331-9180-e21fb96becdf?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Programa (web) — Item panel with a Lead Time dropdown (In Stock, 1-2 weeks, 2-4 weeks, and so on) and a supplier field](https://mobbin.com/screens/e7439217-0d84-4334-8ea2-fc372db2a967?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Fresha (web) — Stock on hand report with a "Low stock level" column beside "Stock on hand"](https://mobbin.com/screens/17fb76f9-8b9d-4365-a4e3-dae35775780a)
+- [Shopify (web) — Inventory table: Unavailable, Committed, Available, On hand, Incoming](https://mobbin.com/screens/d9deb551-88bf-4c93-91b3-43ef6659ccef)
+- [Square (web) — Item library with a "Stock quantity" filter panel (operator such as "Greater than" plus an amount)](https://mobbin.com/screens/cf4e94c4-e74e-4c25-8bba-d47898ccd2ff)
+- [Instacart (web) — "Buy it again": chips All items / Your aisles / Past orders / Saved, one-tap Add, and a "Likely out of stock" tag](https://mobbin.com/screens/f4b759b4-52a6-4331-9180-e21fb96becdf)
+- [Programa (web) — Item panel with a Lead Time dropdown (In Stock, 1-2 weeks, 2-4 weeks, and so on) and a supplier field](https://mobbin.com/screens/e7439217-0d84-4334-8ea2-fc372db2a967)
 
 What it does well
 - Shopify's "Incoming" column stops double ordering: low stock that is already on order looks different from low stock that is not.
@@ -202,10 +202,10 @@ Apply to Meraki
 ## 9. Product (item) detail with stock history
 
 References
-- [Shopify (web) — Product page inventory card: per-location row of Unavailable, Committed, Available, On hand; "View adjustment history" link; SKU and barcode chips](https://mobbin.com/screens/baf38bbf-6371-4ba6-a32c-d35ad5f584c2?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Shopify (web) — Same card in edit state with quantities editable in place and an "Unsaved changes" bar](https://mobbin.com/screens/c4b861d5-b0db-49eb-bf7e-3d777a3c3dce?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Zoho CRM (web) — Product record: Overview / Timeline toggle, key fields at the top (vendor, quantity ordered, quantity in stock), a "Related List" rail](https://mobbin.com/screens/ba2433a6-6709-42d8-bb91-2def43b01982?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Uniswap (web) — Chart with a solid line up to a "Now" marker and a dashed projection after it, plus the caption "Amounts after now are projected and depend on future demand."](https://mobbin.com/screens/6ef0731b-fc66-4ec5-9b8f-0643734b2444?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify (web) — Product page inventory card: per-location row of Unavailable, Committed, Available, On hand; "View adjustment history" link; SKU and barcode chips](https://mobbin.com/screens/baf38bbf-6371-4ba6-a32c-d35ad5f584c2)
+- [Shopify (web) — Same card in edit state with quantities editable in place and an "Unsaved changes" bar](https://mobbin.com/screens/c4b861d5-b0db-49eb-bf7e-3d777a3c3dce)
+- [Zoho CRM (web) — Product record: Overview / Timeline toggle, key fields at the top (vendor, quantity ordered, quantity in stock), a "Related List" rail](https://mobbin.com/screens/ba2433a6-6709-42d8-bb91-2def43b01982)
+- [Uniswap (web) — Chart with a solid line up to a "Now" marker and a dashed projection after it, plus the caption "Amounts after now are projected and depend on future demand."](https://mobbin.com/screens/6ef0731b-fc66-4ec5-9b8f-0643734b2444)
 
 What it does well
 - Shopify shows one row per location inside the product, so two sites compare at a glance.
@@ -226,13 +226,13 @@ Apply to Meraki
 ## 10. Barcode scanner (iOS)
 
 References
-- [Shopify (iOS) — Inventory scanner: bracketed viewfinder on the top half; bottom sheet with "Last scanned item", "Scan barcode to adjust inventory" and a "Review scans" button](https://mobbin.com/screens/7a1afa26-153f-41da-9459-fdd306f93a21?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Shopify (iOS) — "Scanning a product" flow: after a scan the sheet shows thumbnail, name, variant, "Original: 100 (+1)", an editable quantity pill, Remove, and "Review 1 scan"; an unknown code shows "Barcode not found" and offers "Save barcode to this product?"](https://mobbin.com/flows/32f9bd70-e1b2-471b-b273-126e453b50a4?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Shopify (iOS) — "Inventory scanner" flow, 2 screens](https://mobbin.com/flows/89f70bf3-677a-4bdc-9490-97d1a83468cc?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Bevel (iOS) — Multi-scan: viewfinder, a tray of scanned thumbnails with a remove badge, Continue, and "Single scan" / "Manual" buttons](https://mobbin.com/screens/5e98cbdb-0e93-4d12-ba0f-0128b51c3f52?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [alias (iOS) — Barcode / Image toggle, instruction line, torch, and a results sheet with an empty-state sentence](https://mobbin.com/screens/02e74760-1f5b-4a99-9f79-7f65699b02b3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify (iOS) — Inventory scanner: bracketed viewfinder on the top half; bottom sheet with "Last scanned item", "Scan barcode to adjust inventory" and a "Review scans" button](https://mobbin.com/screens/7a1afa26-153f-41da-9459-fdd306f93a21)
+- [Shopify (iOS) — "Scanning a product" flow: after a scan the sheet shows thumbnail, name, variant, "Original: 100 (+1)", an editable quantity pill, Remove, and "Review 1 scan"; an unknown code shows "Barcode not found" and offers "Save barcode to this product?"](https://mobbin.com/flows/32f9bd70-e1b2-471b-b273-126e453b50a4?tab=screens)
+- [Shopify (iOS) — "Inventory scanner" flow, 2 screens](https://mobbin.com/flows/89f70bf3-677a-4bdc-9490-97d1a83468cc?tab=screens)
+- [Bevel (iOS) — Multi-scan: viewfinder, a tray of scanned thumbnails with a remove badge, Continue, and "Single scan" / "Manual" buttons](https://mobbin.com/screens/5e98cbdb-0e93-4d12-ba0f-0128b51c3f52)
+- [alias (iOS) — Barcode / Image toggle, instruction line, torch, and a results sheet with an empty-state sentence](https://mobbin.com/screens/02e74760-1f5b-4a99-9f79-7f65699b02b3)
 
-Also returned: [MacroFactor — Barcode / Label toggle with keyboard and torch buttons](https://mobbin.com/screens/82a2917c-ff5a-4216-aaed-f1180af145d1?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [CVS Health — "Place barcode in brackets"](https://mobbin.com/screens/6a97348c-46ce-4d27-86bc-214ba5c035a2?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
+Also returned: [MacroFactor — Barcode / Label toggle with keyboard and torch buttons](https://mobbin.com/screens/82a2917c-ff5a-4216-aaed-f1180af145d1), [CVS Health — "Place barcode in brackets"](https://mobbin.com/screens/6a97348c-46ce-4d27-86bc-214ba5c035a2).
 
 What it does well
 - Shopify keeps the camera live and puts the result in a sheet below it. The user scans the next item without dismissing anything.
@@ -252,12 +252,12 @@ Apply to Meraki
 ## 11. Passcode / PIN lock (iOS)
 
 References
-- [Starling (iOS) — "Enter your 6-digit passcode": brand at top, six boxes, "Forgot passcode", custom keypad with a Face ID key bottom left and delete bottom right](https://mobbin.com/screens/419cd61e-163c-4b82-9f44-e0b69e3944e6?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Revolut (iOS) — "Enter passcode": six dots, large borderless keypad, "Forgot your passcode?" at the bottom](https://mobbin.com/screens/081162b9-955f-4584-a006-048e557aa61e?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Crypto.com (iOS) — Passcode requested to confirm a single sensitive action, with the action named in the title bar and a Cancel button](https://mobbin.com/screens/299ac844-0702-48a7-8b6f-7c375cfa4297?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Afterpay (iOS) — "Set up a PIN code": four boxes, the active one outlined, system number pad](https://mobbin.com/screens/016c10b1-7379-4652-9623-e99e01f0f4c2?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Starling (iOS) — "Enter your 6-digit passcode": brand at top, six boxes, "Forgot passcode", custom keypad with a Face ID key bottom left and delete bottom right](https://mobbin.com/screens/419cd61e-163c-4b82-9f44-e0b69e3944e6)
+- [Revolut (iOS) — "Enter passcode": six dots, large borderless keypad, "Forgot your passcode?" at the bottom](https://mobbin.com/screens/081162b9-955f-4584-a006-048e557aa61e)
+- [Crypto.com (iOS) — Passcode requested to confirm a single sensitive action, with the action named in the title bar and a Cancel button](https://mobbin.com/screens/299ac844-0702-48a7-8b6f-7c375cfa4297)
+- [Afterpay (iOS) — "Set up a PIN code": four boxes, the active one outlined, system number pad](https://mobbin.com/screens/016c10b1-7379-4652-9623-e99e01f0f4c2)
 
-Also returned: [X — "Confirm your PIN" second-entry step](https://mobbin.com/screens/207325fd-b54b-4ae2-8909-074eca4d7ce3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [One — "Create a passcode" with the last digit briefly visible](https://mobbin.com/screens/f67bf764-4c9f-4b0a-a064-e5caf95c6b3a?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
+Also returned: [X — "Confirm your PIN" second-entry step](https://mobbin.com/screens/207325fd-b54b-4ae2-8909-074eca4d7ce3), [One — "Create a passcode" with the last digit briefly visible](https://mobbin.com/screens/f67bf764-4c9f-4b0a-a064-e5caf95c6b3a).
 
 What it does well
 - A custom keypad filling the lower half is reachable with one thumb and auto-submits on the last digit. No Continue button.
@@ -275,12 +275,12 @@ Apply to Meraki
 ## 12. Analytics / reports dashboard
 
 References
-- [Arcade (web) — Insights: five KPI tiles, each with a value and a change chip; hovering explains the number in a sentence ("70% of players clicked on a CTA (352 of 500). A decrease of 5%... compared to the previous period of the same length."); the chart below is titled with a finding, not a metric name](https://mobbin.com/screens/7bc9c360-fe3b-405c-9ee7-bdbfbdd0cbcb?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [incident.io (web) — Insights tab: a section title with one line on what to look for, comparison chips ("All incidents: No change", "Minor incidents: -50%"), a stacked bar by severity, and a tooltip comparing two date ranges](https://mobbin.com/screens/8dce681f-436f-4270-afe8-4984d08b59f3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Featurebase (web) — Stat tiles that act as tabs over one area chart; range menu (Today, Yesterday, Last 7 days, Last 30 days, Last 12 months); "Top" lists with inline bars](https://mobbin.com/screens/c2c26f4e-bb5f-4900-bea6-b435f3826979?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Searchable (web) — Trend line above a color-scaled table (rows by brand, columns by position)](https://mobbin.com/screens/f6a0bc31-f978-4c97-86b7-827682662c9d?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Arcade (web) — Insights: five KPI tiles, each with a value and a change chip; hovering explains the number in a sentence ("70% of players clicked on a CTA (352 of 500). A decrease of 5%... compared to the previous period of the same length."); the chart below is titled with a finding, not a metric name](https://mobbin.com/screens/7bc9c360-fe3b-405c-9ee7-bdbfbdd0cbcb)
+- [incident.io (web) — Insights tab: a section title with one line on what to look for, comparison chips ("All incidents: No change", "Minor incidents: -50%"), a stacked bar by severity, and a tooltip comparing two date ranges](https://mobbin.com/screens/8dce681f-436f-4270-afe8-4984d08b59f3)
+- [Featurebase (web) — Stat tiles that act as tabs over one area chart; range menu (Today, Yesterday, Last 7 days, Last 30 days, Last 12 months); "Top" lists with inline bars](https://mobbin.com/screens/c2c26f4e-bb5f-4900-bea6-b435f3826979)
+- [Searchable (web) — Trend line above a color-scaled table (rows by brand, columns by position)](https://mobbin.com/screens/f6a0bc31-f978-4c97-86b7-827682662c9d)
 
-Also returned: [Reddit — Trends: big number with a change chip "from previous month" over a line chart](https://mobbin.com/screens/b6e506f0-d945-4290-8f0c-6ea383e1463b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
+Also returned: [Reddit — Trends: big number with a change chip "from previous month" over a line chart](https://mobbin.com/screens/b6e506f0-d945-4290-8f0c-6ea383e1463b).
 
 What it does well
 - Arcade writes the takeaway as the chart title and explains each KPI in plain words with the comparison period stated.
@@ -301,12 +301,12 @@ Apply to Meraki
 ## 13. Anomaly / flagged-item review queue
 
 References
-- [Deel (web) — "Action required" with a count badge in the side nav; table rows with a status pill ("Pending your approval") and approve / deny icons per row; bulk "Approve all your pending" and "Deny all your pending"](https://mobbin.com/screens/b6d82ee0-8694-4f55-a1d5-9f0964c8b13c?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Reddit (web) — Mod Queue: tabs Needs Review / Reported / Removed / Edited / Unmoderated; each card carries a reason tag ("This is spam") and inline actions; a toast confirms "1 action successful"](https://mobbin.com/screens/1caf9bf6-61a5-4cc2-b63f-705d756973f5?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Navan (web) — Transactions with tabs All / Flagged (count) / Info requested / ...; one line under the tab says what "Flagged" means](https://mobbin.com/screens/06edd93a-1f54-496f-8632-20a56c50dba1?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Xero (web) — Duplicate bill review: suspected duplicates grouped into expandable rows per contact ("3 Bills"), a "Keep all" action per group, and a note when a group was reviewed before](https://mobbin.com/screens/eaa61031-530a-4257-8597-19988a07959f?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Deel (web) — "Action required" with a count badge in the side nav; table rows with a status pill ("Pending your approval") and approve / deny icons per row; bulk "Approve all your pending" and "Deny all your pending"](https://mobbin.com/screens/b6d82ee0-8694-4f55-a1d5-9f0964c8b13c)
+- [Reddit (web) — Mod Queue: tabs Needs Review / Reported / Removed / Edited / Unmoderated; each card carries a reason tag ("This is spam") and inline actions; a toast confirms "1 action successful"](https://mobbin.com/screens/1caf9bf6-61a5-4cc2-b63f-705d756973f5)
+- [Navan (web) — Transactions with tabs All / Flagged (count) / Info requested / ...; one line under the tab says what "Flagged" means](https://mobbin.com/screens/06edd93a-1f54-496f-8632-20a56c50dba1)
+- [Xero (web) — Duplicate bill review: suspected duplicates grouped into expandable rows per contact ("3 Bills"), a "Keep all" action per group, and a note when a group was reviewed before](https://mobbin.com/screens/eaa61031-530a-4257-8597-19988a07959f)
 
-Also returned: [Stripe — Radar manual reviews: counts sent to review and in review, with an outcomes table](https://mobbin.com/screens/d4df0ce4-30b8-4770-bfb6-eb8b553bb2e9?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [QuickBooks — Pending / Posted / Excluded segmented control with counts](https://mobbin.com/screens/8fd16d88-dd92-4c23-a3d5-bc5cebd032ca?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
+Also returned: [Stripe — Radar manual reviews: counts sent to review and in review, with an outcomes table](https://mobbin.com/screens/d4df0ce4-30b8-4770-bfb6-eb8b553bb2e9), [QuickBooks — Pending / Posted / Excluded segmented control with counts](https://mobbin.com/screens/8fd16d88-dd92-4c23-a3d5-bc5cebd032ca).
 
 What it does well
 - The queue has a count badge in navigation. It is a to-do list, not a report.
@@ -327,10 +327,10 @@ Apply to Meraki
 ## 14. Team members, roles and permissions
 
 References
-- [Lyssna (web) — Team members: invite by email with a role picker; the role menu describes each role in one sentence (Admin: full access including team and billing; Editor; Viewer); separate Invited and Collaborators lists; Resend invitation](https://mobbin.com/screens/249efdbd-e4f4-4fc7-a442-97f80c2c9a68?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Bonsai (web) — Team table: name, email, role pill (Owner / Partner / Collaborator), scope ("All Projects" or "1 Project"), joined or "Invite Pending"](https://mobbin.com/screens/1b575eab-0659-4b26-bc02-f27cce0b7e9c?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Wix (web) — Roles & Permissions: filters by role, table of name, role, joined on with a Pending badge; "Manage Roles" and "Invite Collaborators"](https://mobbin.com/screens/a4a3b2f6-f8ef-43cf-a3be-e6a4f4983cd0?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Zendesk (web) — One member's "Roles and access" tab as a small matrix: area, role dropdown, access checkbox](https://mobbin.com/screens/2f058231-0bcf-4abd-bb73-67dc5033b242?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Lyssna (web) — Team members: invite by email with a role picker; the role menu describes each role in one sentence (Admin: full access including team and billing; Editor; Viewer); separate Invited and Collaborators lists; Resend invitation](https://mobbin.com/screens/249efdbd-e4f4-4fc7-a442-97f80c2c9a68)
+- [Bonsai (web) — Team table: name, email, role pill (Owner / Partner / Collaborator), scope ("All Projects" or "1 Project"), joined or "Invite Pending"](https://mobbin.com/screens/1b575eab-0659-4b26-bc02-f27cce0b7e9c)
+- [Wix (web) — Roles & Permissions: filters by role, table of name, role, joined on with a Pending badge; "Manage Roles" and "Invite Collaborators"](https://mobbin.com/screens/a4a3b2f6-f8ef-43cf-a3be-e6a4f4983cd0)
+- [Zendesk (web) — One member's "Roles and access" tab as a small matrix: area, role dropdown, access checkbox](https://mobbin.com/screens/2f058231-0bcf-4abd-bb73-67dc5033b242)
 
 What it does well
 - Lyssna explains each role where it is chosen. Nobody needs a separate permissions page to pick correctly.
@@ -351,12 +351,12 @@ Apply to Meraki
 ## 15. Notification preferences and digest settings
 
 References
-- [Klaviyo (web) — A checkbox opens each section; frequency as radios (Immediately / daily / weekly); "Send daily notifications on" time and timezone; weekly summary with day, time, timezone; recipients as chips chosen from account users](https://mobbin.com/screens/9c81deb8-8d8d-4954-9a35-060e2e2304c1?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Vanta (web) — "My alerts" as toggles with a channel dropdown and a note that alerts are batched; "Email digests" as toggles with a description, a frequency select and sub-toggles for categories to include](https://mobbin.com/screens/72dcdeac-877c-4a2e-a970-8065f4a3fa34?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Rox (web) — Frequency per insight type (Daily / None) and a "Digest Email" block with frequency and an "Include in digest" checklist where each item has a description](https://mobbin.com/screens/dd09330b-9025-45dd-affc-908f138c037d?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Hotjar (web) — Weekly summary emails with a checkbox per site, grouped by organization](https://mobbin.com/screens/f9a70dd3-b0af-4a79-9ebd-8aa15305465b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Klaviyo (web) — A checkbox opens each section; frequency as radios (Immediately / daily / weekly); "Send daily notifications on" time and timezone; weekly summary with day, time, timezone; recipients as chips chosen from account users](https://mobbin.com/screens/9c81deb8-8d8d-4954-9a35-060e2e2304c1)
+- [Vanta (web) — "My alerts" as toggles with a channel dropdown and a note that alerts are batched; "Email digests" as toggles with a description, a frequency select and sub-toggles for categories to include](https://mobbin.com/screens/72dcdeac-877c-4a2e-a970-8065f4a3fa34)
+- [Rox (web) — Frequency per insight type (Daily / None) and a "Digest Email" block with frequency and an "Include in digest" checklist where each item has a description](https://mobbin.com/screens/dd09330b-9025-45dd-affc-908f138c037d)
+- [Hotjar (web) — Weekly summary emails with a checkbox per site, grouped by organization](https://mobbin.com/screens/f9a70dd3-b0af-4a79-9ebd-8aa15305465b)
 
-Also returned: [Wrike — "Send report weekly on Monday at 6:00" and "monthly on the last Monday at 8:00" as inline sentences](https://mobbin.com/screens/a6797df0-83df-4032-8a5c-49e508b1fa2b?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Trello — Never / Periodically / Instantly](https://mobbin.com/screens/bb5b65c3-a4bb-44bf-9469-0d580adcb083?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp).
+Also returned: [Wrike — "Send report weekly on Monday at 6:00" and "monthly on the last Monday at 8:00" as inline sentences](https://mobbin.com/screens/a6797df0-83df-4032-8a5c-49e508b1fa2b), [Trello — Never / Periodically / Instantly](https://mobbin.com/screens/bb5b65c3-a4bb-44bf-9469-0d580adcb083).
 
 What it does well
 - Alerts (something happened) and digests (a summary on a schedule) are separate blocks. Vanta and Rox both do this.
@@ -374,10 +374,10 @@ Apply to Meraki
 ## 16. Stock transfer between locations
 
 References
-- [Shopify (web) — Transfers list: metric strip for the last 30 days (acceptance rate, total shipped, total received, total ordered, unique SKUs); table of transfer number, Origin, Destination, Status, Received "0 of 200", Expected arrival; "Create transfer"](https://mobbin.com/screens/79d41cc7-0344-471a-be0b-016cffecb047?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Wise (web) — Move between two of your own accounts: From with "Available" shown underneath, a swap button, To, one confirm button](https://mobbin.com/screens/1b06b1af-0d92-4b1f-b872-99b5bbea5627?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Deel (web) — Assets with an "In transit" segment in the status bar and a location filter](https://mobbin.com/screens/27f3bda0-f620-443a-b3c6-61a87141e9c5?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [OpenSea (web) — Transfer sheet: destination, the item with a quantity stepper, then "Review Transfer"](https://mobbin.com/screens/45f5d78e-3ee4-45a5-8285-12ada86d5b26?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify (web) — Transfers list: metric strip for the last 30 days (acceptance rate, total shipped, total received, total ordered, unique SKUs); table of transfer number, Origin, Destination, Status, Received "0 of 200", Expected arrival; "Create transfer"](https://mobbin.com/screens/79d41cc7-0344-471a-be0b-016cffecb047)
+- [Wise (web) — Move between two of your own accounts: From with "Available" shown underneath, a swap button, To, one confirm button](https://mobbin.com/screens/1b06b1af-0d92-4b1f-b872-99b5bbea5627)
+- [Deel (web) — Assets with an "In transit" segment in the status bar and a location filter](https://mobbin.com/screens/27f3bda0-f620-443a-b3c6-61a87141e9c5)
+- [OpenSea (web) — Transfer sheet: destination, the item with a quantity stepper, then "Review Transfer"](https://mobbin.com/screens/45f5d78e-3ee4-45a5-8285-12ada86d5b26)
 
 What it does well
 - Shopify treats a transfer like a small order: origin, destination, status, and received-of-sent. The sending and receiving sides are both recorded.
@@ -398,11 +398,11 @@ Apply to Meraki
 ## 17. Mobile bottom tab navigation
 
 References
-- [Shopify (iOS) — Floating tab bar: search on its own at the left, a center pill with Home, Orders, Products and menu, and a separate round button at the right](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Shopify (iOS) — The Products title opens a switcher menu: Products, Collections, Inventory, Purchase orders, Transfers, Gift cards, and "Scan inventory" below a divider](https://mobbin.com/flows/32f9bd70-e1b2-471b-b273-126e453b50a4?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [alias (iOS) — Five labeled tabs: Home, Search, Inventory, Orders, Account](https://mobbin.com/screens/e503d642-64d5-4b4c-8125-f221f0451ab6?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Chick-fil-A (iOS) — Five tabs with Scan in the center position](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
-- [Blank Street (iOS) — Location switcher pill at the top of the screen, category tabs under it, five-tab bar](https://mobbin.com/screens/164e3c24-fdcc-432d-b0d1-23884cd616df?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp)
+- [Shopify (iOS) — Floating tab bar: search on its own at the left, a center pill with Home, Orders, Products and menu, and a separate round button at the right](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7)
+- [Shopify (iOS) — The Products title opens a switcher menu: Products, Collections, Inventory, Purchase orders, Transfers, Gift cards, and "Scan inventory" below a divider](https://mobbin.com/flows/32f9bd70-e1b2-471b-b273-126e453b50a4?tab=screens)
+- [alias (iOS) — Five labeled tabs: Home, Search, Inventory, Orders, Account](https://mobbin.com/screens/e503d642-64d5-4b4c-8125-f221f0451ab6)
+- [Chick-fil-A (iOS) — Five tabs with Scan in the center position](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17)
+- [Blank Street (iOS) — Location switcher pill at the top of the screen, category tabs under it, five-tab bar](https://mobbin.com/screens/164e3c24-fdcc-432d-b0d1-23884cd616df)
 
 What it does well
 - Shopify keeps four or five tabs and folds the long tail (purchase orders, transfers, scan) into a title switcher inside one tab.
@@ -431,20 +431,20 @@ Apply to Meraki
 | Inventory list / dashboard | Summary strip with stacked status bar per location, then a table with on hand next to par and a status pill; cards on mobile | [Deel Assets](https://mobbin.com/screens/966dd7a5-28c6-4144-8a9d-a32e7e1f24fd), [Fresha Stock on hand](https://mobbin.com/screens/17fb76f9-8b9d-4365-a4e3-dae35775780a) |
 | Mobile count row | Shelf-ordered rows with minus / value / plus stepper and a fill-level control; one Save | [Shopify Inventory sheet](https://mobbin.com/screens/78129b1d-65a8-4e90-907f-b112f819f4f6) |
 | Purchase order | Vendor → location header, lines showing on hand and par, explicit Draft → Ordered step, history on the order | [Shopify Create PO](https://mobbin.com/screens/5528f405-0e95-4df2-90ff-6457bbf9ce15), [Fresha stock order](https://mobbin.com/screens/7799d93a-bb75-44bc-822b-52d1c888bf41) |
-| Stocktake | Count → Review (Uncounted / Unmatched / Matched) → Complete, with pause and resume, counted-by and reviewed-by; expected quantity hidden while counting | [Fresha stocktake flow](https://mobbin.com/flows/fef047c4-690f-473a-8f7f-e4b06044e36c?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Receiving | Per-line Accept and Reject quantities with "All" shortcuts and progress bars; order stays open when partial | [Shopify receiving flow](https://mobbin.com/flows/7fb1788e-8f30-42a7-aacb-be61fffa681b?tab=screens&utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Stock adjustment | Sheet with Add / Remove / Set to, required reason from a fixed list, before → after preview | [Shopify adjust with reason](https://mobbin.com/screens/9628dd30-7311-4334-b9d2-6b93bd89eecc?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Audit log | Person + colored verb + object rows, before → after detail on expand, filters by person and action type; same rows on the item page | [7shifts Activity Log](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Deputy history](https://mobbin.com/screens/fd1a02ca-3bc4-47eb-bd05-a63926f531a3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Low stock / reorder | Restock list grouped by vendor with on hand, par, on order and suggested quantity; one button creates the order | [Shopify Inventory with Incoming](https://mobbin.com/screens/d9deb551-88bf-4c93-91b3-43ef6659ccef?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Instacart Buy it again](https://mobbin.com/screens/f4b759b4-52a6-4331-9180-e21fb96becdf?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Item detail | Per-location stock rows, Overview / History tabs, step chart with par line and dashed forecast | [Shopify product inventory card](https://mobbin.com/screens/baf38bbf-6371-4ba6-a32c-d35ad5f584c2?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Uniswap projected line](https://mobbin.com/screens/6ef0731b-fc66-4ec5-9b8f-0643734b2444?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Barcode scanner | Live camera on top, last-scanned sheet below with editable quantity, batch review, link unknown barcode, manual entry and torch | [Shopify Inventory scanner](https://mobbin.com/screens/7a1afa26-153f-41da-9459-fdd306f93a21?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| PIN lock | Pick person, then 4-digit auto-submit keypad; same screen reused as step-up for sensitive actions | [Starling passcode](https://mobbin.com/screens/419cd61e-163c-4b82-9f44-e0b69e3944e6?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Crypto.com confirm with passcode](https://mobbin.com/screens/299ac844-0702-48a7-8b6f-7c375cfa4297?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Reports dashboard | KPI tiles with change versus previous period, sentence-style insight cards, one switchable chart | [Arcade Insights](https://mobbin.com/screens/7bc9c360-fe3b-405c-9ee7-bdbfbdd0cbcb?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [incident.io Insights](https://mobbin.com/screens/8dce681f-436f-4270-afe8-4984d08b59f3?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Review queue | Badged queue with tabs Needs review / Info requested / Resolved, reason shown on each card, per-item decisions | [Reddit Mod Queue](https://mobbin.com/screens/1caf9bf6-61a5-4cc2-b63f-705d756973f5?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Navan Flagged tab](https://mobbin.com/screens/06edd93a-1f54-496f-8632-20a56c50dba1?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Team and roles | Table with role pill and location scope; four fixed roles described in the picker | [Lyssna team](https://mobbin.com/screens/249efdbd-e4f4-4fc7-a442-97f80c2c9a68?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Bonsai team](https://mobbin.com/screens/1b575eab-0659-4b26-bc02-f27cce0b7e9c?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Notification settings | Alerts and digests as separate blocks; schedule as a sentence; choose sections and locations; recipient chips | [Klaviyo notifications](https://mobbin.com/screens/9c81deb8-8d8d-4954-9a35-060e2e2304c1?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Vanta digests](https://mobbin.com/screens/72dcdeac-877c-4a2e-a970-8065f4a3fa34?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Stock transfer | From / To with swap and available shown; Sent → In transit → Received with received-of-sent | [Shopify Transfers](https://mobbin.com/screens/79d41cc7-0344-471a-be0b-016cffecb047?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Wise move](https://mobbin.com/screens/1b06b1af-0d92-4b1f-b872-99b5bbea5627?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
-| Mobile navigation | Five labeled tabs with Scan in the center, title switcher inside Orders, location pill on every screen | [Shopify iOS tab bar](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp), [Chick-fil-A tabs](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17?utm_source=claude-code&utm_medium=ai-assistant&utm_source_platform=mcp) |
+| Stocktake | Count → Review (Uncounted / Unmatched / Matched) → Complete, with pause and resume, counted-by and reviewed-by; expected quantity hidden while counting | [Fresha stocktake flow](https://mobbin.com/flows/fef047c4-690f-473a-8f7f-e4b06044e36c?tab=screens) |
+| Receiving | Per-line Accept and Reject quantities with "All" shortcuts and progress bars; order stays open when partial | [Shopify receiving flow](https://mobbin.com/flows/7fb1788e-8f30-42a7-aacb-be61fffa681b?tab=screens) |
+| Stock adjustment | Sheet with Add / Remove / Set to, required reason from a fixed list, before → after preview | [Shopify adjust with reason](https://mobbin.com/screens/9628dd30-7311-4334-b9d2-6b93bd89eecc) |
+| Audit log | Person + colored verb + object rows, before → after detail on expand, filters by person and action type; same rows on the item page | [7shifts Activity Log](https://mobbin.com/screens/8b845427-b403-4eb7-87c9-aa771a00d378), [Deputy history](https://mobbin.com/screens/fd1a02ca-3bc4-47eb-bd05-a63926f531a3) |
+| Low stock / reorder | Restock list grouped by vendor with on hand, par, on order and suggested quantity; one button creates the order | [Shopify Inventory with Incoming](https://mobbin.com/screens/d9deb551-88bf-4c93-91b3-43ef6659ccef), [Instacart Buy it again](https://mobbin.com/screens/f4b759b4-52a6-4331-9180-e21fb96becdf) |
+| Item detail | Per-location stock rows, Overview / History tabs, step chart with par line and dashed forecast | [Shopify product inventory card](https://mobbin.com/screens/baf38bbf-6371-4ba6-a32c-d35ad5f584c2), [Uniswap projected line](https://mobbin.com/screens/6ef0731b-fc66-4ec5-9b8f-0643734b2444) |
+| Barcode scanner | Live camera on top, last-scanned sheet below with editable quantity, batch review, link unknown barcode, manual entry and torch | [Shopify Inventory scanner](https://mobbin.com/screens/7a1afa26-153f-41da-9459-fdd306f93a21) |
+| PIN lock | Pick person, then 4-digit auto-submit keypad; same screen reused as step-up for sensitive actions | [Starling passcode](https://mobbin.com/screens/419cd61e-163c-4b82-9f44-e0b69e3944e6), [Crypto.com confirm with passcode](https://mobbin.com/screens/299ac844-0702-48a7-8b6f-7c375cfa4297) |
+| Reports dashboard | KPI tiles with change versus previous period, sentence-style insight cards, one switchable chart | [Arcade Insights](https://mobbin.com/screens/7bc9c360-fe3b-405c-9ee7-bdbfbdd0cbcb), [incident.io Insights](https://mobbin.com/screens/8dce681f-436f-4270-afe8-4984d08b59f3) |
+| Review queue | Badged queue with tabs Needs review / Info requested / Resolved, reason shown on each card, per-item decisions | [Reddit Mod Queue](https://mobbin.com/screens/1caf9bf6-61a5-4cc2-b63f-705d756973f5), [Navan Flagged tab](https://mobbin.com/screens/06edd93a-1f54-496f-8632-20a56c50dba1) |
+| Team and roles | Table with role pill and location scope; four fixed roles described in the picker | [Lyssna team](https://mobbin.com/screens/249efdbd-e4f4-4fc7-a442-97f80c2c9a68), [Bonsai team](https://mobbin.com/screens/1b575eab-0659-4b26-bc02-f27cce0b7e9c) |
+| Notification settings | Alerts and digests as separate blocks; schedule as a sentence; choose sections and locations; recipient chips | [Klaviyo notifications](https://mobbin.com/screens/9c81deb8-8d8d-4954-9a35-060e2e2304c1), [Vanta digests](https://mobbin.com/screens/72dcdeac-877c-4a2e-a970-8065f4a3fa34) |
+| Stock transfer | From / To with swap and available shown; Sent → In transit → Received with received-of-sent | [Shopify Transfers](https://mobbin.com/screens/79d41cc7-0344-471a-be0b-016cffecb047), [Wise move](https://mobbin.com/screens/1b06b1af-0d92-4b1f-b872-99b5bbea5627) |
+| Mobile navigation | Five labeled tabs with Scan in the center, title switcher inside Orders, location pill on every screen | [Shopify iOS tab bar](https://mobbin.com/screens/1c61253e-04b1-4d58-bdd5-4ed0affe6da7), [Chick-fil-A tabs](https://mobbin.com/screens/6e604332-f105-4320-a1a6-687f78d88d17) |
 
 ## Gaps in the research
 
