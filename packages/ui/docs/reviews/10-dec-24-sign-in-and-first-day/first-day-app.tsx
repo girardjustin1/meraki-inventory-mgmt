@@ -52,7 +52,7 @@ export const FirstDayApp = () => {
     if (stage === "who")
         return (
             <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-secondary font-body text-primary">
-                <header className="flex items-center gap-1 border-b border-secondary bg-primary py-2 pr-4 pl-1.5">
+                <header className="flex items-center gap-1 border-b border-secondary bg-primary pt-[calc(0.5rem+var(--safe-top))] pr-4 pb-2 pl-1.5">
                     <AriaButton
                         aria-label="Back to the sign-in page"
                         onPress={() => setStage("door")}

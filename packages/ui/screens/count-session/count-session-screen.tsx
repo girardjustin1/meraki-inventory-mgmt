@@ -297,7 +297,7 @@ export const CountSessionScreen = ({ sessionId = "cs-lyn-cleaning", initialStep 
     return (
         <AppShell activeUrl={ROUTES.counts} location={session.locationId} user={counter} immersive>
             <div className="flex min-h-dvh flex-col">
-                <header className="sticky top-0 z-20 border-b border-secondary bg-primary/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+                <header className="sticky top-0 z-20 border-b border-secondary bg-primary/95 pt-[var(--safe-top)] backdrop-blur">
                     <div className={cx(column, "flex flex-col gap-2 py-2.5")}>
                         <div className="flex items-center gap-2">
                             <a

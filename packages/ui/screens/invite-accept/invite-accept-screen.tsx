@@ -273,7 +273,7 @@ export const InviteAcceptScreen = ({
 
     return (
         <div className="grid min-h-dvh bg-primary lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <main className="relative flex min-h-dvh flex-col overflow-hidden px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+var(--safe-bottom))] sm:px-10 lg:px-16 lg:py-10">
+            <main className="relative flex min-h-dvh flex-col overflow-hidden px-6 pt-[calc(1.5rem+var(--safe-top))] pb-[calc(1.5rem+var(--safe-bottom))] sm:px-10 lg:px-16 lg:py-10">
                 {/* Phone only: a soft tint, standing in for the brand panel. The brand is the plain wordmark: no mark beside it. */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-linear-to-b from-brand-50 to-transparent lg:hidden" />
 

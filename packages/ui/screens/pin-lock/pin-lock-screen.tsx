@@ -175,7 +175,7 @@ export const PinLockScreen = ({
         <div className="relative flex min-h-dvh flex-col overflow-hidden bg-secondary_alt">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-brand-50 to-transparent" />
 
-            <header className="relative flex h-14 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] lg:px-8">
+            <header className="relative flex h-[calc(3.5rem+var(--safe-top))] items-center justify-between gap-3 px-4 pt-[var(--safe-top)] lg:px-8">
                 {stepUp && !done ? (
                     <button
                         type="button"

@@ -401,7 +401,7 @@ const InviteFlow = ({ viewer, members, pending, initialDraft, initialStep = "who
             <Modal className="max-sm:h-dvh max-sm:max-h-dvh max-sm:rounded-none sm:max-w-xl">
                 <Dialog aria-label="Invite someone" className="max-sm:h-full sm:rounded-2xl">
                     <div className="flex min-h-full w-full flex-col">
-                        <header className="sticky top-0 z-10 flex flex-col gap-3 border-b border-secondary bg-primary px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 sm:px-6 sm:pt-5">
+                        <header className="sticky top-0 z-10 flex flex-col gap-3 border-b border-secondary bg-primary px-5 pt-[calc(1rem+var(--safe-top))] pb-4 sm:px-6 sm:pt-5">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex min-w-0 flex-col gap-0.5">
                                     <h2 className="text-lg font-semibold text-primary">{step === "created" ? "Invite created" : "Invite someone"}</h2>

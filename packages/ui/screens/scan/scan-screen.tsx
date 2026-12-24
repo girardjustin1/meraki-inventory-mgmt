@@ -714,7 +714,7 @@ export const ScanScreen = ({
                 />
 
                 <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-6">
-                    <div className="bg-primary-solid pt-[env(safe-area-inset-top)] lg:sticky lg:top-8 lg:overflow-hidden lg:rounded-2xl lg:pt-0">
+                    <div className="bg-primary-solid pt-[var(--safe-top)] lg:sticky lg:top-8 lg:overflow-hidden lg:rounded-2xl lg:pt-0">
                         <div className="flex items-center justify-between gap-2 px-2 pt-1 text-white lg:hidden">
                             <a
                                 href={ROUTES.home}

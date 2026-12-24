@@ -21,7 +21,7 @@ export const quietButton =
 
 /** The bar at the top of every job: the menu on the left, what this page is, the person on the right. */
 export const TopBar = ({ title, sub, user, onMenu }: { title: string; sub?: string; user?: User; onMenu?: () => void }) => (
-    <header className="flex items-center gap-1 border-b border-secondary bg-primary py-2 pr-3 pl-1.5">
+    <header className="flex items-center gap-1 border-b border-secondary bg-primary pt-[calc(0.5rem+var(--safe-top))] pr-3 pb-2 pl-1.5">
         {onMenu ? (
             <AriaButton
                 aria-label="Open the menu"
@@ -86,7 +86,7 @@ export const ScanSheet = ({
         >
             <AriaModal className="flex size-full max-w-md flex-col bg-secondary font-body text-primary">
                 <AriaDialog aria-label="Scan" className="flex min-h-0 flex-1 flex-col overflow-y-auto outline-hidden">
-                    <header className="flex items-center justify-between gap-3 bg-primary py-2 pr-2 pl-4">
+                    <header className="flex items-center justify-between gap-3 bg-primary pt-[calc(0.5rem+var(--safe-top))] pr-2 pb-2 pl-4">
                         <h2 className="text-lg font-semibold">Scan</h2>
                         <AriaButton
                             aria-label="Close the scanner"

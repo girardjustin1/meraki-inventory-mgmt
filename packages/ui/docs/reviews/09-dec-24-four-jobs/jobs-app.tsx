@@ -259,7 +259,7 @@ export const JobsApp = ({
                 className="fixed inset-0 z-50 flex justify-start bg-overlay/70 data-entering:duration-200 data-entering:animate-in data-entering:fade-in data-exiting:duration-150 data-exiting:animate-out data-exiting:fade-out motion-reduce:animate-none"
             >
                 <AriaModal className="h-dvh w-84 max-w-[88vw] bg-primary font-body text-primary shadow-xl data-entering:duration-200 data-entering:ease-out data-entering:animate-in data-entering:slide-in-from-left data-exiting:duration-150 data-exiting:ease-in data-exiting:animate-out data-exiting:slide-out-to-left motion-reduce:animate-none">
-                    <AriaDialog aria-label="Menu" className="flex h-full flex-col overflow-y-auto pb-[var(--safe-bottom)] outline-hidden">
+                    <AriaDialog aria-label="Menu" className="flex h-full flex-col overflow-y-auto pt-[var(--safe-top)] pb-[var(--safe-bottom)] outline-hidden">
                         <div className="border-b border-secondary px-4 pt-4 pb-3">
                             <div className="flex items-center gap-3">
                                 <Avatar size="lg" initials={initialsOf(user.name)} alt={user.name} />

@@ -242,7 +242,7 @@ export const RoomWalk = ({
                     room && "max-lg:hidden",
                 )}
             >
-                <header className="bg-primary px-4 pt-5 pb-4 lg:px-5">
+                <header className="bg-primary px-4 pt-[calc(1.25rem+var(--safe-top))] pb-4 lg:px-5">
                     <p className="text-sm font-medium text-tertiary">{eyebrow}</p>
                     <Heading className="mt-0.5 text-display-xs font-semibold">Pick a room</Heading>
                     <div className="mt-3 flex items-center gap-3">
@@ -318,7 +318,7 @@ export const RoomWalk = ({
                 )}
                 {room && (
                     <>
-                        <header className="sticky top-0 z-10 border-b border-secondary bg-primary px-4 pt-3 pb-3 lg:px-6">
+                        <header className="sticky top-0 z-10 border-b border-secondary bg-primary px-4 pt-[calc(0.75rem+var(--safe-top))] pb-3 lg:px-6">
                             <AriaButton
                                 onPress={() => setRoomId(null)}
                                 className="-ml-1.5 flex min-h-11 cursor-pointer items-center gap-1 rounded-lg px-1.5 text-sm font-semibold text-brand-secondary outline-focus-ring focus-visible:outline-2 lg:hidden"

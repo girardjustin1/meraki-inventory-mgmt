@@ -150,7 +150,7 @@ export const PhoneSignIn = ({
         <div className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col bg-primary font-body text-primary">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-brand-50 to-transparent" />
 
-            <main className="relative flex flex-1 flex-col gap-7 px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+var(--safe-bottom))]">
+            <main className="relative flex flex-1 flex-col gap-7 px-5 pt-[calc(1.25rem+var(--safe-top))] pb-[calc(1.5rem+var(--safe-bottom))]">
                 {/* The word on its own: no mark beside it. */}
                 <MerakiLogo className="h-8 self-start" />
 

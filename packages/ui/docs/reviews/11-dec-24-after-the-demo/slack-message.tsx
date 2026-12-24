@@ -74,7 +74,7 @@ export const SlackMessage = ({ state = "new", takenBy = "Sam Patel", viewer = "T
 
     return (
         <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-primary font-body text-primary">
-            <p role="note" className="bg-warning-primary px-4 py-2.5 text-sm font-medium text-warning-primary">
+            <p role="note" className="bg-warning-primary px-4 pt-[calc(0.625rem+var(--safe-top))] pb-2.5 text-sm font-medium text-warning-primary">
                 Staged. Nothing is connected to Slack, and no message is sent.
             </p>
 

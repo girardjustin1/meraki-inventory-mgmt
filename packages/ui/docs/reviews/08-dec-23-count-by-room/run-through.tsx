@@ -364,7 +364,7 @@ export const RunThrough = ({ location = "lynnfield", mode = "count", initialStep
 
     return (
         <div className="flex min-h-dvh flex-col bg-secondary font-body text-primary">
-            <header className="border-b border-secondary bg-primary px-4 pt-4 pb-3 lg:px-6">
+            <header className="border-b border-secondary bg-primary px-4 pt-[calc(1rem+var(--safe-top))] pb-3 lg:px-6">
                 <div className="flex items-start justify-between gap-3">
                     {onMenu && (
                         <AriaButton

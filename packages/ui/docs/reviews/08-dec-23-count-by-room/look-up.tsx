@@ -299,7 +299,7 @@ export const LookUp = ({ location = "lynnfield", initialStep = "home", initialQu
                     step !== "home" && "max-lg:hidden",
                 )}
             >
-                <header className="bg-primary px-4 pt-5 pb-4 lg:px-5">
+                <header className="bg-primary px-4 pt-[calc(1.25rem+var(--safe-top))] pb-4 lg:px-5">
                     <p className="text-sm font-medium text-tertiary">Lynnfield · update one thing</p>
                     <h1 className="mt-0.5 text-display-xs font-semibold">What are you holding?</h1>
                 </header>
@@ -387,7 +387,7 @@ export const LookUp = ({ location = "lynnfield", initialStep = "home", initialQu
                 )}
 
                 {step !== "home" && (
-                    <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-4 lg:py-8">
+                    <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 p-4 max-lg:pt-[calc(1rem+var(--safe-top))] lg:py-8">
                         <div className="lg:hidden">{back}</div>
 
                         {step === "camera" && (

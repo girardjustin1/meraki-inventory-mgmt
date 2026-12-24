@@ -288,7 +288,7 @@ export const FirstDay = ({
     };
 
     const shell = "relative mx-auto flex min-h-dvh w-full max-w-md flex-col bg-primary font-body text-primary";
-    const pad = "px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+var(--safe-bottom))]";
+    const pad = "px-5 pt-[calc(1.25rem+var(--safe-top))] pb-[calc(1.25rem+var(--safe-bottom))]";
 
     if (topics.length === 0)
         return (
@@ -426,7 +426,7 @@ export const FirstDay = ({
     // A lesson: its steps, then (for check and restock) a pretend go at it.
     return (
         <div className={shell}>
-            <header className="flex items-center gap-2 border-b border-secondary py-2 pr-2 pl-5">
+            <header className="flex items-center gap-2 border-b border-secondary pt-[calc(0.5rem+var(--safe-top))] pr-2 pb-2 pl-5">
                 <div className="min-w-0 flex-1">
                     <p className="truncate text-md font-semibold">{HEADING[tutorial.topic]}</p>
                     <p className="text-sm text-tertiary tabular-nums">{stage === "practice" ? "Practice" : `Step ${step + 1} of ${total}`}</p>

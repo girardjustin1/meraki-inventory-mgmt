@@ -393,7 +393,7 @@ export const ListNotice = ({ notice, onDismiss }: { notice: ListNoticeContent | 
             data-testid="list-notice"
             className={cx(
                 "z-30 flex items-center gap-3 rounded-xl bg-primary-solid py-2 pr-2 pl-3.5 text-sm text-white shadow-xl",
-                "max-lg:fixed max-lg:inset-x-3 max-lg:top-[calc(4rem+env(safe-area-inset-top))]",
+                "max-lg:fixed max-lg:inset-x-3 max-lg:top-[calc(4rem+var(--safe-top))]",
                 "lg:sticky lg:bottom-6 lg:max-w-2xl lg:self-center",
             )}
         >

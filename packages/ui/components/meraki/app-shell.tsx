@@ -348,7 +348,7 @@ export const AppShell = ({ activeUrl = "/", location = "lynnfield", onLocationCh
             </div>
 
             {!immersive && (
-                <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-secondary bg-primary/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
+                <header className="sticky top-0 z-30 flex h-[calc(3.5rem+var(--safe-top))] items-center justify-between gap-2 border-b border-secondary bg-primary/95 px-4 pt-[var(--safe-top)] backdrop-blur lg:hidden">
                     <HomeLogoLink className="min-h-11 shrink-0" logoClassName="h-6" />
                     <div className="flex min-w-0 items-center gap-0.5">
                         {switcher("sm")}

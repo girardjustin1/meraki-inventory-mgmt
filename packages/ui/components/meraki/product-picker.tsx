@@ -725,7 +725,9 @@ export const ProductPicker = ({ isOpen, onOpenChange, ...body }: ProductPickerPr
                 )
             }
         >
-            <AriaDialog className="flex h-full min-h-0 flex-col outline-hidden">{({ close }) => <PickerBody {...body} close={close} />}</AriaDialog>
+            <AriaDialog className="flex h-full min-h-0 flex-col outline-hidden max-sm:pt-[var(--safe-top)]">
+                {({ close }) => <PickerBody {...body} close={close} />}
+            </AriaDialog>
         </AriaModal>
     </AriaModalOverlay>
 );

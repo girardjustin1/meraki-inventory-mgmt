@@ -222,7 +222,12 @@ export const FlagLow = ({
     return (
         <div className="flex min-h-dvh flex-col bg-secondary font-body text-primary">
             {/* The top bar: the menu on the left, the person on the right. A room on a phone has its own bar with a way back. */}
-            <header className={cx("flex items-center gap-1 border-b border-secondary bg-primary py-2 pr-3 pl-1.5", phone === "room" && "max-lg:hidden")}>
+            <header
+                className={cx(
+                    "flex items-center gap-1 border-b border-secondary bg-primary pt-[calc(0.5rem+var(--safe-top))] pr-3 pb-2 pl-1.5",
+                    phone === "room" && "max-lg:hidden",
+                )}
+            >
                 <AriaButton
                     aria-label="Open the menu"
                     onPress={openMenu}
@@ -386,7 +391,7 @@ export const FlagLow = ({
                     )}
                     {room && (
                         <>
-                            <header className="sticky top-0 z-10 border-b border-secondary bg-primary px-4 pt-3 pb-3 lg:px-6">
+                            <header className="sticky top-0 z-10 border-b border-secondary bg-primary px-4 pt-[calc(0.75rem+var(--safe-top))] pb-3 lg:px-6">
                                 <AriaButton
                                     onPress={() => setRoomId(null)}
                                     className="-ml-1.5 flex min-h-11 cursor-pointer items-center gap-1 rounded-lg px-1.5 text-sm font-semibold text-brand-secondary outline-focus-ring focus-visible:outline-2 lg:hidden"
@@ -475,7 +480,7 @@ export const FlagLow = ({
                         phone !== "flagged" && "max-lg:hidden",
                     )}
                 >
-                    <header className="bg-primary px-4 pt-4 pb-4 lg:px-5">
+                    <header className="bg-primary px-4 pt-[calc(1rem+var(--safe-top))] pb-4 lg:px-5">
                         <h2 className="text-display-xs font-semibold">Flagged this week</h2>
                         <p className="mt-1 text-md text-secondary">This list goes to whoever builds the order.</p>
                     </header>
@@ -612,7 +617,7 @@ export const FlagLow = ({
             >
                 <AriaModal className="flex size-full flex-col bg-secondary font-body text-primary lg:h-auto lg:max-h-full lg:max-w-md lg:overflow-hidden lg:rounded-2xl lg:shadow-xl">
                     <AriaDialog aria-label="Scan" className="flex min-h-0 flex-1 flex-col overflow-y-auto outline-hidden">
-                        <header className="flex items-center justify-between gap-3 bg-primary py-2 pr-2 pl-4">
+                        <header className="flex items-center justify-between gap-3 bg-primary pt-[calc(0.5rem+var(--safe-top))] pr-2 pb-2 pl-4">
                             <h2 className="text-lg font-semibold">Scan</h2>
                             <AriaButton
                                 aria-label="Close the scanner"
