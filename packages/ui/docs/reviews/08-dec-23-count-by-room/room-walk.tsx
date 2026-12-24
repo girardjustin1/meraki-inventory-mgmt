@@ -237,7 +237,10 @@ export const RoomWalk = ({
             {/* Rooms. The whole page on a phone until a room is opened; the left column on a desk. */}
             <section
                 aria-label="Rooms"
-                className={cx("flex w-full flex-col lg:w-96 lg:shrink-0 lg:border-r lg:border-secondary lg:bg-primary", room && "max-lg:hidden")}
+                className={cx(
+                    "flex w-full flex-col max-lg:pb-[var(--safe-bottom)] lg:w-96 lg:shrink-0 lg:border-r lg:border-secondary lg:bg-primary",
+                    room && "max-lg:hidden",
+                )}
             >
                 <header className="bg-primary px-4 pt-5 pb-4 lg:px-5">
                     <p className="text-sm font-medium text-tertiary">{eyebrow}</p>
@@ -303,7 +306,10 @@ export const RoomWalk = ({
             </section>
 
             {/* One room: its containers, one open at a time. */}
-            <section aria-label={room ? room.label : "Room"} className={cx("flex min-w-0 flex-1 flex-col", !room && "max-lg:hidden")}>
+            <section
+                aria-label={room ? room.label : "Room"}
+                className={cx("flex min-w-0 flex-1 flex-col max-lg:pb-[var(--safe-bottom)]", !room && "max-lg:hidden")}
+            >
                 {!room && (
                     <div className="m-auto max-w-xs p-8 text-center">
                         <p className="text-lg font-semibold">Pick a room to start</p>

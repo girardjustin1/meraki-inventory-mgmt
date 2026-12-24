@@ -252,7 +252,7 @@ export const FlagLow = ({
                 <section
                     aria-label="Rooms"
                     className={cx(
-                        "flex w-full flex-col max-lg:pb-20 lg:w-96 lg:shrink-0 lg:border-r lg:border-secondary lg:bg-primary",
+                        "flex w-full flex-col max-lg:pb-[calc(5rem+var(--safe-bottom))] lg:w-96 lg:shrink-0 lg:border-r lg:border-secondary lg:bg-primary",
                         phone !== "rooms" && "max-lg:hidden",
                     )}
                 >
@@ -443,7 +443,7 @@ export const FlagLow = ({
                                 })}
                             </ul>
 
-                            <footer className="sticky bottom-0 mt-auto border-t border-secondary bg-primary px-4 py-3 lg:px-6">
+                            <footer className="sticky bottom-0 mt-auto border-t border-secondary bg-primary px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] lg:px-6">
                                 <div className="mx-auto flex w-full max-w-2xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                     <p className="text-sm text-secondary" aria-live="polite">
                                         {log.rooms[room.id]
@@ -471,7 +471,7 @@ export const FlagLow = ({
                 <aside
                     aria-label="Flagged this week"
                     className={cx(
-                        "flex w-full flex-col max-lg:pb-20 lg:w-88 lg:shrink-0 lg:border-l lg:border-secondary lg:bg-primary",
+                        "flex w-full flex-col max-lg:pb-[calc(5rem+var(--safe-bottom))] lg:w-88 lg:shrink-0 lg:border-l lg:border-secondary lg:bg-primary",
                         phone !== "flagged" && "max-lg:hidden",
                     )}
                 >
@@ -629,7 +629,7 @@ export const FlagLow = ({
                             hint="Point at the barcode on a bottle or box, or at a shelf label"
                             className="shrink-0"
                         />
-                        <div className="flex flex-col gap-3 p-4" aria-live="polite">
+                        <div className="flex flex-col gap-3 p-4 pb-[calc(1rem+var(--safe-bottom))]" aria-live="polite">
                             {scan.ids.length === 0 && !scan.note && (
                                 <p className="text-md text-secondary">When a code is read, the thing is named here and you say how it is: half, low or out.</p>
                             )}
@@ -693,7 +693,10 @@ export const FlagLow = ({
 
             {/* Phone: two places to be. Hidden inside a room, where the room's own button takes the bottom of the page. */}
             {phone !== "room" && (
-                <nav aria-label="Parts" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-2 border-t border-secondary bg-primary lg:hidden">
+                <nav
+                    aria-label="Parts"
+                    className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-2 border-t border-secondary bg-primary pb-[var(--safe-bottom)] lg:hidden"
+                >
                     {(["rooms", "flagged"] as const).map((id) => (
                         <AriaButton
                             key={id}

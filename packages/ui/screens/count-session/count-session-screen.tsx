@@ -544,7 +544,7 @@ export const CountSessionScreen = ({ sessionId = "cs-lyn-cleaning", initialStep 
                 </div>
 
                 {step !== "done" && !paused && (
-                    <div className="sticky bottom-0 z-20 border-t border-secondary bg-primary/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+                    <div className="sticky bottom-0 z-20 border-t border-secondary bg-primary/95 pb-[var(--safe-bottom)] backdrop-blur">
                         <div className={cx(column, "flex gap-2 py-3")}>
                             {step === "count" ? (
                                 <>

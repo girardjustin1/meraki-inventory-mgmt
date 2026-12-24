@@ -810,7 +810,7 @@ export const RunThrough = ({ location = "lynnfield", mode = "count", initialStep
                 )}
             </main>
 
-            <footer className="sticky bottom-0 z-20 border-t border-secondary bg-primary px-4 py-3 lg:px-6">
+            <footer className="sticky bottom-0 z-20 border-t border-secondary bg-primary px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] lg:px-6">
                 <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
                     {stepIndex > 0 && (
                         <AriaButton onPress={() => go(steps[stepIndex - 1]?.id ?? firstStep)} aria-label="Back one step" className={cx(secondary, "px-3.5")}>

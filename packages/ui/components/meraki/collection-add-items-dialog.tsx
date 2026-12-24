@@ -172,7 +172,7 @@ const AddItemsForm = ({ rows, onAdd, collectionName, onClose }: Omit<CollectionA
                 )}
             </div>
 
-            <footer className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-secondary bg-primary px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-3">
+            <footer className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-secondary bg-primary px-4 py-3 pb-[calc(0.75rem+var(--safe-bottom))] sm:px-6 sm:pb-3">
                 <span
                     data-testid="add-items-count"
                     aria-live="polite"

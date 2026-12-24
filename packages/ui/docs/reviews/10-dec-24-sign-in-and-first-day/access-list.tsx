@@ -122,7 +122,7 @@ export const AccessList = ({
                 </AriaButton>
             </div>
 
-            <main className="flex flex-1 flex-col gap-4 p-4">
+            <main className="flex flex-1 flex-col gap-4 p-4 pb-[calc(1rem+var(--safe-bottom))]">
                 {note && (
                     <p role="status" className="rounded-2xl bg-success-primary px-4 py-3 text-md text-secondary">
                         {note}
@@ -317,7 +317,7 @@ export const AccessList = ({
                             </AriaButton>
                         </header>
 
-                        <div className="flex flex-col gap-5 px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+                        <div className="flex flex-col gap-5 px-5 pb-[calc(1.25rem+var(--safe-bottom))]">
                             <Segmented
                                 label="Where from"
                                 value={adding ?? "google"}

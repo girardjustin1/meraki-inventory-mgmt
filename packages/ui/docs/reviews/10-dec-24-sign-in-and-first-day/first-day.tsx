@@ -288,7 +288,7 @@ export const FirstDay = ({
     };
 
     const shell = "relative mx-auto flex min-h-dvh w-full max-w-md flex-col bg-primary font-body text-primary";
-    const pad = "px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+env(safe-area-inset-bottom))]";
+    const pad = "px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.25rem+var(--safe-bottom))]";
 
     if (topics.length === 0)
         return (
@@ -446,7 +446,7 @@ export const FirstDay = ({
                 {tutorial.practice && <span className={cx("h-1.5 flex-1 rounded-full", stage === "practice" ? "bg-brand-solid" : "bg-tertiary")} />}
             </div>
 
-            <main className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+            <main className="flex flex-1 flex-col gap-4 px-5 pt-4 pb-[calc(1.25rem+var(--safe-bottom))]">
                 {stage === "practice" && tutorial.practice ? (
                     <Practice kind={tutorial.practice} name={name} initial={initialPractice} onDone={finishTopic} />
                 ) : (

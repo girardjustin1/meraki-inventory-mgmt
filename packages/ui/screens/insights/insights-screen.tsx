@@ -2454,7 +2454,7 @@ const PlanningTab = ({ model }: TabProps) => {
                 </Card>
             </div>
 
-            <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 border-t border-secondary bg-primary/95 px-4 py-3 backdrop-blur lg:hidden">
+            <div className="fixed inset-x-0 bottom-[calc(4.5rem+var(--safe-bottom))] z-30 border-t border-secondary bg-primary/95 px-4 py-3 backdrop-blur lg:hidden">
                 <Button color="primary" size="lg" href={ROUTES.newOrder} iconLeading={ShoppingCart01} className="w-full">
                     Build the next order
                 </Button>

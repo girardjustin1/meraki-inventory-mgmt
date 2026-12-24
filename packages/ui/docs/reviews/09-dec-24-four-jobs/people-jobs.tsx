@@ -71,7 +71,7 @@ export const PeopleJobs = ({ location, viewer, people, jobsOf, onJobs, adminMana
                 </ul>
             </div>
 
-            <main className="flex flex-1 flex-col gap-4 p-4">
+            <main className="flex flex-1 flex-col gap-4 p-4 pb-[calc(1rem+var(--safe-bottom))]">
                 {(empty.length > 0 || without.length > 0) && (
                     <div className="border-warning-200 flex items-start gap-3 rounded-2xl border bg-warning-primary px-4 py-3">
                         <AlertTriangle className="mt-0.5 size-5 shrink-0 text-fg-warning-primary" aria-hidden="true" />

@@ -103,7 +103,7 @@ export const ScanSheet = ({
                         hint={hint}
                         className="shrink-0"
                     />
-                    <div className="flex flex-col gap-3 p-4" aria-live="polite">
+                    <div className="flex flex-col gap-3 p-4 pb-[calc(1rem+var(--safe-bottom))]" aria-live="polite">
                         {children}
                         <AriaButton
                             onPress={() => setCamera(!camera)}

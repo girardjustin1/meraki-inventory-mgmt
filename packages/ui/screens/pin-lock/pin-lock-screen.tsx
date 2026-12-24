@@ -194,7 +194,7 @@ export const PinLockScreen = ({
                 </p>
             </header>
 
-            <main className="relative mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-between gap-6 px-6 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:justify-center lg:gap-8">
+            <main className="relative mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-between gap-6 px-6 pt-4 pb-[calc(1.25rem+var(--safe-bottom))] lg:justify-center lg:gap-8">
                 <div className="flex flex-col items-center gap-4 text-center">
                     <div className="flex flex-col items-center gap-2">
                         <Avatar size="xl" initials={initials(activeUser.name)} />

@@ -126,7 +126,7 @@ export const VendorLists = ({ person = "u-mgr-lyn", salons = SALONS, initialSupp
                 </div>
             </div>
 
-            <div className="flex flex-1 flex-col gap-5 p-4">
+            <div className="flex flex-1 flex-col gap-5 p-4 pb-[calc(1rem+var(--safe-bottom))]">
                 {lists.map((list) => {
                     const units = list.lines.reduce((n, l) => n + qtyOf(l), 0);
                     return (

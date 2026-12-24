@@ -87,7 +87,7 @@ export const SignInPage = ({ state: firstState = "default", attemptedEmail = "sa
         <div className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col bg-primary font-body text-primary">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-brand-50 to-transparent" />
 
-            <main className="relative flex flex-1 flex-col gap-7 px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+            <main className="relative flex flex-1 flex-col gap-7 px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+var(--safe-bottom))]">
                 <MerakiLogo className="h-8 self-start" />
 
                 {/* What this is. */}

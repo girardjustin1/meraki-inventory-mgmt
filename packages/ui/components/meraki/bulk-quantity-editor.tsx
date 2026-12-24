@@ -420,7 +420,7 @@ const Grid = ({ rows, noun, onClose, onSave }: { rows: BulkEditRow[]; noun: stri
             </div>
 
             {!isDesktop && (
-                <footer className="flex justify-end border-t border-secondary bg-primary px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+                <footer className="flex justify-end border-t border-secondary bg-primary px-3 pt-2.5 pb-[calc(0.625rem+var(--safe-bottom))]">
                     {saveCluster}
                 </footer>
             )}

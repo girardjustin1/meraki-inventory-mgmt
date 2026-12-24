@@ -871,7 +871,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
                         {picking && (
                             <div
                                 className={cx(
-                                    "sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 order-5 -mx-1 flex items-center gap-3 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 lg:order-none lg:mx-0",
+                                    "sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 order-5 -mx-1 flex items-center gap-3 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 lg:order-none lg:mx-0",
                                     step === "finish" && "lg:hidden",
                                 )}
                             >

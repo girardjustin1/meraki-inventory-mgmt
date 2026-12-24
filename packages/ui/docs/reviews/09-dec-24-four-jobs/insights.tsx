@@ -236,7 +236,7 @@ export const Insights = ({
                 ))}
             </nav>
 
-            <main aria-label={TABS.find((t) => t.id === tab)?.label} className="flex flex-1 flex-col gap-4 p-4">
+            <main aria-label={TABS.find((t) => t.id === tab)?.label} className="flex flex-1 flex-col gap-4 p-4 pb-[calc(1rem+var(--safe-bottom))]">
                 {tab === "rooms" && (
                     <>
                         <div className="grid grid-cols-2 gap-2">

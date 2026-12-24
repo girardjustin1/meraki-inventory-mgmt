@@ -687,7 +687,7 @@ export const FlagDetailBody = ({ flag, review, user, onAction, layout = "page", 
             )}
 
             {hasActions && (
-                <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 -mx-1 flex gap-2 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
+                <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 -mx-1 flex gap-2 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
                     {actions("md", true)}
                 </div>
             )}

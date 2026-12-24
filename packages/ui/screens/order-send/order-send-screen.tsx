@@ -572,7 +572,7 @@ export const OrderSendScreen = ({
 
                 {/* Phone: the action for the open order, above the tab bar */}
                 {step === "order" && selected && canSend && (
-                    <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex gap-2 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
+                    <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 flex gap-2 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
                         {sent[selected.id] ? (
                             <>
                                 <Button color="secondary" size="lg" className="flex-1" onClick={() => setStep("list")}>

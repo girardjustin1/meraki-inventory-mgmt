@@ -107,7 +107,7 @@ export const BulkActionBar = ({
                 aria-label={`Actions for the selected ${noun}s`}
                 data-bulk-bar
                 className={cx(
-                    "fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-40 flex flex-col gap-2 rounded-2xl bg-primary p-2.5 shadow-xl ring-1 ring-secondary",
+                    "fixed inset-x-3 bottom-[calc(4.75rem+var(--safe-bottom))] z-40 flex flex-col gap-2 rounded-2xl bg-primary p-2.5 shadow-xl ring-1 ring-secondary",
                     className,
                 )}
             >

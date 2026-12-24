@@ -670,7 +670,7 @@ const InviteFlow = ({ viewer, members, pending, initialDraft, initialStep = "who
                             )}
                         </div>
 
-                        <footer className="sticky bottom-0 z-10 flex flex-col-reverse gap-3 border-t border-secondary bg-primary px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:flex-row sm:justify-between sm:px-6">
+                        <footer className="sticky bottom-0 z-10 flex flex-col-reverse gap-3 border-t border-secondary bg-primary px-5 pt-4 pb-[calc(1rem+var(--safe-bottom))] sm:flex-row sm:justify-between sm:px-6">
                             {step === "created" ? (
                                 <>
                                     <Button color="secondary" size="lg" className="min-h-11" iconLeading={UserPlus01} onClick={restart}>

@@ -294,7 +294,10 @@ export const LookUp = ({ location = "lynnfield", initialStep = "home", initialQu
             {/* Where every look-up starts. The whole page on a phone; the left column on a desk. */}
             <section
                 aria-label="Look up"
-                className={cx("flex w-full flex-col lg:w-96 lg:shrink-0 lg:border-r lg:border-secondary lg:bg-primary", step !== "home" && "max-lg:hidden")}
+                className={cx(
+                    "flex w-full flex-col max-lg:pb-[var(--safe-bottom)] lg:w-96 lg:shrink-0 lg:border-r lg:border-secondary lg:bg-primary",
+                    step !== "home" && "max-lg:hidden",
+                )}
             >
                 <header className="bg-primary px-4 pt-5 pb-4 lg:px-5">
                     <p className="text-sm font-medium text-tertiary">Lynnfield · update one thing</p>
@@ -372,7 +375,10 @@ export const LookUp = ({ location = "lynnfield", initialStep = "home", initialQu
             </section>
 
             {/* The step in hand: the camera, a choice, the one question, or the receipt. */}
-            <section aria-label="Current step" className={cx("flex min-w-0 flex-1 flex-col", step === "home" && "max-lg:hidden")}>
+            <section
+                aria-label="Current step"
+                className={cx("flex min-w-0 flex-1 flex-col max-lg:pb-[var(--safe-bottom)]", step === "home" && "max-lg:hidden")}
+            >
                 {step === "home" && (
                     <div className="m-auto max-w-xs p-8 text-center">
                         <p className="text-lg font-semibold">Take a picture, or type a name or a code</p>

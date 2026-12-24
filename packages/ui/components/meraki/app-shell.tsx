@@ -184,7 +184,7 @@ export const MobileTabBar = ({ activeUrl, location }: { activeUrl: string; locat
     return (
         <nav
             aria-label="Primary"
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-secondary bg-primary/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-secondary bg-primary/95 pb-[var(--safe-bottom)] backdrop-blur lg:hidden"
         >
             <ul className="mx-auto flex max-w-md items-end justify-between px-2">
                 {MOBILE_TABS.map((tab) => {
@@ -372,7 +372,7 @@ export const AppShell = ({ activeUrl = "/", location = "lynnfield", onLocationCh
                 </header>
             )}
 
-            <main className={cx("min-w-0 flex-1", !immersive && "pb-24 lg:pb-0")}>{children}</main>
+            <main className={cx("min-w-0 flex-1", !immersive && "pb-[calc(5rem+var(--safe-bottom))] lg:pb-0")}>{children}</main>
 
             {!immersive && <MobileTabBar activeUrl={activeUrl} location={location} />}
 

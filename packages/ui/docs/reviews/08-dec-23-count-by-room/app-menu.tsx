@@ -265,7 +265,7 @@ export const AppMenu = ({ isOpen, onClose, user, place, people, onSwitch, curren
                             );
                         })}
                     </nav>
-                    <p className="border-t border-secondary px-5 py-3 text-xs text-tertiary">
+                    <p className="border-t border-secondary px-5 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] text-xs text-tertiary">
                         An exploration. Entries with an arrow open the prototype’s own screen in a new window.
                     </p>
                 </AriaDialog>

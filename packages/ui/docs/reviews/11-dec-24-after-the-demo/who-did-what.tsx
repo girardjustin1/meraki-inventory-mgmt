@@ -209,7 +209,7 @@ export const WhoDidWhat = ({ location = "lynnfield", persist = true, initialLog,
                 </div>
             </div>
 
-            <div className="flex flex-1 flex-col gap-5 p-4">
+            <div className="flex flex-1 flex-col gap-5 p-4 pb-[calc(1rem+var(--safe-bottom))]">
                 {all.length === 0 ? (
                     <div className={cx(card, "px-5 py-8 text-center")}>
                         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-secondary text-fg-quaternary">

@@ -15,8 +15,10 @@ import { withBase } from "./base-path";
  *   - appleWebApp.title     the label under the icon ("Inventory")
  *   - icons.apple           the home-screen icon (iOS ignores the manifest's icons)
  *   - viewportFit "cover"   lets the page draw under the notch and home indicator. Screens
- *                           must then pad with env(safe-area-inset-*) so content is not
- *                           hidden; fixed bottom bars especially.
+ *                           must then leave room so content is not hidden; fixed bottom bars
+ *                           especially. At the foot of a screen use var(--safe-bottom) from
+ *                           packages/ui/styles/globals.css: it is the phone's own inset with a
+ *                           floor, so rounded corners are covered where no inset is reported.
  *   - themeColor            the status bar / browser chrome tint
  * The manifest (app/manifest.ts) is linked automatically by Next.js and is what Android and
  * desktop Chrome use.

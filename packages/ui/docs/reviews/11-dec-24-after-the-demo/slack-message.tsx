@@ -86,7 +86,7 @@ export const SlackMessage = ({ state = "new", takenBy = "Sam Patel", viewer = "T
                 </div>
             </header>
 
-            <main className="flex flex-1 flex-col gap-4 px-4 py-4">
+            <main className="flex flex-1 flex-col gap-4 px-4 pt-4 pb-[calc(1rem+var(--safe-bottom))]">
                 <p className="flex items-center gap-3 text-xs font-semibold text-tertiary">
                     <span className="h-px flex-1 bg-tertiary" />
                     Today

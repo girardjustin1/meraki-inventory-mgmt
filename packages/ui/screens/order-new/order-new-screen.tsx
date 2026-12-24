@@ -804,7 +804,7 @@ export const OrderNewScreen = ({
                 </div>
 
                 {/* Phone and tablet summary */}
-                <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex flex-col gap-2 rounded-xl bg-primary/95 p-3 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 xl:hidden">
+                <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 flex flex-col gap-2 rounded-xl bg-primary/95 p-3 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 xl:hidden">
                     <div className="flex items-baseline justify-between gap-3 text-sm">
                         <span className="font-semibold text-primary">
                             {selected.length} line{selected.length === 1 ? "" : "s"} across {selectedVendors.length} vendor

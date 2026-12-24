@@ -176,7 +176,7 @@ export const JobsApp = ({
             {(showing === "home" || showing === "none") && (
                 <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-secondary font-body text-primary">
                     <TopBar title={`Hello, ${user.name.split(" ")[0]}`} sub={`${place?.shortName} · week of ${weekLabel}`} user={user} onMenu={openMenu} />
-                    <main className="flex flex-1 flex-col gap-3 p-4">
+                    <main className="flex flex-1 flex-col gap-3 p-4 pb-[calc(1rem+var(--safe-bottom))]">
                         {showing === "none" ? (
                             <div className={cx(card, "px-5 py-8 text-center")}>
                                 <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-secondary text-fg-quaternary">
@@ -259,7 +259,7 @@ export const JobsApp = ({
                 className="fixed inset-0 z-50 flex justify-start bg-overlay/70 data-entering:duration-200 data-entering:animate-in data-entering:fade-in data-exiting:duration-150 data-exiting:animate-out data-exiting:fade-out motion-reduce:animate-none"
             >
                 <AriaModal className="h-dvh w-84 max-w-[88vw] bg-primary font-body text-primary shadow-xl data-entering:duration-200 data-entering:ease-out data-entering:animate-in data-entering:slide-in-from-left data-exiting:duration-150 data-exiting:ease-in data-exiting:animate-out data-exiting:slide-out-to-left motion-reduce:animate-none">
-                    <AriaDialog aria-label="Menu" className="flex h-full flex-col overflow-y-auto outline-hidden">
+                    <AriaDialog aria-label="Menu" className="flex h-full flex-col overflow-y-auto pb-[var(--safe-bottom)] outline-hidden">
                         <div className="border-b border-secondary px-4 pt-4 pb-3">
                             <div className="flex items-center gap-3">
                                 <Avatar size="lg" initials={initialsOf(user.name)} alt={user.name} />
@@ -394,7 +394,7 @@ export const JobsApp = ({
                         )}
 
                         {(onShowHow || onSignOut) && (
-                            <nav aria-label="Help" className="mt-auto border-t border-secondary px-2 pt-3 pb-5">
+                            <nav aria-label="Help" className="mt-auto border-t border-secondary px-2 pt-3 pb-2">
                                 {onShowHow && (
                                     <AriaButton
                                         onPress={() => {

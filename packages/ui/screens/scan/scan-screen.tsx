@@ -793,7 +793,7 @@ export const ScanScreen = ({
                         </SampleDataNote>
 
                         {scanCount > 0 && (
-                            <div className="sticky bottom-0 -mx-4 mt-auto border-t border-secondary bg-primary/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+                            <div className="sticky bottom-0 -mx-4 mt-auto border-t border-secondary bg-primary/95 px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] backdrop-blur lg:hidden">
                                 <Button size="xl" color="secondary" className="w-full" onClick={() => setTrayOpen(true)}>
                                     Review {scanCount} {scanCount === 1 ? "scan" : "scans"}
                                 </Button>
@@ -806,7 +806,7 @@ export const ScanScreen = ({
             <ModalOverlay isOpen={trayOpen} onOpenChange={setTrayOpen} isDismissable className="px-0 pb-0 sm:px-8 sm:pb-8">
                 <Modal className="max-w-md max-sm:rounded-b-none">
                     <Dialog aria-label="Scans in this session">
-                        <div className="flex flex-col gap-4 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+                        <div className="flex flex-col gap-4 p-5 pb-[calc(1.25rem+var(--safe-bottom))]">
                             <div className="flex flex-col gap-1">
                                 <h2 className="text-lg font-semibold text-primary">
                                     {scanCount} {scanCount === 1 ? "scan" : "scans"} in this session

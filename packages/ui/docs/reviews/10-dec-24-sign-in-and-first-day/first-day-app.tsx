@@ -65,7 +65,7 @@ export const FirstDayApp = () => {
                         <p className="truncate text-sm text-tertiary">Prototype: this stands in for Google’s page</p>
                     </div>
                 </header>
-                <main className="flex flex-1 flex-col gap-4 p-4">
+                <main className="flex flex-1 flex-col gap-4 p-4 pb-[calc(1rem+var(--safe-bottom))]">
                     <p className="text-md text-secondary">
                         Sign-in is not connected, so pick a sample person. Each sees the tutorial for the job set beside their name, then the job itself.
                     </p>

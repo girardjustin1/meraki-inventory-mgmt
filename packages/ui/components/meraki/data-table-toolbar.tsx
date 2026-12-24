@@ -479,7 +479,7 @@ export const DataTableToolbar = ({
                                     );
                                 })}
                             </div>
-                            <footer className="flex gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+                            <footer className="flex gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))]">
                                 <Button
                                     color="secondary"
                                     size="md"

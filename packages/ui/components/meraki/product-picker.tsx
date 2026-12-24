@@ -677,7 +677,7 @@ const PickerBody = ({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-5 sm:pb-4">
+            <div className="flex items-center justify-between gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] sm:px-5 sm:pb-4">
                 <p aria-live="polite" data-testid="picker-count" className="text-sm font-medium text-secondary tabular-nums">
                     {picked.length} selected
                 </p>
