@@ -30,7 +30,7 @@ const PROMISES = [
  */
 export const SignInScreen = ({
     state: initialState = "default",
-    attemptedEmail = "sam.personal@gmail.com",
+    attemptedEmail = "sam.personal@example.com",
     showInstallHint = false,
     onContinue,
 }: SignInScreenProps) => {
