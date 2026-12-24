@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, ChevronDown, Home05, Lock01, Scan, Users01, XClose } from "@untitledui/icons";
+import { ArrowRight, Check, ChevronDown, HelpCircle, Home05, Lock01, LogOut01, Scan, Users01, XClose } from "@untitledui/icons";
 import { Button as AriaButton, Dialog as AriaDialog, Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { SampleDataNote } from "@/components/meraki/app-shell";
@@ -62,6 +62,10 @@ export interface JobsAppProps {
     initialMenu?: boolean;
     /** Open the menu with the list of people showing. */
     initialSwitching?: boolean;
+    /** Adds "Show me how" to the menu: the first-day tutorial for the jobs this person holds. */
+    onShowHow?: (person: string, jobs: Job[], setsJobs: boolean) => void;
+    /** Adds "Sign out" to the menu. */
+    onSignOut?: () => void;
 }
 
 export const JobsApp = ({
@@ -77,6 +81,8 @@ export const JobsApp = ({
     initialInsightsTab,
     initialMenu = false,
     initialSwitching = false,
+    onShowHow,
+    onSignOut,
 }: JobsAppProps) => {
     const place = locations.find((l) => l.id === location) ?? locations[0];
     const people = useMemo(() => users.filter((u) => u.locations.includes(location)), [location]);
@@ -384,6 +390,38 @@ export const JobsApp = ({
                                         <span className="rounded-full bg-warning-solid px-2 py-0.5 text-xs font-semibold text-ink tabular-nums">{without}</span>
                                     )}
                                 </AriaButton>
+                            </nav>
+                        )}
+
+                        {(onShowHow || onSignOut) && (
+                            <nav aria-label="Help" className="mt-auto border-t border-secondary px-2 pt-3 pb-5">
+                                {onShowHow && (
+                                    <AriaButton
+                                        onPress={() => {
+                                            setMenu(false);
+                                            onShowHow(user.id, held, admin);
+                                        }}
+                                        className={row}
+                                    >
+                                        <HelpCircle className="size-6 shrink-0 text-fg-quaternary" aria-hidden="true" />
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block text-md font-semibold">Show me how</span>
+                                            <span className="block text-sm text-tertiary">The lessons from your first day, any time</span>
+                                        </span>
+                                    </AriaButton>
+                                )}
+                                {onSignOut && (
+                                    <AriaButton
+                                        onPress={() => {
+                                            setMenu(false);
+                                            onSignOut();
+                                        }}
+                                        className={row}
+                                    >
+                                        <LogOut01 className="size-6 shrink-0 text-fg-quaternary" aria-hidden="true" />
+                                        <span className="min-w-0 flex-1 text-md font-semibold">Sign out</span>
+                                    </AriaButton>
+                                )}
                             </nav>
                         )}
                     </AriaDialog>

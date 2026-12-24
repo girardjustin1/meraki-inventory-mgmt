@@ -1,0 +1,235 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Figure, Hero, Lead, LinkCards, MockupRow, Page, StatusTag, Steps, docs, newStory } from "../../components";
+
+<Meta title="Reviews/Dec 24 · Sign in and first day/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Dec 24 ·" accent="Sign in and first day">
+  One button to get in, a list that decides who may, and a short lesson for the job each person was given.
+</Hero>
+
+<Lead>
+  Asked for: sign in with Google and nothing else; a sign-in page that says what the app is, what to do and why it is worth doing; a place where an admin lists the Google addresses to bring in and sets each person’s permission; and, the first time a person signs in, a tutorial shaped by that permission, with pictures of the interface and of what to do in it. Extra care was asked for the places where somebody who does not use many apps is likely to stop. This page records a first version to try. It builds on the four jobs from earlier the same day.
+</Lead>
+
+<StatusTag status="in-review" />
+
+<Facts
+  items={[
+    { value: "1", label: "Button on the sign-in page", note: "“Continue with Google”. No password to make" },
+    { value: "5", label: "Lessons", note: "One for each job, and one for the people who set jobs" },
+    { value: "27", label: "Steps across the lessons", note: "Four to six in each, one picture a step" },
+    { value: "3", label: "Things a person’s row can say", note: "Not signed in, part way, ready" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real on this page">
+  Nothing here is connected to Google or to a sign-in service: pressing the button says so, and a page of sample people stands in for Google’s own. The people are sample people, not Meraki staff, and so are their addresses and the list of “the salon’s Google accounts”. Who has signed in and who has finished a lesson are sample values, kept until the page is reloaded. The pictures inside the lessons are screenshots of this prototype’s sample week with the thing to tap ringed; the scanner in them shows a stand-in for the camera. The practice shelf saves nothing.
+</Callout>
+
+<Figure src="./case-study/sign-in-iphone-in-hand.jpg" alt="A hand holding a phone that shows the sign-in page: the Meraki logo, the line “Keep every shelf stocked”, one button that says “Continue with Google”, and three numbered steps under it." title="The sign-in page">
+  A staged picture: a screenshot of the prototype placed on a stock photo of a phone in a hand.
+</Figure>
+
+## The sign-in page
+
+One page, read from top to bottom, written for somebody opening it for the first time on their own phone.
+
+<DocTable
+  columns={["Part", "What it says", "Why it is there"]}
+  rows={[
+    ["What it is", "“This is the salon’s supply app. You look at a shelf and tap what is running low. The right person fills it or orders more.”", "A person should know what they are signing in to before they are asked to."],
+    ["The one button", "“Continue with Google”, and under it: “No password to make or remember. Google confirms it is you.”", "One button means there is no wrong one to press. The line under it answers the first worry: “I do not have a password for this.”"],
+    ["How to get in", "Three numbered steps: tap the button, pick your Google account, your phone opens on your job.", "It says what Google is about to ask, so the account chooser is not a surprise."],
+    ["Why the salon uses it", "Nothing to count. You see only your job. Low things reach the person who orders.", "The value, said from the member of staff’s side and not the owner’s."],
+    ["Trouble getting in?", "Four answers, folded away: more than one Google account, not on the list, a forgotten Google password, and whether anything needs installing.", "The questions a manager would otherwise be asked in person."],
+  ]}
+/>
+
+When something goes wrong at the door, the page says what happened in plain words and what to do next, above the same button.
+
+<DocTable
+  columns={["What happened", "What the page says", "What the button becomes"]}
+  rows={[
+    ["The Google account is not on the salon’s list", "It names the address that was tried, and says to try another account or show the screen to the owner or a manager.", "“Try a different account”"],
+    ["On the list, but no job is set yet", "The sign-in worked; the owner or a manager still has to choose a job.", "“Check again”"],
+    ["Google’s page was closed before it finished", "Nothing went wrong and nothing was changed.", "“Try again”"],
+    ["Signed out", "The job, and everything entered, is still there.", "“Continue with Google”"],
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "1 · Try the whole thing", text: "Sign in, pick a sample person, take their lesson, land on their job, then open the menu for “Show me how” and “Sign out”.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Try It"), label: "Open" },
+    { title: "1 · The sign-in page", text: "What it is, the one button, how to get in, and why.", href: newStory("Reviews/Dec 24 · Sign in and first day/Sign in", "Phone"), label: "Open" },
+    { title: "1 · Trouble getting in", text: "The four answers unfolded.", href: newStory("Reviews/Dec 24 · Sign in and first day/Sign in", "Phone Help"), label: "Open" },
+    { title: "1 · Not on the list", text: "The address that was tried, and what to do.", href: newStory("Reviews/Dec 24 · Sign in and first day/Sign in", "Phone Not On List"), label: "Open" },
+    { title: "1 · No job yet", text: "Signed in, with nothing set.", href: newStory("Reviews/Dec 24 · Sign in and first day/Sign in", "Phone No Job"), label: "Open" },
+    { title: "1 · Signed out", text: "What a person sees after “Sign out”.", href: newStory("Reviews/Dec 24 · Sign in and first day/Sign in", "Phone Signed Out"), label: "Open" },
+  ]}
+/>
+
+## Who can sign in
+
+A page called People, for the owner and the one manager the owner names. Being on this list is the invitation: there is no link to send and no code to type.
+
+<Steps
+  items={[
+    { title: "Add people by their Google address", text: "Tick them on a list of the salon’s Google accounts, or type an address. An address that is not whole yet is caught before it is added." },
+    { title: "Give them a job, to start with", text: "Check, restock, insights or order: one for everybody added together. It can be changed for each person afterwards." },
+    { title: "Change one person", text: "Open their row. Staff get one job from a list. A manager gets a switch for each job, and the owner alone decides which manager may add people and set jobs." },
+    { title: "See where each person has got to", text: "“Has not signed in yet”, “Signed in, has not finished the tutorial”, or “Ready”, with a count of each at the top." },
+    { title: "Take somebody off the list", text: "The page asks first. They are signed out and cannot get back in; what they entered stays, with their name on it." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "2 · Try it", text: "Add two people from the sample accounts, change a job, take somebody off.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Try It"), label: "Open" },
+    { title: "2 · The list", text: "Five people, and where each has got to.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Phone List"), label: "Open" },
+    { title: "2 · Add from the salon’s Google", text: "Two ticked, and the job they start with.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Phone Add"), label: "Open" },
+    { title: "2 · Type an address", text: "With an address that is not whole yet.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Phone Add Typed"), label: "Open" },
+    { title: "2 · One of the staff", text: "One job, picked from a list.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Phone Person"), label: "Open" },
+    { title: "2 · A manager", text: "A switch for each job.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Phone Manager Row"), label: "Open" },
+    { title: "2 · Taking somebody off", text: "The question that is asked first.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Phone Remove"), label: "Open" },
+    { title: "2 · As the manager", text: "The same page for the named manager: their own jobs are set by the owner.", href: newStory("Reviews/Dec 24 · Sign in and first day/People · who can sign in", "Phone As Manager"), label: "Open" },
+  ]}
+/>
+
+## The first day: a lesson for each job
+
+The first time a person signs in, the phone greets them by name and shows a lesson for the job they were given, and only that job. A manager with several jobs gets a card for each and takes them in any order.
+
+<MockupRow
+  items={[
+    { src: "./case-study/first-day-iphone-welcome.png", alt: "Phone showing “Welcome, Sam”: one card for the Check job with a button that says “Show me how · 6 steps”, and “Skip for now” at the bottom." },
+    { src: "./case-study/first-day-iphone-lesson.png", alt: "Phone showing step 3 of 6 of the check lesson: a picture of the app with the Half, Low and Out buttons ringed, and the line “Say how much is left”." },
+    { src: "./case-study/first-day-iphone-people.png", alt: "Phone showing the People page: counts for ready, part way and not signed in, an “Add people” button, and a row for each person." },
+  ]}
+  caption="Staged pictures: screenshots of the prototype placed in a phone frame. Left to right: the welcome, one step of a lesson, and the list of who can sign in."
+/>
+
+Every step is the same shape: a picture of the real screen with the thing to tap ringed, one line to remember, and a sentence or two under it. Back and Next are always in the same place.
+
+<DocTable
+  columns={["Lesson", "Steps", "What it walks through", "A go at the end"]}
+  rows={[
+    ["Check", "6", "The phone’s question about the camera. Pointing at a label. Half, low and out. Leaving everything else alone. What to do when a label will not scan. That there is no Save button.", "A pretend shelf: scan a pretend label and pick a level."],
+    ["Restock", "6", "Saying where the stock comes from. The list. The camera question. Fill, then scan. “Filled” or “None to put out”. Undo.", "A pretend thing to fill and confirm."],
+    ["Insights", "5", "Four pages and the question each answers. A card for each room. Where a number comes from. How far ahead to look. That this job only reads.", "None: there is nothing to enter."],
+    ["Order", "6", "The order day. What was flagged. Changing how many. One order for each vendor. Prices. That “Send” opens the person’s own email.", "None: the sample order is there to try."],
+    ["People", "4", "Adding by Google address. Giving a job. Seeing who has signed in. Taking somebody off the list.", "None. Shown only to the owner and the named manager."],
+  ]}
+/>
+
+After the last lesson: “You are ready”, how to put the app on the Home Screen so it can be found tomorrow, and where the lessons live from then on. They are in the menu under “Show me how”, any time.
+
+<LinkCards
+  items={[
+    { title: "3 · The welcome", text: "One job, one card.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Welcome"), label: "Open" },
+    { title: "3 · The camera question", text: "A drawing of what the phone will ask, with “Allow” ringed.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Step Camera"), label: "Open" },
+    { title: "3 · Half, low or out", text: "A step with a picture of the real screen.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Step Levels"), label: "Open" },
+    { title: "3 · No Save button", text: "The last step of the check lesson.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Step Saved"), label: "Open" },
+    { title: "3 · The pretend shelf", text: "A go where nothing is saved.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Practice"), label: "Open" },
+    { title: "3 · You are ready", text: "The Home Screen, and where the lessons live.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Done"), label: "Open" },
+    { title: "3 · Restock", text: "The first step of the restock lesson.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Restock"), label: "Open" },
+    { title: "3 · Insights", text: "“You cannot break anything here.”", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Insights"), label: "Open" },
+    { title: "3 · Order", text: "A step of the order lesson.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Order"), label: "Open" },
+    { title: "3 · A manager", text: "Five lessons: the four jobs, and People.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Manager"), label: "Open" },
+    { title: "3 · A manager, part way", text: "Two seen, three to go.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Manager Part Way"), label: "Open" },
+    { title: "3 · From the menu, later", text: "“Show me how”, opened again after the first day.", href: newStory("Reviews/Dec 24 · Sign in and first day/First day · a lesson for each job", "Phone Again"), label: "Open" },
+  ]}
+/>
+
+## Where a person may stop, and what the design does
+
+The lessons were built from this list, not the other way round. Each row is a moment where somebody who does not use many apps is likely to stop, put the phone down, or go and ask.
+
+<DocTable
+  columns={["The moment", "What they may think", "What the design does"]}
+  rows={[
+    ["The sign-in page", "“Which button? I do not have a password for this.”", "One button, and a line under it: no password to make or remember."],
+    ["Google’s account chooser", "“Which of my accounts?”", "Step 2 says to use the one the salon added. If the wrong one is picked, the page names the address that was tried and offers “Try a different account”."],
+    ["Signed in, and nothing to do", "“It is broken.”", "A page that says a job has not been set yet, and who to ask. On the People page that person’s row says “No job” in a warning color."],
+    ["The phone asks for the camera", "“Why does it want my camera? Is it taking pictures?”", "The first step of the lesson is a drawing of that question with “Allow” ringed, and says the camera only reads labels. It also says what to do after tapping “Don’t Allow”."],
+    ["Holding the phone up to a shelf", "“Do I press something? How close?”", "“Hold the phone about a hand away. It reads it by itself: there is nothing to press.”"],
+    ["Three words for how much is left", "“Is this half or low?”", "Each word is said in plain terms, with one rule for when unsure: pick the lower one."],
+    ["A room full of things", "“Do I have to go through all of them?”", "“Leave everything else alone. Anything you do not tap counts as fine.”"],
+    ["A bottle with no label, or one that will not scan", "“Now what?”", "A step of its own: close the scanner and find the thing by its room, or type a few letters."],
+    ["No Save button", "“Did it keep that?”", "A step of its own: each tap is kept right away, with the person’s name and the time."],
+    ["A wrong tap", "“I have ruined it.”", "Each lesson ends on how to take it back: the ✕ beside a flag, Undo beside a fill. The last page says “You cannot break anything.”"],
+    ["Trying it for real", "“I do not want to try on the real list.”", "A pretend shelf at the end of the check and restock lessons, where nothing is saved or seen by anybody."],
+    ["Words like “spare stock” and “a delivery”", "“Which one is this box?”", "Said in plain terms in the first step of the restock lesson: what the salon already has put away, or a box that just arrived."],
+    ["“Send” on an order", "“Will this email the vendor right now?”", "The order lesson says it opens a draft in the person’s own email, and nothing goes until they send it there."],
+    ["The next morning", "“Where did the app go?”", "The last page shows how to add it to the Home Screen."],
+    ["A week later", "“I forgot how.”", "“Show me how” is in the menu, always, and opens the same lessons."],
+  ]}
+/>
+
+## How it would be connected
+
+None of this is built. It is the plan the screens assume.
+
+<Steps
+  items={[
+    { title: "Sign-in is handed to Clerk, with Google as the only way in", text: "The app already has a place for Clerk and runs without it. No password, no email code, no other provider is switched on." },
+    { title: "The app keeps the list", text: "Each row is a Google address, a job or jobs, whether the person may set jobs, and whether they have finished their lessons. When somebody signs in, the app looks their address up on this list." },
+    { title: "Not on the list means no way in", text: "The app shows the “not on the list” page and nothing else. Clerk can also refuse the sign-up outright with a list of allowed addresses, as a second lock." },
+    { title: "The salon’s Google accounts fill the “add” sheet", text: "Either from a file of users downloaded from the Google admin page, or read straight from Google. Which of the two is still open." },
+    { title: "The first sign-in opens the lessons", text: "A person’s row turns from “Has not signed in yet” to “Signed in”, and to “Ready” after the last lesson. An admin can see who still needs a hand." },
+  ]}
+/>
+
+<Callout tone="note" title="What was looked up, and what was not">
+  Clerk’s own pages, read on Dec 24, describe a list of allowed addresses that stops anybody else from signing up, and say it needs a paid plan once the app is in production and is free while it is being developed. The price was not looked up. How the list of users leaves the Google admin page was not tried. No account was opened with any service for this round.
+</Callout>
+
+## Choices made in this version
+
+These were not asked for. They are how the first version answers a gap, and each is easy to change.
+
+<DocTable
+  columns={["Choice", "Why", "The other way"]}
+  rows={[
+    ["No invitation link or code", "The Google address is already the key. A link is one more thing to lose in a text message.", "Send each person a link that opens the sign-in page."],
+    ["A lesson can be skipped", "Somebody shown the job in person should not be made to tap through it.", "Make the first lesson required before the job opens."],
+    ["Pictures, not a video", "A picture of the real screen can be retaken when the screen changes, and needs no sound in a salon.", "A short video for each job."],
+    ["A pretend shelf at the end", "Trying once with nothing at stake is the quickest way past the fear of a wrong tap.", "Go straight to the real list."],
+    ["Admins get a lesson of their own", "Setting who can sign in is the one job with consequences for other people.", "Leave it to the People page to explain itself."],
+  ]}
+/>
+
+## What was checked, and what was not
+
+<DocTable
+  columns={["Checked", "How"]}
+  rows={[
+    ["Every fixed view at phone width", "All 34 opened in a browser at 390 pixels wide and looked at. No errors on any of them, and no missing pictures."],
+    ["The whole chain as one person", "Pressed the button, picked the sample checker, took the six steps, tried the pretend shelf, landed on the scanner, opened “Show me how” from the menu, went back, signed out, and saw the signed-out page."],
+    ["The People page", "Added two people from the sample accounts with the restock job, changed one to order, and started taking them off the list: the question was asked first."],
+    ["The lesson pictures", "All 24 looked at one by one: each ring is on the thing its step talks about. Two sentences were corrected, and one step was added, where the real screen did something different."],
+    ["Not checked", "A real phone, a real camera and a real Google sign-in. Nothing was tried with a member of staff. A tablet or a desk: this round is phone only."],
+  ]}
+/>
+
+## Still open
+
+<DocTable
+  columns={["Question", "Why it changes the design"]}
+  rows={[
+    ["Do staff sign in with a salon Google account or their own?", "If everybody has a salon account, the list can be filled from the salon’s Google and locked to it. If some use their own, addresses have to be typed, and the “which account?” moment matters more."],
+    ["Should a lesson be required?", "This version lets a person skip. Required lessons would make “Ready” mean more on the People page."],
+    ["Do the lessons need another language?", "Nothing here assumes one. If some staff read another language more easily, the lessons are the first place it would help."],
+    ["What should happen with no signal in a back room?", "Not designed. A flag tapped with no connection would have to wait on the phone and say so."],
+    ["What should the scanner say when the camera was refused?", "The lesson tells a person what to do. The scanner itself does not yet show a message of its own."],
+    ["Does the People page replace “People and jobs”?", "Two pages now set jobs: this one, and the one inside the phone app from the last round. They should become one."],
+    ["iPhone only?", "The Home Screen step is written for an iPhone in Safari. An Android phone needs its own two lines."],
+  ]}
+/>
+
+<Callout tone="note" title="Earlier rounds">
+  This round sits on <DocLink href={docs("Reviews/Dec 24 · Four jobs on a phone/Summary")}>Dec 24 · Four jobs on a phone</DocLink> and <DocLink href={docs("Reviews/Dec 23 · Count by room/Summary")}>Dec 23 · Count by room</DocLink>. The seven before those are in <DocLink href={docs("Project record/About this record")}>Project record</DocLink>.
+</Callout>
+
+</Page>

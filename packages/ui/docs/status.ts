@@ -100,6 +100,27 @@ export const STATUS_ROWS: StatusRow[] = [
         more: "Reviews/Dec 24 · Four jobs on a phone/Summary",
     },
     {
+        area: "Screens",
+        item: "Sign in with Google only, and a page that says what the app is, what to do and why",
+        status: "in-review",
+        note: "An exploration: one button, three steps, and plain words for what went wrong at the door. Nothing is connected to Google or to a sign-in service.",
+        more: "Reviews/Dec 24 · Sign in and first day/Summary",
+    },
+    {
+        area: "Screens",
+        item: "People: the list of Google addresses that may sign in, with each person’s job",
+        status: "in-review",
+        note: "An exploration: add people from a sample list of the salon’s Google accounts or by typing an address, set a job, and see who has signed in. Kept until the page is reloaded. It overlaps with People and jobs; the two should become one.",
+        more: "Reviews/Dec 24 · Sign in and first day/Summary",
+    },
+    {
+        area: "Screens",
+        item: "First day: a lesson for the job a person was given, with a pretend shelf to try",
+        status: "in-review",
+        note: "An exploration: five lessons, 27 steps, each a picture of the prototype’s own screen with the thing to tap ringed. Not tried with staff, on a real phone, or with a real camera.",
+        more: "Reviews/Dec 24 · Sign in and first day/Summary",
+    },
+    {
         area: "Data",
         item: "“Restock rooms” as a permission of its own",
         status: "not-connected",

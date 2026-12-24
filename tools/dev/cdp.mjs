@@ -7,6 +7,7 @@
 // Steps: {"wait":500} {"key":"k","meta":true} {"key":"ArrowDown"} {"text":"acetone"} {"click":"css selector"} {"hover":"css selector"}
 //        {"eval":"document.title"} {"shot":"/abs/path.png"} {"waitFor":"css selector"}
 //        {"errors":true} prints console errors, warnings and uncaught exceptions seen so far (hydration errors included)
+// Set CDP_SCALE=2 for screenshots at twice the pixel density (pictures that are shown on a phone).
 import { spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
@@ -75,7 +76,7 @@ const evaluate = async (expression) => {
 
 await send("Page.enable");
 await send("Runtime.enable");
-await send("Emulation.setDeviceMetricsOverride", { width: Number(width), height: Number(height), deviceScaleFactor: 1, mobile: Number(width) < 600 });
+await send("Emulation.setDeviceMetricsOverride", { width: Number(width), height: Number(height), deviceScaleFactor: Number(process.env.CDP_SCALE ?? 1), mobile: Number(width) < 600 });
 await send("Page.navigate", { url });
 await sleep(2500);
 

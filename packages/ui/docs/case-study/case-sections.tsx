@@ -609,6 +609,13 @@ export const Rounds = () => (
                 links: [["Round summary", docs("Reviews/Dec 24 · Four jobs on a phone/Summary")]],
             },
             {
+                date: "Dec 24",
+                title: "Sign in and first day",
+                body: "How a person gets in and what their first minutes look like. One button, “Continue with Google”, on a page that says what the app is. A list of the Google addresses that may sign in, each with a job. And a short lesson for that job: a picture of the real screen for each step, the places a person is likely to stop named one by one, and a pretend shelf to try before the real one. Nothing is connected to Google yet.",
+                status: "in-review",
+                links: [["Round summary", docs("Reviews/Dec 24 · Sign in and first day/Summary")]],
+            },
+            {
                 date: "Next",
                 title: "Walk the screens with the owner",
                 body: "Settle the open questions, then connect real accounts and load the cleaned supply list.",
