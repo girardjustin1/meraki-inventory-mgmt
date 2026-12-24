@@ -12,7 +12,7 @@ import { detectFlags } from "./flags";
 import { confidenceFor, exponentialSmoothing, forecastItem, median, reorderPoint, safetyStock, suggestOrderQty } from "./forecast";
 import { dataReadiness, demandByItem, demandMix, mixShifts, pareto, reorderCalendar, seasonality, serviceCost, slowMovers } from "./insights";
 import { mentionCandidates, mentionedIds, noteToText, notificationsForNote, parseNote } from "./mentions";
-import { cartLink, draftOrderEmail, draftPickList, sendOptions } from "./order-send";
+import { cartLink, draftOrderEmail, draftPickList, draftVendorMessage, sendOptions, smsLink, vendorLineText } from "./order-send";
 import { can, grantsFor, isAdmin } from "./permissions";
 import { countMatches, scoreDoc, search } from "./search";
 import { formatCount, stockStatus, variancePct } from "./stock";
@@ -483,6 +483,38 @@ describe("sending orders", () => {
         assert.equal(r.url, "https://pro.example.com/cart/4455:12");
         assert.equal(r.missing.length, 1);
         assert.match(draftPickList(order, vendor, "Meraki Lynnfield"), /\[ \] 12 x {2}Nugenesis/);
+    });
+
+    it("puts the vendor's own code first on a line a vendor reads", () => {
+        assert.equal(vendorLineText(order.lines[1] as PurchaseOrder["lines"][number]), "2 x H22 Funny Bunny (ours WH02, Gel)");
+        assert.equal(vendorLineText(order.lines[0] as PurchaseOrder["lines"][number]), "12 x Nugenesis Base Gel (2) Pink - Bottle");
+    });
+
+    it("writes one message with a labeled list for each salon and names the lines with no vendor code", () => {
+        const m = draftVendorMessage({
+            sections: [
+                { locationName: "Lynnfield", lines: order.lines },
+                { locationName: "Newburyport", lines: [{ id: "n1", name: "Bubble Bath", sku: "S86", colorCode: "PK12", qtyOrdered: 3, qtyReceived: 0 }] },
+                { locationName: "Nowhere", lines: [{ id: "z1", name: "Not wanted", qtyOrdered: 0, qtyReceived: 0 }] },
+            ],
+            senderName: "Jordan",
+        });
+        assert.equal(m.lineCount, 3);
+        assert.equal(m.unitCount, 17);
+        assert.match(m.text, /^Hi, this is Jordan from Meraki Spa with an order\.\n/);
+        assert.match(m.text, /2 lists, one for each salon/);
+        assert.match(m.text, /LYNNFIELD \(2 lines\)\n12 x Nugenesis/);
+        assert.match(m.text, /NEWBURYPORT \(1 line\)\n3 x S86 Bubble Bath \(ours PK12\)/);
+        assert.doesNotMatch(m.text, /Nowhere|NOWHERE|Not wanted|Free-text reminder|\$/);
+        assert.deepEqual(
+            m.withoutVendorCode.map((l) => `${l.locationName}/${l.id}`),
+            ["Lynnfield/l1"],
+        );
+    });
+
+    it("opens a text message with the order written and nothing sent", () => {
+        assert.equal(smsLink("2 x H22", "(978) 555-0142"), "sms:9785550142?&body=2%20x%20H22");
+        assert.ok(smsLink("Hi").startsWith("sms:?&body="));
     });
 });
 

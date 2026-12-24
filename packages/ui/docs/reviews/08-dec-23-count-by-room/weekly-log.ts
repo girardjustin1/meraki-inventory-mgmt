@@ -18,6 +18,11 @@ export const FLAG_LABEL: Record<FlagLevel, string> = { half: "Half", low: "Low",
 
 export interface Flag {
     level: FlagLevel;
+    /**
+     * "Can't find it": the thing should be on the shelf and is not there. For the order it counts
+     * as out; for people it is a different ask, so it is named differently wherever it is shown.
+     */
+    missing?: boolean;
     /** Id of the person who flagged it. */
     by: string;
     /** When, as an ISO time. */
@@ -39,6 +44,26 @@ export interface Fill {
     by: string;
     at: string;
 }
+/**
+ * A trip to a back-stock box: one bottle taken out and put on the wall, or nothing there to take.
+ * Each is its own line, so two bottles of one color are two lines.
+ */
+export interface Move {
+    /** Unique in the week: the time it was made, with the item. */
+    id: string;
+    itemId: string;
+    /** The finish: "regular" or "gel". */
+    variant: string;
+    /** The box, as it is written on the box. */
+    box: string;
+    /** "moved": one bottle went to the wall. "none": the box had none of this color. */
+    result: "moved" | "none";
+    by: string;
+    at: string;
+}
+/** What a flag is called where it is shown: its level, or "Can't find it". */
+export const flagLabel = (flag: Pick<Flag, "level" | "missing">) => (flag.missing ? "Can’t find it" : FLAG_LABEL[flag.level]);
+
 export interface WeeklyLog {
     /** By item id. */
     flags: Record<string, Flag>;
@@ -46,6 +71,8 @@ export interface WeeklyLog {
     rooms: Record<string, RoomCheck>;
     /** By item id: the restocker's answer. Left out by logs written before restocking existed. */
     fills?: Record<string, Fill>;
+    /** Bottles moved from a back-stock box to the wall, oldest first. Left out by logs written before moving was its own job. */
+    moves?: Move[];
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -65,7 +92,7 @@ export const whenOf = (at: string) => new Date(at).toLocaleString("en-US", { wee
 /** A story opened on its own, without Storybook around it. Relative, so it works on the dev server and on the published build. */
 export const storyHref = (id: string) => `iframe.html?id=${encodeURIComponent(id)}&viewMode=story`;
 
-const EMPTY: WeeklyLog = { flags: {}, rooms: {}, fills: {} };
+const EMPTY: WeeklyLog = { flags: {}, rooms: {}, fills: {}, moves: [] };
 const keyFor = (location: LocationId) => `meraki:flag-log:v1:${location}`;
 const listeners = new Set<() => void>();
 /** The parsed log is cached by its text, so the same stored text always gives the same object back. */
@@ -83,7 +110,8 @@ const read = (key: string): WeeklyLog => {
     let log = EMPTY;
     try {
         const stored = raw ? (JSON.parse(raw) as { week?: string; log?: Partial<WeeklyLog> }) : null;
-        if (stored?.week === weekOf() && stored.log) log = { flags: stored.log.flags ?? {}, rooms: stored.log.rooms ?? {}, fills: stored.log.fills ?? {} };
+        if (stored?.week === weekOf() && stored.log)
+            log = { flags: stored.log.flags ?? {}, rooms: stored.log.rooms ?? {}, fills: stored.log.fills ?? {}, moves: stored.log.moves ?? [] };
     } catch {
         log = EMPTY;
     }
@@ -134,10 +162,10 @@ export const useWeeklyLog = (location: LocationId, persist = true, initial: Week
     return {
         log,
         /** Flag a thing, or pass no level to take its flag off. */
-        flag: (itemId: string, level: FlagLevel | undefined, by: string) =>
+        flag: (itemId: string, level: FlagLevel | undefined, by: string, missing?: boolean) =>
             update((all) => {
                 const flags = { ...all.flags };
-                if (level) flags[itemId] = { level, by, at: new Date().toISOString() };
+                if (level) flags[itemId] = { level, by, at: new Date().toISOString(), ...(missing ? { missing: true } : {}) };
                 else delete flags[itemId];
                 // A new flag is a new look: whatever the restocker said about the old one no longer stands.
                 const fills = { ...all.fills };
@@ -152,6 +180,14 @@ export const useWeeklyLog = (location: LocationId, persist = true, initial: Week
                 else delete fills[itemId];
                 return { ...all, fills };
             }),
+        /** A trip to a back-stock box: a bottle moved to the wall, or none there. */
+        move: (itemId: string, variant: string, box: string, result: Move["result"], by: string) =>
+            update((all) => {
+                const at = new Date().toISOString();
+                return { ...all, moves: [...(all.moves ?? []), { id: `${at}/${itemId}/${variant}`, itemId, variant, box, result, by, at }] };
+            }),
+        /** Take a move back. */
+        unmove: (id: string) => update((all) => ({ ...all, moves: (all.moves ?? []).filter((m) => m.id !== id) })),
         /** Somebody looked at a room: what they did not flag is taken as fine. */
         looked: (roomId: string, by: string) => update((all) => ({ ...all, rooms: { ...all.rooms, [roomId]: { by, at: new Date().toISOString() } } })),
         replace: (next: WeeklyLog) => update(() => next),

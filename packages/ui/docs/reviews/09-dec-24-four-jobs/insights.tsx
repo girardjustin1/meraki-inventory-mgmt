@@ -14,7 +14,7 @@ import { formatCurrency } from "@/engine/stock";
 import { cx } from "@/utils/cx";
 import { dayLabel } from "../08-dec-23-count-by-room/order-day";
 import { Tag } from "../08-dec-23-count-by-room/room-walk";
-import { FLAG_LABEL, sampleLogRestocked, useWeeklyLog, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
+import { flagLabel, sampleLogRestocked, useWeeklyLog, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
 import type { WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
 import { AHEAD_CHOICES, DEFAULT_AHEAD, HISTORY_WEEKS, buildInsights, localToday, orderDayFor } from "./insights-data";
 import type { AheadDays, RoomInsight } from "./insights-data";
@@ -123,7 +123,7 @@ const RoomCard = ({ room, open, onToggle, days }: { room: RoomInsight; open: boo
                                         row={f.row}
                                         name={f.row.item.name}
                                         note={`${whoOf(f.flag.by)} · ${whenOf(f.flag.at)}${f.fill ? ` · ${f.fill.result === "filled" ? "filled" : "none to put out"} (${whoOf(f.fill.by)})` : ""}`}
-                                        end={<Tag tone={f.flag.level === "out" ? "error" : "warning"}>{FLAG_LABEL[f.flag.level]}</Tag>}
+                                        end={<Tag tone={f.flag.level === "out" ? "error" : "warning"}>{flagLabel(f.flag)}</Tag>}
                                     />
                                 ))}
                             </ul>

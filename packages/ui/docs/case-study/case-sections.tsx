@@ -517,7 +517,7 @@ export const ProjectFacts = () => (
             { value: "7", label: "Rounds", note: "November 14 to December 6, 2026" },
             { value: "29", label: "Screens", note: "Each at desktop and phone width" },
             { value: "50", label: "Components of its own", note: "On an open-source base library" },
-            { value: "398", label: "Automated checks", note: "48 on the rules, 350 on access" },
+            { value: "401", label: "Automated checks", note: "51 on the rules, 350 on access" },
         ]}
     />
 );
@@ -614,6 +614,13 @@ export const Rounds = () => (
                 body: "How a person gets in and what their first minutes look like. One button, “Continue with Google”, on a page that says what the app is. A list of the Google addresses that may sign in, each with a job. And a short lesson for that job: a picture of the real screen for each step, the places a person is likely to stop named one by one, and a pretend shelf to try before the real one. Nothing is connected to Google yet.",
                 status: "in-review",
                 links: [["Round summary", docs("Reviews/Dec 24 · Sign in and first day/Summary")]],
+            },
+            {
+                date: "Dec 24",
+                title: "After the demo",
+                body: "The phone app was shown to the owner, and this round is what changed because of it. Most of the staff have no work Google account, so sign-in became a mobile number and a texted code. Moving a bottle from a back-stock box to the wall became a fifth job with one tap for each bottle. Each person got a salon, and staff got a limit of two jobs. The check gained a fourth answer, “Can’t find it”. And the order became a list a vendor can read: their own code first, one labeled list for each salon, sent as a text or an email from the person’s own phone. Nothing is connected to a texting service or to Slack.",
+                status: "in-review",
+                links: [["Round summary", docs("Reviews/Dec 24 · After the demo/Summary")]],
             },
             {
                 date: "Next",

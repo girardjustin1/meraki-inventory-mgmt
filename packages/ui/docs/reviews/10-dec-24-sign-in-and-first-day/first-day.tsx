@@ -9,7 +9,7 @@ import { cx } from "@/utils/cx";
 import type { Job } from "../09-dec-24-four-jobs/jobs";
 import { Segmented, card, primaryButton, quietButton } from "../09-dec-24-four-jobs/parts";
 import { TUTORIALS, topicsFor } from "./tutorials";
-import type { Picture, Topic, Tutorial } from "./tutorials";
+import type { AnyTopic, Picture, Tutorial } from "./tutorials";
 
 /**
  * An exploration for the Dec 24 review, not a screen of the app.
@@ -33,17 +33,21 @@ export interface FirstDayProps {
     /** Open here. Left out: the welcome page. */
     initialStage?: Stage;
     /** Open on this tutorial. Left out: the first one. */
-    initialTopic?: Topic;
+    initialTopic?: AnyTopic;
+    /** The lessons to show, in order, when they are not simply the jobs (a later round adds a job that is not one of the four). */
+    topics?: AnyTopic[];
+    /** Lessons that replace or add to the built-in ones, by topic. */
+    tutorials?: Partial<Record<AnyTopic, Tutorial>>;
     /** Open on this step, counted from 0. */
     initialStep?: number;
     /** Tutorials already finished, for the fixed stories. */
-    initialFinished?: Topic[];
+    initialFinished?: AnyTopic[];
     /** Open the practice round this far along: 0 before the scan, 1 scanned, 2 answered. */
     initialPractice?: 0 | 1 | 2;
     /** They have been here before and came back from the menu: nothing is new, and "Start" reads "Back to my job". */
     returning?: boolean;
     /** Called when the person is ready to start, whether they finished or skipped. */
-    onFinish?: (finished: Topic[]) => void;
+    onFinish?: (finished: AnyTopic[]) => void;
 }
 
 const ring = "outline-4 outline-offset-2 outline-utility-pink-500";
@@ -97,11 +101,12 @@ const StepPicture = ({ picture }: { picture: Picture }) => (
 );
 
 /** A pretend go at the job. Nothing is saved, and it says so. */
-const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restock"; name: string; initial?: 0 | 1 | 2; onDone: () => void }) => {
+const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restock" | "move"; name: string; initial?: 0 | 1 | 2; onDone: () => void }) => {
     const [at, setAt] = useState<0 | 1 | 2>(initial);
-    const [answer, setAnswer] = useState(kind === "check" ? "Low" : "Filled");
+    const [answer, setAnswer] = useState(kind === "check" ? "Low" : kind === "move" ? "Moved 1" : "Filled");
     const [from, setFrom] = useState<"spares" | "delivery">("spares");
-    const thing = kind === "check" ? "Cuticle Oil" : "Paper Towels";
+    const thing = kind === "check" ? "Cuticle Oil" : kind === "move" ? "A pink polish" : "Paper Towels";
+    const answers = kind === "check" ? ["Half", "Low", "Out"] : kind === "move" ? ["Moved 1", "Box empty"] : ["Filled", "None to put out"];
 
     return (
         <div className="flex flex-1 flex-col gap-4">
@@ -120,7 +125,11 @@ const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restoc
                     <div className="min-w-0">
                         <p className="text-md font-semibold">{thing}</p>
                         <p className="text-sm text-tertiary">
-                            {kind === "check" ? "A pretend label on a pretend shelf" : `Pretend: flagged as Out by a checker this morning`}
+                            {kind === "check"
+                                ? "A pretend label on a pretend shelf"
+                                : kind === "move"
+                                  ? "Pretend: its spare bottles are kept in box PK1"
+                                  : `Pretend: flagged as Out by a checker this morning`}
                         </p>
                     </div>
                 </div>
@@ -140,7 +149,7 @@ const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restoc
                         )}
                         <AriaButton onPress={() => setAt(1)} className={primaryButton}>
                             <Scan className="size-5" aria-hidden="true" />
-                            {kind === "check" ? "Scan this label" : "Scan what you filled"}
+                            {kind === "check" ? "Scan this label" : kind === "move" ? "Scan the bottle you took out" : "Scan what you filled"}
                         </AriaButton>
                         <p className="text-sm text-tertiary">On a real shelf the camera reads the label by itself. Here, the button stands in for it.</p>
                     </>
@@ -152,14 +161,14 @@ const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restoc
                             Found it: {thing}. {kind === "check" ? "How much is left?" : "What happened?"}
                         </p>
                         <div className={cx("grid gap-2", kind === "check" ? "grid-cols-3" : "grid-cols-2")}>
-                            {(kind === "check" ? ["Half", "Low", "Out"] : ["Filled", "None to put out"]).map((label, i) => (
+                            {answers.map((label, i) => (
                                 <AriaButton
                                     key={label}
                                     onPress={() => {
                                         setAnswer(label);
                                         setAt(2);
                                     }}
-                                    className={kind === "restock" && i === 0 ? primaryButton : quietButton}
+                                    className={kind !== "check" && i === 0 ? primaryButton : quietButton}
                                 >
                                     {label}
                                 </AriaButton>
@@ -177,9 +186,13 @@ const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restoc
                                 <p className="text-md font-semibold">
                                     {kind === "check"
                                         ? `${thing}: flagged as ${answer}`
-                                        : answer === "Filled"
-                                          ? `${thing}: filled from ${from === "spares" ? "spare stock" : "a delivery"}`
-                                          : `${thing}: none to put out`}
+                                        : kind === "move"
+                                          ? answer === "Box empty"
+                                              ? `${thing}: box PK1 has none left`
+                                              : `${thing}: 1 moved from box PK1 to the wall`
+                                          : answer === "Filled"
+                                            ? `${thing}: filled from ${from === "spares" ? "spare stock" : "a delivery"}`
+                                            : `${thing}: none to put out`}
                                 </p>
                                 <p className="text-sm text-secondary">{name} · just now · kept by itself, no Save button</p>
                             </div>
@@ -187,7 +200,9 @@ const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restoc
                         <p className="text-md text-secondary">
                             {kind === "check"
                                 ? "That is the whole job. On a real shelf you do exactly this, and only for what is running low."
-                                : "That is the whole job. The person who orders sees your answer."}
+                                : kind === "move"
+                                  ? "That is the whole job. The box count goes down by itself, and the person who orders sees an empty box."
+                                  : "That is the whole job. The person who orders sees your answer."}
                         </p>
                         <AriaButton
                             onPress={() => setAt(0)}
@@ -211,8 +226,9 @@ const Practice = ({ kind, name, initial = 0, onDone }: { kind: "check" | "restoc
 };
 
 /** The heading of each lesson, said the way a person would say it. */
-const HEADING: Record<Topic, string> = {
+const HEADING: Record<AnyTopic, string> = {
     check: "How to check",
+    move: "How to move stock",
     restock: "How to restock",
     insights: "How to read the insights",
     order: "How to order",
@@ -229,21 +245,24 @@ export const FirstDay = ({
     initialFinished = [],
     initialPractice,
     returning = false,
+    topics: givenTopics,
+    tutorials: extra,
     onFinish,
 }: FirstDayProps) => {
-    const topics = topicsFor(jobs, setsJobs);
+    const all = { ...TUTORIALS, ...extra } as Record<AnyTopic, Tutorial>;
+    const topics: AnyTopic[] = (givenTopics ?? topicsFor(jobs, setsJobs)).filter((t) => all[t]);
     const [stage, setStage] = useState<Stage>(initialStage);
-    const [topic, setTopic] = useState<Topic>(initialTopic ?? topics[0] ?? "check");
+    const [topic, setTopic] = useState<AnyTopic>(initialTopic ?? topics[0] ?? "check");
     const [step, setStep] = useState(initialStep);
-    const [finished, setFinished] = useState<Topic[]>(initialFinished);
+    const [finished, setFinished] = useState<AnyTopic[]>(initialFinished);
 
-    const tutorial: Tutorial = TUTORIALS[topic];
+    const tutorial: Tutorial = all[topic];
     const one = topics.length === 1;
     const left = topics.filter((t) => !finished.includes(t));
     const total = tutorial.steps.length;
     const current = tutorial.steps[Math.min(step, total - 1)];
 
-    const start = (t: Topic) => {
+    const start = (t: AnyTopic) => {
         setTopic(t);
         setStep(0);
         setStage("steps");
@@ -309,7 +328,7 @@ export const FirstDay = ({
 
                     <ul className="flex flex-col gap-3">
                         {topics.map((t) => {
-                            const info = TUTORIALS[t];
+                            const info = all[t];
                             const isDone = finished.includes(t);
                             return (
                                 <li key={t} className={cx(card, "flex flex-col gap-3 p-4")}>
@@ -391,7 +410,7 @@ export const FirstDay = ({
 
                     <div className="mt-auto flex flex-col gap-2">
                         <AriaButton onPress={() => onFinish?.(finished)} className={primaryButton}>
-                            {returning ? "Back to my job" : one ? `Start ${TUTORIALS[topics[0] as Topic].label.toLowerCase()}` : "Start"}
+                            {returning ? "Back to my job" : one ? `Start ${all[topics[0] as AnyTopic].label.toLowerCase()}` : "Start"}
                             <ArrowRight className="size-5" aria-hidden="true" />
                         </AriaButton>
                         {!one && (

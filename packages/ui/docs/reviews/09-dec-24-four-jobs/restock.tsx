@@ -12,7 +12,7 @@ import { cx } from "@/utils/cx";
 import { buildRows, titleOf, whereOf } from "../08-dec-23-count-by-room/look-up";
 import type { LookUpRow } from "../08-dec-23-count-by-room/look-up";
 import { ROOM_LABEL, Tag } from "../08-dec-23-count-by-room/room-walk";
-import { FILL_SOURCE_LABEL, FLAG_LABEL, sampleLog, useWeeklyLog, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
+import { FILL_SOURCE_LABEL, flagLabel, sampleLog, useWeeklyLog, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
 import type { Fill, FillResult, FillSource, Flag, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
 import { ScanSheet, Segmented, TopBar, card, primaryButton, quietButton } from "./parts";
 
@@ -41,7 +41,7 @@ const Answer = ({ row, flag, fill, onFill }: { row: LookUpRow; flag?: Flag; fill
             <div className="min-w-0 flex-1">
                 <p className="line-clamp-2 text-md font-medium">{titleOf(row.item)}</p>
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-tertiary">
-                    {flag ? <Tag tone={flag.level === "out" ? "error" : "warning"}>{FLAG_LABEL[flag.level]}</Tag> : <span>Not flagged this week</span>}
+                    {flag ? <Tag tone={flag.level === "out" ? "error" : "warning"}>{flagLabel(flag)}</Tag> : <span>Not flagged this week</span>}
                     {flag && (
                         <span>
                             {whoOf(flag.by)} · {whenOf(flag.at)}

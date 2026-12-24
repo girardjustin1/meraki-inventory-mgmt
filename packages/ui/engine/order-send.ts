@@ -169,6 +169,78 @@ export const cartLink = (po: PurchaseOrder, vendor: Vendor, variantIdFor: (line:
     return { url, included, missing };
 };
 
+/**
+ * A line as the vendor reads it: their own code first, because that is what they pull by. The
+ * salon's code and the finish follow in brackets, for whoever checks the delivery.
+ * e.g. "2 x H22 Funny Bunny (ours WH02, Gel)"
+ */
+export const vendorLineText = (l: PurchaseOrderLine) => {
+    const ours = [l.colorCode && `ours ${l.colorCode}`, l.variant].filter(Boolean).join(", ");
+    return `${l.qtyOrdered} x ${l.sku ? `${l.sku} ` : ""}${l.name}${ours ? ` (${ours})` : ""}`;
+};
+
+export interface VendorMessageSection {
+    /** "Lynnfield" */
+    locationName: string;
+    lines: PurchaseOrderLine[];
+}
+
+export interface VendorMessageInput {
+    /** Rep or contact name for the greeting. */
+    contact?: string;
+    /** One section per salon, in the order they should be read. Sections with nothing to order are left out. */
+    sections: VendorMessageSection[];
+    senderName: string;
+    /** ISO date the goods are needed by. */
+    neededBy?: string;
+}
+
+export interface VendorMessage {
+    /** Plain text, short enough in its wording for a text message. */
+    text: string;
+    lineCount: number;
+    unitCount: number;
+    /** Lines that go out without the vendor's own code: the vendor has to work these out from the name. */
+    withoutVendorCode: (PurchaseOrderLine & { locationName: string })[];
+}
+
+/**
+ * One message for one vendor that covers every salon, with a labeled list for each so the vendor
+ * can pull and bag them apart. Used for a text message, for an email body, and for print.
+ * No prices, like the emailed order.
+ */
+export const draftVendorMessage = ({ contact, sections, senderName, neededBy }: VendorMessageInput): VendorMessage => {
+    const filled = sections.map((s) => ({ ...s, lines: s.lines.filter((l) => l.qtyOrdered > 0) })).filter((s) => s.lines.length > 0);
+    const lineCount = filled.reduce((n, s) => n + s.lines.length, 0);
+    const unitCount = filled.reduce((n, s) => n + s.lines.reduce((m, l) => m + l.qtyOrdered, 0), 0);
+    const several = filled.length > 1;
+    const text = [
+        `Hi${contact ? ` ${contact}` : ""}, this is ${senderName} from Meraki Spa with an order.`,
+        ...(several ? [`It is ${filled.length} lists, one for each salon. Please keep them apart and label each bag.`] : []),
+        ...(neededBy ? [`Needed by ${formatDate(neededBy, true)}.`] : []),
+        ...filled.flatMap((s) => [
+            "",
+            `${s.locationName.toUpperCase()} (${s.lines.length} line${s.lines.length === 1 ? "" : "s"})`,
+            ...s.lines.map(vendorLineText),
+        ]),
+        "",
+        `${lineCount} line${lineCount === 1 ? "" : "s"}, ${unitCount} unit${unitCount === 1 ? "" : "s"} in all. Please reply with what is in stock and the total.`,
+        "Thank you!",
+    ].join("\n");
+    return {
+        text,
+        lineCount,
+        unitCount,
+        withoutVendorCode: filled.flatMap((s) => s.lines.filter((l) => !l.sku).map((l) => ({ ...l, locationName: s.locationName }))),
+    };
+};
+
+/**
+ * A link that opens the phone's own Messages app with the text written and nothing sent.
+ * `?&body=` is the form both iOS and Android accept. A number is optional: without one the person picks who it goes to.
+ */
+export const smsLink = (text: string, phone?: string) => `sms:${(phone ?? "").replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(text)}`;
+
 /** Orders that are ready to go out for a location: approved, or drafts for vendors that need no approval step. */
 export const ordersToSend = (orders: PurchaseOrder[], locationId: PurchaseOrder["locationId"]) =>
     orders.filter((po) => po.locationId === locationId && (po.status === "approved" || po.status === "draft" || po.status === "awaiting-approval"));

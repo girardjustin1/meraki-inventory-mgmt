@@ -1,0 +1,314 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, StatusTag, Steps, docs, newStory } from "../../components";
+
+<Meta title="Reviews/Dec 24 · After the demo/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Dec 24 ·" accent="After the demo">
+  The phone app was shown to the owner. This is what changed because of it: a number instead of a Google account, a fifth job, a salon for each person, and an order a vendor can read.
+</Hero>
+
+<Lead>
+  The two rounds from earlier in the day were shown to the owner on Dec 24. The feedback was specific. Most of the staff have no work Google account, so signing in has to work with a mobile number. A bottle moved from a back-stock box to the wall should be recorded by whoever moves it. An order should lead with the vendor’s own code, go out as a text as well as an email, and keep the two salons apart. This page records a first version of each, to try. The two rounds before it are left as they were, to compare.
+</Lead>
+
+<StatusTag status="in-review" />
+
+<Facts
+  items={[
+    { value: "5", label: "Jobs", note: "Check, move stock, restock, insights, order" },
+    { value: "2", label: "Jobs one of the staff can hold", note: "One is the usual. A second is a manager’s choice" },
+    { value: "34", label: "Back-stock boxes read from the polish sheet", note: "122 colors are kept in them. Lynnfield only" },
+    { value: "1", label: "Message for each vendor", note: "With a labeled list in it for each salon" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real on this page">
+  Nothing here is connected to a sign-in service, a texting service or Slack. No text is sent from any page: the sign-in page takes any six digits, and “Text this list” opens the phone’s own Messages app with nobody chosen. The people are sample people, not Meraki staff, and their numbers come from the range that is kept for examples and never reaches a real phone. The colors, their box codes and the spares in each box are Meraki’s, from the polish sheet as it was imported; it covers Lynnfield only. The lines on the vendor lists are real ones from Meraki’s 2026 polish orders, standing in for a week’s order; the two vendors and which line goes to which are sample choices. Flags and moves are kept in the browser and nowhere else. The Slack page is a staged picture.
+</Callout>
+
+## What was decided after the demo
+
+Twelve questions were put to Justin one at a time on the evening of Dec 24. These are his answers, and they are what this round builds.
+
+<DocTable
+  columns={["Question", "Decided", "What it changes"]}
+  rows={[
+    ["How do staff sign in?", "A mobile number and a texted code, for everybody.", "The Google button and the list of Google addresses from the round before are replaced."],
+    ["Is the database set up now?", "Not yet. Design first.", "Everything here still runs in the browser with sample people."],
+    ["Is there a sign-in service account to build on?", "No, and none is to be made yet.", "The sign-in page is a design, with its states drawn."],
+    ["Who does the weekly check?", "Whoever the manager picks.", "Check stays a job a manager gives to a person. There is no fixed checker."],
+    ["Is moving a bottle from back stock part of another job?", "No. It is its own job.", "A fifth job, “Move stock”, with its own page and its own lesson."],
+    ["What is on a bottle?", "Both: the salon’s code on a sticker, and the maker’s barcode.", "The scanner copy says either can be read. The two still have to be paired once for each color."],
+    ["Where does the plain wordmark go?", "Everywhere in the app.", "The mark beside the word is taken off the app’s sign-in and invitation pages."],
+    ["Should the Slack message be built?", "Design it now, with no connection.", "A staged page, labeled as staged."],
+    ["How many jobs can one of the staff hold?", "One, and a manager can give a second.", "The People page holds staff to two, and says why the rest are held back."],
+    ["What else goes in this round?", "Order lists for vendors, a “Can’t find it” flag, a who-did-what list, and a salon for each person.", "Four new pieces, below."],
+    ["Are the lessons required?", "No. They can be skipped, and watched again later.", "As in the round before."],
+    ["Where does it go?", "A new round, kept on this computer.", "Nothing here is published."],
+  ]}
+/>
+
+## Start here
+
+<LinkCards
+  items={[
+    { title: "Try the whole thing", text: "Tap a sample number, type any six digits, take the lesson, land on the job. “Show me how” and “Sign out” are in the menu. Sign in as the owner to add a number, then sign in with it.", href: newStory("Reviews/Dec 24 · After the demo/The phone · five jobs", "Try It"), label: "Open" },
+    { title: "A manager’s home", text: "Five jobs, a salon switch, and the three pages that come with the jobs.", href: newStory("Reviews/Dec 24 · After the demo/The phone · five jobs", "Phone Manager"), label: "Open" },
+    { title: "Staff with two jobs", text: "A short home page and nothing else.", href: newStory("Reviews/Dec 24 · After the demo/The phone · five jobs", "Phone Two Jobs"), label: "Open" },
+    { title: "Staff with one job", text: "The phone opens straight on it.", href: newStory("Reviews/Dec 24 · After the demo/The phone · five jobs", "Phone One Job"), label: "Open" },
+    { title: "The menu", text: "The person, their number, their salon, their jobs.", href: newStory("Reviews/Dec 24 · After the demo/The phone · five jobs", "Phone Menu"), label: "Open" },
+    { title: "No job yet", text: "On the list, with nothing set.", href: newStory("Reviews/Dec 24 · After the demo/The phone · five jobs", "Phone No Job"), label: "Open" },
+  ]}
+/>
+
+## 1 · Signing in with a mobile number
+
+The page is the same shape as before: what the app is, what to do, why the salon uses it. The one button is replaced by a number box. A person types their number, a six-digit code arrives by text, and typing it opens the phone on their job. There is still no password, no email address and no invitation to send.
+
+<DocTable
+  columns={["What happened", "What the page says", "What it offers"]}
+  rows={[
+    ["The number is not on the salon’s list", "It shows the number that was typed, and says to show the screen to the owner or a manager. No text was sent.", "“Try a different number”"],
+    ["On the list, but no job is set", "The number is right; the owner or a manager still has to choose a job.", "“Check again”"],
+    ["The code does not match", "Check the text and type the six digits again.", "The code box, emptied, and “Send a new code”"],
+    ["The code is too old", "Codes last a few minutes. A new one is one tap away.", "“Send a new code”"],
+    ["Too many wrong codes", "A short pause, and who to ask in the meantime.", "“Change the number”"],
+    ["No text arrived", "Wait half a minute, then ask for a new one. “Send a new code” counts down 30 seconds so it is not pressed five times.", "“Send a new code”"],
+    ["Signed out", "The job, and everything entered, is still there.", "The number box"],
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "1 · The sign-in page", text: "What it is, the number box, how to get in, and why.", href: newStory("Reviews/Dec 24 · After the demo/Sign in · by phone number", "Phone"), label: "Open" },
+    { title: "1 · Type the code", text: "After “Text me a code”.", href: newStory("Reviews/Dec 24 · After the demo/Sign in · by phone number", "Phone Code"), label: "Open" },
+    { title: "1 · Wrong code", text: "What it says, and what it offers.", href: newStory("Reviews/Dec 24 · After the demo/Sign in · by phone number", "Phone Wrong Code"), label: "Open" },
+    { title: "1 · Not on the list", text: "Told before any text is sent.", href: newStory("Reviews/Dec 24 · After the demo/Sign in · by phone number", "Phone Not On List"), label: "Open" },
+    { title: "1 · Too many tries", text: "The pause, and who to ask.", href: newStory("Reviews/Dec 24 · After the demo/Sign in · by phone number", "Phone Locked"), label: "Open" },
+    { title: "1 · Trouble getting in", text: "Six answers, unfolded.", href: newStory("Reviews/Dec 24 · After the demo/Sign in · by phone number", "Phone Help"), label: "Open" },
+  ]}
+/>
+
+## 2 · People: a number, a salon, a job or two
+
+The People page now keeps a list of mobile numbers. Being on it is the invitation. It gains two things the owner asked for and one rule that was decided.
+
+<Steps
+  items={[
+    { title: "Add a person by their number", text: "A name, a mobile number, a salon and a first job. A number that is already on the list is caught before it is added." },
+    { title: "Give them a salon", text: "Lynnfield, Newburyport, or both. A person sees the shelves, flags and lists of the salons ticked for them and no others. Somebody with both picks the one they are standing in." },
+    { title: "One job, or two", text: "Staff normally hold one job and their phone opens straight on it. The person who sets jobs can give a second. At two, the other jobs are held back and the page says why. A manager or the owner can hold any number." },
+    { title: "A new number", text: "Change it on their row. Their job and everything they entered stay with them." },
+    { title: "Somebody leaves", text: "Take them off the list. They are signed out; what they entered stays, with their name on it." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "2 · Try it", text: "Add a person, give a second job, change a number, take somebody off.", href: newStory("Reviews/Dec 24 · After the demo/People · numbers, salons, jobs", "Try It"), label: "Open" },
+    { title: "2 · The list", text: "Eight people across both salons.", href: newStory("Reviews/Dec 24 · After the demo/People · numbers, salons, jobs", "Phone List"), label: "Open" },
+    { title: "2 · Add a person", text: "The sheet, filled in.", href: newStory("Reviews/Dec 24 · After the demo/People · numbers, salons, jobs", "Phone Add"), label: "Open" },
+    { title: "2 · Staff with two jobs", text: "The limit, and what the page says about it.", href: newStory("Reviews/Dec 24 · After the demo/People · numbers, salons, jobs", "Phone Two Jobs"), label: "Open" },
+    { title: "2 · A new number", text: "Changing it without losing anything.", href: newStory("Reviews/Dec 24 · After the demo/People · numbers, salons, jobs", "Phone New Number"), label: "Open" },
+    { title: "2 · One salon", text: "The list, narrowed to Newburyport.", href: newStory("Reviews/Dec 24 · After the demo/People · numbers, salons, jobs", "Phone One Salon"), label: "Open" },
+  ]}
+/>
+
+## 3 · Move stock: the fifth job
+
+A color runs out on the wall. Its spare bottles are in a labeled box on the back-stock shelf. Somebody takes one to the wall. Until now nobody told the sheet, so the box count drifted and an empty box was found only when it was needed.
+
+<Steps
+  items={[
+    { title: "The page lists the colors waiting for a bottle", text: "A color a checker flagged on the wall shows up here when the sheet says it has spares in a box. The line names the box as it is written on the box." },
+    { title: "Scan the bottle, or find it", text: "By the salon’s code on the sticker, the maker’s barcode, a few letters of the name, or the code on the box." },
+    { title: "One tap: “Moved 1”", text: "The app takes one off what the box should hold. Nobody types a number." },
+    { title: "Or one tap: “Box empty”", text: "The color is marked for the person who orders. An empty box is an answer, not a dead end." },
+    { title: "The flag on the wall is answered too", text: "A move answers the checker’s flag, so the color drops off the restock list and nobody is sent to fill it twice." },
+    { title: "Undo", text: "Everything moved this week is listed at the bottom with a name and a time, and each line can be taken back." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "3 · Try it", text: "Load a sample week, move a bottle, find a box empty, undo.", href: newStory("Reviews/Dec 24 · After the demo/Move stock · box to wall", "Try It"), label: "Open" },
+    { title: "3 · The list", text: "What is waiting, the boxes, and what was moved.", href: newStory("Reviews/Dec 24 · After the demo/Move stock · box to wall", "Phone List"), label: "Open" },
+    { title: "3 · Scanned", text: "A bottle was read: two answers.", href: newStory("Reviews/Dec 24 · After the demo/Move stock · box to wall", "Phone Scanned"), label: "Open" },
+    { title: "3 · Find by box", text: "Every color kept in one box.", href: newStory("Reviews/Dec 24 · After the demo/Move stock · box to wall", "Phone Find"), label: "Open" },
+    { title: "3 · A box", text: "One box unfolded.", href: newStory("Reviews/Dec 24 · After the demo/Move stock · box to wall", "Phone Box"), label: "Open" },
+    { title: "3 · No boxes on the list", text: "A salon whose boxes are not written down yet.", href: newStory("Reviews/Dec 24 · After the demo/Move stock · box to wall", "Phone No Boxes"), label: "Open" },
+  ]}
+/>
+
+## 4 · “Can’t find it”
+
+Half, Low and Out say how much is left. They had no way to say “this should be here and is not”, which is a different ask: look for it before buying more. The check now has a fourth answer under the three levels.
+
+<DocTable
+  columns={["Where it shows", "What it says"]}
+  rows={[
+    ["The checker’s flagged list", "Its own group, “Can’t find it”, above Out."],
+    ["The restock list and the dashboard", "The tag reads “Can’t find it”, not “Out”."],
+    ["The order", "It counts as out, so the order math is unchanged. The line still says it could not be found."],
+    ["Who did what", "“could not find”, with the name and the time."],
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "4 · The fourth answer", text: "Under Half, Low and Out.", href: newStory("Reviews/Dec 24 · After the demo/Check · can’t find it", "Phone Find"), label: "Open" },
+    { title: "4 · In a room", text: "Under every thing in it.", href: newStory("Reviews/Dec 24 · After the demo/Check · can’t find it", "Phone Room"), label: "Open" },
+    { title: "4 · On the flagged list", text: "Its own group, at the top.", href: newStory("Reviews/Dec 24 · After the demo/Check · can’t find it", "Phone Flagged"), label: "Open" },
+  ]}
+/>
+
+## 5 · An order a vendor can read
+
+Four asks from the demo, answered on one page.
+
+<DocTable
+  columns={["Asked for", "What the page does"]}
+  rows={[
+    ["The vendor’s code, not ours", "Every line leads with the vendor’s own code, the one they pull by. The salon’s code and the finish follow in brackets, for whoever checks the bag. A line with no vendor code on file is marked, and counted in a warning above the message."],
+    ["Text it", "“Text this list” opens the phone’s own Messages app with the list written. “Email it” does the same in the mail app. Copy and Print are beside them."],
+    ["Keep the salons apart", "One message for each vendor, with a labeled list in it for each salon and a line asking for the bags to be kept apart. A salon with nothing for that vendor is left out."],
+    ["Two vendors, not one", "The single nail supplier in the app’s data is shown as two: a wholesaler that ships, and a shop nearby. Each gets its own message."],
+  ]}
+/>
+
+<Callout tone="note" title="Nothing is sent from the page">
+  Both buttons open a draft on the person’s own phone and stop there. No vendor phone number or address is on file, so the draft opens with nobody chosen. The wording comes from one function in the app’s own order code, which has three tests on it.
+</Callout>
+
+<LinkCards
+  items={[
+    { title: "5 · Try it", text: "Change a number, leave a line off, switch vendor.", href: newStory("Reviews/Dec 24 · After the demo/Order · lists for vendors", "Try It"), label: "Open" },
+    { title: "5 · Both salons, codes first", text: "Every line has the vendor’s code.", href: newStory("Reviews/Dec 24 · After the demo/Order · lists for vendors", "Phone Wholesaler"), label: "Open" },
+    { title: "5 · Lines with no vendor code", text: "What the page says about them.", href: newStory("Reviews/Dec 24 · After the demo/Order · lists for vendors", "Phone Local Shop"), label: "Open" },
+    { title: "5 · After “Text this list”", text: "What has and has not happened.", href: newStory("Reviews/Dec 24 · After the demo/Order · lists for vendors", "Phone Texted"), label: "Open" },
+  ]}
+/>
+
+## 6 · Who did what
+
+Every check, move and restock already carries a name and a time. This page puts a week of them in one list, newest first, and can be narrowed to one person or one kind of work. It is for whoever reads the numbers, orders, or sets jobs. It reads and changes nothing.
+
+<LinkCards
+  items={[
+    { title: "6 · The week", text: "Three people, three kinds of work.", href: newStory("Reviews/Dec 24 · After the demo/Who did what", "Phone Week"), label: "Open" },
+    { title: "6 · One person", text: "Only their lines.", href: newStory("Reviews/Dec 24 · After the demo/Who did what", "Phone One Person"), label: "Open" },
+    { title: "6 · Moves only", text: "The bottles brought from back stock.", href: newStory("Reviews/Dec 24 · After the demo/Who did what", "Phone Moves"), label: "Open" },
+  ]}
+/>
+
+## 7 · “I’ll do this”, in Slack (staged)
+
+The salon already talks in Slack. The idea: when a check is finished, the work it found turns up there as a message with one button. Whoever taps “I’ll do this” has the task, everybody else sees it is taken, and the message changes again when the work is done in the app. Three pictures show the wording and the states. Nothing is connected and no message is sent; the page says so at the top.
+
+<LinkCards
+  items={[
+    { title: "7 · Two tasks, nobody yet", text: "Tap a button to see it change.", href: newStory("Reviews/Dec 24 · After the demo/Slack · “I’ll do this” (staged)", "Phone New"), label: "Open" },
+    { title: "7 · Taken by somebody else", text: "What everybody else sees.", href: newStory("Reviews/Dec 24 · After the demo/Slack · “I’ll do this” (staged)", "Phone Taken"), label: "Open" },
+    { title: "7 · Done", text: "What came of it.", href: newStory("Reviews/Dec 24 · After the demo/Slack · “I’ll do this” (staged)", "Phone Done"), label: "Open" },
+  ]}
+/>
+
+## The lessons that changed
+
+The lesson player is the round before’s, and a lesson can still be skipped and watched again from the menu.
+
+<DocTable
+  columns={["Lesson", "Steps", "What changed"]}
+  rows={[
+    ["Move stock", "6", "New. The colors waiting, the camera question, scan the bottle, “Moved 1”, “Box empty”, Undo. Ends with a pretend go where nothing is saved."],
+    ["Check", "7", "One step added: when to tap “Can’t find it”, and how it differs from Out."],
+    ["Order", "7", "One step added: a vendor can get the list as a text, and nothing goes until the person sends it."],
+    ["People", "5", "Rewritten: add by mobile number, choose a salon, one job or two, who has signed in, a new number or somebody leaving."],
+    ["Restock, Insights", "6 and 5", "Unchanged."],
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "Move stock · the welcome", text: "One job, the new one.", href: newStory("Reviews/Dec 24 · After the demo/First day · the lessons that changed", "Phone Welcome"), label: "Open" },
+    { title: "Move stock · one tap a bottle", text: "A step with a picture of the real screen.", href: newStory("Reviews/Dec 24 · After the demo/First day · the lessons that changed", "Phone Move Moved"), label: "Open" },
+    { title: "Move stock · practice", text: "A pretend bottle and a pretend box.", href: newStory("Reviews/Dec 24 · After the demo/First day · the lessons that changed", "Phone Move Practice"), label: "Open" },
+    { title: "Check · can’t find it", text: "The new step.", href: newStory("Reviews/Dec 24 · After the demo/First day · the lessons that changed", "Phone Cant Find"), label: "Open" },
+    { title: "Order · text a vendor", text: "The new last step.", href: newStory("Reviews/Dec 24 · After the demo/First day · the lessons that changed", "Phone Vendor List"), label: "Open" },
+    { title: "People · add by number", text: "The rewritten first step.", href: newStory("Reviews/Dec 24 · After the demo/First day · the lessons that changed", "Phone People"), label: "Open" },
+  ]}
+/>
+
+## Choices made in this version
+
+These were not asked for. They are how the first version answers a gap, and each is easy to change.
+
+<DocTable
+  columns={["Choice", "Why", "The other way"]}
+  rows={[
+    ["A number that is not on the list is told so before any text is sent", "It saves the person a wait and the salon a text. The cost: somebody could learn whether a number is on the list by typing it.", "Always say “a code is on its way”, and send nothing to a number that is not listed."],
+    ["“Can’t find it” is kept as an Out flag with a mark on it", "The order math is untouched, and every list can still name it differently.", "A fourth level of its own, which the order rules would have to learn."],
+    ["A move also answers the flag on the wall", "Otherwise the same color sits on the restock list after it was dealt with.", "Keep the two apart, and let the restocker tick it off."],
+    ["An empty box is shown to the person who orders, and does not add itself to the order", "Whether an empty box always means “order more” is the salon’s call.", "Put it on the next order automatically."],
+    ["“Switch person” is gone from the menu", "With a number at the door, a person is whoever signed in. To be somebody else, sign out.", "Keep it, for a shared phone at the front desk."],
+    ["The two vendors live in this round’s folder, not in the app’s data", "Splitting a vendor changes orders that were already imported. That is a change to make once, on purpose.", "Split the vendor in the data now."],
+    ["The text opens with nobody chosen", "No vendor number is on file. The person picks the contact in Messages.", "Keep each vendor’s number, and open the text addressed."],
+    ["“Who did what” shows what stands this week", "It is built from the marks the other pages keep. A flag that was taken off again is not on it.", "Keep every change, including the ones that were undone. The app would."],
+  ]}
+/>
+
+## Not built
+
+<DocTable
+  columns={["What", "Where it stands"]}
+  rows={[
+    ["A database", "Decided: not yet. Everything is kept in the browser, per phone. Two phones do not see each other’s flags."],
+    ["Texted codes", "No service is connected and no account was opened. The page takes any six digits."],
+    ["A permission for “Move stock”", "The other four jobs each start from a permission in the app’s rules. This one has none yet; it needs one there and in the database rules, added together."],
+    ["Boxes for Newburyport", "The polish sheet in the prototype covers Lynnfield. The Move stock page says so for the other salon."],
+    ["Barcode to color", "A bottle carries the salon’s code and the maker’s barcode. The catalog knows the first for every color and the second for few. Each color’s barcode has to be read once and kept before the scanner can be trusted on it."],
+    ["Slack", "A staged picture. The salon’s Slack would have to let the app post, and each person’s Slack name would have to be matched to their number."],
+  ]}
+/>
+
+<Callout tone="note" title="What was looked up, and what was not">
+  Clerk’s pricing page was read on Dec 24. It lists texted codes under the paid plan, at 25 dollars a month, and charges about one cent for each text sent to a US number. Whether that is the service to use is not decided, and no account was opened. Nothing was looked up about Slack’s side.
+</Callout>
+
+## What was checked, and what was not
+
+<DocTable
+  columns={["Checked", "How"]}
+  rows={[
+    ["Every fixed view at phone width", "All 69 opened in a browser at 390 pixels wide. No errors, nothing cut off at the side, and no button label that runs onto a second line."],
+    ["The whole path", "In a browser: signed in as a first-time person, got the lesson for the one job, skipped it, landed on the job, replayed the lesson from the menu, signed out, typed a wrong code, signed in again. Then as the owner: added a person by number, signed out, and signed in with the new number."],
+    ["The rounds before", "All 109 views of the three rounds before were opened again after the shared pieces changed. No errors on any of them."],
+    ["The app’s own pages", "The sign-in and invitation pages were opened after the mark was taken off. The app and the static Storybook both build."],
+    ["The rules", "Three tests were added for the vendor message: the vendor’s code leads a line, one message holds a list for each salon and names the lines with no vendor code, and the text link opens with nothing sent. 51 tests on the rules pass, and 350 on access."],
+    ["Not checked", "A real phone, a real camera, a real text message. Nothing was tried with a member of staff. A tablet or a desk: this round is phone only."],
+  ]}
+/>
+
+## Still open
+
+<DocTable
+  columns={["Question", "Why it changes the design"]}
+  rows={[
+    ["Which service sends the codes, and what does a month of texts cost?", "It decides whether a phone stays signed in for a week or a season, and whether a shared front-desk phone needs a quicker way in."],
+    ["Is one phone shared at the front desk?", "If so, “switch person” has to come back in some form, and a short code of the person’s own may beat a text each time."],
+    ["Does an empty box always go on the order?", "If yes, Move stock can add it by itself. If it depends, the person who orders needs a list of empty boxes to decide from."],
+    ["Who pairs barcodes to colors, and when?", "The scanner is only as good as that list. It could be done as bottles are moved: the first scan of a color asks which color it is."],
+    ["What are the vendors’ own codes for the colors that have none on file?", "Those lines go out by name only until somebody enters them."],
+    ["Should a vendor’s number be kept?", "With it, the text opens addressed. Without it, the person picks the contact each time."],
+    ["Is the Slack message worth building?", "It needs the salon’s Slack to accept an app, and a second place where a task’s state is kept."],
+    ["Which People page stays?", "Three pages now set jobs across three rounds. This one is meant to replace the other two."],
+  ]}
+/>
+
+<Callout tone="note" title="Earlier rounds">
+  This round sits on <DocLink href={docs("Reviews/Dec 24 · Sign in and first day/Summary")}>Dec 24 · Sign in and first day</DocLink>, <DocLink href={docs("Reviews/Dec 24 · Four jobs on a phone/Summary")}>Dec 24 · Four jobs on a phone</DocLink> and <DocLink href={docs("Reviews/Dec 23 · Count by room/Summary")}>Dec 23 · Count by room</DocLink>. The seven before those are in <DocLink href={docs("Project record/About this record")}>Project record</DocLink>.
+</Callout>
+
+</Page>

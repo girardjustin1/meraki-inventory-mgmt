@@ -15,7 +15,7 @@ import { AppMenu, initialsOf } from "./app-menu";
 import { buildRows, findTyped, lineOf, titleOf, whereOf } from "./look-up";
 import { Tag, buildRooms } from "./room-walk";
 import type { WalkRoom } from "./room-walk";
-import { FLAG_LABEL, FLAG_LEVELS, sampleLog, storyHref, useWeeklyLog, weekOf, whenOf, whoOf } from "./weekly-log";
+import { FLAG_LABEL, FLAG_LEVELS, flagLabel, sampleLog, storyHref, useWeeklyLog, weekOf, whenOf, whoOf } from "./weekly-log";
 import type { Flag, FlagLevel, WeeklyLog } from "./weekly-log";
 
 /**
@@ -39,7 +39,20 @@ const flagOn: Record<FlagLevel, string> = {
     out: "bg-error-solid text-white",
 };
 
-const FlagRow = ({ item, sub, flag, onFlag }: { item: Item; sub?: string; flag?: Flag; onFlag: (level: FlagLevel | undefined) => void }) => {
+const FlagRow = ({
+    item,
+    sub,
+    flag,
+    onFlag,
+    cantFind,
+}: {
+    item: Item;
+    sub?: string;
+    flag?: Flag;
+    onFlag: (level: FlagLevel | undefined, missing?: boolean) => void;
+    /** Offer "Can't find it" under the levels. */
+    cantFind?: boolean;
+}) => {
     // A bottle of polish is there or it is not: "half" is for tubs, bags and packs.
     const levels = item.kind === "polish" ? FLAG_LEVELS.filter((l) => l !== "half") : FLAG_LEVELS;
     return (
@@ -55,7 +68,9 @@ const FlagRow = ({ item, sub, flag, onFlag }: { item: Item; sub?: string; flag?:
                     <p className="line-clamp-2 text-md font-medium">{titleOf(item)}</p>
                     {(flag || sub) && (
                         <p className="truncate text-sm text-tertiary">
-                            {flag ? `Flagged ${FLAG_LABEL[flag.level].toLowerCase()} by ${whoOf(flag.by)} · ${whenOf(flag.at)}` : sub}
+                            {flag
+                                ? `${flag.missing ? "Could not be found" : `Flagged ${FLAG_LABEL[flag.level].toLowerCase()}`} by ${whoOf(flag.by)} · ${whenOf(flag.at)}`
+                                : sub}
                         </p>
                     )}
                 </div>
@@ -64,16 +79,32 @@ const FlagRow = ({ item, sub, flag, onFlag }: { item: Item; sub?: string; flag?:
                 {levels.map((level) => (
                     <AriaButton
                         key={level}
-                        aria-pressed={flag?.level === level}
-                        onPress={() => onFlag(flag?.level === level ? undefined : level)}
+                        aria-pressed={flag?.level === level && !flag.missing}
+                        onPress={() => onFlag(flag?.level === level && !flag.missing ? undefined : level)}
                         className={cx(
                             "min-h-11 cursor-pointer rounded-xl px-2 text-md font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2",
-                            flag?.level === level ? flagOn[level] : "bg-primary text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover",
+                            flag?.level === level && !flag.missing
+                                ? flagOn[level]
+                                : "bg-primary text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover",
                         )}
                     >
                         {FLAG_LABEL[level]}
                     </AriaButton>
                 ))}
+                {cantFind && (
+                    // Not a level: the thing should be here and is not. It goes to the order as out, and to people as a thing to look for.
+                    <AriaButton
+                        aria-pressed={Boolean(flag?.missing)}
+                        onPress={() => (flag?.missing ? onFlag(undefined) : onFlag("out", true))}
+                        className={cx(
+                            "col-span-full flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-2 text-md font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2",
+                            flag?.missing ? "bg-primary-solid text-white" : "bg-primary text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover",
+                        )}
+                    >
+                        <SearchLg className="size-5" aria-hidden="true" />
+                        Can’t find it
+                    </AriaButton>
+                )}
             </div>
         </li>
     );
@@ -103,6 +134,8 @@ export interface FlagLowProps {
     camera?: boolean;
     /** Open with the menu showing. */
     initialMenu?: boolean;
+    /** Offer "Can't find it" beside the levels (added after the Dec 24 demo). Off, the page is as it was. */
+    cantFind?: boolean;
     /**
      * Shown inside another page that has its own menu and its own person (the "Four jobs" round):
      * the hamburger calls this, and this page's menu and its link to the manager's page are left out.
@@ -122,6 +155,7 @@ export const FlagLow = ({
     initialTab = "rooms",
     camera: initialCamera = false,
     initialMenu = false,
+    cantFind = false,
     onMenu,
 }: FlagLowProps) => {
     const place = locations.find((l) => l.id === location) ?? locations[0];
@@ -143,7 +177,8 @@ export const FlagLow = ({
     const [scan, setScan] = useState<{ open: boolean; ids: string[]; note?: string }>({ open: initialScan, ids: [] });
     const [camera, setCamera] = useState(initialCamera);
     const [menu, setMenu] = useState(initialMenu);
-    const user = people.find((u) => u.id === checker) ?? people[0];
+    // A person given a second salon by a later round is not in this salon's sample list: they are still themselves.
+    const user = people.find((u) => u.id === checker) ?? users.find((u) => u.id === checker) ?? people[0];
     const fieldId = useId();
     const fieldRef = useRef<HTMLInputElement>(null);
     const closeScan = () => setScan({ open: false, ids: [] });
@@ -281,7 +316,8 @@ export const FlagLow = ({
                                             item={r.item}
                                             sub={[lineOf(r.item), whereOf(r)].filter(Boolean).join(" · ")}
                                             flag={log.flags[r.item.id]}
-                                            onFlag={(level) => flag(r.item.id, level, checker)}
+                                            cantFind={cantFind}
+                                            onFlag={(level, missing) => flag(r.item.id, level, checker, missing)}
                                         />
                                     ))}
                                 </ul>
@@ -396,7 +432,8 @@ export const FlagLow = ({
                                                             item={l.item}
                                                             sub={lineOf(l.item)}
                                                             flag={log.flags[l.key]}
-                                                            onFlag={(level) => flag(l.key, level, checker)}
+                                                            cantFind={cantFind}
+                                                            onFlag={(level, missing) => flag(l.key, level, checker, missing)}
                                                         />
                                                     ))}
                                                 </ul>
@@ -460,13 +497,17 @@ export const FlagLow = ({
                             </div>
                         )}
 
-                        {LEVEL_ORDER.map((level) => {
-                            const ids = Object.keys(log.flags).filter((id) => log.flags[id]?.level === level);
+                        {(["missing", ...LEVEL_ORDER] as const).map((level) => {
+                            // What could not be found is its own group, first: somebody has to go and look.
+                            const ids = Object.keys(log.flags).filter((id) =>
+                                level === "missing" ? log.flags[id]?.missing : log.flags[id]?.level === level && !log.flags[id]?.missing,
+                            );
                             if (ids.length === 0) return null;
+                            const heading = level === "missing" ? flagLabel({ level: "out", missing: true }) : LEVEL_HEADING[level];
                             return (
-                                <section key={level} aria-label={LEVEL_HEADING[level]}>
+                                <section key={level} aria-label={heading}>
                                     <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-secondary">
-                                        <Tag tone={level === "out" ? "error" : "warning"}>{LEVEL_HEADING[level]}</Tag>
+                                        <Tag tone={level === "out" || level === "missing" ? "error" : "warning"}>{heading}</Tag>
                                         <span className="tabular-nums">{ids.length}</span>
                                     </h3>
                                     <ul className={listCard}>
@@ -609,7 +650,13 @@ export const FlagLow = ({
                                     <section key={id} aria-label={r.item.name} className="flex flex-col gap-3">
                                         <h3 className="text-lg font-semibold">How is it?</h3>
                                         <ul className={listCard}>
-                                            <FlagRow item={r.item} sub={whereOf(r)} flag={f} onFlag={(level) => flag(id, level, checker)} />
+                                            <FlagRow
+                                                item={r.item}
+                                                sub={whereOf(r)}
+                                                flag={f}
+                                                cantFind={cantFind}
+                                                onFlag={(level, missing) => flag(id, level, checker, missing)}
+                                            />
                                         </ul>
                                         <p className="text-sm text-tertiary">
                                             {f ? "Flagged. It is on the list for whoever builds the order." : "If it is fine, leave it and scan the next one."}

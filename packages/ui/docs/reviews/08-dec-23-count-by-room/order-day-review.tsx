@@ -11,7 +11,7 @@ import { cx } from "@/utils/cx";
 import { CYCLE_DAYS, addDays, dayLabel, daysBetween } from "./order-day";
 import type { OrderLine } from "./order-day";
 import { ROOM_LABEL, Tag } from "./room-walk";
-import { FLAG_LABEL, storyHref, whenOf, whoOf } from "./weekly-log";
+import { FLAG_LABEL, flagLabel, storyHref, whenOf, whoOf } from "./weekly-log";
 import type { FlagLevel, WeeklyLog } from "./weekly-log";
 
 /**
@@ -33,7 +33,7 @@ const Row = ({ line, onToggle }: { line: OrderLine; onToggle: (on: boolean) => v
             <div className={cx("min-w-0 flex-1", !line.on && "opacity-70")}>
                 <p className="line-clamp-2 text-md font-medium">{row.item.name}</p>
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-tertiary">
-                    {plan?.flag && <Tag tone={plan.flag.level === "out" ? "error" : "warning"}>{FLAG_LABEL[plan.flag.level]}</Tag>}
+                    {plan?.flag && <Tag tone={plan.flag.level === "out" ? "error" : "warning"}>{flagLabel(plan.flag)}</Tag>}
                     {plan?.fill && (
                         <Tag tone={plan.fill.result === "filled" ? "success" : "error"}>
                             {plan.fill.result === "filled" ? "Filled from spares" : "None to put out"}

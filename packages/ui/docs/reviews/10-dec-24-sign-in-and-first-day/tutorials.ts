@@ -19,6 +19,8 @@ import type { Job } from "../09-dec-24-four-jobs/jobs";
 
 /** What a tutorial is about: one of the four jobs, or setting the jobs. */
 export type Topic = Job | "people";
+/** With the job added after the Dec 24 demo: moving stock from a back-stock box to the wall. Its lesson is kept with that round. */
+export type AnyTopic = Topic | "move";
 
 /** What stands where the picture goes: a screen of the app, or a drawing for a thing that is not the app's own. */
 export type Picture = { kind: "screen"; file: string; alt: string } | { kind: "camera" } | { kind: "look-only" };
@@ -34,14 +36,14 @@ export interface TutorialStep {
 }
 
 export interface Tutorial {
-    topic: Topic;
+    topic: AnyTopic;
     label: string;
     icon: FC<{ className?: string }>;
     /** The job in one plain sentence, said to the person. */
     means: string;
     steps: TutorialStep[];
     /** A pretend go at it after the last step, where nothing is saved. */
-    practice?: "check" | "restock";
+    practice?: "check" | "restock" | "move";
 }
 
 const screen = (file: string, alt: string): Picture => ({ kind: "screen", file, alt });
