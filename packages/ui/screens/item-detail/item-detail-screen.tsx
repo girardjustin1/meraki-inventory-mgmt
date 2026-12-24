@@ -333,7 +333,7 @@ interface Adjustment {
     delta: number;
     reason: ReasonCode;
     note?: string;
-    /** Set when one finish of a polish colour was adjusted: its new split. `onHand` is then that finish alone. */
+    /** Set when one finish of a polish color was adjusted: its new split. `onHand` is then that finish alone. */
     variant?: Pick<StockVariant, "id" | "inUse" | "backstock">;
 }
 
@@ -342,7 +342,7 @@ interface AdjustModalProps {
     onOpenChange: (open: boolean) => void;
     item: Item;
     level: StockLevel;
-    /** Adjust one finish of a polish colour. The number changed is its backstock; the open bottle is a switch. */
+    /** Adjust one finish of a polish color. The number changed is its backstock; the open bottle is a switch. */
     variant?: StockVariant;
     onSave: (adjustment: Adjustment) => void;
 }
@@ -582,7 +582,7 @@ interface PlaceView {
     level: StockLevel;
     /** The forecast that decides the status badge. The same one the stock list uses. */
     ruleForecast?: Forecast;
-    /** The forecast shown in the card: the supply forecast, or the per-colour one for polish. */
+    /** The forecast shown in the card: the supply forecast, or the per-color one for polish. */
     forecast?: Forecast;
     status: StockStatus;
     lines: IncomingLine[];
@@ -705,7 +705,7 @@ export const ItemDetailScreen = ({
                                 </Button>
                             }
                         >
-                            This item is not in the catalogue. It may have been merged with a duplicate.
+                            This item is not in the catalog. It may have been merged with a duplicate.
                         </Quiet>
                     </Card>
                 </PageContent>
@@ -776,7 +776,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
     const baseLedger = useMemo(() => itemLedger(itemId, location), [itemId, location]);
     const siblings = useMemo(() => stockRows(location, item.kind).map((r) => r.item), [location, item.kind]);
     const categories = useMemo(() => [...new Set(items.filter((i) => i.kind === item.kind).map((i) => i.category))].sort(), [item.kind]);
-    // Dip powder is its own catalogue item. It points back at the lacquer colour with the same code.
+    // Dip powder is its own catalog item. It points back at the lacquer color with the same code.
     const lacquer = useMemo(
         () => (item.line === "opi-dip" && item.colorCode ? items.find((i) => i.line === "opi" && i.colorCode === item.colorCode) : undefined),
         [item.line, item.colorCode],
@@ -878,7 +878,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
 
     const openAdjust = (loc: LocationId, variantId?: VariantId) => setAdjust((a) => ({ loc, variantId, key: a.key + 1, open: true }));
     const adjustLevel = levelWith(adjust.loc, saved);
-    // A colour stocked by finish is adjusted one finish at a time, so the total never drifts from its parts.
+    // A color stocked by finish is adjusted one finish at a time, so the total never drifts from its parts.
     const ownFinishes = adjustLevel?.variants?.filter((v) => !v.linkedItemId);
     const adjustVariant = ownFinishes?.find((v) => v.id === adjust.variantId) ?? ownFinishes?.[0];
 
@@ -892,7 +892,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
             finish && next
                 ? current.variants?.map((v) => (v.id === finish.id ? { ...v, inUse: next.inUse, backstock: next.backstock, onHand: a.onHand } : v))
                 : current.variants;
-        // The colour's total is its own finishes. Dip powder is a separate item and is not part of it.
+        // The color's total is its own finishes. Dip powder is a separate item and is not part of it.
         const own = finish ? variants?.filter((v) => !v.linkedItemId) : undefined;
         const total = own ? own.reduce((n, v) => n + v.onHand, 0) : a.onHand;
         const open = Math.min(current.inUse ?? 0, total);
@@ -1127,7 +1127,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
     const isPolish = item.kind === "polish";
     const rows = locations.map((l) => ({ id: l.id, name: l.shortName, view: l.id === location ? here : viewWith(l.id, saved) }));
 
-    // Polish finishes. OPI colours are counted as regular and gel, with dip powder linked in from its own item.
+    // Polish finishes. OPI colors are counted as regular and gel, with dip powder linked in from its own item.
     const finishHome = rows.find((r) => r.view?.level.variants?.length);
     const finishes = finishHome?.view?.level.variants;
     const ownLabels = finishes?.filter((v) => !v.linkedItemId).map((v) => v.label) ?? [];
@@ -1137,9 +1137,9 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
     const demandHere = variantDemand(itemId, location);
     const demandSplit = FINISH_ORDER.filter((id) => (demandHere[id] ?? 0) > 0).map((id) => `${FINISH_LABEL[id]} ${demandHere[id]}`);
     const showSplit = isPolish && !finishes;
-    // The colour reads as one product: swatch and finishes beside the title, the bottle photo in the details card.
+    // The color reads as one product: swatch and finishes beside the title, the bottle photo in the details card.
     // The swatch moves up beside the title when the card below has something else to show: finishes, or a bottle photo.
-    const colourHeader = isPolish && Boolean(item.swatch) && Boolean(finishes || lacquer || item.imageUrl);
+    const colorHeader = isPolish && Boolean(item.swatch) && Boolean(finishes || lacquer || item.imageUrl);
 
     const finishStatus = (v: StockVariant) =>
         v.onHand <= 0 ? <StockStatusBadge status="out" /> : <span className="text-xs whitespace-nowrap text-quaternary">No par</span>;
@@ -1188,7 +1188,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
                 </div>
                 <div className="flex flex-col gap-2">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                        {colourHeader && <ItemThumb item={item} size="sm" />}
+                        {colorHeader && <ItemThumb item={item} size="sm" />}
                         <h1 className="text-xl font-semibold text-primary lg:text-display-xs">{item.name}</h1>
                         {here && <StockStatusBadge status={here.status} size="md" />}
                         {shown.discontinued && (
@@ -1197,7 +1197,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
                             </Badge>
                         )}
                     </div>
-                    {colourHeader && (
+                    {colorHeader && (
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                             {finishes && (
                                 <ul aria-label="On hand by finish" className="flex flex-wrap items-center gap-1.5">
@@ -1213,7 +1213,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
                                     See {lacquer.name} lacquer and gel
                                 </a>
                             )}
-                            {!item.swatchIsReal && <span className="text-quaternary">Swatch colour is approximate.</span>}
+                            {!item.swatchIsReal && <span className="text-quaternary">Swatch color is approximate.</span>}
                         </div>
                     )}
                     <SampleDataNote>
@@ -1253,7 +1253,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
                     <Card padded={false}>
                         <div className="flex items-start gap-4 p-4 lg:p-5">
                             <ItemThumb
-                                item={colourHeader && shown.imageUrl ? { ...shown, swatch: undefined } : shown}
+                                item={colorHeader && shown.imageUrl ? { ...shown, swatch: undefined } : shown}
                                 size="xl"
                                 className="max-lg:size-16 max-lg:rounded-lg"
                             />
@@ -1597,7 +1597,7 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
                                             {forecast
                                                 ? forecast.explanation
                                                 : isPolish
-                                                  ? "This colour has not been reordered in 2026. A forecast needs at least one reorder or a counted usage."
+                                                  ? "This color has not been reordered in 2026. A forecast needs at least one reorder or a counted usage."
                                                   : "A forecast needs at least one order cycle or count for this item."}
                                             {suggested > 0 && (
                                                 <span className="font-medium text-secondary"> Suggested order: {formatCount(suggested, unit)}.</span>
@@ -1828,12 +1828,12 @@ const ItemDetail = ({ item, location, onLocationChange, user, onStep, initialTab
                                         : "Not counted in the app yet"}
                                 </RailField>
                                 {level.reorderRequested && (
-                                    <RailField label="On the sheet">Ticked to reorder{level.reorderQty ? `, quantity ${level.reorderQty}` : ""}</RailField>
+                                    <RailField label="On the sheet">Checked to reorder{level.reorderQty ? `, quantity ${level.reorderQty}` : ""}</RailField>
                                 )}
                             </RailSection>
                         )}
 
-                        <RailSection title="Organisation">
+                        <RailSection title="Organization">
                             {canEdit ? (
                                 <>
                                     <NativeSelect

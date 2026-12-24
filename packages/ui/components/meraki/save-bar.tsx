@@ -94,7 +94,7 @@ export const SaveBar = ({ isDirty, changeCount, onSave, onDiscard, savingLabel =
             className={cx(
                 "z-30 flex flex-col gap-1.5 bg-primary-solid text-white shadow-lg duration-150 ease-out animate-in fade-in",
                 // Phones: docked above the tab bar.
-                "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[calc(4.5rem+env(safe-area-inset-bottom))] max-lg:px-4 max-lg:py-2.5 max-lg:slide-in-from-bottom-2",
+                "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[calc(4.5rem+var(--safe-bottom))] max-lg:px-4 max-lg:py-2.5 max-lg:slide-in-from-bottom-2",
                 // Desktop: sticks to the top of the content column.
                 "lg:sticky lg:top-3 lg:rounded-xl lg:py-2.5 lg:pr-2.5 lg:pl-4 lg:slide-in-from-top-2",
                 className,

@@ -44,7 +44,7 @@ The Clerk connection (step 2.6 below) needs the Clerk application to exist first
 
 1. Create an application. For sign-in options choose **Google** and nothing else: turn off email address, phone, username and password.
 2. **Google credentials.** A development instance uses Clerk's shared Google credentials and works immediately. A production instance needs your own: create an OAuth client in Google Cloud Console, add the redirect URI Clerk shows you, and paste the client id and secret into Clerk's Google connection.
-3. **Leave sign-up open.** Open **User & Authentication > Restrictions** (the page may be labelled Access mode) and keep the sign-up mode on **Open**. Do not choose Invite-only and do not switch on the allowlist: either would stop invited people signing in with Google. Who may use the app is decided by the app's own invites, not by Clerk. A stranger who signs in with Google gets a Clerk account and nothing else; the reasoning is in [`docs/architecture.md`](../../docs/architecture.md), "Clerk and sign-up".
+3. **Leave sign-up open.** Open **User & Authentication > Restrictions** (the page may be labeled Access mode) and keep the sign-up mode on **Open**. Do not choose Invite-only and do not switch on the allowlist: either would stop invited people signing in with Google. Who may use the app is decided by the app's own invites, not by Clerk. A stranger who signs in with Google gets a Clerk account and nothing else; the reasoning is in [`docs/architecture.md`](../../docs/architecture.md), "Clerk and sign-up".
 4. **Put the email address in the session token.** Open **Sessions > Customize session token**, paste this into the claims editor and save:
 
    ```json
@@ -155,7 +155,7 @@ Nobody signs up. An admin invites them, and the invite decides their role, acces
 3. They choose **Accept**. Their access is created at that moment.
 4. They pick a four-digit PIN and are in.
 
-If they sign in with a different Google account than the one invited, they are told so and nothing happens. If the link has expired, been used or been cancelled, the page says which, and who to ask.
+If they sign in with a different Google account than the one invited, they are told so and nothing happens. If the link has expired, been used or been canceled, the page says which, and who to ask.
 
 Someone who signs in with Google without an invite sees a page saying they need one. They cannot see anything else.
 
@@ -229,13 +229,13 @@ Sample data is never emailed: in prototype mode a real run reports `skipped` unl
 Camera and the barcode scanner:
 
 - **HTTPS is required.** Browsers only allow camera access on secure pages. The Vercel address works. `http://192.168.x.x:3000` from a phone on the same Wi-Fi does not; to test on a phone during development use a Vercel preview deployment or an HTTPS tunnel. (`http://localhost` counts as secure, but only on the computer itself.)
-- The first scan asks "Allow Inventory to use the camera?". Tap **Allow**. iOS can ask again after the app has been closed for a while; that is iOS behaviour for Home Screen apps and not a fault.
+- The first scan asks "Allow Inventory to use the camera?". Tap **Allow**. iOS can ask again after the app has been closed for a while; that is iOS behavior for Home Screen apps and not a fault.
 - If someone tapped Don't Allow and the prompt does not come back, remove the Home Screen icon and add it again. That clears the installed app's saved permissions (and its sign-in).
 - iOS Safari has no built-in barcode reader, so the scanner uses the `barcode-detector` polyfill from `packages/ui`. It needs decent light and takes a moment longer than a dedicated scanner.
 
 Layout note for screen authors: the viewport uses `viewport-fit=cover`, so pages draw under the notch and the home indicator. Pad fixed headers and bottom bars with `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`.
 
-**No service worker, on purpose.** This version is online-only. Counts and receipts are written straight to the ledger, and replaying them later from an offline queue needs rules for conflicts (the same shelf counted twice while offline, a receipt against an order that was cancelled meanwhile). That is its own piece of design. Offline counting is a later milestone. iOS does not need a service worker for Add to Home Screen.
+**No service worker, on purpose.** This version is online-only. Counts and receipts are written straight to the ledger, and replaying them later from an offline queue needs rules for conflicts (the same shelf counted twice while offline, a receipt against an order that was canceled meanwhile). That is its own piece of design. Offline counting is a later milestone. iOS does not need a service worker for Add to Home Screen.
 
 Regenerate the icons after a logo change with `node tools/icons/build-icons.mjs`.
 

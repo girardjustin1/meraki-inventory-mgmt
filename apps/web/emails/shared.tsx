@@ -18,7 +18,7 @@ export const brand = {
     white: "#ffffff",
     border: "#dbe7e8",
     muted: "#5b6b72", // secondary text; 5.4:1 on white
-    // Status colours, each chosen to pass 4.5:1 as text on its tint.
+    // Status colors, each chosen to pass 4.5:1 as text on its tint.
     bad: "#b42318",
     badTint: "#fef3f2",
     warn: "#93370d",

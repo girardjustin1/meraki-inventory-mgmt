@@ -45,7 +45,7 @@ const Demo = (props: Partial<BulkQuantityEditorProps>) => {
 
 const meta: Meta<typeof BulkQuantityEditor> = {
     title: "Components/Operations/Lists & tables/Bulk quantity editor",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-bulk-quantity-editor",
     component: BulkQuantityEditor,
     parameters: { layout: "fullscreen" },

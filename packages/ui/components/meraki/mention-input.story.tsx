@@ -46,7 +46,7 @@ const Controlled = ({ hideSubmit, ...props }: Partial<MentionInputProps> & { hid
 
 const meta: Meta<typeof MentionInput> = {
     title: "Components/Operations/Notes & tasks/Mention input",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-mention-input",
     component: MentionInput,
     tags: ["autodocs"],
@@ -67,7 +67,7 @@ export const WithMentions: Story = {
 /** Newburyport record: Lynnfield-only staff are not offered. The owner, an admin, still is. */
 export const OtherLocation: Story = { args: { location: "newburyport", authorId: "u-mgr-nbp" } };
 
-/** Inside a form: labelled, required, no submit button of its own. */
+/** Inside a form: labeled, required, no submit button of its own. */
 export const AsFormField: Story = {
     args: { label: "Note for the person going", isRequired: true, placeholder: "Anything they should know", rows: 3 },
     render: (args) => <Controlled {...args} hideSubmit />,

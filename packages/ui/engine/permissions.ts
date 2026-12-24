@@ -21,6 +21,7 @@ export type Permission =
     | "stock.view"
     | "stock.count"
     | "stock.adjust"
+    | "stock.restock"
     | "usage.log"
     | "counts.schedule"
     | "counts.approve"
@@ -52,6 +53,7 @@ export const PERMISSION_GROUPS: { group: string; items: PermissionInfo[] }[] = [
             { id: "stock.count", label: "Count stock", description: "Take part in counts assigned to them." },
             { id: "usage.log", label: "Log usage", description: "Record what they use, by scan or by hand." },
             { id: "stock.adjust", label: "Adjust stock", description: "Write off or correct a quantity, with a reason." },
+            { id: "stock.restock", label: "Restock rooms", description: "Fill what was flagged as low, and confirm it." },
         ],
     },
     {
@@ -102,6 +104,7 @@ export const ROLE_GRANTS: Record<Role, Permission[]> = {
         "stock.count",
         "usage.log",
         "stock.adjust",
+        "stock.restock",
         "counts.schedule",
         "counts.approve",
         "orders.view",
@@ -114,7 +117,7 @@ export const ROLE_GRANTS: Record<Role, Permission[]> = {
         "digests.view",
         "activity.view",
     ],
-    "front-desk": ["stock.view", "stock.count", "usage.log", "orders.view", "orders.receive"],
+    "front-desk": ["stock.view", "stock.count", "usage.log", "stock.restock", "orders.view", "orders.receive"],
     technician: ["stock.view", "stock.count", "usage.log"],
 };
 

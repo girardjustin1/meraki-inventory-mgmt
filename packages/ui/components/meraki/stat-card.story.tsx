@@ -4,7 +4,7 @@ import { StatCard, StatGrid } from "./stat-card";
 
 const meta: Meta<typeof StatCard> = {
     title: "Components/Operations/Lists & tables/Stat card",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-stat-card",
     component: StatCard,
     tags: ["autodocs"],

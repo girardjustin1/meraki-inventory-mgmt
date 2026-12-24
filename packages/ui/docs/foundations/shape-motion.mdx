@@ -1,0 +1,55 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocTable, Hero, Lead, Page } from "../components";
+import { EdgeSamples, MotionSamples, RadiusScale, ShadowScale } from "./tokens";
+
+<Meta title="Foundations/Shape & motion" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Shape" accent="& motion">
+  Corners, edges and shadows, and how little moves.
+</Hero>
+
+<Lead>
+  Surfaces are flat. A card is marked by a hairline and the faintest shadow, not by depth. Shadows grow only as a thing rises over the page, and movement is kept to what tells you something changed.
+</Lead>
+
+## Corners
+
+Six radii do nearly all the work. The size of the corner follows the size of the thing. The value beside each name is read from the page.
+
+<RadiusScale />
+
+## Edges
+
+A surface is drawn with a 1 px line set inside its own box, so two cards side by side never double their borders.
+
+<EdgeSamples />
+
+## Elevation
+
+Four levels are in use. The higher the shadow, the more temporary the thing.
+
+<ShadowScale />
+
+## Motion
+
+<MotionSamples />
+
+<DocTable
+  columns={["What moves", "How", "Why"]}
+  rows={[
+    ["Color and background on hover, press and selection", "100 ms, linear", "The one transition nearly every control shares."],
+    ["A popover, menu or dialog arriving", "150 to 200 ms, easing out, with a fade and a short slide", "It shows where the thing came from."],
+    ["The same thing leaving", "150 ms, easing in", "Leaving is quicker than arriving, so the page is back sooner."],
+    ["A sheet on a phone", "Slides up from the bottom edge", "It comes from where the thumb is."],
+    ["The PIN dots after a wrong PIN", "A short side-to-side shake, under half a second", "The one place movement carries the message, with the words under it."],
+    ["Jumping to a section of an item page", "A smooth scroll", "It is switched off for people who have asked their device to reduce motion."],
+  ]}
+/>
+
+<Callout tone="note" title="What does not move">
+  Almost nothing animates on its own: the one exception is the small green dot on the scanner, which pulses while the camera is looking for a code. Numbers do not count up. Rows do not slide when a list is filtered or paged: the new rows are simply there.
+</Callout>
+
+</Page>

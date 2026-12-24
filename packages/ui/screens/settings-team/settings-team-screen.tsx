@@ -78,7 +78,7 @@ interface Member extends User {
     status: "active" | "removed";
 }
 
-const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const firstName = (name: string) => name.split(" ")[0] ?? name;
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 const sameEmail = (a?: string, b?: string) => Boolean(a && b) && a?.trim().toLowerCase() === b?.trim().toLowerCase();
@@ -87,7 +87,7 @@ const lastActive = (member: Member) => {
     if (member.status === "removed") return "Access removed";
     if (!member.lastActiveAt) return "Has not signed in yet";
     const day = member.lastActiveAt.slice(0, 10);
-    return daysBetween(day, TODAY) === 0 ? `Today, ${formatTime(member.lastActiveAt)}` : capitalise(relativeDays(day, TODAY));
+    return daysBetween(day, TODAY) === 0 ? `Today, ${formatTime(member.lastActiveAt)}` : capitalize(relativeDays(day, TODAY));
 };
 
 const TOKEN_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -401,7 +401,7 @@ const InviteFlow = ({ viewer, members, pending, initialDraft, initialStep = "who
             <Modal className="max-sm:h-dvh max-sm:max-h-dvh max-sm:rounded-none sm:max-w-xl">
                 <Dialog aria-label="Invite someone" className="max-sm:h-full sm:rounded-2xl">
                     <div className="flex min-h-full w-full flex-col">
-                        <header className="sticky top-0 z-10 flex flex-col gap-3 border-b border-secondary bg-primary px-5 pt-[calc(1rem+env(safe-area-inset-top))] pb-4 sm:px-6 sm:pt-5">
+                        <header className="sticky top-0 z-10 flex flex-col gap-3 border-b border-secondary bg-primary px-5 pt-[calc(1rem+var(--safe-top))] pb-4 sm:px-6 sm:pt-5">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="flex min-w-0 flex-col gap-0.5">
                                     <h2 className="text-lg font-semibold text-primary">{step === "created" ? "Invite created" : "Invite someone"}</h2>
@@ -670,7 +670,7 @@ const InviteFlow = ({ viewer, members, pending, initialDraft, initialStep = "who
                             )}
                         </div>
 
-                        <footer className="sticky bottom-0 z-10 flex flex-col-reverse gap-3 border-t border-secondary bg-primary px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:flex-row sm:justify-between sm:px-6">
+                        <footer className="sticky bottom-0 z-10 flex flex-col-reverse gap-3 border-t border-secondary bg-primary px-5 pt-4 pb-[calc(1rem+var(--safe-bottom))] sm:flex-row sm:justify-between sm:px-6">
                             {step === "created" ? (
                                 <>
                                     <Button color="secondary" size="lg" className="min-h-11" iconLeading={UserPlus01} onClick={restart}>
@@ -823,7 +823,7 @@ const LocationsDialog = ({ member, onClose, onSave }: { member: Member; onClose:
             description={
                 isAdmin(member)
                     ? "As an admin they can already see and act at every location. These are the locations they work at day to day."
-                    : "They can only see and count stock at the locations ticked here."
+                    : "They can only see and count stock at the locations checked here."
             }
             onClose={onClose}
             actions={

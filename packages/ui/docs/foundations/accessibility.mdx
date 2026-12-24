@@ -1,0 +1,75 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, docs } from "../components";
+import { CONTRAST_STATUS, CONTRAST_TEXT, CONTRAST_UI } from "./contrast";
+import { ContrastTable } from "./tokens";
+
+<Meta title="Foundations/Accessibility" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Access" accent="for everyone">
+  What is built in, what was measured, and what is not done yet.
+</Hero>
+
+<Lead>
+  The app is used at a shelf, one-handed, on a phone, by people in the middle of other work. Most of what makes it accessible also makes it usable there: large targets, words beside every color, and controls that work from a keyboard. This page says what is in the code today and marks plainly what falls short.
+</Lead>
+
+## What is built in
+
+<DocTable
+  columns={["What", "How it is done", "Where to see it"]}
+  rows={[
+    ["Keyboard and screen-reader behavior", "Buttons, menus, selects, dialogs, tooltips, checkboxes and tabs come from React Aria Components, which handle focus, arrow keys and announcements.", "Any dialog or menu: it opens, traps focus, and closes with Escape."],
+    ["A visible focus outline", "A 2 px deep teal outline on everything that can be pressed, shown for keyboard focus only.", "Press Tab on any screen."],
+    ["Status is never color alone", "A status is a badge with a dot and a word. Counts in red or amber sit beside the word they count.", "The Status column on the stock list."],
+    ["Targets on a phone", "Pressable things measure at least 44 px on a phone. The components apply this themselves.", "Spacing & layout."],
+    ["Changes are announced", "The number of rows selected, the range a page shows, the count of results above a list and the save bar are live regions, so a screen reader hears them change.", "Check a row on the stock list: “1 selected” is announced."],
+    ["Icons are named or hidden", "An icon beside its words is hidden from screen readers. An icon on its own is a button whose tooltip is also its name.", "Icons."],
+    ["Charts have a text equivalent", "The stock meter, health bar and forecast sparkline each carry a sentence that says what they show.", "The stock meter on an item page."],
+    ["Shortcuts for people who use keys", "Search opens with Cmd+K or Ctrl+K. Shift-click checks a range of rows. Arrow keys move between cells in the quantity editor.", "The stock list."],
+    ["Page language and structure", "The page declares English, each screen’s title is its top-level heading, and lists on a desktop are real tables with header cells.", "Any list."],
+  ]}
+/>
+
+## Contrast, measured
+
+Each ratio below is worked out from the theme’s own values when this page opens, using the WCAG formula. Body text needs 4.5 to 1. Large text, lines and icons need 3 to 1. A pair that falls short is marked, not left out.
+
+### Text on surfaces
+
+<ContrastTable pairs={CONTRAST_TEXT} />
+
+### Status
+
+<ContrastTable pairs={CONTRAST_STATUS} />
+
+### Lines, icons and focus
+
+<ContrastTable pairs={CONTRAST_UI} />
+
+<Callout tone="warning" title="What the measurements say">
+  Every main text role, every link, both button styles and all six status badges pass. Four things fall short. The quietest text role, used for column headers and placeholders, measures about 3.3 to 3.6 to 1. Amber and green used as plain text on white, such as “119 unconfirmed” on Home, measure about 2.9 and 3.2 to 1. The hairlines around inputs and cards, and the aqua button’s edge against a white card, are under 3 to 1. Sidebar and detail-line icons are about 2.5 to 1. In each case a word, a label or a shape carries the meaning, so nothing is lost, but they do not meet the bar. They are listed below as open.
+</Callout>
+
+## Not done yet
+
+<DocTable
+  columns={["Gap", "What it means"]}
+  rows={[
+    ["Column headers and placeholders are too light", "The quietest text role measures 3.3 to 3.6 to 1 against a bar of 4.5. One step darker on the neutral scale, the role used for supporting text, passes at 5.4."],
+    ["Amber and green as plain text", "Counts shown in amber or green on white measure 2.9 and 3.2 to 1. The badge versions pass because they use a darker step on a tinted background; the plain-text versions need that darker step."],
+    ["Amber numbers on stat cards", "Large text needs 3 to 1 and amber measures 2.9. Green passes at 3.2; red passes easily."],
+    ["Edges are faint", "The 1 px lines around inputs and cards measure 1.7 and 1.3 to 1, and the aqua button measures 2.0 against a white card. Fields have labels and buttons have ink text at 7.6 to 1, but the edges alone would not pass."],
+    ["Quiet icons", "Sidebar and detail-line icons measure 2.5 to 1. Each sits beside its word; the icon of the current place passes at 3.6."],
+    ["No “skip to content” link", "On a desktop, a keyboard user tabs through the sidebar before reaching the page."],
+    ["Reduced motion is honored in one place", "The smooth scroll on the item page is switched off when a device asks for less motion. Popover fades and the PIN shake are not."],
+    ["Not tested with a screen reader by a person", "The behavior comes from a well-tested library, but nobody has yet used this app end to end with VoiceOver."],
+    ["No automated accessibility checks", "The linter checks markup rules as code is written. Nothing checks contrast or focus order on each build."],
+    ["The dark theme is not reviewed", "It exists in the theme file and has not been checked for contrast."],
+  ]}
+/>
+
+How the status colors and roles are chosen is on the <DocLink href={docs("Foundations/Colors")}>Colors</DocLink> page.
+
+</Page>

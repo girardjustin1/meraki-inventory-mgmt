@@ -52,7 +52,7 @@ export interface ToolbarSort {
 export interface ToolbarColumn {
     id: string;
     label: string;
-    /** Always shown: the checkbox is ticked and disabled. */
+    /** Always shown: the checkbox is checked and disabled. */
     locked?: boolean;
 }
 
@@ -479,7 +479,7 @@ export const DataTableToolbar = ({
                                     );
                                 })}
                             </div>
-                            <footer className="flex gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+                            <footer className="flex gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))]">
                                 <Button
                                     color="secondary"
                                     size="md"

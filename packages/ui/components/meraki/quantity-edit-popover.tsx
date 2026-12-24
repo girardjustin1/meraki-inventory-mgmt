@@ -162,7 +162,7 @@ export const QuantityEditPopover = ({
                     <AriaModal
                         className={({ isEntering, isExiting }) =>
                             cx(
-                                "mx-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-primary pb-[env(safe-area-inset-bottom)] shadow-xl outline-hidden",
+                                "mx-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-primary pb-[var(--safe-bottom)] shadow-xl outline-hidden",
                                 isEntering && "duration-200 ease-out animate-in slide-in-from-bottom-8",
                                 isExiting && "duration-150 ease-in animate-out slide-out-to-bottom-8",
                             )

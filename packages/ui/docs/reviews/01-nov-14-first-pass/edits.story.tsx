@@ -35,7 +35,8 @@ import { reshow } from "../../components";
  * The stories the first pass added, in the order of the summary page: the first 21 screens, then
  * what the same-day second round added. Each one is the original story shown again, as it is today.
  */
-const meta: Meta = { title: "Reviews/Nov 14 · First pass/Edits", parameters: { layout: "fullscreen" } };
+// The id is this file's address from before Dec 6, 2026, when Reviews became Project record: old links still open.
+const meta: Meta = { title: "Project record/Nov 14 · First pass/Edits", id: "reviews-nov-14-·-first-pass-edits", parameters: { layout: "fullscreen" } };
 export default meta;
 
 // The three workbooks, imported.

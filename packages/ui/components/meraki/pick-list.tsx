@@ -26,7 +26,7 @@ interface PickRow {
     line: PurchaseOrderLine;
     detail: string;
     quantity: string;
-    /** Where the item lives at this location, when it is in the catalogue. */
+    /** Where the item lives at this location, when it is in the catalog. */
     place?: string;
 }
 
@@ -55,7 +55,7 @@ interface PickListProps {
 }
 
 /**
- * Checklist for an in-store run: one row per line with a box to tick as it goes in the cart.
+ * Checklist for an in-store run: one row per line with a box to check as it goes in the cart.
  * Prints on its own (the rest of the page is hidden) and copies as plain text.
  */
 export const PickList = ({ po, vendor, locationId = po.locationId, className }: PickListProps) => {
@@ -65,7 +65,7 @@ export const PickList = ({ po, vendor, locationId = po.locationId, className }: 
     const rows = rowsFor(po, locationId);
     const done = rows.filter((r) => picked.includes(r.line.id)).length;
     const hasPlaces = rows.some((r) => r.place);
-    const sub = (r: PickRow) => [r.detail, r.place ?? (hasPlaces ? "Not in the catalogue" : "")].filter(Boolean).join(" · ");
+    const sub = (r: PickRow) => [r.detail, r.place ?? (hasPlaces ? "Not in the catalog" : "")].filter(Boolean).join(" · ");
 
     return (
         <div data-pick-list className={cx("flex flex-col gap-3 print:gap-4 print:p-6", className)}>
@@ -113,7 +113,7 @@ export const PickList = ({ po, vendor, locationId = po.locationId, className }: 
                                 {({ isSelected, isFocusVisible }) => (
                                     <>
                                         <CheckboxBase size="md" isSelected={isSelected} isFocusVisible={isFocusVisible} className="print:hidden" />
-                                        {/* Rings do not print, so the sheet gets a plain bordered box to tick with a pen. */}
+                                        {/* Rings do not print, so the sheet gets a plain bordered box to check with a pen. */}
                                         <span aria-hidden="true" className="hidden size-4 shrink-0 rounded-xs border border-primary print:block" />
                                         <span className="flex min-w-0 flex-1 flex-col">
                                             <span
@@ -138,7 +138,7 @@ export const PickList = ({ po, vendor, locationId = po.locationId, className }: 
             </ul>
 
             <p className="text-xs text-tertiary print:hidden">
-                Ticks stay on this screen only. The shelf is where each item is kept at {place.replace(/^Meraki /, "")}, for putting the order away.
+                Checkmarks stay on this screen only. The shelf is where each item is kept at {place.replace(/^Meraki /, "")}, for putting the order away.
             </p>
         </div>
     );

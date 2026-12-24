@@ -6,7 +6,7 @@
  * Source:  packages/ui/public/brand/meraki-swan-teal.svg
  * Output:  icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png (180)
  *
- * The mark is recoloured to ink and centred on a solid aqua square: the same pairing as the
+ * The mark is recolored to ink and centered on a solid aqua square: the same pairing as the
  * app's primary button (aqua fill, ink on top), and solid because iOS paints transparent
  * icon pixels black. The maskable icon keeps the mark inside the central 80% "safe zone" so
  * Android can crop it to a circle or squircle without clipping.

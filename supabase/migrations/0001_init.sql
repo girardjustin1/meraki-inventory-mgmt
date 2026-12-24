@@ -23,7 +23,7 @@
 --    2. Reference tables: locations, vendors
 --    3. People: profiles, profile_locations
 --    4. Auth helper functions (auth_user_id, auth_role, has_location)
---    5. Catalogue: items, item_costs, item_barcodes, shelves, stock_levels
+--    5. Catalog: items, item_costs, item_barcodes, shelves, stock_levels
 --    6. Purchasing: purchase_orders, purchase_order_lines, purchase_order_line_costs
 --    7. Counting: count_sessions, count_lines
 --    8. The ledger: stock_movements
@@ -266,10 +266,10 @@ as $$
 $$;
 
 -- =====================================================================================
--- 5. Catalogue and stock
+-- 5. Catalog and stock
 -- =====================================================================================
 
--- The catalogue is shared by both locations. Items are never deleted (the ledger refers to
+-- The catalog is shared by both locations. Items are never deleted (the ledger refers to
 -- them); they are marked discontinued instead.
 create table public.items (
   id            text primary key default gen_random_uuid()::text,
@@ -283,7 +283,7 @@ create table public.items (
   polish_line   public.polish_line,
   color_code    text,
   color_family  text,
-  swatch        text,                                 -- approximate hex colour for polish
+  swatch        text,                                 -- approximate hex color for polish
   sku           text,
   abc_class     public.abc_class not null default 'C',
   discontinued  boolean not null default false,
@@ -337,7 +337,7 @@ create index item_barcodes_item_idx on public.item_barcodes (item_id);
 
 -- Named shelves per location and area, used to order count sheets and to print shelf labels.
 -- stock_levels.area/shelf carry the same text values; there is deliberately no foreign key,
--- because the polish wall uses the colour code as the "shelf" and has ~1,600 positions that
+-- because the polish wall uses the color code as the "shelf" and has ~1,600 positions that
 -- do not need a row here.
 create table public.shelves (
   id           uuid primary key default gen_random_uuid(),
@@ -422,7 +422,7 @@ create table public.purchase_order_lines (
   id                 text primary key default gen_random_uuid()::text,
   purchase_order_id  text not null references public.purchase_orders (id) on delete cascade,
   line_no            integer not null default 1,
-  -- Null when a sheet row or free-text request could not be matched to a catalogue item.
+  -- Null when a sheet row or free-text request could not be matched to a catalog item.
   -- A line must be matched before it can be received.
   item_id            text references public.items (id) on delete restrict,
   name               text not null,
@@ -836,7 +836,7 @@ begin
         using errcode = '23514';
     end if;
     if v_line.item_id is null then
-      raise exception 'Match this order line to a catalogue item before receiving it' using errcode = '23514';
+      raise exception 'Match this order line to a catalog item before receiving it' using errcode = '23514';
     end if;
     if v_line.item_id <> new.item_id then
       raise exception 'Order line % is for a different item', new.purchase_order_line_id using errcode = '23514';
@@ -1523,7 +1523,7 @@ select
 from public.items i
 left join public.item_costs c on c.item_id = i.id;
 
--- The PurchaseOrderLine shape. Falls back to the catalogue cost when the order has no price.
+-- The PurchaseOrderLine shape. Falls back to the catalog cost when the order has no price.
 create view public.purchase_order_lines_with_cost
 with (security_invoker = true)
 as
@@ -1571,7 +1571,7 @@ grant select (id, email, name, role, active, has_pin, pin_updated_at, last_activ
 grant update (name, role, active) on public.profiles to authenticated;
 grant select, insert, delete on public.profile_locations to authenticated;
 
--- Catalogue
+-- Catalog
 grant select, insert on public.items to authenticated;
 grant update (kind, name, brand, category, vendor_id, unit, polish_line, color_code, color_family, swatch, sku,
               abc_class, discontinued, image_url, description, note)
@@ -1641,7 +1641,7 @@ grant select on public.purchase_order_lines_with_cost to authenticated, service_
 --
 -- Policy groups (the README describes each in a sentence):
 --   A. location scoping        staff see only their locations; owners see all
---   B. catalogue               everyone reads; owners and managers write
+--   B. catalog               everyone reads; owners and managers write
 --   C. costs                   owners and managers only
 --   D. the ledger              append by role: front desk receives, technicians log use,
 --                              managers adjust and transfer; nobody updates or deletes
@@ -1720,7 +1720,7 @@ create policy "stock_levels: staff update at own locations"
   using ((select app.has_location(location_id)))
   with check ((select app.has_location(location_id)));
 
--- ---------------------------------------------------------------- B. catalogue
+-- ---------------------------------------------------------------- B. catalog
 
 create policy "vendors: all staff read"
   on public.vendors for select to authenticated

@@ -213,7 +213,7 @@ const LineCard = ({ line, entry, polish, disabled, onChange }: LineCardProps) =>
                                 {[
                                     line.colorCode,
                                     line.variant ? `Ordered as ${line.variant}` : undefined,
-                                    line.itemId ? undefined : "Not matched to a catalogue item",
+                                    line.itemId ? undefined : "Not matched to a catalog item",
                                 ]
                                     .filter(Boolean)
                                     .join(" · ") ||
@@ -695,7 +695,7 @@ const ReceiveOrder = ({ po, user, prefill, onBack }: { po: PurchaseOrder; user: 
                 </SampleDataNote>
             </PageContent>
 
-            <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 border-t border-secondary bg-primary/95 backdrop-blur after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-primary lg:bottom-0 lg:after:hidden">
+            <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 border-t border-secondary bg-primary/95 backdrop-blur after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-primary lg:bottom-0 lg:after:hidden">
                 <div className="mx-auto flex w-full max-w-container flex-col gap-2 px-4 py-3 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
                     <div className="flex min-w-0 flex-col gap-1">
                         <p className="flex flex-wrap gap-x-4 gap-y-0.5 text-sm text-secondary tabular-nums" role="status">

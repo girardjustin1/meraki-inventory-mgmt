@@ -44,7 +44,7 @@ const Demo = ({ po, vendor, initialMethod, variantIdFor }: DemoProps) => {
 
 const meta: Meta<typeof Demo> = {
     title: "Components/Operations/Orders & receiving/Send method panel",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-send-method-panel",
     component: Demo,
     parameters: { layout: "padded" },

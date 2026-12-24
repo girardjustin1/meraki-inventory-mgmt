@@ -6,8 +6,8 @@
  * needed, instead of a number that looks precise.
  *
  * What today's data supports (2026 order cycles only, no costs, no service counts):
- *   - demand per product and per colour, from what was ordered each cycle
- *   - colour-family mix by cycle (an early seasonal signal)
+ *   - demand per product and per color, from what was ordered each cycle
+ *   - color-family mix by cycle (an early seasonal signal)
  *   - slow movers: stocked but never reordered
  *   - when each item will need reordering
  * What needs more:
@@ -106,7 +106,7 @@ export interface GroupMix {
     shareByCycle: Record<string, number>;
 }
 
-/** Demand grouped by colour family, product line, category or any other key. */
+/** Demand grouped by color family, product line, category or any other key. */
 export const demandMix = (rows: DemandRow[], cycles: string[], groupOf: (row: DemandRow) => string | undefined): GroupMix[] => {
     const total = rows.reduce((n, r) => n + r.qty, 0);
     const cycleTotals: Record<string, number> = {};
@@ -156,7 +156,7 @@ export interface SlowMover {
 
 /**
  * Stock that is sitting: on the shelf, yet not reordered in the window. For polish this is the
- * list of colours to consider retiring; for supplies it is cash on the shelf.
+ * list of colors to consider retiring; for supplies it is cash on the shelf.
  */
 export const slowMovers = (
     stock: StockLevel[],
@@ -391,7 +391,7 @@ export interface ServiceRecipe {
 
 export interface ServiceCost {
     productCost: number;
-    /** Price minus product cost. Labour, rent and card fees are not included. */
+    /** Price minus product cost. Labor, rent and card fees are not included. */
     productMargin: number;
     productMarginPct: number;
     monthlyProductCost?: number;
@@ -444,7 +444,7 @@ export const dataReadiness = (input: {
             label: "Order history",
             ready: cycles.length >= 2,
             detail: `${cycles.length} order cycle${cycles.length === 1 ? "" : "s"} from the 2026 workbooks.`,
-            unlocks: "Demand per product and per colour, reorder timing, vendor performance.",
+            unlocks: "Demand per product and per color, reorder timing, vendor performance.",
         },
         {
             id: "counts",
@@ -476,7 +476,7 @@ export const dataReadiness = (input: {
             label: "Twelve months of usage",
             ready: monthsOfHistory >= SEASONALITY_MIN_MONTHS && realCounts > 0,
             detail: `${Math.min(monthsOfHistory, 99)} months since the first order cycle, as orders only.`,
-            unlocks: "Seasonal indices per product and colour, and forecasts that follow the calendar.",
+            unlocks: "Seasonal indices per product and color, and forecasts that follow the calendar.",
         },
     ];
 };

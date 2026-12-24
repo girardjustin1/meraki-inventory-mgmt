@@ -1,0 +1,57 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DocLink, Lead, Page, PageHeader, docs } from "../components";
+import { NavModelMap, ObjectMap, SiteMapTree } from "./case-maps";
+import { Addresses, NextPage, Objects, PhoneNav, Roles } from "./case-sections";
+
+<Meta title="Case study/Information architecture" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Case study · 3 of 6"
+  title="Information architecture:"
+  accent="organized by the job, not by the data"
+  lead="29 screens, grouped by what a person came to do: see the shelf, see what is on its way, see what does not add up, see the trend."
+/>
+
+## Site map
+
+<SiteMapTree />
+
+<Lead>
+  The navigation was grouped by job in the third round: Inventory, Purchasing, Review, Insights. The group names double as the questions the app answers. Every screen and each of its states is listed in the <DocLink href={docs("Screens/Screen index")}>Screen index</DocLink>.
+</Lead>
+
+## From a sidebar to five tabs
+
+A desktop shows every entry at once. A phone has room for five, so the map below shows which four earned a tab and where the rest went.
+
+<NavModelMap />
+
+<PhoneNav />
+
+## Object map
+
+Twelve kinds of thing make up the app. The map shows how they depend on each other; the table under it says what each one is.
+
+<ObjectMap />
+
+<Objects />
+
+## What each role can reach
+
+The navigation only shows what a role can open, and a screen a role cannot open says so in words. The app’s rules and the database’s are kept in step by a test that fails when they differ.
+
+<Roles />
+
+More on this is in <DocLink href={docs("Foundations/Roles & permissions")}>Foundations › Roles & permissions</DocLink>.
+
+## Every view has an address
+
+<Addresses />
+
+More on this is in <DocLink href={docs("Foundations/Links & addresses")}>Foundations › Links & addresses</DocLink>.
+
+<NextPage back={["Solution", "Case study/Solution"]} next={["User flows", "Case study/User flows"]} />
+
+</Page>

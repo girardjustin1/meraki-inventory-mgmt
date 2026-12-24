@@ -580,7 +580,7 @@ export const FlagDetailBody = ({ flag, review, user, onAction, layout = "page", 
                 ) : flag.itemName ? (
                     <LinkRow label="Item">
                         <span className="text-sm font-semibold text-primary">{flag.itemName}</span>
-                        <span className="text-sm text-tertiary">Not matched to a catalogue item yet</span>
+                        <span className="text-sm text-tertiary">Not matched to a catalog item yet</span>
                     </LinkRow>
                 ) : null}
                 {person && (
@@ -601,7 +601,7 @@ export const FlagDetailBody = ({ flag, review, user, onAction, layout = "page", 
                     </LinkRow>
                 )}
                 {!order && !item && !flag.itemName && !person && (
-                    <p className="px-4 py-3 text-sm text-tertiary lg:px-5">This flag is about the catalogue as a whole, not one record.</p>
+                    <p className="px-4 py-3 text-sm text-tertiary lg:px-5">This flag is about the catalog as a whole, not one record.</p>
                 )}
             </div>
         </Card>
@@ -687,7 +687,7 @@ export const FlagDetailBody = ({ flag, review, user, onAction, layout = "page", 
             )}
 
             {hasActions && (
-                <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 -mx-1 flex gap-2 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
+                <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 -mx-1 flex gap-2 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
                     {actions("md", true)}
                 </div>
             )}

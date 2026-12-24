@@ -11,7 +11,7 @@ const longPolish = pick("lynnfield-2026-07-polish-nail-supply-store");
 
 const meta: Meta<typeof OrderEmailDraft> = {
     title: "Components/Operations/Orders & receiving/Order email draft",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-order-email-draft",
     component: OrderEmailDraft,
     tags: ["autodocs"],

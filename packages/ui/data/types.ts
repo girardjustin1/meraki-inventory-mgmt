@@ -117,9 +117,9 @@ export interface Item {
     description?: string;
     /** The public product page the photo comes from. */
     imageSourceUrl?: string;
-    /** Swatch colour for polish. */
+    /** Swatch color for polish. */
     swatch?: string;
-    /** True when the swatch was sampled from the brand's own colour chip; otherwise it is a guess from the colour family. */
+    /** True when the swatch was sampled from the brand's own color chip; otherwise it is a guess from the color family. */
     swatchIsReal?: boolean;
     /** A = high value / high risk, counted weekly. C = low value, counted quarterly. */
     abc: AbcClass;
@@ -138,7 +138,7 @@ export interface StockLevel {
     shelf: string;
     onHand: number;
     /**
-     * Polish: the finishes this colour is stocked in, each counted separately (the sheet keeps
+     * Polish: the finishes this color is stocked in, each counted separately (the sheet keeps
      * regular and gel in their own columns). When present, onHand is the sum of the variants.
      */
     variants?: StockVariant[];
@@ -151,7 +151,7 @@ export interface StockLevel {
     par?: number;
     parRule: ParRule;
     parNote?: string;
-    /** Staff ticked "Order?" on the sheet. */
+    /** Staff checked "Order?" on the sheet. */
     reorderRequested: boolean;
     reorderQty?: number;
     lastCountedAt?: string;
@@ -162,7 +162,7 @@ export interface StockLevel {
 
 export type VariantId = "regular" | "gel" | "dip";
 
-/** One finish of a polish colour. Dip powder is its own catalogue item, linked here so the colour reads as one product. */
+/** One finish of a polish color. Dip powder is its own catalog item, linked here so the color reads as one product. */
 export interface StockVariant {
     id: VariantId;
     label: string;
@@ -217,7 +217,7 @@ export type PurchaseOrderStatus = "draft" | "awaiting-approval" | "approved" | "
 
 export interface PurchaseOrderLine {
     id: string;
-    /** Missing when the sheet row could not be matched to a catalogue item. */
+    /** Missing when the sheet row could not be matched to a catalog item. */
     itemId?: string;
     name: string;
     sku?: string;
@@ -461,7 +461,7 @@ export interface PickupLine {
     name: string;
     itemId?: string;
     qty: number;
-    /** What the person actually got. Undefined until they tick it. */
+    /** What the person actually got. Undefined until they check it. */
     picked?: number;
     /** Substitution or reason for a shortfall. */
     note?: string;

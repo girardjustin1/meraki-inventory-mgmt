@@ -2,18 +2,18 @@
 """
 Merge product-imagery research into packages/ui/data/seed/images.json.
 
-Input: a folder of JSON files, each an array of findings keyed by catalogue item id
+Input: a folder of JSON files, each an array of findings keyed by catalog item id
 (the format is described in docs/research/04-product-imagery.md). Every finding is checked
 before it is kept:
 
-  - the id exists in the catalogue
+  - the id exists in the catalog
   - the image URL is https, and answers 200 with an image content type
   - a UPC, when given, passes its check digit
   - one image is not used for more than a handful of different items (a sign of a collection
     photo standing in for individual products)
 
-For polish, a real swatch colour is sampled from the swatch image when there is one, so the
-polish wall can show the true shade instead of a guess from the colour family.
+For polish, a real swatch color is sampled from the swatch image when there is one, so the
+polish wall can show the true shade instead of a guess from the color family.
 
 Usage:
   python3 -m venv .venv && .venv/bin/pip install pillow
@@ -37,7 +37,7 @@ import urllib.request
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SEED = os.path.join(ROOT, "packages", "ui", "data", "seed")
 OUT = os.path.join(SEED, "images.json")
-UA = "Mozilla/5.0 (compatible; catalogue-image-check/1.0)"
+UA = "Mozilla/5.0 (compatible; catalog-image-check/1.0)"
 CONFIDENCE = ("high", "medium", "low")
 # One photo shared by more items than this is treated as a collection photo and dropped.
 MAX_SHARED = 3
@@ -86,7 +86,7 @@ def median_hex(pixels: list[tuple[int, int, int]]) -> str:
 
 def sample_hex(url: str) -> str | None:
     """
-    The colour of a swatch image. Swatches come as a filled chip, a dot on white, or a painted nail
+    The color of a swatch image. Swatches come as a filled chip, a dot on white, or a painted nail
     tip on white with the name printed under it, so the white background is left out, and so is dark
     lettering when it is only a small part of the picture. A chip that is white all over stays white.
     """
@@ -106,8 +106,8 @@ def sample_hex(url: str) -> str | None:
         return None
     dark = [p for p in solid if max(p) < 48]
     lettering = len(dark) < len(solid) * 0.05
-    coloured = [p for p in solid if min(p) <= 225 and not (lettering and max(p) < 48)]
-    return median_hex(coloured if len(coloured) >= len(solid) * 0.03 else solid)
+    colored = [p for p in solid if min(p) <= 225 and not (lettering and max(p) < 48)]
+    return median_hex(colored if len(colored) >= len(solid) * 0.03 else solid)
 
 
 def photo_hex(url: str) -> str | None:
@@ -178,11 +178,11 @@ swatch: dict[str, str] = {}
 if SWATCHES:
     with_swatch = [i for i, row in found.items() if known[i]["kind"] == "polish" and (row.get("swatchUrl") or "").startswith("https://")]
     with cf.ThreadPoolExecutor(max_workers=6) as pool:
-        for item_id, colour in zip(with_swatch, pool.map(lambda i: sample_hex(found[i]["swatchUrl"]), with_swatch)):
-            if colour:
-                swatch[item_id] = colour
+        for item_id, color in zip(with_swatch, pool.map(lambda i: sample_hex(found[i]["swatchUrl"]), with_swatch)):
+            if color:
+                swatch[item_id] = color
 
-# Colours with a photo and no chip: estimate the shade from the photo.
+# Colors with a photo and no chip: estimate the shade from the photo.
 estimate: dict[str, str] = {}
 if SWATCHES:
     need = [
@@ -191,9 +191,9 @@ if SWATCHES:
         if known[i]["kind"] == "polish" and i not in swatch and not re.fullmatch(r"#[0-9a-fA-F]{6}", (row.get("colorHex") or "").strip()) and row["confidence"] != "low"
     ]
     with cf.ThreadPoolExecutor(max_workers=6) as pool:
-        for item_id, colour in zip(need, pool.map(lambda i: photo_hex(found[i]["imageUrl"]), need)):
-            if colour:
-                estimate[item_id] = colour
+        for item_id, color in zip(need, pool.map(lambda i: photo_hex(found[i]["imageUrl"]), need)):
+            if color:
+                estimate[item_id] = color
 
 out: dict[str, dict] = {}
 for item_id in sorted(found):
@@ -223,7 +223,7 @@ print(f"wrote {len(out)} items to {os.path.relpath(OUT, ROOT)}")
 for kind in sorted(totals):
     print(f"  {kind:<20} {by_kind[kind]:>5} of {totals[kind]}")
 print("  confidence:", dict(collections.Counter(row["confidence"] for row in out.values())))
-print("  swatch colours from the brand:", sum(1 for row in out.values() if "colorHex" in row and "colorFrom" not in row))
-print("  swatch colours estimated from the photo:", sum(1 for row in out.values() if row.get("colorFrom") == "photo"))
+print("  swatch colors from the brand:", sum(1 for row in out.values() if "colorHex" in row and "colorFrom" not in row))
+print("  swatch colors estimated from the photo:", sum(1 for row in out.values() if row.get("colorFrom") == "photo"))
 if rejected:
     print("  rejected:", dict(rejected))

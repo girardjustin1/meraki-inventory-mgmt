@@ -14,7 +14,7 @@ interface ItemThumbProps {
 }
 
 /**
- * Product thumbnail. Polish shows its colour swatch, supplies show the product photo when one
+ * Product thumbnail. Polish shows its color swatch, supplies show the product photo when one
  * has been matched, and everything else falls back to a neutral package icon.
  */
 export const ItemThumb = ({ item, size = "md", className }: ItemThumbProps) => {

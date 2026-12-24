@@ -161,12 +161,12 @@ interface TabItem {
     label: string;
     href: string;
     icon: FC<{ className?: string }>;
-    /** The centre action: larger, brand-coloured. */
+    /** The center action: larger, brand-colored. */
     primary?: boolean;
 }
 
 /**
- * Mobile bottom tabs. Five labelled tabs with Scan in the centre, per the Mobbin research.
+ * Mobile bottom tabs. Five labeled tabs with Scan in the center, per the Mobbin research.
  * Notifications are reached from the bell in the top bar; everything else lives under More.
  */
 export const MOBILE_TABS: TabItem[] = [
@@ -184,7 +184,7 @@ export const MobileTabBar = ({ activeUrl, location }: { activeUrl: string; locat
     return (
         <nav
             aria-label="Primary"
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-secondary bg-primary/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 border-t border-secondary bg-primary/95 pb-[var(--safe-bottom)] backdrop-blur lg:hidden"
         >
             <ul className="mx-auto flex max-w-md items-end justify-between px-2">
                 {MOBILE_TABS.map((tab) => {
@@ -348,7 +348,7 @@ export const AppShell = ({ activeUrl = "/", location = "lynnfield", onLocationCh
             </div>
 
             {!immersive && (
-                <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-secondary bg-primary/95 px-4 pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
+                <header className="sticky top-0 z-30 flex h-[calc(3.5rem+var(--safe-top))] items-center justify-between gap-2 border-b border-secondary bg-primary/95 px-4 pt-[var(--safe-top)] backdrop-blur lg:hidden">
                     <HomeLogoLink className="min-h-11 shrink-0" logoClassName="h-6" />
                     <div className="flex min-w-0 items-center gap-0.5">
                         {switcher("sm")}
@@ -372,7 +372,7 @@ export const AppShell = ({ activeUrl = "/", location = "lynnfield", onLocationCh
                 </header>
             )}
 
-            <main className={cx("min-w-0 flex-1", !immersive && "pb-24 lg:pb-0")}>{children}</main>
+            <main className={cx("min-w-0 flex-1", !immersive && "pb-[calc(5rem+var(--safe-bottom))] lg:pb-0")}>{children}</main>
 
             {!immersive && <MobileTabBar activeUrl={activeUrl} location={location} />}
 

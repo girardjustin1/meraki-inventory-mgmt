@@ -1,19 +1,30 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { Callout, DocLink, DocTable, Hero, Lead, Page, ScreenIndex, docs } from "./components";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, Page, ScreenIndex, docs } from "./components";
 
 <Meta title="Components/Overview" />
 
 <Page>
 
 <Hero eyebrow="Components" title="The" accent="parts">
-  What screens are built from: our own Operations components, and the Untitled UI library underneath them.
+  What screens are built from: 50 components written for this app, and the open-source library underneath them.
 </Hero>
 
 <Lead>
-  <b>Operations</b> holds the parts written for this app, grouped by the job they do. <b>Untitled UI</b> is the open-source library they are built on, kept here as reference. Reach for an Operations component first; build a new one only when none fits.
+  There are two folders here and they are not the same kind of thing. <b>Operations</b> holds the parts designed and written for the inventory app, grouped by the job they do. <b>Untitled UI</b> is the open-source library those parts are built on, shown as reference. To judge the design work, look at Operations; the library is the starting point, not the result.
 </Lead>
 
+<Facts
+  items={[
+    { value: "50", label: "Operations components", note: "Each with its own stories" },
+    { value: "8", label: "Groups", note: "Named for a job, not a kind of control" },
+    { value: "244", label: "Stories", note: "States and sizes of those components" },
+    { value: "29", label: "Screens built from them", note: "Under Screens in the sidebar" },
+  ]}
+/>
+
 ## Operations, by job
+
+A component is filed under what someone is doing when they meet it. Someone looking for “the thing that shows how full a shelf is” finds it under Stock, without needing to know it is called a meter.
 
 <DocTable
   columns={["Group", "What is in it", "Used on"]}
@@ -29,14 +40,24 @@ import { Callout, DocLink, DocTable, Hero, Lead, Page, ScreenIndex, docs } from 
   ]}
 />
 
+## How to read a component page
+
+Open a component and each state is its own story: the usual case first, then the awkward ones (empty, long, disabled, on a phone). Most components also have a Docs page that says what the component is for and shows its states together. The controls under a story change its inputs, so a state that is not shown can be tried.
+
+<Callout tone="note" title="Reach for what exists">
+  A new screen uses an Operations component before anything new is written. A new component is added only when none fits, and it goes in the group for the job it does.
+</Callout>
+
 ## Every Operations component
+
+Read from Storybook’s own index when this page opens, so a new component appears here without anyone editing the page.
 
 <ScreenIndex prefix="Components/Operations" />
 
-<Callout tone="note" title="Untitled UI">
-  The Base, Application and Foundations folders under Untitled UI are the library's own stories: buttons, inputs, tables, charts, date pickers and icons. They are kept so the building blocks can be seen on their own. The library is copied into the project, so a change made there is ours; such changes are small and marked in the code.
-</Callout>
+## Untitled UI
 
-The patterns these parts add up to, such as one toolbar per list, are in the <DocLink href={docs("Start Here/Style guide")}>style guide</DocLink>.
+The Base, Application and Foundations folders under Untitled UI are the library’s own stories: buttons, inputs, tables, charts, date pickers and icons. They are kept so the building blocks can be seen on their own. The library is copied into the project, so a change made there is ours; such changes are small and marked in the code.
+
+How the layers fit together is on the <DocLink href={docs("Foundations/Introduction")}>design system’s front page</DocLink>. The patterns these parts add up to, such as one toolbar per list, are in the <DocLink href={docs("Foundations/Style guide")}>style guide</DocLink>.
 
 </Page>

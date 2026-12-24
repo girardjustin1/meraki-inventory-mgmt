@@ -3,7 +3,7 @@ import { NoteBody } from "./note-body";
 
 const meta: Meta<typeof NoteBody> = {
     title: "Components/Operations/Notes & tasks/Note body",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-note-body",
     component: NoteBody,
     tags: ["autodocs"],

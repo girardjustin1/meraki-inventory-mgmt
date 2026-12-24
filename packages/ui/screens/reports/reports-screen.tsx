@@ -119,7 +119,7 @@ const cycleRows = (orders: PurchaseOrder[]): CycleRow[] => {
         .sort((a, b) => a.key.localeCompare(b.key));
 };
 
-/** Fill rate and lead time per vendor. Same maths as engine/digest.ts, limited to the period. */
+/** Fill rate and lead time per vendor. Same math as engine/digest.ts, limited to the period. */
 const vendorPerformance = (orders: PurchaseOrder[]) => {
     const perf = new Map<string, { lines: number; ordered: number; received: number; leadDays: number[]; assumed: number }>();
     for (const po of orders) {
@@ -167,7 +167,7 @@ const receivingAccuracy = (loc: LocationId, orders: PurchaseOrder[]) => {
 interface BarSeries {
     key: string;
     name: string;
-    /** Text colour utility; the bar fills with currentColor. */
+    /** Text color utility; the bar fills with currentColor. */
     className: string;
 }
 
@@ -717,7 +717,7 @@ const UnreceivedCard = ({ loc, period }: CardProps) => {
             }
             why={
                 open
-                    ? `${worst && worst.open > 0 ? `${worst.name} has the most, with ${worst.open} open. ` : ""}Until they are received or cancelled, on-hand numbers and forecasts are understated.`
+                    ? `${worst && worst.open > 0 ? `${worst.name} has the most, with ${worst.open} open. ` : ""}Until they are received or canceled, on-hand numbers and forecasts are understated.`
                     : total
                       ? "Nothing is waiting to be received."
                       : "Orders appear here once an order form is saved for this location."
@@ -897,7 +897,7 @@ const DataQualityCard = ({ loc }: { loc: LocationId }) => {
                     href={ROUTES.stock}
                 />
                 <MeterRow
-                    label="Order lines not matched to a catalogue item"
+                    label="Order lines not matched to a catalog item"
                     value={String(unmatched)}
                     fraction={orderLines.length ? unmatched / orderLines.length : 0}
                     tone="warning"

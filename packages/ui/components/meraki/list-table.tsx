@@ -29,7 +29,7 @@ export interface ListSelection {
     ids: string[];
     count: number;
     has: (id: string) => boolean;
-    /** Tick or untick one row. With `range`, everything between the last row touched and this one is ticked. */
+    /** Check or uncheck one row. With `range`, everything between the last row touched and this one is checked. */
     toggle: (id: string, range?: boolean) => void;
     allSelected: boolean;
     toggleAll: () => void;
@@ -265,7 +265,7 @@ interface ListCardsProps<T> {
     rowId: (row: T) => string;
     href: (row: T) => string;
     selection: ListSelection;
-    /** Selecting: a tap ticks the row. Otherwise a tap opens it and a long press starts selecting. */
+    /** Selecting: a tap checks the row. Otherwise a tap opens it and a long press starts selecting. */
     selectMode: boolean;
     onSelectMode: (on: boolean) => void;
     /** One or two lines for the row. Not interactive: the whole card is the link (or the checkbox). */
@@ -393,7 +393,7 @@ export const ListNotice = ({ notice, onDismiss }: { notice: ListNoticeContent | 
             data-testid="list-notice"
             className={cx(
                 "z-30 flex items-center gap-3 rounded-xl bg-primary-solid py-2 pr-2 pl-3.5 text-sm text-white shadow-xl",
-                "max-lg:fixed max-lg:inset-x-3 max-lg:top-[calc(4rem+env(safe-area-inset-top))]",
+                "max-lg:fixed max-lg:inset-x-3 max-lg:top-[calc(4rem+var(--safe-top))]",
                 "lg:sticky lg:bottom-6 lg:max-w-2xl lg:self-center",
             )}
         >

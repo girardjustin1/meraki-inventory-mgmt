@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Drive headless Chrome over the DevTools protocol: real key presses, clicks, evals and screenshots.
-// Used to check interactive behaviour (Cmd+K, forms) that a static screenshot cannot show.
+// Used to check interactive behavior (Cmd+K, forms) that a static screenshot cannot show.
 //
 //   node tools/dev/cdp.mjs <url> <width> <height> '<steps json>'
 //
-// Steps: {"wait":500} {"key":"k","meta":true} {"key":"ArrowDown"} {"text":"acetone"} {"click":"css selector"}
+// Steps: {"wait":500} {"key":"k","meta":true} {"key":"ArrowDown"} {"text":"acetone"} {"click":"css selector"} {"hover":"css selector"}
 //        {"eval":"document.title"} {"shot":"/abs/path.png"} {"waitFor":"css selector"}
 //        {"errors":true} prints console errors, warnings and uncaught exceptions seen so far (hydration errors included)
+// Set CDP_SCALE=2 for screenshots at twice the pixel density (pictures that are shown on a phone).
 import { spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
@@ -75,7 +76,7 @@ const evaluate = async (expression) => {
 
 await send("Page.enable");
 await send("Runtime.enable");
-await send("Emulation.setDeviceMetricsOverride", { width: Number(width), height: Number(height), deviceScaleFactor: 1, mobile: Number(width) < 600 });
+await send("Emulation.setDeviceMetricsOverride", { width: Number(width), height: Number(height), deviceScaleFactor: Number(process.env.CDP_SCALE ?? 1), mobile: Number(width) < 600 });
 await send("Page.navigate", { url });
 await sleep(2500);
 
@@ -107,6 +108,13 @@ for (const step of steps) {
         else {
             await send("Input.dispatchMouseEvent", { type: "mousePressed", x: box.x, y: box.y, button: "left", clickCount: 1 });
             await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: box.x, y: box.y, button: "left", clickCount: 1 });
+            await sleep(300);
+        }
+    } else if (step.hover) {
+        const box = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(step.hover)}); if (!el) return null; el.scrollIntoView({block:"center"}); const r = el.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+        if (!box) console.log(`hover: no element for ${step.hover}`);
+        else {
+            await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: box.x, y: box.y });
             await sleep(300);
         }
     } else if (step.eval) console.log(JSON.stringify(await evaluate(step.eval)));

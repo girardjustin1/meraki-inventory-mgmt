@@ -82,7 +82,7 @@ interface LogRow {
     detail?: string;
     isSample: boolean;
     imported: boolean;
-    /** Everything the search box looks through, already normalised. */
+    /** Everything the search box looks through, already normalized. */
     haystack: string[];
 }
 
@@ -338,7 +338,7 @@ export const ActivityScreen = ({
     const everywhere = filters.scope?.[0] === "all" && mayRoam.length > 1;
     const range = filters.range?.[0] as Exclude<ActivityRange, "all"> | undefined;
 
-    // null (not undefined) removes a parameter: useUrlSync serialises its input, which drops undefined keys.
+    // null (not undefined) removes a parameter: useUrlSync serializes its input, which drops undefined keys.
     useUrlSync({
         type: view === "all" ? null : view,
         person: (filters.person ?? []).join(",") || null,

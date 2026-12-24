@@ -2,7 +2,7 @@
  * What a scanned code means.
  *
  * Three kinds of code reach the scanner:
- *   - a manufacturer barcode (UPC / EAN), matched against `item.upc` where the catalogue has one;
+ *   - a manufacturer barcode (UPC / EAN), matched against `item.upc` where the catalog has one;
  *   - a Meraki item label, `MRK:<itemId>`, printed for decanted or unbarcoded product;
  *   - a Meraki shelf label, `MRK-SHELF:<locationId>:<area>:<shelf>`, which opens everything on that shelf.
  *     The shelf part may be empty for areas that have no shelf codes yet ("MRK-SHELF:lynnfield:Wax Room:").
@@ -39,7 +39,7 @@ const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLow
 
 /**
  * Resolve a scanned or typed code for one location.
- * `links` holds barcodes a manager has attached to catalogue items (code → itemId).
+ * `links` holds barcodes a manager has attached to catalog items (code → itemId).
  */
 export const lookupCode = (rawCode: string, location: LocationId, links: Record<string, string> = {}): ScanResult => {
     const code = rawCode.trim();
@@ -84,7 +84,7 @@ export const describeCode = (code: string, location: LocationId = "lynnfield") =
 
 /**
  * Codes for the simulated scanner in Storybook and on machines without a camera:
- * manufacturer barcodes, Meraki item labels, one shelf label and one barcode that is not in the catalogue.
+ * manufacturer barcodes, Meraki item labels, one shelf label and one barcode that is not in the catalog.
  */
 export const DEMO_CODES: string[] = [
     "766150110173", // iGEL Beauty Non-Cleansing Gel Top Coat (UPC, on an open order)
@@ -93,5 +93,5 @@ export const DEMO_CODES: string[] = [
     labelCodeForItem("sup-starpil-hard-wax-10lb-bag"), // tracked by fill level
     "094100001913", // OPI Funny Bunny (polish, UPC)
     labelCodeForShelf("lynnfield", "Nail Area", "1A"),
-    "0123456789012", // not in the catalogue
+    "0123456789012", // not in the catalog
 ];

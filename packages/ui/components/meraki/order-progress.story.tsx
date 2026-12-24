@@ -3,7 +3,7 @@ import { OrderProgress } from "./order-progress";
 
 const meta: Meta<typeof OrderProgress> = {
     title: "Components/Operations/Orders & receiving/Order progress",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-order-progress",
     component: OrderProgress,
     tags: ["autodocs"],

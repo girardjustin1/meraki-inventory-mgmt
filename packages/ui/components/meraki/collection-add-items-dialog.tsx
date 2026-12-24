@@ -31,14 +31,14 @@ export interface CollectionAddItemsDialogProps {
     onOpenChange: (isOpen: boolean) => void;
     /** What can be added: the stock rows at this location, without the items already in the collection. */
     rows: StockRow[];
-    /** Called with the chosen item ids, in the order they were ticked. The dialog then closes. */
+    /** Called with the chosen item ids, in the order they were checked. The dialog then closes. */
     onAdd: (itemIds: string[]) => void;
     /** Completes the title: "Add items to Pedicure station". */
     collectionName?: string;
 }
 
 /**
- * Pick items to add to a manual collection: search, tick, and a footer that keeps count.
+ * Pick items to add to a manual collection: search, check, and a footer that keeps count.
  * A dialog on desktop and a full-screen sheet on a phone. Renders at most 60 rows at a time.
  */
 export const CollectionAddItemsDialog = ({ isOpen, onOpenChange, ...props }: CollectionAddItemsDialogProps) => (
@@ -56,7 +56,7 @@ export const CollectionAddItemsDialog = ({ isOpen, onOpenChange, ...props }: Col
     </ModalOverlay>
 );
 
-// Mounted only while the dialog is open, so every opening starts with nothing ticked.
+// Mounted only while the dialog is open, so every opening starts with nothing checked.
 const AddItemsForm = ({ rows, onAdd, collectionName, onClose }: Omit<CollectionAddItemsDialogProps, "isOpen" | "onOpenChange"> & { onClose: () => void }) => {
     const [query, setQuery] = useState("");
     const [kind, setKind] = useState<ItemKind | "all">("all");
@@ -126,7 +126,7 @@ const AddItemsForm = ({ rows, onAdd, collectionName, onClose }: Omit<CollectionA
                         {rows.length === 0
                             ? "Every item at this location is already in the collection."
                             : query.trim()
-                              ? `No items match "${query.trim()}". Check the spelling or search by colour code.`
+                              ? `No items match "${query.trim()}". Check the spelling or search by color code.`
                               : "No items of this type to add."}
                     </p>
                 ) : (
@@ -172,7 +172,7 @@ const AddItemsForm = ({ rows, onAdd, collectionName, onClose }: Omit<CollectionA
                 )}
             </div>
 
-            <footer className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-secondary bg-primary px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-3">
+            <footer className="sticky bottom-0 z-10 flex items-center justify-between gap-3 border-t border-secondary bg-primary px-4 py-3 pb-[calc(0.75rem+var(--safe-bottom))] sm:px-6 sm:pb-3">
                 <span
                     data-testid="add-items-count"
                     aria-live="polite"

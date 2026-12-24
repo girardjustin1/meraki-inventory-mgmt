@@ -86,7 +86,7 @@ const deliveryText = (po: PurchaseOrder): { text: string; late?: boolean; detail
     return { text: `Overdue since ${day(expected)}`, late: true };
 };
 
-/** Lines with a quantity but no unit cost: free-text requests and rows not matched to the catalogue. */
+/** Lines with a quantity but no unit cost: free-text requests and rows not matched to the catalog. */
 const unpricedLines = (po: PurchaseOrder) => po.lines.filter((l) => l.qtyOrdered > 0 && l.unitCost === undefined).length;
 
 const itemCount = (po: PurchaseOrder) => receivedLineCount(po).total;
@@ -309,7 +309,7 @@ const OrdersList = ({
     const [sort, setSort] = useState<OrdersSort>(initialSort === "total" && !seesCosts ? "newest" : initialSort);
     const [selectMode, setSelectMode] = useState((initialSelected?.length ?? 0) > 0);
 
-    // null (not undefined) removes a parameter: useUrlSync serialises its input, which drops undefined keys before it can clear them.
+    // null (not undefined) removes a parameter: useUrlSync serializes its input, which drops undefined keys before it can clear them.
     useUrlSync({
         tab,
         q: query,
@@ -430,7 +430,7 @@ const OrdersList = ({
         for (const po of targets) next[po.id] = { status: "cancelled" };
         apply(
             next,
-            `${targets.length ? `${plural(targets.length, "draft")} cancelled.` : "Nothing cancelled."}${skipped(selectedOrders.length - targets.length, "only drafts can be cancelled")}`,
+            `${targets.length ? `${plural(targets.length, "draft")} cancelled.` : "Nothing canceled."}${skipped(selectedOrders.length - targets.length, "only drafts can be cancelled")}`,
             targets.length,
         );
         if (targets.length) selection.clear();

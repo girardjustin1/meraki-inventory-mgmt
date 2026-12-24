@@ -161,7 +161,7 @@ export const Steps = ({ items }: { items: { title: string; text: ReactNode }[] }
     </ol>
 );
 
-/** A colour chip with its name and value, for the Foundations pages. */
+/** A color chip with its name and value, for the Foundations pages. */
 export const Swatch = ({ name, value, token, note, dark }: { name: string; value: string; token?: string; note?: string; dark?: boolean }) => (
     <div className="sb-unstyled overflow-hidden rounded-xl bg-primary ring-1 ring-secondary ring-inset">
         {/* Filled from the token itself, so the chip can never drift from the theme. `value` is only the label. */}

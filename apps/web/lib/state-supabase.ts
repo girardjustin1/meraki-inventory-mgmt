@@ -42,7 +42,7 @@ import {
 } from "~/lib/supabase/mappers";
 
 const DEFAULT_TIMEZONE = "America/New_York";
-/** PostgREST returns at most 1,000 rows per request by default; the catalogue alone is ~1,750. */
+/** PostgREST returns at most 1,000 rows per request by default; the catalog alone is ~1,750. */
 const PAGE = 1000;
 /** How far back the flag scan looks at adjustments and counts. Longer than the gap between scans. */
 const MOVEMENT_WINDOW_DAYS = 35;

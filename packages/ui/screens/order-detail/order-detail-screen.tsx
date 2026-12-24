@@ -139,7 +139,7 @@ const LineItem = ({ line, showNote }: { line: PurchaseOrderLine; showNote?: bool
                         {line.variant && <span className={chip}>{line.variant}</span>}
                         {!item && (
                             <Badge type="modern" color="gray" size="sm">
-                                Not in catalogue
+                                Not in catalog
                             </Badge>
                         )}
                         {line.discontinued && (
@@ -170,7 +170,7 @@ const StepLink = ({ to, direction }: { to?: PurchaseOrder; direction: "previous"
     );
 };
 
-/** One labelled value in the right rail. */
+/** One labeled value in the right rail. */
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
     <div className="flex items-baseline justify-between gap-4">
         <dt className="shrink-0 text-tertiary">{label}</dt>
@@ -316,7 +316,7 @@ const OrderDetail = ({
         log({ text: `${user.name} edited the draft.`, detail: `${parts.join(", ")}.` });
     };
 
-    /** Already on the order, so the picker shows them as added. A colour stocked in several finishes is ruled out one finish at a time. */
+    /** Already on the order, so the picker shows them as added. A color stocked in several finishes is ruled out one finish at a time. */
     const onOrder = lines.flatMap((l) => {
         if (!l.itemId) return [];
         const finishes = getStock(l.itemId, po.locationId)?.variants ?? [];
@@ -333,7 +333,7 @@ const OrderDetail = ({
     const exportCsv = () => {
         const cell = (v: string | number | undefined) => `"${String(v ?? "").replace(/"/g, '""')}"`;
         const rows = [
-            ["Item", "SKU or colour code", "Finish", "Ordered", "Received", "Unit cost (sample)"],
+            ["Item", "SKU or color code", "Finish", "Ordered", "Received", "Unit cost (sample)"],
             ...lines.map((l) => [l.name, l.colorCode ?? l.sku ?? "", l.variant ?? "", l.qtyOrdered, l.qtyReceived, l.unitCost ?? ""]),
         ];
         const url = URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(",")).join("\n")], { type: "text/csv" }));
@@ -369,7 +369,7 @@ const OrderDetail = ({
             : "Waiting for an admin to approve. Only admins approve orders.";
     } else if (status === "approved" && !canManage) reason = "Approved. Managers and admins send orders.";
     else if ((status === "sent" || status === "partially-received") && !canReceive) reason = "Sent. People who receive deliveries log what arrives.";
-    else if (status === "cancelled") reason = "Cancelled. Nothing was sent to the vendor.";
+    else if (status === "cancelled") reason = "Canceled. Nothing was sent to the vendor.";
 
     const submit = () => {
         setStatus("awaiting-approval");
@@ -840,7 +840,7 @@ const OrderDetail = ({
                             {unpriced > 0 && (
                                 <p className="text-xs text-tertiary">
                                     {plural(unpriced, "line")} {unpriced === 1 ? "has" : "have"} no cost because {unpriced === 1 ? "it is" : "they are"} not
-                                    matched to a catalogue item, so the total is incomplete.
+                                    matched to a catalog item, so the total is incomplete.
                                 </p>
                             )}
                         </RailSection>
@@ -972,7 +972,7 @@ const OrderDetail = ({
                                 <div className="flex flex-col gap-1">
                                     <h2 className="text-lg font-semibold text-primary">Cancel {po.number}?</h2>
                                     <p className="text-sm text-tertiary">
-                                        Nothing has been sent to {vendor.name}. The order stays in the list as cancelled, with its lines and its timeline.
+                                        Nothing has been sent to {vendor.name}. The order stays in the list as canceled, with its lines and its timeline.
                                     </p>
                                 </div>
                                 <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">

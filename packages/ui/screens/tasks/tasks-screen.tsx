@@ -302,7 +302,7 @@ export const TasksScreen = ({ location: initialLocation = "lynnfield", user = CU
                 <SampleDataNote>Tasks, notes and names here are sample values. Nothing is emailed or pushed from the prototype.</SampleDataNote>
 
                 {canAssign && (
-                    <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 -mx-1 flex rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
+                    <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 -mx-1 flex rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:hidden">
                         <Button color="primary" size="md" iconLeading={Plus} isDisabled={groups.length === 0} onClick={startPickup} className="min-h-11 flex-1">
                             New pickup run
                         </Button>

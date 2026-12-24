@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { collections } from "@/data/inventory";
-import { CollectionPurposeChip, ColumnHint, InlineNotice, KIND_HINT, KIND_LABEL, PURPOSE_HINT, PURPOSE_ORDER, summariseRules } from "./collection-meta";
+import { CollectionPurposeChip, ColumnHint, InlineNotice, KIND_HINT, KIND_LABEL, PURPOSE_HINT, PURPOSE_ORDER, summarizeRules } from "./collection-meta";
 
 const meta: Meta<typeof CollectionPurposeChip> = {
     title: "Components/Operations/Stock/Collection meta",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-collection-meta",
     component: CollectionPurposeChip,
     tags: ["autodocs"],
@@ -42,7 +42,7 @@ export const RuleSummaries: Story = {
                     <span className="font-medium text-primary">{c.name}</span>
                     <span className="text-right text-tertiary">
                         {KIND_LABEL[c.kind]}
-                        {c.kind === "smart" ? ` · ${summariseRules(c)}` : ` · ${KIND_HINT.manual}`}
+                        {c.kind === "smart" ? ` · ${summarizeRules(c)}` : ` · ${KIND_HINT.manual}`}
                     </span>
                 </li>
             ))}

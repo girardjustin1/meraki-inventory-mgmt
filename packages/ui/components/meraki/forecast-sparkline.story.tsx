@@ -10,7 +10,7 @@ const none = forecasts.find((f) => f.confidence === "none");
 
 const meta: Meta<typeof ForecastSparkline> = {
     title: "Components/Operations/Insights & charts/Forecast sparkline",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-forecast-sparkline",
     component: ForecastSparkline,
     tags: ["autodocs"],
@@ -31,8 +31,8 @@ export const OneCycle: Story = { args: { forecast: pick("low") } };
 /** No order history: a dash, with the reason read out to screen readers. */
 export const NoHistory: Story = { args: { forecast: none } };
 
-/** A colour reordered in 2026. */
-export const PolishColour: Story = { args: { forecast: polishForecasts[0] } };
+/** A color reordered in 2026. */
+export const PolishColor: Story = { args: { forecast: polishForecasts[0] } };
 
 export const Larger: Story = { args: { width: 160, height: 44 } };
 

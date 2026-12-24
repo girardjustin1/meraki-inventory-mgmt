@@ -372,7 +372,7 @@ export const SuppliesTab = ({
     const swallowUntil = useRef(0);
 
     // Deep link: the same `status`, `reorder` and `q` parameters the page reads back. null (not undefined) removes a
-    // parameter: useUrlSync serialises its input, which drops undefined keys before it can clear them.
+    // parameter: useUrlSync serializes its input, which drops undefined keys before it can clear them.
     const statusPicked = filters.status ?? [];
     const onlyStatus = statusPicked.length === 1 ? statusPicked[0] : undefined;
     useUrlSync({

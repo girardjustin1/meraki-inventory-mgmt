@@ -1,5 +1,5 @@
 /**
- * Authorisation for cron routes.
+ * Authorization for cron routes.
  *
  * Vercel Cron calls the route with `Authorization: Bearer <CRON_SECRET>` when a CRON_SECRET
  * environment variable exists on the project. These routes are public as far as the request

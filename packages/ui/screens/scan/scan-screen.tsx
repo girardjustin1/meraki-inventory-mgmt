@@ -464,7 +464,7 @@ export const ScanScreen = ({
                 title="Last scanned"
                 aside={
                     <Badge type="pill-color" color="warning" size="sm">
-                        Not in the catalogue
+                        Not in the catalog
                     </Badge>
                 }
             >
@@ -477,7 +477,7 @@ export const ScanScreen = ({
                         size="lg"
                         icon={SearchLg}
                         label="Link it to a product"
-                        placeholder="Search by name or colour code"
+                        placeholder="Search by name or color code"
                         value={search}
                         onChange={(v) => {
                             setSearch(v);
@@ -528,8 +528,8 @@ export const ScanScreen = ({
                         </div>
                         <p className="text-sm text-tertiary">
                             Not connected in this prototype. When it is, the app will search a product database for{" "}
-                            <span className="font-mono text-secondary">{current.code}</span> and suggest the name, brand and size, ready to add as a new
-                            catalogue item.
+                            <span className="font-mono text-secondary">{current.code}</span> and suggest the name, brand and size, ready to add as a new catalog
+                            item.
                         </p>
                     </div>
                 )}
@@ -714,7 +714,7 @@ export const ScanScreen = ({
                 />
 
                 <div className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-start lg:gap-6">
-                    <div className="bg-primary-solid pt-[env(safe-area-inset-top)] lg:sticky lg:top-8 lg:overflow-hidden lg:rounded-2xl lg:pt-0">
+                    <div className="bg-primary-solid pt-[var(--safe-top)] lg:sticky lg:top-8 lg:overflow-hidden lg:rounded-2xl lg:pt-0">
                         <div className="flex items-center justify-between gap-2 px-2 pt-1 text-white lg:hidden">
                             <a
                                 href={ROUTES.home}
@@ -793,7 +793,7 @@ export const ScanScreen = ({
                         </SampleDataNote>
 
                         {scanCount > 0 && (
-                            <div className="sticky bottom-0 -mx-4 mt-auto border-t border-secondary bg-primary/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+                            <div className="sticky bottom-0 -mx-4 mt-auto border-t border-secondary bg-primary/95 px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] backdrop-blur lg:hidden">
                                 <Button size="xl" color="secondary" className="w-full" onClick={() => setTrayOpen(true)}>
                                     Review {scanCount} {scanCount === 1 ? "scan" : "scans"}
                                 </Button>
@@ -806,7 +806,7 @@ export const ScanScreen = ({
             <ModalOverlay isOpen={trayOpen} onOpenChange={setTrayOpen} isDismissable className="px-0 pb-0 sm:px-8 sm:pb-8">
                 <Modal className="max-w-md max-sm:rounded-b-none">
                     <Dialog aria-label="Scans in this session">
-                        <div className="flex flex-col gap-4 p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+                        <div className="flex flex-col gap-4 p-5 pb-[calc(1.25rem+var(--safe-bottom))]">
                             <div className="flex flex-col gap-1">
                                 <h2 className="text-lg font-semibold text-primary">
                                     {scanCount} {scanCount === 1 ? "scan" : "scans"} in this session

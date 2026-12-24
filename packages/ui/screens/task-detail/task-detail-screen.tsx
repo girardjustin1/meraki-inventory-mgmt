@@ -59,7 +59,7 @@ const unitOf = (l: PickupLine) => (l.itemId ? getItem(l.itemId)?.unit : undefine
 
 const lineSummary = (l: PickupLine) => {
     const state = lineState(l);
-    if (state === "todo") return "Not ticked";
+    if (state === "todo") return "Not checked";
     if (state === "all") return l.picked !== undefined && l.picked > l.qty ? `Got ${l.picked}, ${l.picked - l.qty} more than asked` : "Got all";
     if (state === "none") return "Couldn't get it";
     return `Got ${l.picked} of ${l.qty}`;
@@ -291,7 +291,7 @@ const Shortfalls = ({ lines }: { lines: PickupLine[] }) => {
                             <span className="min-w-0 text-sm font-medium text-primary">{l.name}</span>
                             <span className="shrink-0 text-sm font-semibold text-warning-primary">
                                 {lineState(l) === "todo"
-                                    ? `Not ticked, wanted ${l.qty}`
+                                    ? `Not checked, wanted ${l.qty}`
                                     : lineState(l) === "none"
                                       ? `None of ${l.qty}`
                                       : `${l.picked} of ${l.qty}`}
@@ -303,7 +303,7 @@ const Shortfalls = ({ lines }: { lines: PickupLine[] }) => {
             </ul>
             {untouched.length > 0 && (
                 <p className="text-sm text-tertiary">
-                    {untouched.length} {untouched.length === 1 ? "line was" : "lines were"} not ticked. If you finish now{" "}
+                    {untouched.length} {untouched.length === 1 ? "line was" : "lines were"} not checked. If you finish now{" "}
                     {untouched.length === 1 ? "it is" : "they are"} recorded as not picked up.
                 </p>
             )}
@@ -321,7 +321,7 @@ interface TaskDetailScreenProps {
     initialStep?: "pick" | "finish";
 }
 
-/** One task. For a pickup run: accept it, tick the list off in the store, finish, and hand the items over to be received. */
+/** One task. For a pickup run: accept it, check the list off in the store, finish, and hand the items over to be received. */
 export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp, initialStep = "pick" }: TaskDetailScreenProps) => {
     const source = getTask(taskId) ?? getTask("task-pickup-supply") ?? (tasks[0] as Task);
     const user = userProp ?? userById(source.assigneeId) ?? CURRENT_USER;
@@ -382,7 +382,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
         update({
             status: "done",
             doneAt: nowIso(),
-            // Lines never ticked are recorded as not picked up.
+            // Lines never checked are recorded as not picked up.
             lines: lines.map((l) => (l.picked === undefined ? { ...l, picked: 0 } : l)),
             amountPaid: amount.trim() === "" ? undefined : amountNumber,
             paidWith: paidWith ?? undefined,
@@ -411,7 +411,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
     const cancel = () => {
         update({ status: "cancelled" });
         setConfirmCancel(false);
-        setMessage(`Cancelled. ${willNotify(assignee?.name ?? "They")}`);
+        setMessage(`Canceled. ${willNotify(assignee?.name ?? "They")}`);
     };
 
     // -------------------------------------------------------------------------------- summary (header facts)
@@ -548,7 +548,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
                 title={isPickup ? "Can you do this run?" : "Can you do this?"}
                 description={
                     isPickup
-                        ? `${lines.length} ${lines.length === 1 ? "line" : "lines"} to pick up${task.place ? ` at ${task.place}` : ""}. Accept to see the list to tick off.`
+                        ? `${lines.length} ${lines.length === 1 ? "line" : "lines"} to pick up${task.place ? ` at ${task.place}` : ""}. Accept to see the list to check off.`
                         : "Accept to let them know you are on it."
                 }
             />
@@ -600,7 +600,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
     const pickCard = (
         <Card padded={false} className="overflow-hidden">
             <div className="flex flex-col gap-3 p-4 lg:p-5">
-                <CardHeader title="Pick list" description="Tick each line as it goes in the trolley. Change the number if you got fewer." />
+                <CardHeader title="Pick list" description="Check each line as it goes in the cart. Change the number if you got fewer." />
                 <div className="flex flex-col gap-1.5">
                     <ProgressBar lines={lines} />
                     <p data-testid="pick-progress" aria-live="polite" className="text-sm font-semibold text-secondary">
@@ -727,7 +727,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
             </Notice>
         ) : task.status === "cancelled" ? (
             <Notice tone="warning">
-                <span className="font-semibold">This {isPickup ? "run" : "task"} was cancelled.</span> Nothing more needs doing.
+                <span className="font-semibold">This {isPickup ? "run" : "task"} was canceled.</span> Nothing more needs doing.
             </Notice>
         ) : null;
 
@@ -742,7 +742,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
                     description={
                         task.status === "assigned"
                             ? `${assignee?.name ?? "They"} has not accepted yet.`
-                            : `${assignee?.name ?? "They"} ticks these off in the store. You see it as it happens.`
+                            : `${assignee?.name ?? "They"} checks these off in the store. You see it as it happens.`
                     }
                 />
                 <div className="flex flex-col gap-1.5">
@@ -782,7 +782,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
                 <Button color="secondary" size="md" className="min-h-11" isDisabled={!reassignTo} onClick={reassign}>
                     Reassign
                 </Button>
-                {isPickup && progress.picked + progress.short > 0 && <p className="text-xs text-tertiary">What has been ticked so far stays on the list.</p>}
+                {isPickup && progress.picked + progress.short > 0 && <p className="text-xs text-tertiary">What has been checked so far stays on the list.</p>}
             </div>
             <div className="flex flex-col gap-2 border-t border-secondary pt-4">
                 {confirmCancel ? (
@@ -871,7 +871,7 @@ export const TaskDetailScreen = ({ taskId = "task-pickup-supply", user: userProp
                         {picking && (
                             <div
                                 className={cx(
-                                    "sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 order-5 -mx-1 flex items-center gap-3 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 lg:order-none lg:mx-0",
+                                    "sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 order-5 -mx-1 flex items-center gap-3 rounded-xl bg-primary/95 p-2 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 lg:order-none lg:mx-0",
                                     step === "finish" && "lg:hidden",
                                 )}
                             >

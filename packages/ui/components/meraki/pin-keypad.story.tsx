@@ -4,7 +4,7 @@ import { PinKeypad } from "./pin-keypad";
 
 const meta: Meta<typeof PinKeypad> = {
     title: "Components/Operations/Access & team/PIN keypad",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-pin-keypad",
     component: PinKeypad,
     tags: ["autodocs"],

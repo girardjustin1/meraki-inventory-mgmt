@@ -6,7 +6,7 @@ The inventory app for Meraki Spa's two salons, Lynnfield and Newburyport. Staff 
 
 [![The Home screen: what to reorder, review and receive today](docs/images/home-desktop.png)](https://girardjustin1.github.io/meraki-inventory-mgmt/)
 
-This is a working prototype. You can click through every screen with no account and nothing to install. It runs on Meraki's real catalogue and 2026 order history, with sample values where the records hold none. Sign-in, the database and email are built but not connected yet, so nothing you change is saved.
+This is a working prototype. You can click through every screen with no account and nothing to install. It runs on Meraki's real catalog and 2026 order history, with sample values where the records hold none. Sign-in, the database and email are built but not connected yet, so nothing you change is saved.
 
 ## What people do with it
 
@@ -15,7 +15,7 @@ Every change to a quantity is recorded with who made it and why. The app works o
 | The job | What the app does | Try it |
 | --- | --- | --- |
 | **Start the day** | Home shows what to reorder, review and receive, the tasks due today, and the items running low. Each role sees its own version. | [Home](https://girardjustin1.github.io/meraki-inventory-mgmt/) |
-| **Know what is on the shelf** | Supplies, 1,583 polish colours and Gel-X tips, each with a photo, a quantity, a par level and days of cover. Search, filter, save a view, or tick rows and act on them together. | [Stock](https://girardjustin1.github.io/meraki-inventory-mgmt/stock/) |
+| **Know what is on the shelf** | Supplies, 1,583 polish colors and Gel-X tips, each with a photo, a quantity, a par level and days of cover. Search, filter, save a view, or check rows and act on them together. | [Stock](https://girardjustin1.github.io/meraki-inventory-mgmt/stock/) |
 | **Count** | A manager schedules a count for a shelf or a saved set of items. Staff count on a phone, one item at a time, by hand or by scanning. Counts are blind by default: the quantity the system expects is hidden, so the count is not led by it. | [Counts](https://girardjustin1.github.io/meraki-inventory-mgmt/counts/) · [Scan](https://girardjustin1.github.io/meraki-inventory-mgmt/scan/) |
 | **Reorder** | The app suggests what to order and how much, from usage and par levels. Build an order for one vendor, then send it as an email draft, a pick list for buying in person, or links to the vendor's cart. | [Orders](https://girardjustin1.github.io/meraki-inventory-mgmt/orders/) |
 | **Receive a delivery** | Log what arrived against what was ordered. A delivery that does not match the order is recorded and raised for review. | [Receive](https://girardjustin1.github.io/meraki-inventory-mgmt/receive/) |
@@ -56,30 +56,33 @@ These apply to the owner too.
 
 - **View as**: there is no sign-in yet. The name at the bottom left of the sidebar switches between the owner, a manager, front desk and a technician. It opens as the owner.
 - **Both salons**: as the owner, switch between Lynnfield and Newburyport in the sidebar. Other roles see their own salon.
-- **Search**: the search icon beside the logo, or Cmd+K, finds products, colour codes, orders, flags and pages.
+- **Search**: the search icon beside the logo, or Cmd+K, finds products, color codes, orders, flags and pages.
 - **Links**: every view has its own address, so it can be copied and sent. For example, [gel polish](https://girardjustin1.github.io/meraki-inventory-mgmt/stock/?tab=polish&finish=gel) or [high-severity flags](https://girardjustin1.github.io/meraki-inventory-mgmt/flags/?severity=high).
 - **PIN**: the lock screen's prototype PIN is `2580`.
 - **Scanner**: [/scan/](https://girardjustin1.github.io/meraki-inventory-mgmt/scan/) uses demo barcodes. Add `?live=1` to use the camera.
 
 ## The Storybook
 
-The [Storybook](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) is where the app is designed, reviewed and agreed. It holds every screen in every state, the rules the screens follow, and a record of each round of changes. It is written for someone reviewing the app, not only for developers.
+The [Storybook](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) holds the whole project as a case study: the problem, the solution, every screen in every state, the design system the screens are made from, and a record of each round of changes.
 
 | Section | What is in it |
 | --- | --- |
-| [**Start Here**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) | What the app is, a [status board](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-status-board--docs) of what is live, in review or waiting on a decision, and [how to review a change](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-how-to-review--docs) in ten minutes. |
-| [**Foundations**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/foundations-introduction--docs) | Colours, type and logo, taken from Meraki's website. The rules for sample data, roles and permissions, and links. |
-| [**Components**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/components-overview--docs) | The parts screens are built from: 50 of our own, grouped by the job they do, and the Untitled UI library underneath. |
+| [**Start Here**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs) | The case on one page: five lines, where to look, a live screen, and what is real. |
+| [**Case study**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-problem--docs) | [The problem](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-problem--docs), [the solution](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-solution--docs), the [information architecture](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-information-architecture--docs) as a site map and an object map, [user flows](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-user-flows--docs) drawn in lanes, [the mediums](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-mediums--docs) it lives on, and the project from [start to finish](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/case-study-start-to-finish--docs). |
 | [**Screens**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/screens-screen-index--docs) | All 29 screens, grouped like the app's own navigation, each at desktop and phone width. |
 | [**Edge cases**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/edge-cases-overview--docs) | 70 situations where the usual screen does not fit, each with one sentence saying what should happen: empty lists, roles without access, missing data, limits, safeguards, errors, and the same on a phone. |
-| [**Reviews**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/reviews-dec-1-%C2%B7-storybook-reorganised-summary--docs) | One folder per round of changes. A summary of what was asked for and what changed, then the changed screens shown again. |
+| [**Foundations**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/foundations-introduction--docs) | The design system's rules: color, type, spacing, shape and motion, icons and accessibility, plus the rules for sample data, roles and links. |
+| [**Components**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/components-overview--docs) | The parts screens are built from: 50 of our own, grouped by the job they do, and the Untitled UI library underneath. |
 | [**Research**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/research-overview--docs) | The requirements, the research behind them, and how the app is put together. |
+| [**Project record**](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/project-record-about-this-record--docs) | The working pages written for the client ([status board](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/project-record-status-board--docs), [how to review](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/project-record-how-to-review--docs)) and one folder per round of changes. |
+
+The salons' website is a separate project with its own design system and Storybook: [A nail salon's website, rebuilt around booking](https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/start-here-overview--docs).
 
 ## What is real and what is sample
 
 | Real, from Meraki's workbooks | Sample, until real data exists |
 | --- | --- |
-| The catalogue: 145 supplies, 1,583 polish colours, 19 Gel-X tip boxes | Unit costs and order totals |
+| The catalog: 145 supplies, 1,583 polish colors, 19 Gel-X tip boxes | Unit costs and order totals |
 | Shelves, vendors and par levels | Staff names (everyone shown is fictional) |
 | Every 2026 order | Most counts, and all Newburyport stock |
 

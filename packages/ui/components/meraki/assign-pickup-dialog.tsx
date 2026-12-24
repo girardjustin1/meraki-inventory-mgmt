@@ -308,7 +308,7 @@ const AssignPickupForm = ({ orders, vendor, location, user, onAssign, onClose }:
 
                 <Section
                     title="Pick list"
-                    hint={`${lines.length} ${lines.length === 1 ? "line" : "lines"}, ${units} ${units === 1 ? "unit" : "units"}. They tick these off in the store.`}
+                    hint={`${lines.length} ${lines.length === 1 ? "line" : "lines"}, ${units} ${units === 1 ? "unit" : "units"}. They check these off in the store.`}
                 >
                     {lines.length > 0 ? (
                         <ul className="divide-y divide-secondary rounded-lg ring-1 ring-secondary ring-inset">
@@ -330,7 +330,7 @@ const AssignPickupForm = ({ orders, vendor, location, user, onAssign, onClose }:
                 </Section>
             </div>
 
-            <footer className="sticky bottom-0 z-10 flex flex-col gap-2 border-t border-secondary bg-primary px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
+            <footer className="sticky bottom-0 z-10 flex flex-col gap-2 border-t border-secondary bg-primary px-4 py-3 pb-[calc(0.75rem+var(--safe-bottom))] sm:px-6">
                 {tried && !ok && (
                     <p role="alert" className="text-sm text-error-primary">
                         Some details are missing above.

@@ -28,7 +28,7 @@
  *   - Every route handler and server action that touches data must call requireUser() from
  *     lib/auth.ts itself. The database is the last line: RLS keys off the Clerk token.
  *   - The path checks below are default-deny. Only the short allowlist is public, so a path
- *     this file fails to recognise ends up protected, never exposed.
+ *     this file fails to recognize ends up protected, never exposed.
  */
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { type NextFetchEvent, type NextRequest, NextResponse } from "next/server";

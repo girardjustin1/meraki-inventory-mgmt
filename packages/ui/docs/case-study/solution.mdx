@@ -1,0 +1,46 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Lead, Page, PageHeader } from "../components";
+import { Decisions, Loop, NextPage, NotYet, Principles, StockFrame } from "./case-sections";
+
+<Meta title="Case study/Solution" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Case study · 2 of 6"
+  title="The solution:"
+  accent="one record, and everything worked out from it"
+  lead="Every change to a quantity is written down once, with who made it and why. What is on hand, what to order and what does not add up all come from that record."
+/>
+
+## The loop
+
+The salons already ran a monthly cycle. The app keeps it and tightens each step.
+
+<Loop />
+
+## The main list
+
+<StockFrame />
+
+## Nine principles
+
+<Lead>
+  The first pass was compared with the Shopify admin, whose inventory table and detail pages the client prefers. The patterns were borrowed; the look stayed Meraki’s. These nine rules came out of that comparison and every screen follows them.
+</Lead>
+
+<Principles />
+
+## Eight decisions
+
+Each one answers a finding from the workbooks. The link under each opens the screen where it shows.
+
+<Decisions />
+
+## What it does not do yet
+
+<NotYet />
+
+<NextPage back={["Problem", "Case study/Problem"]} next={["Information architecture", "Case study/Information architecture"]} />
+
+</Page>

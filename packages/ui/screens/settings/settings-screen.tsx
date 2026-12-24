@@ -518,7 +518,7 @@ const LocationsPanel = ({ current }: { current: LocationId }) => {
                                             <p className="shrink-0 text-xs text-tertiary">{area.items.toLocaleString()} items</p>
                                         </div>
                                         {tooMany ? (
-                                            <p className="text-sm text-tertiary">{coded.length.toLocaleString()} positions, labelled by colour code.</p>
+                                            <p className="text-sm text-tertiary">{coded.length.toLocaleString()} positions, labeled by color code.</p>
                                         ) : coded.length ? (
                                             <ul className="flex flex-wrap gap-1.5">
                                                 {coded.map(([code, n]) => (
@@ -729,8 +729,8 @@ const DataPanel = () => {
     const workbooks = [
         {
             name: "Lynnfield Inventory List 2026 (Master)",
-            brought: [`${count("supply")} supplies`, `${count("polish").toLocaleString()} polish colours`, `${count("tips")} Gel-X tip sets`],
-            detail: `Shelves, vendors, par levels and the "Order?" ticks. On-hand for ${polishStocked.toLocaleString()} polish colours.`,
+            brought: [`${count("supply")} supplies`, `${count("polish").toLocaleString()} polish colors`, `${count("tips")} Gel-X tip sets`],
+            detail: `Shelves, vendors, par levels and the "Order?" checks. On-hand for ${polishStocked.toLocaleString()} polish colors.`,
         },
         {
             name: "Lynnfield Inventory Monthly Backlog 2026 (Master)",

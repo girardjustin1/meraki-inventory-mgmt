@@ -61,7 +61,7 @@ const Footnote = ({ className }: { className?: string }) => (
 );
 
 export interface PermissionMatrixProps {
-    /** Emphasise one column, e.g. the access and role an invite gives. */
+    /** Emphasize one column, e.g. the access and role an invite gives. */
     highlight?: { access: AccessLevel; role: Role };
     /** Label on the highlighted column. */
     highlightLabel?: string;

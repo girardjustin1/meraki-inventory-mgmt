@@ -33,7 +33,7 @@ export interface NumberStripProps {
 
 /**
  * A few numbers in one compact row, each a link to the list behind it. Quieter than a row of
- * stat cards: no icons, no coloured totals. On a phone it is a single row of small tiles.
+ * stat cards: no icons, no colored totals. On a phone it is a single row of small tiles.
  */
 export const NumberStrip = ({ items, className, ...props }: NumberStripProps) => (
     <ul

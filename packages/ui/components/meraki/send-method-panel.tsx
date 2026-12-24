@@ -108,7 +108,7 @@ export const SendMethodPanel = ({
 }: SendMethodPanelProps) => {
     const [pickupOpen, setPickupOpen] = useState(false);
     const [pickup, setPickup] = useState<Task>();
-    /** Panels that have been opened stay mounted, hidden, so an edited email or a half-ticked pick list survives a change of method. */
+    /** Panels that have been opened stay mounted, hidden, so an edited email or a half-checked pick list survives a change of method. */
     const [seen, setSeen] = useState<SendMethod[]>([method]);
     if (!seen.includes(method)) setSeen([...seen, method]);
     const [transferNote, setTransferNote] = useState("");

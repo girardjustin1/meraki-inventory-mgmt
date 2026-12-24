@@ -12,7 +12,7 @@ const overdue: Task = { ...assigned, id: "task-overdue", title: "Costco run for 
 
 const meta: Meta<typeof TaskCard> = {
     title: "Components/Operations/Notes & tasks/Task card",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-task-card",
     component: TaskCard,
     tags: ["autodocs"],

@@ -160,7 +160,7 @@ export const MoreScreen = ({ location: initialLocation = "lynnfield", user = CUR
     const insight: Row[] = [
         ...(can(user, "reports.view")
             ? [
-                  { label: "Insights", hint: "Forecasts by product and colour, and what to plan for", href: ROUTES.insights, icon: LineChartUp01 },
+                  { label: "Insights", hint: "Forecasts by product and color, and what to plan for", href: ROUTES.insights, icon: LineChartUp01 },
                   { label: "Reports", hint: "Usage, vendors and what the numbers say", href: ROUTES.reports, icon: BarChartSquare02 },
               ]
             : []),

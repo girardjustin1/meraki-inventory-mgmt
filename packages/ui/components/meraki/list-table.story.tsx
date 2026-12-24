@@ -20,7 +20,7 @@ const COLUMNS: ListColumn<CountSession>[] = [
 ];
 
 interface DemoProps {
-    /** Rows ticked on first render. */
+    /** Rows checked on first render. */
     selected?: string[];
     /** Show the empty state instead of rows. */
     empty?: boolean;
@@ -114,7 +114,7 @@ const Demo = ({ selected = [], empty }: DemoProps) => {
 
 const meta: Meta<typeof Demo> = {
     title: "Components/Operations/Lists & tables/List table",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-list-table",
     component: Demo,
     tags: ["autodocs"],

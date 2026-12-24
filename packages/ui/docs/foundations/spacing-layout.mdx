@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, SCREEN, story } from "../components";
+import { RowSamples, ShellDiagram, SpacingScale, TargetSamples } from "./tokens";
+
+<Meta title="Foundations/Spacing & layout" />
+
+<Page>
+
+<Hero eyebrow="Foundations" title="Spacing" accent="& layout">
+  The steps everything is spaced on, the frame every screen sits in, and how big a thing has to be to press.
+</Hero>
+
+<Lead>
+  All spacing is a multiple of 4 px. Nine steps do nearly all the work. The frame around a screen comes in two shapes, one for a pointer and one for a thumb, and the switch between them happens at one width.
+</Lead>
+
+## The spacing steps
+
+<SpacingScale />
+
+## The frame
+
+<ShellDiagram />
+
+<DocTable
+  columns={["Part", "Desktop", "Phone"]}
+  rows={[
+    ["Navigation", "A fixed sidebar, 280 px wide, with every destination grouped by job.", "A tab bar with five places: Home, Stock, Scan, Orders, More. Scan is raised in the middle."],
+    ["Top of the page", "Nothing: the page title is the top.", "A 56 px bar with the logo, the salon, search and notifications. It stays put as the page scrolls."],
+    ["Content", "One column up to 1,280 px, centered.", "The full width, with a 16 px margin."],
+    ["Between cards", "32 px", "24 px"],
+    ["Inside a card", "20 px", "16 px"],
+    ["Edges of the device", "", "The bars keep clear of the notch and the home indicator."],
+  ]}
+/>
+
+## One switch, at 1,024 px
+
+<DocTable
+  columns={["Width", "What it is", "What the app shows"]}
+  rows={[
+    ["390 px", "A phone. The width every phone story is reviewed at.", "The phone frame."],
+    ["834 px", "A tablet held upright.", "The phone frame with more room: the same top bar and tab bar, and lists still as rows, not tables."],
+    ["1,024 px and up", "A laptop or a desktop.", "The sidebar, and lists as one-line tables."],
+    ["1,400 px and up", "A wide desktop.", "The less important table columns appear. Below this width they are left out, so a row stays one line."],
+    ["1,440 px", "The width every desktop story is reviewed at.", "Everything above, with the content column at its full 1,280 px."],
+  ]}
+/>
+
+<Callout tone="note" title="No tablet layout yet">
+  There is no layout made for a tablet. At 834 px the app is the phone layout, wider. The front desk’s shared tablet is named in the requirements, so this is a known gap, not a decision.
+</Callout>
+
+## Big enough to press
+
+The rule: on a phone, nothing that can be pressed is smaller than 44 px in either direction. The same control is allowed to be smaller on a desktop, where a pointer is precise. The components apply the rule themselves, so a screen does not have to remember it.
+
+<TargetSamples />
+
+## Rows
+
+A list is a table on a desktop and a stack of rows on a phone. Both come from the same component and the same data.
+
+<RowSamples />
+
+See both in the app: <DocLink href={story(SCREEN.stock, "Desktop")}>the stock list on a desktop</DocLink> and <DocLink href={story(SCREEN.stock, "Mobile")}>on a phone</DocLink>.
+
+</Page>

@@ -178,7 +178,7 @@ def import_supplies(wb, location: str):
 # --------------------------------------------------------------------------- polish
 
 # Only prefixes whose meaning is unambiguous are named. The rest (BB, GB, PG, ID, MT, Z, ME, CT, MJ, NC,
-# TB, EM) are Meraki's own box groups: confirm their names with the salon before labelling them.
+# TB, EM) are Meraki's own box groups: confirm their names with the salon before labeling them.
 FAMILY_CODES = {
     "WH": "Whites", "PK": "Pinks", "RD": "Reds", "OR": "Oranges", "YG": "Yellows & Greens", "BL": "Blues",
     "PP": "Purples", "NN": "Nudes & Neutrals",
@@ -246,7 +246,7 @@ def import_opi(wb, location):
 
 
 def import_simple_line(wb, sheet, line, brand, location, cols, start=3, family=None):
-    """Sheets with one row per colour. `cols` maps field -> column index."""
+    """Sheets with one row per color. `cols` maps field -> column index."""
     ws = wb[sheet]
     out, seen = [], set()
     for i, r in rows(ws):

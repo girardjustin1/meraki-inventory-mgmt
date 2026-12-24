@@ -38,7 +38,7 @@ const Demo = (props: Partial<BulkActionBarProps>) => {
 
 const meta: Meta<typeof BulkActionBar> = {
     title: "Components/Operations/Lists & tables/Bulk action bar",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-bulk-action-bar",
     component: BulkActionBar,
     tags: ["autodocs"],

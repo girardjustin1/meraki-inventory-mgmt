@@ -6,7 +6,7 @@ import { CommandMenu, CommandMenuTrigger } from "./command-menu";
 
 const meta: Meta<typeof CommandMenu> = {
     title: "Components/Operations/Shell & navigation/Command menu",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-command-menu",
     component: CommandMenu,
     parameters: { layout: "fullscreen" },
@@ -32,9 +32,9 @@ type Story = StoryObj<typeof CommandMenu>;
 export const Open: Story = {};
 /** A product by name. */
 export const ProductSearch: Story = { args: { initialQuery: "nugenesis" } };
-/** A polish by its colour code. */
-export const ColourCode: Story = { args: { initialQuery: "PK01" } };
-/** A word that matches many colours: the "see all" row links to Stock with the search applied. */
+/** A polish by its color code. */
+export const ColorCode: Story = { args: { initialQuery: "PK01" } };
+/** A word that matches many colors: the "see all" row links to Stock with the search applied. */
 export const ManyMatches: Story = { args: { initialQuery: "pink" } };
 /** An order by its number. */
 export const OrderNumber: Story = { args: { initialQuery: "PO-LYN-2611" } };

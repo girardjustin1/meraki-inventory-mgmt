@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { DEFAULT_PAGE_SIZE, ListPagination } from "./list-pagination";
 import type { ListPaginationProps, PageSize } from "./list-pagination";
 
-const Demo = ({ total = 333, noun = "colours", page: startPage = 1, pageSize: startSize = DEFAULT_PAGE_SIZE }: Partial<ListPaginationProps>) => {
+const Demo = ({ total = 333, noun = "colors", page: startPage = 1, pageSize: startSize = DEFAULT_PAGE_SIZE }: Partial<ListPaginationProps>) => {
     const [page, setPage] = useState(startPage);
     const [pageSize, setPageSize] = useState<PageSize>(startSize);
     return (
@@ -25,7 +25,7 @@ const Demo = ({ total = 333, noun = "colours", page: startPage = 1, pageSize: st
 
 const meta: Meta<typeof ListPagination> = {
     title: "Components/Operations/Lists & tables/List pagination",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-list-pagination",
     component: ListPagination,
     render: (args) => <Demo {...args} />,
@@ -33,7 +33,7 @@ const meta: Meta<typeof ListPagination> = {
 export default meta;
 type Story = StoryObj<typeof ListPagination>;
 
-/** 333 colours, 50 to a page: the size picker, the rows showing, and a step back or forward. */
+/** 333 colors, 50 to a page: the size picker, the rows showing, and a step back or forward. */
 export const Default: Story = {};
 
 /** Ten to a page, deep into the list. */
@@ -42,5 +42,5 @@ export const ManyPages: Story = { args: { pageSize: 10, page: 17 } };
 /** Everything fits on one page: both arrows are disabled, the size picker stays. */
 export const OnePage: Story = { args: { total: 36, noun: "supplies" } };
 
-/** On a phone the arrows come first and the size picker sits under them, both centred. */
+/** On a phone the arrows come first and the size picker sits under them, both centered. */
 export const Mobile: Story = { args: { page: 2 }, globals: { viewport: { value: "mobile", isRotated: false } } };

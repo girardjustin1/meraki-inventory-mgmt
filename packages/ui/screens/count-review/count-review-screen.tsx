@@ -605,7 +605,7 @@ export const CountReviewScreen = ({ sessionId = "cs-lyn-closet", user = CURRENT_
             </PageContent>
 
             {!approved && (
-                <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 border-t border-secondary bg-primary/95 px-4 py-3 backdrop-blur after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-primary lg:hidden">
+                <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 border-t border-secondary bg-primary/95 px-4 py-3 backdrop-blur after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-primary lg:hidden">
                     <p className="mb-2 text-center text-sm text-tertiary">{approveHint}</p>
                     {approveButton("w-full")}
                 </div>

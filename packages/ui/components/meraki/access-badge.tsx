@@ -5,7 +5,7 @@ import { ACCESS_LABEL } from "@/engine/permissions";
 
 /**
  * Admin or User. Square-cornered so it never reads as a role pill: role says what job someone
- * does, access says how far their permissions reach. Admin carries the brand colour and a shield.
+ * does, access says how far their permissions reach. Admin carries the brand color and a shield.
  */
 export const AccessBadge = ({ access, size = "sm", className }: { access: AccessLevel; size?: "sm" | "md"; className?: string }) =>
     access === "admin" ? (

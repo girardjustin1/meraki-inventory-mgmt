@@ -1,0 +1,50 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, StatusTag, docs } from "../components";
+
+<Meta title="Project record/About this record" />
+
+<Page>
+
+<Hero eyebrow="Project record" title="The working pages," accent="kept as they were written">
+  Where the work stands, how a round is reviewed, and one folder for each round of changes.
+</Hero>
+
+<Callout tone="note" title="If you are not the client">
+  These pages speak to Meraki’s owner and managers. They say “you” and mean the people reviewing the app. They are kept because they show how the project was run. For the case itself, start at the <DocLink href={docs("Start Here/Overview")}>Overview</DocLink> or read <DocLink href={docs("Case study/Start to finish")}>Start to finish</DocLink>.
+</Callout>
+
+<Lead>
+  Every batch of requested changes is a round. A round has a summary (what was asked for, what changed, where to look) and an Edits folder that shows the changed screens again, as they are today.
+</Lead>
+
+## The working pages
+
+<DocTable
+  columns={["Page", "What it is for"]}
+  rows={[
+    [<DocLink key="a" href={docs("Project record/Status board")}>Status board</DocLink>, "What is live, in review, waiting on a decision, or built and not connected."],
+    [<DocLink key="b" href={docs("Project record/How to review")}>How to review</DocLink>, "Ten minutes to look at a round and say yes, no, or change this."],
+    [<DocLink key="c" href={docs("Project record/Process & roadmap")}>Process & roadmap</DocLink>, "How a change gets from a request to the published prototype, and what comes next."],
+  ]}
+/>
+
+## The rounds
+
+<DocTable
+  columns={["Round", "What changed", "Status"]}
+  rows={[
+    [<DocLink key="11" href={docs("Reviews/Dec 24 · After the demo/Summary")}>Dec 24 · After the demo</DocLink>, "The round in progress, kept under Reviews: what changed after the phone app was shown to the owner. Sign in with a mobile number, a fifth job (move stock), a salon for each person, a “Can’t find it” answer, and an order list a vendor can read.", <StatusTag key="s" status="in-review" />],
+    [<DocLink key="10" href={docs("Reviews/Dec 24 · Sign in and first day/Summary")}>Dec 24 · Sign in and first day</DocLink>, "Kept under Reviews: sign in with Google only, a list of who may sign in with each person’s job, and a first-day lesson for that job.", <StatusTag key="s" status="in-review" />],
+    [<DocLink key="9" href={docs("Reviews/Dec 24 · Four jobs on a phone/Summary")}>Dec 24 · Four jobs on a phone</DocLink>, "Kept under Reviews: one phone app shaped by the jobs a person holds (check, restock, insights, order), with a restock step and a dashboard for each room.", <StatusTag key="s" status="in-review" />],
+    [<DocLink key="8" href={docs("Reviews/Dec 23 · Count by room/Summary")}>Dec 23 · Count by room</DocLink>, "Kept under Reviews: what a walk through the salon showed, and a first version of a count done room by room on a phone.", <StatusTag key="s" status="in-review" />],
+    [<DocLink key="7" href={docs("Project record/Dec 6 · Case study/Summary")}>Dec 6 · Case study</DocLink>, "This Storybook reframed for an outside reader, a fuller design system section, and American spelling throughout.", <StatusTag key="s" status="in-review" />],
+    [<DocLink key="6" href={docs("Project record/Dec 1 · Storybook reorganized/Summary")}>Dec 1 · Storybook reorganized</DocLink>, "Start Here, screens grouped like the app, Edge cases, and reviews as dated rounds.", <StatusTag key="s" status="live" />],
+    [<DocLink key="5" href={docs("Project record/Nov 15 · Pagination & navigation/Summary")}>Nov 15 · Pagination & navigation</DocLink>, "Stock lists in pages, each with its own address. Search as an icon beside the logo.", <StatusTag key="s" status="live" />],
+    [<DocLink key="4" href={docs("Project record/Nov 14 · Live on GitHub Pages/Summary")}>Nov 14 · Live on GitHub Pages</DocLink>, "The prototype published, and rebuilt on every merge.", <StatusTag key="s" status="live" />],
+    [<DocLink key="3" href={docs("Project record/Nov 14 · Product imagery/Summary")}>Nov 14 · Product imagery</DocLink>, "A photo for every color and tip box, and real swatch colors.", <StatusTag key="s" status="live" />],
+    [<DocLink key="2" href={docs("Project record/Nov 14 · One list pattern/Summary")}>Nov 14 · One list pattern</DocLink>, "One toolbar and batch actions on every list. Polish finishes as variants. Collections.", <StatusTag key="s" status="live" />],
+    [<DocLink key="1" href={docs("Project record/Nov 14 · First pass/Summary")}>Nov 14 · First pass</DocLink>, "The importer, the engines, the first screens, access and invites, ordering and insights.", <StatusTag key="s" status="live" />],
+  ]}
+/>
+
+</Page>

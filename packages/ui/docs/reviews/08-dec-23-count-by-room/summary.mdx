@@ -1,0 +1,386 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, KeyLines, Lead, LinkCards, Page, StatusTag, Steps, StoryFrame, docs, newStory } from "../../components";
+
+<Meta title="Reviews/Dec 23 · Count by room/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Dec 23 ·" accent="Count by room">
+  Make the count a walk: pick a room, open a shelf or a bin, and tap what is there.
+</Hero>
+
+<Lead>
+  Asked for: a simpler app, above all on a phone. Go to each room, see what is kept there, and update the quantity in each container without thinking about the software. Three people to design for on a phone: the person who checks inventory, a manager, and a super admin. This page records what was heard in a December walk through the Lynnfield salon, the ideas that came from it, and a first version to try. Nothing in the app’s own screens has changed yet.
+</Lead>
+
+<StatusTag status="in-review" />
+
+<Facts
+  items={[
+    { value: "13", label: "Places stock is kept", note: "Named in the walk through Lynnfield" },
+    { value: "5", label: "Rooms in the data today", note: "Three more in part, five not at all" },
+    { value: "1", label: "Tap for “nothing changed”", note: "Per thing, or per shelf" },
+    { value: "3", label: "People on a phone", note: "Checker, manager, super admin" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real on this page">
+  The rooms, labels and habits below come from a walk through the salon with the owner and the person who counts. The room walk, the look-up and the run-through further down are explorations built on the shelves and items already in the prototype, with sample quantities and sample prices. In the look-up, the pictures are drawn stand-ins and the reading of them is staged: no camera and no recognition service is connected. In the run-through and on the manager’s order day, nothing is sent to a vendor. On the page that flags what is low, the people are sample people and the flags stay in the browser. None of these is a screen of the app, and nobody at the salon has used them.
+</Callout>
+
+## What was heard
+
+<DocTable
+  columns={["Heard", "What it means for the app"]}
+  rows={[
+    ["One person counts the whole salon about once a month, working from the sheets and carrying a laptop from room to room.", "The count has to work in one hand, on a phone, standing at a shelf."],
+    ["Everything is already labeled: a code on each polish bottle, a number on each box of spares, a name on each bin and drawer.", "The app uses the words on the labels. No second set of names to learn."],
+    ["Stock lives in rooms, and inside a room in shelves, bins, drawers and boxes.", "Room, then container, then thing. That is the whole path."],
+    ["On polish, the number that matters is how many spare bottles there are of each color, in gel, regular and dip.", "The polish wall counts spares. Open bottles on the wall are not the question."],
+    ["The two salons reorder differently: Newburyport keeps at least two spares of every color; Lynnfield reorders a color when it is about half gone.", "The “low” rule is set per salon, once, by a manager. The person counting never decides it."],
+    ["After a count, the wish is one step that turns everything low into the order form.", "One button at the end of a count: send what is low to the order list."],
+    ["Supplies are used through the day without being written down, and the sheet’s formulas break when several people edit it.", "Nobody is asked to log use. A count finds the difference, and only the people named can change a number."],
+    ["Start with one person and one salon, beside the sheet, and open it to more people later.", "The first pilot is the checker’s walk at Lynnfield. Technicians are not users of it."],
+    ["Typing is slow; saying it would be easier.", "A later idea: say “base gel, four” and see it filled in."],
+    ["When something runs out, staff say so in the team’s chat.", "A later idea: a “something is missing” note that lands on the right shelf in the app."],
+    ["The simpler the better.", "One job per screen, and a home screen that differs by who is holding the phone."],
+  ]}
+/>
+
+## Where stock is kept at Lynnfield
+
+Read from the photos taken on the walk. The last column says whether the prototype’s data has the place yet. That match is a first reading, and the names still need the owner’s check.
+
+<DocTable
+  columns={["Place", "What is there", "How it is labeled", "In the data today"]}
+  rows={[
+    ["Polish wall", "Open bottles a customer chooses from, by brand, then by color family.", "A code on every bottle, such as PK01 or RD12.", "Yes: 1,583 colors"],
+    ["Display shelf", "Retail items and the season’s collection displays.", "A collection code on each display bottle.", "No"],
+    ["Cabinets under the wall", "Spare polish in boxes, and jars of dip powder.", "A number on every box.", "Partly: spares are a number on each color"],
+    ["Work stations", "Refill bottles and jars in clear bins.", "Bin names such as “Base gel”, and numbered bins.", "Partly: nail area shelves 1A to 3A"],
+    ["Working-supply shelves", "Nail tips in drawers by shape and size; files, buffers, bibs and gloves.", "A label on every drawer.", "Yes: tips and nail area supplies"],
+    ["Pedicure supplies", "Slippers, scrub cups and files in white bins.", "Some bins.", "Partly"],
+    ["Backstock room", "Wire racks of baskets and bins.", "A label on each basket.", "Yes: likely the “Supply closet”"],
+    ["Bulk boxes", "Unopened cases from bulk orders, opened to refill backstock or sent to Newburyport.", "The printed case label.", "No"],
+    ["Maintenance closet", "Paper goods, water and cleaners.", "None.", "Yes: likely the “Cleaning closet”"],
+    ["Wax room", "Strips, sticks and wax in a drawer unit and cabinets.", "Drawer labels by size.", "Yes"],
+    ["Facial room", "Treatment products and linens, looked after by one specialist.", "Some shelves.", "No"],
+    ["Massage room", "Massage oil.", "None.", "No"],
+    ["Office supplies", "Bags, cards and paper in small drawers.", "Drawer labels.", "No"],
+  ]}
+/>
+
+## What is hard about the count today
+
+<DocTable
+  columns={["Today", "Why it gets in the way"]}
+  rows={[
+    ["Everyone gets the same five tabs and 29 screens.", "The person counting needs a few of them."],
+    ["On a phone, Counts sits under More, and a count is a session picked from a list.", "Three screens come before the first number."],
+    ["An area is one long list. The supply closet is 37 lines.", "No sense of “this shelf is done”."],
+    ["Counts are blind: the last number is hidden so it cannot be copied.", "Careful, and slow. Most things have not changed since last month."],
+    ["Every count ends in a submit step and waits for a manager’s review.", "Right for a surprise, heavy for a routine month."],
+  ]}
+/>
+
+## The ideas
+
+<Steps
+  items={[
+    { title: "Rooms are the home screen", text: "The checker opens the app to a list of rooms. Each shows how much of it is checked, and how many things in it are low or out. That bar is the status of the room." },
+    { title: "A container is the label on the shelf", text: "Inside a room: shelves, bins, drawers and boxes, named as their labels read. One is open at a time, and each closes with a green check." },
+    { title: "One tap when nothing changed", text: "Each thing shows its last count. Tap the check and it is confirmed. A shelf where nothing moved takes one tap: “Nothing changed here”." },
+    { title: "Big minus and plus, or five levels by eye", text: "A number for things that are counted. Empty, a quarter, half, three quarters or full for tubs, gallons and bins of loose things." },
+    { title: "Low and out show themselves", text: "The moment a number goes under its rule the line says Low or Out. The checker decides nothing about ordering." },
+    { title: "One button at the end", text: "“Send what is low to the order list.” It lands with the manager, grouped by vendor." },
+    { title: "A different home for each person", text: "Checker: rooms. Manager: what the count found, and what to order. Super admin: rooms, people and rules. The tabs follow from that, three or four in place of five." },
+    { title: "Scan a container, not just a product", text: "Later: a printed code on each shelf and bin. Point the phone at it and that container opens, ready to check." },
+    { title: "Say it", text: "Later: hold a button and say “base gel, four”. The number fills in and the line is checked." },
+    { title: "“Something is missing”", text: "Later: one box anyone can use, or a message in the team’s chat, that puts a note on the right shelf for the next walk." },
+  ]}
+/>
+
+## Three people on a phone
+
+Proposed, for the owner to correct.
+
+<KeyLines
+  items={[
+    ["Inventory checker", "Sees rooms, a room and a container. Enters counts, marks a thing as not found, adds a note or a photo. Does not see costs, change a rule or place an order. One person at Lynnfield to begin with."],
+    ["Manager", "Sees what the last walk found: what changed more than expected, and what is low, by room. Approves a count, sets how many spares to keep, turns the low list into orders, and moves stock between the salons."],
+    ["Super admin", "Sees both salons. Sets up rooms and containers, the list of items, who is on the team and what each person may do, and reads the full record of changes. In the app’s terms this is an admin; today that is the owner."],
+    ["Not yet", "Technicians and the front desk. They keep reporting in the team’s chat until the pilot shows the walk works."],
+  ]}
+/>
+
+## Versions to compare
+
+The count as it is built today, at a desk and on a phone, and the room walk as a third version. Each opens a working screen. A fourth version, the look-up, and a fifth, the run-through from the count to a sent order, each have their own section below. So do the sixth and seventh, which came from trying the first five: a checker who counts nothing and only flags what is low, and the manager’s order day that reads those flags.
+
+<LinkCards
+  items={[
+    { title: "1 · At a desk, as built", text: "The list of counts, counting an area, and the manager’s review.", href: newStory("Reviews/Dec 23 · Count by room/Today · the count as built", "Desk Counts"), label: "Open" },
+    { title: "2 · On a phone, as built", text: "More, then Counts, then a session, then the submit step.", href: newStory("Reviews/Dec 23 · Count by room/Today · the count as built", "Phone More"), label: "Open" },
+    { title: "3 · On a phone, by room", text: "Pick a room, open a shelf, tap the check or change the number.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Phone Rooms"), label: "Open" },
+    { title: "3 · A shelf", text: "One shelf open, with “Nothing changed here” at the top.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Phone Shelf"), label: "Open" },
+    { title: "3 · Counted blind", text: "The same walk with the last number hidden.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Phone Blind"), label: "Open" },
+    { title: "3 · At a desk, by room", text: "Rooms stay on the left while a room is open.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Room walk", "Desktop"), label: "Open" },
+  ]}
+/>
+
+<StoryFrame
+  id="reviews-dec-23-·-count-by-room-checker-·-room-walk--desktop"
+  title="The room walk at desktop width, with the cleaning closet open"
+  caption="The room walk, live: rooms on the left with their progress and what is low, one room open on the right. An exploration with sample quantities."
+/>
+
+## A second way in: look it up
+
+Added the same day, on request: start from the thing in your hand. Type its name or the code on its label, or take a picture of it. The app answers with one item and one question: how many, or how full.
+
+<Steps
+  items={[
+    { title: "Take a picture, or type", text: "One big button for the camera and one field for typing. A code such as PK01 or a few letters of a name are both enough." },
+    { title: "The app never guesses", text: "One match opens the item. Two or more and it asks “Which one is it?”, each with where it is kept. No match and it says so, and offers typing." },
+    { title: "One question", text: "A number with a big minus and plus for things that are counted. Empty, a quarter, half, three quarters or full for tubs and gallons. The last count is already filled in." },
+    { title: "Saved, and on to the next", text: "A receipt with what was saved and where the thing is kept, then the camera again. What was updated today stays listed on the first screen." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "4 · Start", text: "The camera button, the field, and what was updated today.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Start"), label: "Open" },
+    { title: "4 · Typed a code", text: "“PK01” is on two things, so both are offered.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Typed"), label: "Open" },
+    { title: "4 · Take a picture", text: "The camera step, drawn, with four sample pictures to try.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Camera"), label: "Open" },
+    { title: "4 · Enter a quantity", text: "One match from a picture, and a number to confirm or change.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Quantity"), label: "Open" },
+    { title: "4 · Enter a level", text: "A tub, checked by eye in five levels.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Level"), label: "Open" },
+    { title: "4 · Which one is it", text: "The same code on two things: the person picks.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Which One"), label: "Open" },
+    { title: "4 · Could not read it", text: "A blurry picture: try again, or type the code.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Phone Unread"), label: "Open" },
+    { title: "4 · At a desk", text: "Search on the left, the item on the right.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Look up", "Desktop"), label: "Open" },
+  ]}
+/>
+
+<StoryFrame
+  id="reviews-dec-23-·-count-by-room-checker-·-look-up--desktop"
+  title="The look-up at desktop width, with one item open"
+  caption="The look-up, live: type in the field or press Take a picture. The typed search and the matching run on the real catalog; the pictures are drawn and the reading of them is staged."
+/>
+
+<Callout tone="note" title="What is real in the look-up, and what is staged">
+  Real: the 1,746 lines stocked at Lynnfield, where each is kept, the search as you type, and the matching of text against the catalog. Staged: the picture itself, and the step that turns a picture into text. Each sample picture hands the app a fixed line of text, as a reader would, and the app does the rest.
+</Callout>
+
+## What can read a picture today
+
+Checked on December 23, 2026, on each provider’s own pricing or documentation page. Prices change; each name links to its source. None of these is connected, and no account or key has been created.
+
+<DocTable
+  columns={["Way to read it", "What it reads", "Cost", "The catch"]}
+  rows={[
+    [
+      <DocLink href="https://developer.mozilla.org/en-US/docs/Web/API/BarcodeDetector">The browser’s own barcode reader</DocLink>,
+      "A manufacturer’s barcode or a QR code, live in the camera view.",
+      "Free. Nothing leaves the phone.",
+      "Works in Chrome on Android. In Safari on an iPhone it is off unless a setting is switched on, so the prototype’s scanner already carries its own reader for those phones. The browser’s text reader is experimental and cannot be relied on.",
+    ],
+    [
+      <DocLink href="https://github.com/naptha/tesseract.js">Tesseract.js</DocLink>,
+      "Printed text, read inside the browser.",
+      "Free. Nothing leaves the phone.",
+      "It is the open-source Tesseract reader running in a web page. How well it reads a small label in salon light is unknown until it is tried.",
+    ],
+    [
+      <DocLink href="https://cloud.google.com/vision/pricing">Google Cloud Vision, text detection</DocLink>,
+      "Text in a photo.",
+      "First 1,000 pictures a month free, then $1.50 per 1,000.",
+      "The picture is sent to Google. Returns text only: the app still has to work out which item it means.",
+    ],
+    [
+      <DocLink href="https://azure.microsoft.com/en-us/pricing/details/computer-vision/">Azure Vision, Read</DocLink>,
+      "Text in a photo.",
+      "A free tier of 5,000 a month, at most 20 a minute. About $1 per 1,000 on the standard tier.",
+      "The picture is sent to Microsoft. Text only, as above.",
+    ],
+    [
+      <DocLink href="https://aws.amazon.com/rekognition/pricing/">Amazon Rekognition, text in image</DocLink>,
+      "Text in a photo.",
+      "$0.001 a picture, so $1 per 1,000, for the first million a month.",
+      "The picture is sent to Amazon. Text only, as above.",
+    ],
+    [
+      <>
+        A vision model: <DocLink href="https://platform.claude.com/docs/en/build-with-claude/vision">Claude</DocLink> or{" "}
+        <DocLink href="https://ai.google.dev/gemini-api/docs/pricing">Gemini</DocLink>
+      </>,
+      "The label, and the product itself when there is no label: a brand, a product name, a color, a size.",
+      "A 1,000 by 1,000 pixel picture is about 1,300 tokens for Claude; Anthropic’s own example, at $1 per million input tokens, comes to about $1.30 per 1,000 pictures. Gemini 3.5 Flash-Lite lists $0.30 per million input tokens and has a free tier.",
+      "It answers in words and can be wrong with confidence. Every answer has to be checked against the catalog, and the person asked when two things fit.",
+    ],
+    [
+      <DocLink href="https://devs.upcitemdb.com/">UPCitemdb</DocLink>,
+      "Nothing in a picture: it turns a barcode number into a product name.",
+      "Free for 100 look-ups a day. Paid plans from $99 a month.",
+      "Only helps when adding a product the catalog does not have. The salon’s own codes are in no public database.",
+    ],
+  ]}
+/>
+
+### What this points to
+
+<Steps
+  items={[
+    { title: "Typing ships first", text: "It needs no service and no account, and it already works in the exploration above." },
+    { title: "Read the code, not the product", text: "A bottle of pink polish looks like forty other bottles. The code on its label does not. Read the text in the picture, then match it against the salon’s own catalog, which is what the exploration does." },
+    { title: "Let the catalog be the safety net", text: "Whatever reads the picture, the app only ever offers things that are in the catalog. One match opens it, several ask, none says so. A wrong reading cannot invent an item." },
+    { title: "Try it on real labels before choosing", text: "Take about fifty pictures of real bins, bottles and tubs in the salon’s own light, run them through one in-browser reader, one cloud text reader and one vision model, and count four things: right the first time, asked to choose, could not read, and wrong." },
+    { title: "Cost is not the constraint", text: "Lynnfield stocks 1,746 lines. If every one were a picture in a monthly count, at $1 to $1.50 per 1,000 that is under $3 a month for the salon. What decides it is how often the reading is right." },
+    { title: "A printed code beats any picture", text: "A QR code on each shelf, bin and bottle label is the easiest thing for a phone to read. The prototype’s scanner already reads QR codes and already understands a code that stands for a shelf. Printing the labels is not built." },
+  ]}
+/>
+
+<Callout tone="note" title="Before a real picture can be read">
+  Taking the picture is the easy part: a plain file field marked for the camera opens the phone’s camera in Safari on an iPhone and Chrome on Android, with no camera view to build. The rest needs decisions that are not made: which service and who holds its account, a line in the privacy notes saying pictures leave the phone (and that a person may be in the frame), and what the app does with no signal in a back room.
+</Callout>
+
+## From the count to the order, on one page
+
+Added the same day, on request: one page to go from the shelf to a sent order. The app already has a count, a reorder list, purchase orders and a send step, each on its own screen with its own sample data. Here what is entered in one step is what the next step uses.
+
+<Steps
+  items={[
+    { title: "Count", text: "The room walk, for supplies. Count as much or as little as you like: anything skipped keeps its last count." },
+    { title: "List", text: "Everything that needs ordering, from today’s count and the last one, with how many. Untick a line, change a quantity, or add a supply by name." },
+    { title: "Orders", text: "An order goes to one vendor, so the list is split into one order for each, with an order number and how long that vendor takes." },
+    { title: "Prices", text: "A price beside each line and a total. Every price is a placeholder until one is typed over it." },
+    { title: "Send", text: "Each vendor is offered the ways it can take an order: an email, a pick list for an in-store run, a pre-filled cart, or an ordering service. The page writes the email or the list; a person sends it, then marks the order as sent." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "5 · Try it", text: "Start at the count and go through to the send step. Progress is kept in the browser until “Start over”.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Try It"), label: "Open" },
+    { title: "5 · The list", text: "After two things were counted: one came up empty, one came up low.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "List"), label: "Open" },
+    { title: "5 · One order per vendor", text: "The same list, split by where each thing is bought.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Orders"), label: "Open" },
+    { title: "5 · Prices", text: "Placeholder prices in gray, and a field to type the real one.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Prices"), label: "Open" },
+    { title: "5 · Send", text: "The ways each vendor takes an order, and the email or pick list written for it.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Send"), label: "Open" },
+    { title: "5 · Send, on a phone", text: "The same step at phone width.", href: newStory("Reviews/Dec 23 · Count by room/Run-through · count to order", "Phone Send"), label: "Open" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real in the run-through, and what is not">
+  Real: the supplies and where each is kept, the vendors, the reorder rule that turns a count into a quantity, and the wording of the email and the pick list, which are the prototype’s own. Sample: the quantities on hand and every price. No vendor price is on file, and the one vendor email address is a placeholder. Nothing is sent from the page: the email button opens a draft in the person’s own mail app, and “Mark as sent” only records it in the browser. Polish and nail tips are left out, because the reorder rule covers supplies.
+</Callout>
+
+<Callout tone="note" title="A button that places the order">
+  Only one vendor on the list offers a way to order from an app: Amazon, through Amazon Business, and only after Amazon approves the account. The run-through shows that option switched off, with the reason. Two brand stores could take a pre-filled cart once their product links are saved, and that option is shown switched off too. For everyone else the path is the one shown: the app prepares the order and a person sends it.
+</Callout>
+
+## Look, and flag only what is low
+
+Added the same day, after the first versions were tried. Asking one person to mark every item, every week, is too much. In this version nobody counts. The checker looks at a room and taps only what is running low: Half, Low or Out. Anything left alone is taken as fine. Each flag records who made it and when, and the list goes to whoever builds the order.
+
+<Steps
+  items={[
+    { title: "Look at a room", text: "Rooms, then shelves and bins, as in the room walk. Nothing asks for a number." },
+    { title: "Tap what is low", text: "Three buttons beside each thing: Half, Low, Out. A bottle of polish gets two, Low and Out. Tap the same button again to take the flag off." },
+    { title: "“I looked · the rest is fine”", text: "One button at the bottom of a room. It marks the room with who looked and when, so a room nobody has checked is easy to tell from a room with nothing low." },
+    { title: "Find one thing", text: "One field. Type a name or the code on a label, or tap the scan icon at the end of the field. The scanner opens as its own screen, names the thing it read, and asks how it is." },
+    { title: "Flagged this week", text: "What has been flagged, grouped by Out, Low and Half, with who and when, and which rooms have been looked at." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "6 · Try it", text: "Flag a few things. They show up on the manager’s order day in the same browser.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Try It"), label: "Open" },
+    { title: "6 · Rooms", text: "A week under way: three rooms looked at, seven things flagged.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Rooms"), label: "Open" },
+    { title: "6 · A room", text: "Half, Low and Out beside each thing, and “I looked” at the bottom.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Room"), label: "Open" },
+    { title: "6 · Find a thing", text: "Typed text, and a flag made straight from the result.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Find"), label: "Open" },
+    { title: "6 · Scan", text: "The scanner as its own screen. Sample codes stand in for the camera.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Scan"), label: "Open" },
+    { title: "6 · Flagged", text: "The list, who flagged each thing, and the rooms looked at.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Flagged"), label: "Open" },
+    { title: "6 · The menu", text: "Behind the hamburger: the person, then the sections.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Phone Menu"), label: "Open" },
+    { title: "6 · At a desk", text: "Rooms, one room and the flagged list side by side.", href: newStory("Reviews/Dec 23 · Count by room/Checker · Flag what is low", "Desktop"), label: "Open" },
+  ]}
+/>
+
+### The menu behind the hamburger
+
+A hamburger at the top left slides a menu in from the left. The person is at the top, with their role and salon. Under them are the app’s sections in the order of a week. The app’s own sidebar has sixteen entries; this menu has ten, with plainer names, and each entry shows only to a person whose role allows it, by the same rule the app uses.
+
+<DocTable
+  columns={["Section", "Entries", "Who sees them"]}
+  rows={[
+    ["This week", "Rooms. Flagged this week. Scan a thing.", "Everyone. This is the job on the page."],
+    ["Inventory", "Everything in stock. Full count.", "Everyone sees the stock list. A full count shows to people who may count."],
+    ["Ordering", "Order day. Orders. Receive a delivery.", "Order day shows to people who may create an order: a manager and the owner. The other two follow the same rule for seeing orders and receiving them."],
+    ["Salon", "Team. Settings.", "Everyone sees the team. Settings shows to an admin."],
+  ]}
+/>
+
+Left out of this menu for now, and still in the app: collections, tasks, the review queue, the activity log, insights, reports, digests and notifications.
+
+## The manager’s order day
+
+The manager knows which day the bulk order goes in. This page starts from that day and lists what might need ordering, most certain first. After the review it runs the same last four steps as the run-through: the list, one order per vendor, prices, send.
+
+<Steps
+  items={[
+    { title: "Pick the order day", text: "The page says how many days away it is, and when the order after it would be, because this order has to cover until then." },
+    { title: "Flagged this week", text: "What the checker flagged, with who and when, and which rooms have and have not been looked at. These start ticked." },
+    { title: "Likely to run low", text: "What the order history says will reach its reorder point before the order after this one, with a mark on anything that would run out before this order arrives. A line starts unticked when somebody looked at its room this week and left the thing alone." },
+    { title: "Low on the last full count", text: "What the last full count had as low and nobody has flagged since. Closed by default, and left off the order unless ticked." },
+    { title: "List, orders, prices, send", text: "The run-through’s steps, with the ticked lines." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "7 · Try it", text: "Reads the flags made on the checker’s page in the same browser.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Try It"), label: "Open" },
+    { title: "7 · A week under way", text: "Seven things flagged, three rooms looked at, one not yet.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Review"), label: "Open" },
+    { title: "7 · On a phone", text: "The same review at phone width.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Phone Review"), label: "Open" },
+    { title: "7 · Nothing flagged yet", text: "Only the order history has something to say.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Nothing Flagged"), label: "Open" },
+    { title: "7 · The list", text: "What the review makes: flagged things, and things likely to run low.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "List"), label: "Open" },
+    { title: "7 · Send", text: "The run-through’s last step, with these orders.", href: newStory("Reviews/Dec 23 · Count by room/Manager · Order day", "Send"), label: "Open" },
+  ]}
+/>
+
+<StoryFrame
+  id="reviews-dec-23-·-count-by-room-manager-·-order-day--review"
+  title="The manager’s order day, with a week of flags"
+  caption="The review step, live: the order day, what was flagged this week and by whom, then what the order history says will run low. An exploration with sample people, sample quantities and sample prices."
+/>
+
+<Callout tone="note" title="What is real in these two pages, and what is not">
+  Real: the rooms, shelves and items, the vendors, the reorder rule that sets each quantity, and the rule that decides which menu entries a role sees, all of which are the prototype’s own. Sample: the people, the quantities on hand and every price. The flags are whatever was tapped on the checker’s page, kept in that browser only; the two pages share them when they are open in the same browser, and a new week starts empty. In the scanner, sample codes stand in for the camera unless “Use this device’s camera” is chosen, and the camera reads barcodes, not a code printed on a cap. A flag is a look, not a count, so the page has to turn it into a number before the reorder rule can use it: Out is taken as none, Low as the reorder point, Half as half the usual level. Those three readings are a first guess. Only 44 of the 145 supplies have enough order history for “likely to run low”; the rest reach the order only when somebody flags them.
+</Callout>
+
+## Still open
+
+<DocTable
+  columns={["Question", "Why it changes the design"]}
+  rows={[
+    ["Show the last count and allow “nothing changed”, or keep counts blind?", "One tap a thing against a number typed for every thing. The first is faster; the second is harder to wave through. A middle way: blind only for the expensive items."],
+    ["Are these the rooms, and are these their names?", "The app should read like the labels on the wall. Five of the thirteen places are not in the data, and three only in part."],
+    ["On polish, count spares only, or open bottles too?", "1,583 colors is most of the walk. Spares only is one number a color; both is two or more."],
+    ["How should the polish wall be split up?", "The first version cuts each brand into runs of 24 color codes, which makes about 80 containers in one room. A brand level above them, or the numbered boxes themselves, would read better."],
+    ["Who is the super admin: the owner alone, or the owner and one manager?", "It decides who can add a room, change a rule and invite people."],
+    ["Does a routine month still need a manager’s approval, or only the lines that changed a lot?", "Approving every count keeps control; approving the surprises keeps the manager’s list short."],
+    ["During the pilot, which is right when they differ: the sheet or the app?", "The two run side by side at Lynnfield for the first month."],
+    ["What is printed on the bins, bottles and tubs today: a code, a name, or both?", "A picture can only be matched on what the label says. Where a label has no code, the look-up leans on the name, or on a new printed label."],
+    ["Which phone will the checker use?", "The browser’s own barcode reader is on in Chrome on Android and off by default in Safari on an iPhone."],
+    ["Where do real prices come from: typed in from each invoice, or sent by the vendor?", "The run-through’s prices are placeholders. Typed from invoices needs nothing new; a price list from a vendor needs that vendor to send one."],
+    ["Which vendors take an emailed order, and at what address?", "The email is written for every vendor, but only a placeholder address is on file."],
+    ["Are Half, Low and Out the right three words?", "Lynnfield reorders a color when it is about half gone, so Half means “order” there. At Newburyport the line is two spares."],
+    ["What does each flag mean in numbers?", "The order page reads Out as none, Low as the reorder point and Half as half the usual level, then lets the reorder rule set the quantity. The owner may want fixed quantities per item."],
+    ["When a room was looked at and a thing was left alone, does that beat the order history?", "Today the page unticks such a line and leaves it for the manager to decide."],
+    ["If nobody counts each week, how often is there a full count?", "Flags never correct the numbers on file. The menu keeps a full count for a few times a year."],
+    ["Should a thing flagged Out reach the manager at once, or wait for order day?", "At once needs a notification. Waiting needs nothing new."],
+    ["Which of the app’s other sections belong in the phone menu?", "Ten entries are in it. Collections, tasks, the review queue, activity, insights, reports, digests and notifications are not."],
+    ["Is the look-up a second way into the room walk, or its own job?", "As a way in, a picture of a shelf label could open that shelf. On its own, it suits a quick fix between counts: one thing ran out, update it now."],
+  ]}
+/>
+
+<Callout tone="note" title="Earlier rounds">
+  The seven rounds before this one are in <DocLink href={docs("Project record/About this record")}>Project record</DocLink>.
+</Callout>
+
+</Page>

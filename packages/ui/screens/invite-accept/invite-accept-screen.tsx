@@ -38,7 +38,6 @@ import type { Invite, Role } from "@/data/types";
 import { formatDate } from "@/engine/dates";
 import { isAdmin } from "@/engine/permissions";
 import { isWeakPin } from "@/screens/pin-lock/pin-lock-screen";
-import { asset } from "@/utils/asset";
 import { cx } from "@/utils/cx";
 
 export type InviteAcceptStep = "invite" | "profile" | "pin" | "done";
@@ -91,14 +90,6 @@ const FIRST_THINGS: Record<Role, FirstThing[]> = {
 };
 
 const ADMIN_FIRST_THING: FirstThing = { icon: Users01, title: "Invite the rest of the team", body: "Open Team from Settings, then choose Invite someone." };
-
-/** The swan mark. Hidden if the asset is not served, so the panel never shows a broken image. */
-const Swan = ({ className }: { className?: string }) => {
-    const [failed, setFailed] = useState(false);
-    if (failed) return null;
-    // Static brand asset from public/brand. Plain <img> so it works in Storybook and Next.
-    return <img src={asset("/brand/meraki-swan-teal.svg")} alt="" aria-hidden="true" onError={() => setFailed(true)} className={className} />;
-};
 
 const JOINING = [
     { icon: LogIn01, title: "Sign in with Google", body: "There is no password to create or forget." },
@@ -282,10 +273,9 @@ export const InviteAcceptScreen = ({
 
     return (
         <div className="grid min-h-dvh bg-primary lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <main className="relative flex min-h-dvh flex-col overflow-hidden px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-10 lg:px-16 lg:py-10">
-                {/* Phone only: a soft tint and the swan, standing in for the brand panel. */}
+            <main className="relative flex min-h-dvh flex-col overflow-hidden px-6 pt-[calc(1.5rem+var(--safe-top))] pb-[calc(1.5rem+var(--safe-bottom))] sm:px-10 lg:px-16 lg:py-10">
+                {/* Phone only: a soft tint, standing in for the brand panel. The brand is the plain wordmark: no mark beside it. */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-linear-to-b from-brand-50 to-transparent lg:hidden" />
-                <Swan className="pointer-events-none absolute -top-6 -right-10 h-64 w-auto opacity-25 lg:hidden" />
 
                 <header className="relative">
                     <MerakiLogo className="h-8" />
@@ -330,7 +320,7 @@ export const InviteAcceptScreen = ({
                     {problem === "revoked" && invite && (
                         <ProblemView
                             icon={SlashCircle01}
-                            title="This invite was cancelled"
+                            title="This invite was canceled"
                             actions={
                                 <Button href={ROUTES.signIn} color="secondary" size="xl" className="min-h-12 w-full">
                                     I already have an account
@@ -662,9 +652,8 @@ export const InviteAcceptScreen = ({
                 <footer className="relative text-center text-xs text-quaternary lg:text-left">Meraki Spa · Lynnfield and Newburyport</footer>
             </main>
 
-            <aside className="relative hidden overflow-hidden bg-brand-50 lg:flex lg:flex-col lg:justify-end lg:p-16">
+            <aside className="relative hidden overflow-hidden bg-brand-50 lg:flex lg:flex-col lg:justify-center lg:p-16">
                 <div aria-hidden="true" className="absolute inset-0 bg-linear-to-br from-brand-100 via-brand-50 to-bg-primary" />
-                <Swan className="pointer-events-none absolute top-[7%] right-[8%] h-[46%] w-auto opacity-70" />
                 <div className="relative flex max-w-md flex-col gap-8">
                     <p className="text-display-xs font-semibold text-primary">
                         {problem ? "Less time counting bottles. More time with clients." : "Three short steps and you are in."}

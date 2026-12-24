@@ -1,58 +1,104 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { Callout, DocTable, Hero, Lead, Page, Swatch, SwatchGrid } from "../components";
+import { Callout, DocLink, DocTable, Hero, Lead, Page, Swatch, SwatchGrid, docs } from "../components";
+import { BRAND, NEUTRAL } from "./scales";
+import { ColorScale, ROLES, RoleTable } from "./tokens";
 
 <Meta title="Foundations/Colors" />
 
 <Page>
 
 <Hero eyebrow="Foundations" title="Colors" accent="& meaning">
-  A small palette taken from Meraki's website, and one job for each colour.
+  A small palette taken from Meraki’s website, and one job for each color.
 </Hero>
 
 <Lead>
   Aqua is the brand. Deep teal does the work that needs contrast. Cool slate carries text and lines. Red, amber and green are kept for status, and never appear without a word beside them.
 </Lead>
 
-## Brand
+## The four that matter
 
 <SwatchGrid>
   <Swatch name="Aqua" value="#65c5c3" token="brand-400" note="Primary buttons and fills. Never text on white: it does not pass contrast." />
-  <Swatch name="Deep teal" value="#245b59" token="brand-700" dark note="Links, focus rings, checkboxes, toggles, selected items." />
+  <Swatch name="Deep teal" value="#245b59" token="brand-700" dark note="Links, focus outlines, checkboxes, toggles, selected items." />
   <Swatch name="Aqua wash" value="#e7f7f7" token="brand-50" note="Selected rows and quiet highlights." />
-  <Swatch name="Ink" value="#17262e" token="ink" dark note="Text on aqua buttons, and headings." />
+  <Swatch name="Ink" value="#17262e" token="ink" dark note="Text on aqua buttons, and primary text." />
 </SwatchGrid>
 
-## Neutrals
+## The brand scale
 
-Cool slate, not pure grey, so the page sits with the aqua.
+Twelve steps of aqua. Five are taken from the website; the steps between them are interpolated. The value under each step is read from the theme when this page opens.
 
-<SwatchGrid>
-  <Swatch name="Mist" value="#f1f7f8" token="neutral-50" note="Page background." />
-  <Swatch name="Line" value="#d0e0e4" token="neutral-200" note="Borders and dividers." />
-  <Swatch name="Slate 500" value="#6e8c92" token="neutral-500" dark note="Icons and quiet labels." />
-  <Swatch name="Slate 600" value="#536970" token="neutral-600" dark note="Secondary text." />
-  <Swatch name="Slate 900" value="#17262e" token="neutral-900" dark note="Primary text." />
-</SwatchGrid>
+<ColorScale
+  prefix="brand"
+  steps={[25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]}
+  theme={BRAND}
+  anchors={{
+    50: "The tinted surface: selected rows.",
+    100: "The selected fill.",
+    300: "The hover fill of an aqua button.",
+    400: "The logo and the primary button. A fill only, with ink text on it.",
+    700: "Deep teal: links, focus, solid controls.",
+  }}
+/>
+
+## The neutral scale
+
+Cool slate, not pure gray, so the page sits with the aqua.
+
+<ColorScale
+  prefix="neutral"
+  steps={[25, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]}
+  theme={NEUTRAL}
+  anchors={{
+    50: "Mist: the page background.",
+    200: "Line: card edges and dividers.",
+    500: "Slate: the quietest labels and placeholder text.",
+    600: "Supporting text.",
+    700: "Body text.",
+    900: "Ink: titles and primary text.",
+  }}
+/>
+
+## Roles, not values
+
+A screen never names a color value or even a step of a scale. It names a role, and the theme decides which step that role points at. That is what lets one change in the theme reach every screen.
+
+### Text
+
+<RoleTable roles={ROLES.text} />
+
+### Surfaces
+
+<RoleTable roles={ROLES.surface} />
+
+### Lines and focus
+
+<RoleTable roles={ROLES.line} />
+
+How these pairs measure for contrast is on the <DocLink href={docs("Foundations/Accessibility")}>Accessibility</DocLink> page.
 
 ## Status
 
+Status colors come from the base library’s red, yellow, green and blue. Each is used in a badge with a dot and a word, so the color is never the only signal.
+
 <DocTable
-  columns={["Colour", "Means", "Always shown with"]}
+  columns={["Color", "Means", "Always shown with"]}
   rows={[
-    ["Red", "Out of stock, high severity, something failed", "The words: Out of stock, High"],
-    ["Amber", "Low, needs attention soon, unconfirmed", "The words: Low, Medium, unconfirmed"],
+    ["Red", "Out of stock, high severity, something failed", "The words: Out of stock, High, Canceled"],
+    ["Amber", "Low, needs attention soon, unconfirmed", "The words: Low, Medium, Awaiting approval"],
     ["Green", "In stock, received, approved", "The words: In stock, Received, Approved"],
-    ["Blue", "Overstocked, in progress, sent", "The words: Overstocked, In progress, Sent"],
-    ["Grey", "Draft, scheduled, no information yet", "The words: Draft, Scheduled, No par"],
+    ["Blue", "Overstocked, in progress, approved and not yet sent", "The words: Overstocked, In progress, Approved"],
+    ["Aqua", "Sent to the vendor; admin access", "The words: Sent, Admin"],
+    ["Gray", "Draft, scheduled, low severity, reorder paused, no par level yet", "The words: Draft, Scheduled, Reorder paused, No par set"],
   ]}
 />
 
-<Callout tone="note" title="How colours are used in code">
-  Screens never name a colour value. They use named roles such as text-primary, bg-secondary and ring-brand, which are defined once in styles/theme.css. That is what lets the theme change in one place.
+<Callout tone="note" title="Dark theme">
+  The theme file defines a dark set of roles as well, inherited from the base library. The app is designed, reviewed and published in the light theme only; the dark set has not been checked screen by screen.
 </Callout>
 
-## Polish swatches are not brand colours
+## Polish swatches are not brand colors
 
-The colour chips on the polish wall come from each brand's own swatch for that shade, where one is published. Where none is, the chip is estimated from the bottle photo and the item page says the colour is approximate.
+The color chips on the polish wall come from each brand’s own swatch for that shade, where one is published. Where none is, the chip is estimated from the bottle photo and the item page says the color is approximate.
 
 </Page>

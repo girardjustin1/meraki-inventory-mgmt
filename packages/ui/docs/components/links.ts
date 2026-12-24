@@ -2,8 +2,9 @@
  * Link helpers for the docs pages. Ids are derived from titles the way Storybook derives them,
  * so a link is written as a path a person can read.
  *
- * Story files moved in the Dec 1, 2026 reorganisation and each pins its `id` to its old path,
- * so story links use the OLD sidebar path (the constants below). Docs pages use today's title.
+ * Story files moved in the Dec 1, 2026 reorganization and each pins its `id` to its old path,
+ * so story links use the OLD sidebar path (the constants below). Docs pages use today's title;
+ * when a docs page moves, its old address goes in `.storybook/redirects.ts`.
  */
 
 /** Storybook's own id rule. */
@@ -15,7 +16,7 @@ const sanitize = (text: string) =>
         .replace(/^-+/, "")
         .replace(/-+$/, "");
 
-/** A docs page by its sidebar title: `docs("Start Here/How to review")`. */
+/** A docs page by its sidebar title: `docs("Project record/How to review")`. */
 export const docs = (title: string) => `./?path=/docs/${sanitize(title)}--docs`;
 
 /**
@@ -24,7 +25,7 @@ export const docs = (title: string) => `./?path=/docs/${sanitize(title)}--docs`;
  */
 export const story = (pinnedPath: string, name: string) => `./?path=/story/${sanitize(pinnedPath)}--${sanitize(name)}`;
 
-/** A story that was added after the reorganisation, by today's sidebar title. */
+/** A story that was added after the reorganization, by today's sidebar title. */
 export const newStory = (title: string, name: string) => `./?path=/story/${sanitize(title)}--${sanitize(name)}`;
 
 const isLocal = () => typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
@@ -75,4 +76,8 @@ export const published = {
     app: "https://girardjustin1.github.io/meraki-inventory-mgmt/",
     storybook: "https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/",
     repo: "https://github.com/girardjustin1/meraki-inventory-mgmt",
+    /** The designer's portfolio, for the credit line. */
+    portfolio: "https://girardjustin.com",
+    /** The sister project: the salons' website and its own Storybook. */
+    websiteStorybook: "https://girardjustin1.github.io/meraki-website/storybook/?path=/docs/start-here-overview--docs",
 };

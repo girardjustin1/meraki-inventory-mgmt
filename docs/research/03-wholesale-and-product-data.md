@@ -13,7 +13,7 @@ Written 2026-11-14 as input to the inventory app design.
 ## Summary
 
 1. No nail or spa supplier Meraki uses offers a public ordering API. Amazon Business is the only vendor with real ordering APIs, and access is by application and Amazon's approval.
-2. Most nail brands and nail-supply distributors run on Shopify. That gives two useful things without any API agreement: a public product feed for catalogue data, and documented cart links that open a pre-filled cart on the vendor's site.
+2. Most nail brands and nail-supply distributors run on Shopify. That gives two useful things without any API agreement: a public product feed for catalog data, and documented cart links that open a pre-filled cart on the vendor's site.
 3. The practical design is three tiers: a purchase order by email for everyone, a pre-filled cart link for Shopify vendors, and API ordering for Amazon Business only if Amazon approves access.
 4. Barcode lookup services cover mainstream salon retail brands well and professional or bulk sizes poorly. In a test of 16 verified barcodes, UPCitemdb's free tier matched 11 and Open Beauty Facts matched none. The app needs its own barcode-to-item table; a lookup service only speeds up first-time entry.
 5. Manufacturer sites publish barcodes more often than expected, but the data has errors. Every barcode should be check-digit validated and confirmed by scanning the physical item.
@@ -54,7 +54,7 @@ Result: UPCitemdb 11 of 16, Open Beauty Facts 0 of 16. The misses are the patter
 | **UPCitemdb** | Yes. No sign-up or key. 100 requests per day, lookup and search combined. | DEV $99/month: 20,000 lookups/day. PRO $699/month: 150,000 lookups/day. | Free tier returned `X-RateLimit-Limit: 6` in testing and rejected a seventh rapid call with HTTP 429; spacing calls 12 seconds apart worked. DEV is 15 lookups per 30 seconds. | Returns title, brand, images and category. The site says eBay sales data is not returned by the API because it cannot be redistributed. No clause on storing results was found on the docs page; **not confirmed**. |
 | **Barcode Lookup** | "Free test API account"; its call limit is not stated. | Starter $99/month (5,000 calls), Advanced $249 (25,000), Professional $499 (100,000), Enterprise $949 (500,000). | Per-minute limits not stated on the pricing page. | Returns images, description, brand, category and store offers. Coverage for these products **not confirmed** (not tested). Data-storage terms not stated on the page. |
 | **Go-UPC** | No free tier. A trial key is available on request. | Developer $74.95/month (5,000 requests), Startup $245 (45,000), Enterprise $795 (450,000). | Monthly quota only; per-minute limits not stated. | Claims over 500 million products. Coverage for these products **not confirmed** (not tested). |
-| **Open Beauty Facts** | Free and open. | None. | No numeric limit. Guidance is one API call per real user scan; bulk use should take the nightly export. | Database under ODbL, images under CC BY-SA, attribution required. Consumer cosmetics focus. 0 of 16 hits here, so not useful for this catalogue. |
+| **Open Beauty Facts** | Free and open. | None. | No numeric limit. Guidance is one API call per real user scan; bulk use should take the nightly export. | Database under ODbL, images under CC BY-SA, attribution required. Consumer cosmetics focus. 0 of 16 hits here, so not useful for this catalog. |
 | **GS1 US Data Hub (View/Use)** | None found for bulk use. | Subscription from $500/year; the store lists tiers at $500, $1,000, $1,500 and $2,500. API add-on starts at $6,500 and export add-on at $5,000. | Not reviewed. | Authoritative for who owns a barcode and for brand-entered core attributes. Whether records include images or marketing descriptions is **not confirmed**. Too expensive for what Meraki needs. |
 
 ### Recommendation
@@ -68,7 +68,7 @@ Result: UPCitemdb 11 of 16, Open Beauty Facts 0 of 16. The misses are the patter
 These came out of the enrichment work and matter more than the choice of API.
 
 - **Store several barcodes per item.** OPI lacquer and small treatment bottles are listed by distributors with 8-digit codes (for example `09419113` for Funny Bunny) alongside the 12-digit code OPI publishes (`094100001913`). The short one is the UPC-E form of the same number. A scanner may return either, so expand UPC-E to UPC-A before matching.
-- **Normalise length.** Sites publish the same code as 11, 12, 13 or 14 digits (leading zeros dropped or added). Normalise to 12-digit UPC-A or 13-digit EAN before comparing.
+- **Normalize length.** Sites publish the same code as 11, 12, 13 or 14 digits (leading zeros dropped or added). Normalize to 12-digit UPC-A or 13-digit EAN before comparing.
 - **Validate the check digit.** Several published codes fail it: NuGenesis lists an 11-digit code for the Activator 0.5 oz, Dazzle Dry lists malformed codes for two mini sizes, and distributors sometimes paste a SKU into the barcode field.
 - **Reformulations change codes.** OPI Nail Envy and OPI's gel base coat both have an older and a newer barcode in circulation. Old stock on the shelf will scan as the old one.
 - **Size is part of identity.** A refill and a service bottle of the same product have different barcodes. The item model needs a variant level (product, then size) with the barcode on the variant.
@@ -83,7 +83,7 @@ These came out of the enrichment work and matter more than the choice of API.
 - **Ordering API.** `placeOrder` submits an order with line items, shipping address, an optional PO number and price expectations (an order is rejected if the price exceeds what the caller expected). A `TrialMode` attribute runs the checks without creating an order. The US is a supported region. Default rate is 0.5 requests per second with a burst of 10. The reference names Pay by Invoice explicitly; whether a card on the account can be used through the API is **not confirmed**.
 - **Cart API.** Adds and changes items by ASIN. The documented cart type is described as independent of the Amazon Business website cart, so it should not be assumed to pre-fill the cart a buyer sees on amazon.com. **Not confirmed** either way; ask Amazon.
 - **Access.** There is no self-service key. The process is: complete an onboarding questionnaire about the company and use case, Amazon Business reviews it, and if approved you create a Solution Provider Portal account and a developer profile. Amazon assigns API roles; "You cannot self-select Amazon Business API roles." Whether Amazon approves a single small business building a tool for its own account is **not confirmed**. Plan for a refusal or a long wait.
-- **Without the API.** Amazon Business has saved lists and reorder inside the account. The app can store the ASIN and link to the product page (`https://www.amazon.com/dp/<ASIN>`). A multi-item add-to-cart URL existed under the Associates programme, but its documentation now redirects to a notice that Product Advertising API 5 is deprecated, so do not build on it. Punch-out for procurement suites is offered by Amazon Business but needs a punch-out-capable purchasing system and was not verified here.
+- **Without the API.** Amazon Business has saved lists and reorder inside the account. The app can store the ASIN and link to the product page (`https://www.amazon.com/dp/<ASIN>`). A multi-item add-to-cart URL existed under the Associates program, but its documentation now redirects to a notice that Product Advertising API 5 is deprecated, so do not build on it. Punch-out for procurement suites is offered by Amazon Business but needs a punch-out-capable purchasing system and was not verified here.
 - **Realistic integration:** apply for API access now, and build the list-and-link flow regardless.
 
 ### Costco Business Center
@@ -102,10 +102,10 @@ These came out of the enrichment work and matter more than the choice of API.
 ### OPI (Wella Company) and the professional distributors
 
 - OPI names two professional channels: **Wellastore** (us.wella.professionalstore.com), "the official online shop of the Wella Company", with professional pricing, and **CosmoProf**, for licensed professionals only. **SalonCentric** also carries OPI.
-- **No B2B API was found for Wellastore, CosmoProf or SalonCentric.** "SalonCentric EDI" offerings exist but are for brands supplying SalonCentric. SalonCentric's SalonInteractive programme is for shipping retail products to a salon's clients, not for back-bar ordering.
+- **No B2B API was found for Wellastore, CosmoProf or SalonCentric.** "SalonCentric EDI" offerings exist but are for brands supplying SalonCentric. SalonCentric's SalonInteractive program is for shipping retail products to a salon's clients, not for back-bar ordering.
 - All three are login-only web shops (CosmoProf runs on Salesforce Commerce Cloud; SalonCentric blocks automated requests). SalonCentric also has a mobile app with reorder.
 - opi.com itself is a useful data source: each product page carries structured data with the GTIN and image.
-- **Realistic integration:** purchase order email or PDF for the person who orders, plus a link to the distributor's product page. A licence-verified account at each distributor is needed.
+- **Realistic integration:** purchase order email or PDF for the person who orders, plus a link to the distributor's product page. A license-verified account at each distributor is needed.
 
 ### Brand-direct vendors
 
@@ -115,10 +115,10 @@ These came out of the enrichment work and matter more than the choice of API.
 | **FarmHouse Fresh** | Wholesale portal (fhfpartners.com) with a spa-partner login. | Shopify | None found | Pre-filled cart link. The portal's feed lists professional sizes (32 oz and 1 gallon) and a library of downloadable partner photography. |
 | **Starpil** | Starpil PRO (starpilpro.com). Free pro account, "no mandatory minimums". | Shopify | None found | Pre-filled cart link. |
 | **NuGenesis** | Wholesale collection on nugenesisnails.com "for approved wholesale customers only"; request an account by contacting them. Also sold through distributors. | Shopify | None found | Pre-filled cart link once a wholesale login exists; otherwise order through the nail-supply distributor. |
-| **Aprés Nail** | apresnail.com. A Licensed Pro tier needs a valid licence and $1,000 spent on one account in a calendar year. Also sold by distributors. | Shopify back end with a custom storefront | None found | Link to product pages. Standard Shopify cart links were **not confirmed** on this custom storefront; test one. Or buy through a distributor. |
-| **DND (Daisy Nail Design)** | Through authorised nail-supply distributors. One distributor states a 24-bottle minimum and a business licence. dndgel.com is a consumer store. | Shopify (consumer site) | None found | Order through the distributor. |
-| **Chisel Nail Art** | By phone: the site says to call to place a wholesale order, and to send a business licence to open an account. A distributor list is published. | Shopify (consumer site) | None found | Purchase order by email or phone. No barcodes or SKUs are published. |
-| **CnC (acetone, alcohol)** | "Visit your nearest nail supply store"; the site does not take online orders for these. | Shopify (catalogue only) | None | Shopping list for the in-store run. |
+| **Aprés Nail** | apresnail.com. A Licensed Pro tier needs a valid license and $1,000 spent on one account in a calendar year. Also sold by distributors. | Shopify back end with a custom storefront | None found | Link to product pages. Standard Shopify cart links were **not confirmed** on this custom storefront; test one. Or buy through a distributor. |
+| **DND (Daisy Nail Design)** | Through authorized nail-supply distributors. One distributor states a 24-bottle minimum and a business license. dndgel.com is a consumer store. | Shopify (consumer site) | None found | Order through the distributor. |
+| **Chisel Nail Art** | By phone: the site says to call to place a wholesale order, and to send a business license to open an account. A distributor list is published. | Shopify (consumer site) | None found | Purchase order by email or phone. No barcodes or SKUs are published. |
+| **CnC (acetone, alcohol)** | "Visit your nearest nail supply store"; the site does not take online orders for these. | Shopify (catalog only) | None | Shopping list for the in-store run. |
 | **Cre8tion** | cre8tionproducts.com shows case and pallet pricing; also sold by distributors. | Shopify | None found | Pre-filled cart link or distributor order. |
 
 ### Online nail-supply wholesalers
@@ -137,7 +137,7 @@ These came out of the enrichment work and matter more than the choice of API.
 
 **What Shopify storefronts expose.** Observed on every Shopify store above, without logging in:
 
-- `/products.json?limit=250&page=N` lists the catalogue: title, vendor, description, images, variants and SKUs.
+- `/products.json?limit=250&page=N` lists the catalog: title, vendor, description, images, variants and SKUs.
 - `/products/<handle>.js` returns one product, including each variant's `barcode` when the merchant filled it in.
 - `/search/suggest.json?q=…` returns search matches.
 - `/cart/<variant_id>:<qty>,<variant_id>:<qty>` opens a cart or checkout with those items. Shopify documents this as a cart permalink and calls the format legacy.
@@ -147,7 +147,7 @@ These came out of the enrichment work and matter more than the choice of API.
 - Shopify's API terms prohibit using the Shopify API "to conduct any systematic or automated data collection activities". Those terms bind developers who hold Shopify API credentials. The storefront JSON endpoints above need no credentials and are not offered to third parties as an API, so nothing grants permission to use them either.
 - Each store's own terms are what apply to a visitor. Skyline Beauty Supply's terms contain no scraping or automated-access clause and its robots.txt does not mention the product feed. Other stores were not checked one by one.
 - Product photos and descriptions are copyrighted by the brand or the store whatever the terms say.
-- **Position to take:** looking up the handful of products Meraki actually buys from a store it has an account with, at low volume, to fill its own internal catalogue is low risk and comparable to a staff member reading the page. Copying a store's whole catalogue, republishing its images, or polling it for prices is not something any of these terms permit. For anything beyond occasional lookups, ask the vendor for a product data sheet or permission in writing.
+- **Position to take:** looking up the handful of products Meraki actually buys from a store it has an account with, at low volume, to fill its own internal catalog is low risk and comparable to a staff member reading the page. Copying a store's whole catalog, republishing its images, or polling it for prices is not something any of these terms permit. For anything beyond occasional lookups, ask the vendor for a product data sheet or permission in writing.
 - Wholesale portals show partner pricing in the same feeds. Do not store or display another party's price list beyond Meraki's own account.
 
 ---
@@ -200,14 +200,14 @@ The app's job is to turn a count into the right list for each vendor and hand it
   3. A distributor's listing, as a last resort.
   4. A photo taken in the salon. For generic consumables and anything with no web presence (Divina, Arina), this is the only option and takes seconds on a phone.
 - Write descriptions in Meraki's own words: one or two factual sentences about what the item is for. Do not paste vendor marketing copy.
-- For colour swatches, no source states a hex value for OPI, DND or Dazzle Dry shades. Sample the colour from the vendor's swatch image or a photo of the bottle, and label it approximate.
+- For color swatches, no source states a hex value for OPI, DND or Dazzle Dry shades. Sample the color from the vendor's swatch image or a photo of the bottle, and label it approximate.
 
 ### Recommended pipeline
 
 1. **Seed.** Load `enrichment.json` for the items already researched.
 2. **Find.** For an item with no image, search by brand and product name (Firecrawl search), preferring the manufacturer's domain.
 3. **Extract.** Read the product page's structured data first: `application/ld+json` gives name, image and GTIN on opi.com and FarmHouse Fresh, and Shopify stores give the same through the product endpoint. Scrape page text only if that fails.
-4. **Validate.** Check-digit the barcode, normalise it, and flag any conflict between sources.
+4. **Validate.** Check-digit the barcode, normalize it, and flag any conflict between sources.
 5. **Human approve.** Show the candidate image, name, size and barcode to a manager, who accepts, edits or rejects. Nothing is published without this step. The Chisel example below shows why.
 6. **Store.** On approval, copy the image into Supabase Storage (resize to a thumbnail and one larger size) and save the source URL, the date and who approved it. Serve from Supabase, not the vendor.
 7. **Confirm by scan.** The first time the physical item is scanned, confirm or replace the stored barcode.
@@ -229,14 +229,14 @@ The app's job is to turn a count into the right list for each vendor and hand it
 | Amazon Business | C if approved, otherwise B (links and lists) | High for C, low for B | Amazon Business account admin, payment method on the account, completed API onboarding questionnaire, ASINs for regular items |
 | Costco Business Center | A (shopping list by item number) plus link | Low | Membership number, Costco item numbers for regular items, delivery ZIP code |
 | BJ's | A (shopping list) plus link | Low | Membership details, item links |
-| OPI via Wellastore, CosmoProf or SalonCentric | A, plus product links | Low | Which distributor is used, account number, licence on file, rep contact, OPI item codes |
+| OPI via Wellastore, CosmoProf or SalonCentric | A, plus product links | Low | Which distributor is used, account number, license on file, rep contact, OPI item codes |
 | Dazzle Dry | B (pro store cart link) | Low to medium | Pro account login, confirmation that cart links keep pro pricing |
 | FarmHouse Fresh | B (partner portal cart link) | Low to medium | Spa-partner login, which sizes are bought (32 oz or gallon), rep contact, permission to use partner photography |
 | Starpil | B (Starpil PRO cart link) | Low to medium | Pro account login, which wax formulas are bought |
 | NuGenesis | B if a wholesale login exists, otherwise A | Low to medium | Wholesale account or the distributor's name |
 | Aprés Nail | A, plus product links; B only if cart links are confirmed to work | Low | Account login, whether the Licensed Pro tier applies, shapes and sizes stocked |
-| DND | A (through distributor) | Low | Distributor name and account number, colour numbers stocked |
-| Chisel | A (email or phone order) | Low | Sales rep contact, account number, colour numbers stocked |
+| DND | A (through distributor) | Low | Distributor name and account number, color numbers stocked |
+| Chisel | A (email or phone order) | Low | Sales rep contact, account number, color numbers stocked |
 | Cre8tion | B or A, depending on where it is bought | Low | Whether bought direct or from the nail supply store |
 | Local nail supply store (CnC acetone, Divina, Arina, Milken, Infa-Lab, Nomi, Spa Redi) | A (checklist for the in-store run, or emailed PO) | Low | Store name, contact and whether they accept emailed orders; label photos for items with no web listing |
 | Online nail-supply distributors (Skyline, Nail Company and similar) | B (Shopify cart link) | Low to medium | Which stores Meraki has accounts with |
@@ -261,7 +261,7 @@ Barcode lookup services
 - UPCitemdb API plans and limits: https://devs.upcitemdb.com/
 - Barcode Lookup API pricing: https://www.barcodelookup.com/api
 - Go-UPC API plans: https://go-upc.com/plans/api
-- Open Beauty Facts data and licence: https://world.openbeautyfacts.org/data
+- Open Beauty Facts data and license: https://world.openbeautyfacts.org/data
 - GS1 US APIs and pricing: https://www.gs1us.org/tools/gs1-us-data-hub/gs1-us-apis
 - GS1 US Data Hub Product View/Use price tiers: https://store.gs1us.org/product-view-use/p
 
@@ -293,13 +293,13 @@ Professional distributors and brands
 - NuGenesis distributors: https://nugenesisnails.com/pages/dip-powder-local-distributors
 - Aprés Licensed Pro requirements: https://help.apresnail.com/en-US/what-are-the-requirements-to-qualify-for-the-licensed-pro-tier-1362709
 - DND distributor terms (Esther's Nail Center): https://www.esthersnc.com/form/wholesale-registration/
-- DND authorised distributor (Team Nail Supply): https://teamnailsupply.com/blogs/news/now-authorized-distributor-of-dnd-apres-usa
+- DND authorized distributor (Team Nail Supply): https://teamnailsupply.com/blogs/news/now-authorized-distributor-of-dnd-apres-usa
 - Chisel distributor and wholesale ordering: https://chiselnailart.com/pages/distributor
 - CnC acetone (not sold online): https://cncgel.com/products/cnc-100-plus-acetone
 
 Shopify
 - Cart permalinks: https://shopify.dev/docs/apps/build/checkout/create-cart-permalinks
-- API licence and terms of use: https://www.shopify.com/legal/api-terms
+- API license and terms of use: https://www.shopify.com/legal/api-terms
 - Acceptable use policy: https://www.shopify.com/legal/aup
 - Skyline Beauty Supply terms of service: https://skylinebeautysupply.com/policies/terms-of-service
 

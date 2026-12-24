@@ -1,0 +1,34 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Cta, CtaRow, Page, PageHeader, SCREEN, docs, story } from "../components";
+import { AtAGlance, Folders, WhereItLives } from "./start-sections";
+
+<Meta title="Start Here/What’s inside" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Start here"
+  title="What’s inside,"
+  accent="folder by folder"
+  lead="The sidebar runs in the order below: the case first, then the finished screens, then what they are made from, then how the project was run."
+  actions={
+    <CtaRow>
+      <Cta kind="primary" href={story(SCREEN.home, "Desktop")}>Start with the Home screen</Cta>
+      <Cta href={docs("Start Here/Overview")}>Back to the overview</Cta>
+    </CtaRow>
+  }
+/>
+
+<AtAGlance />
+
+## The folders
+
+Counts are read from this Storybook’s own index when the page opens, so they are always today’s.
+
+<Folders />
+
+## Where it lives
+
+<WhereItLives />
+
+</Page>

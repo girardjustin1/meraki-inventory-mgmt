@@ -1,0 +1,52 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, Lead, Page, PageHeader, docs } from "../components";
+import { Constraints, Findings, Goals, NextPage, People, Situation, Statement } from "./case-sections";
+
+<Meta title="Case study/Problem" />
+
+<Page>
+
+<PageHeader
+  eyebrow="Case study · 1 of 6"
+  title="The problem:"
+  accent="what the spreadsheets could not say"
+  lead="Two salons, about 1,750 products, and three spreadsheets that recorded what was ordered but not what arrived."
+/>
+
+## The situation
+
+<Situation />
+
+## What the workbooks showed
+
+<Lead>
+  The research started with the salons’ own data. The three workbooks were imported as they were and read line by line. These findings came out of that, and each one shaped a requirement.
+</Lead>
+
+<Findings />
+
+<Statement />
+
+## Who it is for
+
+Four roles, with different jobs and different devices. Two of them never see a cost.
+
+<People />
+
+## What good looks like
+
+Five goals, written before any screen was drawn.
+
+<Goals />
+
+## What shaped the answer
+
+<Constraints />
+
+<Callout tone="note" title="Where this comes from">
+  The full requirements are in <DocLink href={docs("Research/Product requirements")}>Research › Product requirements</DocLink>, with the open questions still waiting on the salons.
+</Callout>
+
+<NextPage next={["Solution", "Case study/Solution"]} />
+
+</Page>

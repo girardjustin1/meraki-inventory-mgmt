@@ -6,6 +6,26 @@
 @plugin "tailwindcss-react-aria-components";
 @plugin "tailwindcss-animate";
 
+/*
+ * [Meraki] Room to leave under anything at the foot of a phone screen: a tab bar, a row of buttons, the last
+ * thing on a page. A phone with a home bar reports its own inset. A browser tab, and a phone with rounded
+ * corners and no home bar, report none, so below the desktop width there is a floor. Use it in a class as
+ * pb-[var(--safe-bottom)] or inside a calc(); never write env(safe-area-inset-bottom) in a screen.
+ *
+ * --safe-top is the same idea for the head of a screen: the row the phone keeps for the clock and the camera. It
+ * has no floor, because a phone only reports it when the page is drawn under that row. A top bar adds it to its
+ * own padding, and to its height when the height is fixed.
+ */
+:root {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+}
+@media (width < 64rem) {
+    :root {
+        --safe-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    }
+}
+
 @custom-variant dark (&:where(.dark-mode, .dark-mode *));
 @custom-variant label (& [data-label]);
 @custom-variant focus-input-within (&:has(input:focus));

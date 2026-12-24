@@ -127,7 +127,7 @@ export const buildDigest = (input: DigestInput): Digest => {
             id: "overdue",
             tone: "bad",
             title: `${openOrders.length} order${openOrders.length === 1 ? " has" : "s have"} lines never marked received`,
-            body: `${openLines.length} lines are still open. Until they are received or cancelled, on-hand numbers and usage forecasts are understated.`,
+            body: `${openLines.length} lines are still open. Until they are received or canceled, on-hand numbers and usage forecasts are understated.`,
             href: "/orders",
         });
     }

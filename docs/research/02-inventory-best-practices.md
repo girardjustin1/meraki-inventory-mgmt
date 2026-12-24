@@ -4,8 +4,8 @@ Written 2026-11-14 as input to the inventory app design.
 
 ## Scope and how to read this
 
-- Covers back-bar (professional-use) consumables and about 1,500 polish colours across Lynnfield and Newburyport.
-- Statements marked **Established practice** are standard inventory control. Statements marked **Recommendation** are judgement calls for Meraki and should be confirmed with the owners.
+- Covers back-bar (professional-use) consumables and about 1,500 polish colors across Lynnfield and Newburyport.
+- Statements marked **Established practice** are standard inventory control. Statements marked **Recommendation** are judgment calls for Meraki and should be confirmed with the owners.
 - No statistics are quoted as targets. Meraki has no cost or usage data yet, so the first job is to create a baseline.
 - Sources are listed at the end. They are mostly vendor guides. They were used to confirm formulas and common practice, taken from search result summaries rather than a full read of each page.
 
@@ -41,10 +41,10 @@ This already separates counting, ordering and receiving between three groups. Th
 
 **Recommendation**
 
-- There is no usage data yet. Do not calculate pars in the first two cycles. Ask management for a judgement par per item ("we should never have fewer than N"), record it, and replace it with a calculated value once two or three counts exist.
+- There is no usage data yet. Do not calculate pars in the first two cycles. Ask management for a judgment par per item ("we should never have fewer than N"), record it, and replace it with a calculated value once two or three counts exist.
 - Usage between two counts = opening count + received − transfers out + transfers in − closing count. Divide by days between counts for average daily usage.
 - Round suggested order quantities up to the pack size (a case of gloves, a box of tips).
-- For polish colours, par is usually 1 bottle on the wall, with a back-up bottle only for the most-used colours. Treat a colour as "low" by fill level, not by bottle count.
+- For polish colors, par is usually 1 bottle on the wall, with a back-up bottle only for the most-used colors. Treat a color as "low" by fill level, not by bottle count.
 - Review pars quarterly and after any service-menu change.
 
 ## 2. ABC classification and cycle counting
@@ -67,11 +67,11 @@ This already separates counting, ordering and receiving between three groups. Th
 - Suggested starting classes (to be confirmed by management):
   - A, weekly: high-turn service essentials and attractive items. Examples: gel base and top coats, Dazzle Dry system bottles, Gel-X tip boxes in the common sizes, gloves, files and buffers bought by the case, Farmhouse Fresh product, acetone.
   - B, monthly: the working polish lines by shelf, dip powders, wax supplies, most back-bar consumables.
-  - C, quarterly: slow colours, seasonal or discontinued shades, cleaning-closet stock.
+  - C, quarterly: slow colors, seasonal or discontinued shades, cleaning-closet stock.
 - Count by shelf, not by SKU list. A weekly A count should be one short walk of named shelves. The app schedules "this week: Supply Closet 1A, 1B; Nail Area 3C".
 - The existing full count by the 25th stays as the monthly B count and the basis for the restock list. C shelves rotate so each is covered once a quarter.
-- With 1,500 colours, a full polish count is a presence-and-level check: is each colour there, and is it Full, Half, Low or Empty. Do not ask anyone to key 1,500 numbers.
-- Once unit costs are captured, re-rank by usage value and compare with the judgement classes.
+- With 1,500 colors, a full polish count is a presence-and-level check: is each color there, and is it Full, Half, Low or Empty. Do not ask anyone to key 1,500 numbers.
+- Once unit costs are captured, re-rank by usage value and compare with the judgment classes.
 
 ## 3. Blind counts
 
@@ -221,7 +221,7 @@ This already separates counting, ordering and receiving between three groups. Th
 - Give each item a counting method:
   - Each: whole units only (gloves by box, files by pack).
   - Container level: sealed units plus the level of the open one.
-  - Presence and level: polish colours.
+  - Presence and level: polish colors.
 - Fixed levels: Full (1.0), 3/4 (0.75), 1/2 (0.5), 1/4 (0.25), Empty (0).
 - On hand = sealed units + level of the open container. Two sealed gallons and one half-used gallon is 2.5.
 - Store the unit of measure and the pack size on the item (bottle, gallon, box of 100) so "2.5" is unambiguous.
@@ -246,7 +246,7 @@ This already separates counting, ordering and receiving between three groups. Th
 - A location that keeps borrowing the same item has a par problem. Show repeat transfers in the monthly digest.
 - A move between shelves within one location is a simple location change with no transit state, still logged.
 
-## 12. Discontinued colours
+## 12. Discontinued colors
 
 **Established practice**
 
@@ -259,11 +259,11 @@ This already separates counting, ordering and receiving between three groups. Th
   - Active: counted, reorderable, appears in low-stock alerts.
   - Discontinued: counted, not reorderable, excluded from low-stock alerts, shown with a badge. When it reaches Empty it moves to Retired automatically.
   - Retired: hidden from counts and lists, searchable, history kept.
-- Record why (discontinued by brand, removed from Meraki's range, seasonal) and an optional replacement colour.
+- Record why (discontinued by brand, removed from Meraki's range, seasonal) and an optional replacement color.
 - Seasonal collections: mark an end date so they drop off the restock list without anyone remembering.
 - Bottles pulled from the wall get an adjustment with reason "Expired or dried out" or "Returned to vendor", not a silent delete.
 - For Aprés Gel-X tips, track each shape × length × size as its own item so a single size can run low or be dropped without affecting the rest.
-- Report slow stock quarterly: colours with no recorded use across two counts.
+- Report slow stock quarterly: colors with no recorded use across two counts.
 
 ---
 
@@ -272,7 +272,7 @@ This already separates counting, ordering and receiving between three groups. Th
 All of this is a **Recommendation**.
 
 1. Cycle 1: load items with shelf codes and counting method. Individual PINs. Blind monthly count with fill levels. Reason-coded adjustments. Receiving against orders.
-2. Cycle 2: judgement pars and the restock list. Variance review with thresholds. Weekly A-shelf counts. Transfers.
+2. Cycle 2: judgment pars and the restock list. Variance review with thresholds. Weekly A-shelf counts. Transfers.
 3. Cycle 3: calculated usage and pars from two counts. Flags and the review queue. Owner digests with shrinkage in units.
 4. Later: unit costs captured at ordering, value-based ABC, usage-per-service comparison, forecasted run-out dates.
 

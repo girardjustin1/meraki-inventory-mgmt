@@ -87,7 +87,7 @@ const Controlled = (props: Partial<DataTableToolbarProps>) => {
 
 const meta: Meta<typeof DataTableToolbar> = {
     title: "Components/Operations/Lists & tables/Data table toolbar",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-data-table-toolbar",
     component: DataTableToolbar,
     tags: ["autodocs"],
@@ -106,7 +106,7 @@ export const WithFilters: Story = {
     args: { view: "low", query: "gel", activeFilters: { area: ["Nail Area", "Supply Closet"], vendor: ["amazon"] }, summary: "7 of 145 supplies" },
 };
 
-/** The columns popover: tick to show a column. Locked columns cannot be hidden. */
+/** The columns popover: check to show a column. Locked columns cannot be hidden. */
 export const ColumnsOpen: Story = { args: { defaultColumnsOpen: true } };
 
 /** A list with only search and views. */

@@ -284,7 +284,7 @@ Receiving follows the same shape: a `receive` movement naming an order line upda
 
 ## Prototype mode and its seams
 
-The app runs with no keys at all, on the sample data in `packages/ui/data/inventory.ts` (the real catalogue and 2026 orders, plus a generated layer of counts, costs and staff). Each integration is switched by `isConfigured` in `apps/web/lib/env.ts`, and each has one seam where real and sample meet:
+The app runs with no keys at all, on the sample data in `packages/ui/data/inventory.ts` (the real catalog and 2026 orders, plus a generated layer of counts, costs and staff). Each integration is switched by `isConfigured` in `apps/web/lib/env.ts`, and each has one seam where real and sample meet:
 
 | Seam | No keys | With keys |
 | --- | --- | --- |

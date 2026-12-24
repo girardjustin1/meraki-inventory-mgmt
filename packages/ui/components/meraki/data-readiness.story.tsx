@@ -15,7 +15,7 @@ const sourcesFor = (loc: LocationId, hasServiceCounts = false) =>
 
 const meta: Meta<typeof DataReadiness> = {
     title: "Components/Operations/Insights & charts/Data readiness",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-data-readiness",
     component: DataReadiness,
     tags: ["autodocs"],

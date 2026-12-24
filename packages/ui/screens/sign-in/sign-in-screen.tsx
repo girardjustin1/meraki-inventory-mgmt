@@ -5,7 +5,6 @@ import { AlertCircle, ClipboardCheck, Flag01, Share01, ShoppingCart01, XClose } 
 import { Button } from "@/components/base/buttons/button";
 import { GoogleLogo } from "@/components/base/buttons/social-logos";
 import { MerakiLogo } from "@/components/foundations/logo/meraki-logo";
-import { asset } from "@/utils/asset";
 
 export type SignInState = "default" | "loading" | "not-invited";
 
@@ -19,14 +18,6 @@ export interface SignInScreenProps {
     onContinue?: () => void;
 }
 
-/** The swan mark. Hidden if the asset is not served, so the panel never shows a broken image. */
-const Swan = ({ className }: { className?: string }) => {
-    const [failed, setFailed] = useState(false);
-    if (failed) return null;
-    // Static brand asset from public/brand. Plain <img> so it works in Storybook and Next.
-    return <img src={asset("/brand/meraki-swan-teal.svg")} alt="" aria-hidden="true" onError={() => setFailed(true)} className={className} />;
-};
-
 const PROMISES = [
     { icon: ClipboardCheck, title: "Count a shelf in minutes", body: "Shelf by shelf, on the phone in your hand." },
     { icon: ShoppingCart01, title: "Order what will run out", body: "Suggested from what each salon really uses." },
@@ -39,7 +30,7 @@ const PROMISES = [
  */
 export const SignInScreen = ({
     state: initialState = "default",
-    attemptedEmail = "sam.personal@gmail.com",
+    attemptedEmail = "sam.personal@example.com",
     showInstallHint = false,
     onContinue,
 }: SignInScreenProps) => {
@@ -61,10 +52,9 @@ export const SignInScreen = ({
 
     return (
         <div className="grid min-h-dvh bg-primary lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <main className="relative flex min-h-dvh flex-col overflow-hidden px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-10 lg:px-16 lg:py-10">
-                {/* Phone only: a soft tint and the swan, standing in for the brand panel. */}
+            <main className="relative flex min-h-dvh flex-col overflow-hidden px-6 pt-[calc(1.5rem+var(--safe-top))] pb-[calc(1.5rem+var(--safe-bottom))] sm:px-10 lg:px-16 lg:py-10">
+                {/* Phone only: a soft tint, standing in for the brand panel. The brand is the plain wordmark: no mark beside it. */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-linear-to-b from-brand-50 to-transparent lg:hidden" />
-                <Swan className="pointer-events-none absolute -top-6 -right-10 h-64 w-auto opacity-25 lg:hidden" />
 
                 <header className="relative">
                     <MerakiLogo className="h-8" />
@@ -154,9 +144,8 @@ export const SignInScreen = ({
                 <footer className="relative text-center text-xs text-quaternary lg:text-left">Meraki Spa · Lynnfield and Newburyport</footer>
             </main>
 
-            <aside className="relative hidden overflow-hidden bg-brand-50 lg:flex lg:flex-col lg:justify-end lg:p-16">
+            <aside className="relative hidden overflow-hidden bg-brand-50 lg:flex lg:flex-col lg:justify-center lg:p-16">
                 <div aria-hidden="true" className="absolute inset-0 bg-linear-to-br from-brand-100 via-brand-50 to-bg-primary" />
-                <Swan className="pointer-events-none absolute top-[7%] right-[8%] h-[46%] w-auto opacity-70" />
                 <div className="relative flex max-w-md flex-col gap-8">
                     <p className="text-display-xs font-semibold text-primary">Less time counting bottles. More time with clients.</p>
                     <ul className="flex flex-col gap-5">

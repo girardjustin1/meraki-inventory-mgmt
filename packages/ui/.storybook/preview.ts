@@ -14,35 +14,50 @@ export const parameters = {
     docs: { theme: merakiTheme },
     options: {
         storySort: {
-            // Six folders, top to bottom:
-            //   Start Here    what this is, the status board, how to review, the plan, the rules
-            //   Foundations   brand, colour, type, and the rules the data and the roles follow
-            //   Components    Operations (ours, grouped by job) and Untitled UI (the vendored library)
-            //   Screens       every screen of the app, grouped the way the app's navigation is
-            //   Edge cases    the awkward situations, gathered by kind
-            //   Reviews       one folder per round, newest first: its summary and the stories it changed
-            //   Research      what the build was based on
+            // Top to bottom, the order an outside reader needs:
+            //   Start Here      the case in one page, and what is in each folder
+            //   Case study      problem, solution, information architecture, user flows, mediums, start to finish
+            //   Reviews         the round being worked on now: what was heard, the versions to compare, the open questions
+            //   Screens         every screen of the app, grouped the way the app's navigation is
+            //   Edge cases      the awkward situations, gathered by kind
+            //   Foundations     the design system's rules: color, type, space, shape, icons, access
+            //   Components      Operations (ours, grouped by job) and Untitled UI (the vendored library)
+            //   Research        what the build was based on (starts closed)
+            //   Project record  the working pages written for the client, and one folder per round (starts closed)
             order: [
                 "Start Here",
-                ["Overview", "Status board", "How to review", "Process & roadmap", "Style guide"],
-                "Foundations",
-                ["Introduction", "Colors", "Typography", "Logo", "Data & sample rules", "Roles & permissions", "Links & addresses"],
-                "Components",
+                ["Overview", "What’s inside"],
+                "Case study",
+                ["Problem", "Solution", "Information architecture", "User flows", "Mediums", "Start to finish"],
+                "Reviews",
                 [
-                    "Overview",
-                    "Operations",
+                    "Dec 24 · After the demo",
                     [
-                        "Shell & navigation",
-                        "Lists & tables",
-                        "Stock",
-                        "Orders & receiving",
-                        "Flags & review",
-                        "Notes & tasks",
-                        "Insights & charts",
-                        "Access & team",
+                        "Summary",
+                        "The phone · five jobs",
+                        "Sign in · by phone number",
+                        "People · numbers, salons, jobs",
+                        "Move stock · box to wall",
+                        "Check · can’t find it",
+                        "Order · lists for vendors",
+                        "Who did what",
+                        "Slack · “I’ll do this” (staged)",
+                        "First day · the lessons that changed",
                     ],
-                    "Untitled UI",
-                    ["Base", "Application", "Foundations", "Shared assets"],
+                    "Dec 24 · Sign in and first day",
+                    ["Summary", "Sign in", "First day · a lesson for each job", "People · who can sign in"],
+                    "Dec 24 · Four jobs on a phone",
+                    ["Summary", "The phone, job by job", "Restock · scan and confirm", "Insights · room by room"],
+                    "Dec 23 · Count by room",
+                    [
+                        "Summary",
+                        "Checker · Room walk",
+                        "Checker · Flag what is low",
+                        "Manager · Order day",
+                        "Checker · Look up",
+                        "Run-through · count to order",
+                        "Today · the count as built",
+                    ],
                 ],
                 "Screens",
                 [
@@ -64,9 +79,50 @@ export const parameters = {
                 ],
                 "Edge cases",
                 ["Overview", "Empty & first use", "Roles & permissions", "Data gaps", "Limits & extremes", "Safeguards", "Errors & recovery", "On a phone"],
-                "Reviews",
+                "Foundations",
                 [
-                    "Dec 1 · Storybook reorganised",
+                    "Introduction",
+                    "Style guide",
+                    "Colors",
+                    "Typography",
+                    "Spacing & layout",
+                    "Shape & motion",
+                    "Icons",
+                    "Logo",
+                    "Accessibility",
+                    "Data & sample rules",
+                    "Roles & permissions",
+                    "Links & addresses",
+                    "Tech stack",
+                ],
+                "Components",
+                [
+                    "Overview",
+                    "Operations",
+                    [
+                        "Shell & navigation",
+                        "Lists & tables",
+                        "Stock",
+                        "Orders & receiving",
+                        "Flags & review",
+                        "Notes & tasks",
+                        "Insights & charts",
+                        "Access & team",
+                    ],
+                    "Untitled UI",
+                    ["Base", "Application", "Foundations", "Shared assets"],
+                ],
+                "Research",
+                ["Overview", "Product requirements", "UX patterns", "Inventory controls", "Vendors & product data", "Product imagery", "Architecture"],
+                "Project record",
+                [
+                    "About this record",
+                    "Status board",
+                    "How to review",
+                    "Process & roadmap",
+                    "Dec 6 · Case study",
+                    ["Summary", "Edits"],
+                    "Dec 1 · Storybook reorganized",
                     ["Summary", "Edits"],
                     "Nov 15 · Pagination & navigation",
                     ["Summary", "Edits"],
@@ -79,8 +135,6 @@ export const parameters = {
                     "Nov 14 · First pass",
                     ["Summary", "Edits"],
                 ],
-                "Research",
-                ["Overview", "Product requirements", "UX patterns", "Inventory controls", "Vendors & product data", "Product imagery", "Architecture"],
                 "*",
             ],
         },

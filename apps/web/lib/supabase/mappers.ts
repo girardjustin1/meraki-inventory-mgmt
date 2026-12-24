@@ -7,7 +7,7 @@
  * screens and the engine only ever see the domain shapes.
  *
  * PostgREST returns `numeric` columns as JSON numbers and `timestamptz` as ISO strings with
- * an offset. Timestamps are normalised to UTC `...Z` form because the engine slices them.
+ * an offset. Timestamps are normalized to UTC `...Z` form because the engine slices them.
  */
 import type {
     AccessLevel,

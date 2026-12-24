@@ -32,10 +32,10 @@ import { formatCount, formatQty } from "@/engine/stock";
 import { useBreakpoint } from "@/hooks/use-breakpoint";
 import { cx } from "@/utils/cx";
 
-/** One thing picked: a product, or one finish of a polish colour. */
+/** One thing picked: a product, or one finish of a polish color. */
 export interface PickerSelection {
     itemId: string;
-    /** Set when the product is stocked in more than one finish and this one was ticked. */
+    /** Set when the product is stocked in more than one finish and this one was checked. */
     variant?: VariantId;
 }
 
@@ -44,7 +44,7 @@ export interface ProductPickerProps {
     location: LocationId;
     isOpen: boolean;
     onOpenChange: (isOpen: boolean) => void;
-    /** Called with everything ticked, in the order it was ticked. The picker closes itself afterwards. */
+    /** Called with everything checked, in the order it was checked. The picker closes itself afterwards. */
     onAdd: (selection: PickerSelection[]) => void;
     /**
      * Already on the list, so shown but not selectable. An item id rules out the whole product;
@@ -64,7 +64,7 @@ export interface ProductPickerProps {
     initialQuery?: string;
     /** Item ids whose finishes start expanded (for stories). */
     initialExpanded?: string[];
-    /** Ticked on opening (for stories). */
+    /** Checked on opening (for stories). */
     initialSelection?: PickerSelection[];
 }
 
@@ -72,8 +72,8 @@ export interface ProductPickerProps {
 export const selectionKey = ({ itemId, variant }: PickerSelection) => (variant ? `${itemId}:${variant}` : itemId);
 
 /**
- * The catalogue item a selection should be ordered as, with the finish written out.
- * Dip powder is its own catalogue item (its own SKU and cost), so a "dip" pick resolves to that item.
+ * The catalog item a selection should be ordered as, with the finish written out.
+ * Dip powder is its own catalog item (its own SKU and cost), so a "dip" pick resolves to that item.
  */
 export const resolveSelection = (pick: PickerSelection, location: LocationId): { item: Item; variantLabel?: string } | undefined => {
     const variant = pick.variant ? getStock(pick.itemId, location)?.variants?.find((v) => v.id === pick.variant) : undefined;
@@ -85,14 +85,14 @@ export const resolveSelection = (pick: PickerSelection, location: LocationId): {
 // ------------------------------------------------------------------------------------ data
 
 const FIRST_PAGE = 30;
-/** The catalogue has about 1,750 products. Past this the list asks for a search or a filter. */
+/** The catalog has about 1,750 products. Past this the list asks for a search or a filter. */
 const MAX_SHOWN = 60;
 
-type SearchBy = "all" | "name" | "colour" | "sku" | "barcode";
+type SearchBy = "all" | "name" | "color" | "sku" | "barcode";
 const SEARCH_BY: { id: SearchBy; label: string; placeholder: string }[] = [
     { id: "all", label: "All", placeholder: "Search items" },
     { id: "name", label: "Name", placeholder: "Search by name" },
-    { id: "colour", label: "Colour code", placeholder: "Search by colour code, e.g. WH02" },
+    { id: "color", label: "Color code", placeholder: "Search by color code, e.g. WH02" },
     { id: "sku", label: "SKU", placeholder: "Search by SKU" },
     { id: "barcode", label: "Barcode", placeholder: "Search by barcode number" },
 ];
@@ -105,7 +105,7 @@ const FILTERS: { id: FilterId; label: string }[] = [
     { id: "line", label: "Polish line" },
 ];
 
-/** With nothing typed: supplies before the 1,600 polish colours, and within each what most needs ordering first. */
+/** With nothing typed: supplies before the 1,600 polish colors, and within each what most needs ordering first. */
 const STATUS_RANK: Record<StockStatus, number> = { out: 0, low: 1, ok: 2, over: 2, unknown: 2, paused: 3 };
 const KIND_RANK: Record<Item["kind"], number> = { supply: 0, tips: 1, polish: 2 };
 const browseRank = (r: StockRow) => KIND_RANK[r.item.kind] * 10 + STATUS_RANK[r.status];
@@ -119,7 +119,7 @@ const filterValueLabel = (id: FilterId, value: string) =>
 const docFor = ({ item, vendor, level }: StockRow, by: SearchBy): SearchDoc => {
     const base = { id: item.id, kind: "supply" as const, href: "" };
     if (by === "name") return { ...base, title: item.name, subtitle: item.brand };
-    if (by === "colour") return { ...base, title: "", codes: item.colorCode ? [item.colorCode] : [] };
+    if (by === "color") return { ...base, title: "", codes: item.colorCode ? [item.colorCode] : [] };
     if (by === "sku") return { ...base, title: "", codes: item.sku ? [item.sku] : [] };
     if (by === "barcode") return { ...base, title: "", codes: item.upc ? [item.upc] : [] };
     return {
@@ -132,8 +132,8 @@ const docFor = ({ item, vendor, level }: StockRow, by: SearchBy): SearchDoc => {
 };
 
 /**
- * Everything that can be picked at a location. A dip powder that is linked to its colour is left
- * out as a row of its own: it is offered as the "Dip" finish of that colour, so a colour reads as
+ * Everything that can be picked at a location. A dip powder that is linked to its color is left
+ * out as a row of its own: it is offered as the "Dip" finish of that color, so a color reads as
  * one product.
  */
 const pickable = (location: LocationId): StockRow[] => {
@@ -160,7 +160,7 @@ const chipClass =
     "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-medium whitespace-nowrap ring-1 outline-focus-ring transition duration-100 ease-linear ring-inset focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-h-8";
 
 interface AddFilterProps {
-    /** Filters not applied yet, each with the values found in the catalogue. */
+    /** Filters not applied yet, each with the values found in the catalog. */
     available: { id: FilterId; label: string; values: { value: string; label: string; count: number }[] }[];
     onPick: (id: FilterId, value: string) => void;
 }
@@ -297,7 +297,7 @@ const PickerBody = ({
     const anySample = shown.some((r) => r.level.isSample);
 
     // ---- selection -------------------------------------------------------------------------
-    /** Finishes that get their own row. A colour stocked in a single finish is one plain row that carries that finish. */
+    /** Finishes that get their own row. A color stocked in a single finish is one plain row that carries that finish. */
     const finishesOf = (r: StockRow): StockVariant[] => ((r.level.variants?.length ?? 0) > 1 ? (r.level.variants as StockVariant[]) : []);
     const soleVariant = (r: StockRow) => (r.level.variants?.length === 1 ? r.level.variants[0]?.id : undefined);
     const isExcluded = (r: StockRow, v?: StockVariant) =>
@@ -485,7 +485,7 @@ const PickerBody = ({
                                   }`
                                 : by !== "all"
                                   ? `Searching by ${searchBy.label.toLowerCase()} only. Try "All", or check the spelling.`
-                                  : "Check the spelling, or try the colour code or SKU."}
+                                  : "Check the spelling, or try the color code or SKU."}
                         </p>
                         <div className="flex flex-wrap justify-center gap-2">
                             {elsewhere > 0 && vendorFilter && !locked && (
@@ -580,7 +580,7 @@ const PickerBody = ({
                                             isDisabled={keys.length === 0}
                                             onChange={(on) => {
                                                 toggle(keys, on);
-                                                // Ticking a colour ticks every finish: open it so the person sees what that added.
+                                                // Checking a color checks every finish: open it so the person sees what that added.
                                                 if (on) setExpanded((prev) => (prev.includes(r.item.id) ? prev : [...prev, r.item.id]));
                                             }}
                                             className={cx(rowBase, "min-w-0 flex-1 pl-4 sm:pl-5")}
@@ -677,7 +677,7 @@ const PickerBody = ({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-5 sm:pb-4">
+            <div className="flex items-center justify-between gap-3 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))] sm:px-5 sm:pb-4">
                 <p aria-live="polite" data-testid="picker-count" className="text-sm font-medium text-secondary tabular-nums">
                     {picked.length} selected
                 </p>
@@ -697,9 +697,9 @@ const PickerBody = ({
 /**
  * Pick products to add to an order or a list.
  *
- * Search first: the catalogue is about 1,750 products, so the list shows at most 60 at a time.
- * A polish colour stocked in more than one finish opens to one row per finish (Regular, Gel, Dip),
- * each with its own tick and on-hand count; the colour's own tick is tri-state.
+ * Search first: the catalog is about 1,750 products, so the list shows at most 60 at a time.
+ * A polish color stocked in more than one finish opens to one row per finish (Regular, Gel, Dip),
+ * each with its own check and on-hand count; the color's own check is tri-state.
  * A dialog on a wide screen, a full-screen sheet on a phone. Nothing is saved here: `onAdd` hands
  * the selection to the screen.
  */
@@ -725,7 +725,9 @@ export const ProductPicker = ({ isOpen, onOpenChange, ...body }: ProductPickerPr
                 )
             }
         >
-            <AriaDialog className="flex h-full min-h-0 flex-col outline-hidden">{({ close }) => <PickerBody {...body} close={close} />}</AriaDialog>
+            <AriaDialog className="flex h-full min-h-0 flex-col outline-hidden max-sm:pt-[var(--safe-top)]">
+                {({ close }) => <PickerBody {...body} close={close} />}
+            </AriaDialog>
         </AriaModal>
     </AriaModalOverlay>
 );

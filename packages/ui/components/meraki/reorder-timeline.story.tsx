@@ -11,7 +11,7 @@ const unitOf = (id: string) => getItem(id)?.unit;
 
 const meta: Meta<typeof ReorderTimeline> = {
     title: "Components/Operations/Orders & receiving/Reorder timeline",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-reorder-timeline",
     component: ReorderTimeline,
     tags: ["autodocs"],

@@ -3,7 +3,7 @@ import { InviteAcceptScreen } from "./invite-accept-screen";
 
 const meta: Meta<typeof InviteAcceptScreen> = {
     title: "Screens/Access/Accept invite",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "screens-auth-accept-invite",
     component: InviteAcceptScreen,
     parameters: { layout: "fullscreen" },

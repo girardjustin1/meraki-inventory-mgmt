@@ -175,7 +175,7 @@ export const PinLockScreen = ({
         <div className="relative flex min-h-dvh flex-col overflow-hidden bg-secondary_alt">
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-brand-50 to-transparent" />
 
-            <header className="relative flex h-14 items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] lg:px-8">
+            <header className="relative flex h-[calc(3.5rem+var(--safe-top))] items-center justify-between gap-3 px-4 pt-[var(--safe-top)] lg:px-8">
                 {stepUp && !done ? (
                     <button
                         type="button"
@@ -194,7 +194,7 @@ export const PinLockScreen = ({
                 </p>
             </header>
 
-            <main className="relative mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-between gap-6 px-6 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] lg:justify-center lg:gap-8">
+            <main className="relative mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-between gap-6 px-6 pt-4 pb-[calc(1.25rem+var(--safe-bottom))] lg:justify-center lg:gap-8">
                 <div className="flex flex-col items-center gap-4 text-center">
                     <div className="flex flex-col items-center gap-2">
                         <Avatar size="xl" initials={initials(activeUser.name)} />

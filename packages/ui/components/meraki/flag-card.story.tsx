@@ -12,7 +12,7 @@ const low = pick((f) => f.severity === "low" && f.status === "open");
 
 const meta: Meta<typeof FlagCard> = {
     title: "Components/Operations/Flags & review/Flag card",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-flag-card",
     component: FlagCard,
     tags: ["autodocs"],

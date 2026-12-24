@@ -35,7 +35,7 @@ export interface ListPaginationProps {
     pageSize: PageSize;
     /** How many rows match the current view and filters, across every page. */
     total: number;
-    /** What a row is, plural: "supplies", "colours". */
+    /** What a row is, plural: "supplies", "colors". */
     noun?: string;
     onPageChange: (page: number) => void;
     onPageSizeChange: (size: PageSize) => void;

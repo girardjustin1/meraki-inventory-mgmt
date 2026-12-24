@@ -8,7 +8,7 @@ const owner = users.find((u) => u.role === "owner") as User;
 
 const meta: Meta<typeof SettingsTeamScreen> = {
     title: "Screens/Admin/Team",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "screens-settings-team",
     component: SettingsTeamScreen,
     parameters: { layout: "fullscreen" },

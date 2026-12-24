@@ -1,5 +1,5 @@
 /**
- * Search for the command menu (Cmd+K). Pure and synchronous: the whole catalogue is about
+ * Search for the command menu (Cmd+K). Pure and synchronous: the whole catalog is about
  * 1,750 items, so a scored scan per keystroke is instant and needs no index or server.
  */
 
@@ -11,9 +11,9 @@ export interface SearchDoc {
     title: string;
     subtitle?: string;
     href: string;
-    /** Extra text to match on: brand, SKU, colour code, UPC, shelf, vendor. Lower-cased by the indexer. */
+    /** Extra text to match on: brand, SKU, color code, UPC, shelf, vendor. Lower-cased by the indexer. */
     keywords?: string;
-    /** Exact identifiers (SKU, colour code, UPC, PO number). A query equal to one of these ranks first. */
+    /** Exact identifiers (SKU, color code, UPC, PO number). A query equal to one of these ranks first. */
     codes?: string[];
 }
 

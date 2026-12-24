@@ -44,7 +44,7 @@ export const ORDER_STATUS: Record<PurchaseOrderStatus, { label: string; color: "
     sent: { label: "Sent", color: "brand" },
     "partially-received": { label: "Partially received", color: "warning" },
     received: { label: "Received", color: "success" },
-    cancelled: { label: "Cancelled", color: "error" },
+    cancelled: { label: "Canceled", color: "error" },
 };
 
 export const OrderStatusBadge = ({ status, size = "sm" }: { status: PurchaseOrderStatus; size?: Size }) => (

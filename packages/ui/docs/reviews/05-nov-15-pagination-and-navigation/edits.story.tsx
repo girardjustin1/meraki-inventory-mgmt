@@ -9,7 +9,12 @@ import { reshow } from "../../components";
  * The stories this round added or changed, in the order of the summary page.
  * Each one is the original story shown again, as it is today.
  */
-const meta: Meta = { title: "Reviews/Nov 15 · Pagination & navigation/Edits", parameters: { layout: "fullscreen" } };
+// The id is this file's address from before Dec 6, 2026, when Reviews became Project record: old links still open.
+const meta: Meta = {
+    title: "Project record/Nov 15 · Pagination & navigation/Edits",
+    id: "reviews-nov-15-·-pagination-navigation-edits",
+    parameters: { layout: "fullscreen" },
+};
 export default meta;
 
 // Stock pagination.

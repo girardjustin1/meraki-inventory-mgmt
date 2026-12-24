@@ -39,7 +39,7 @@ type Availability = "all" | "in" | "out" | "reorder";
 const finishOf = (r: StockRow, finish: VariantId | undefined): StockVariant | undefined =>
     finish ? r.level.variants?.find((v) => v.id === finish) : undefined;
 
-/** Bottles to show for a colour: one finish when the wall is filtered to it, otherwise every finish together. */
+/** Bottles to show for a color: one finish when the wall is filtered to it, otherwise every finish together. */
 const shownQty = (r: StockRow, finish: VariantId | undefined) => finishOf(r, finish)?.onHand ?? r.level.onHand;
 
 const available = (r: StockRow, view: Availability, finish?: VariantId) =>
@@ -56,12 +56,12 @@ interface PolishTabProps {
     initialQuery: string;
     /** Page to open on, counting from 1 (deep link `?page=`). */
     initialPage: number;
-    /** Colours per page. Shared with the other stock tabs, so the screen owns it. */
+    /** Colors per page. Shared with the other stock tabs, so the screen owns it. */
     pageSize: PageSize;
     onPageSizeChange: (size: PageSize) => void;
 }
 
-/** The polish wall as swatches. Line and colour family are filters in the same bar the supplies use. */
+/** The polish wall as swatches. Line and color family are filters in the same bar the supplies use. */
 export const PolishTab = ({
     location,
     user,
@@ -75,7 +75,7 @@ export const PolishTab = ({
 }: PolishTabProps) => {
     const canAdjust = can(user, "stock.adjust", location);
     const baseRows = useMemo(() => stockRows(location, "polish"), [location]);
-    // Backstock changed on this screen, keyed by colour or by "colour:finish". On hand is the open bottles plus the spares.
+    // Backstock changed on this screen, keyed by color or by "color:finish". On hand is the open bottles plus the spares.
     const [backstock, setBackstock] = useState<Record<string, number>>({});
     const rows = useMemo(
         () =>
@@ -86,7 +86,7 @@ export const PolishTab = ({
                         const spare = backstock[`${r.item.id}:${v.id}`];
                         return spare === undefined ? v : { ...v, backstock: spare, onHand: v.inUse + spare };
                     });
-                    // Dip is its own catalogue item, so the colour's total is its lacquer and gel bottles.
+                    // Dip is its own catalog item, so the color's total is its lacquer and gel bottles.
                     const own = variants.filter((v) => !v.linkedItemId);
                     return {
                         ...r,
@@ -121,7 +121,7 @@ export const PolishTab = ({
     useUrlSync({ line: line === "opi" ? null : line, finish: finish ?? null, q: query, page: pageNumber > 1 ? pageNumber : null });
 
     const lineRows = useMemo(() => (line === "all" ? rows : rows.filter((r) => r.item.line === line)), [rows, line]);
-    // Filtered to a finish, the wall holds only the colours stocked in that finish.
+    // Filtered to a finish, the wall holds only the colors stocked in that finish.
     const inLine = useMemo(() => (finish ? lineRows.filter((r) => finishOf(r, finish)) : lineRows), [lineRows, finish]);
 
     const filterDefs: ToolbarFilter[] = useMemo(() => {
@@ -143,7 +143,7 @@ export const PolishTab = ({
                       },
                   ]
                 : []),
-            ...(perFamily.size > 1 ? [{ id: "family", label: "Colour family", options: [...perFamily].map(([id, count]) => ({ id, label: id, count })) }] : []),
+            ...(perFamily.size > 1 ? [{ id: "family", label: "Color family", options: [...perFamily].map(([id, count]) => ({ id, label: id, count })) }] : []),
         ];
     }, [rows, lineRows, inLine]);
 
@@ -159,7 +159,7 @@ export const PolishTab = ({
                     ) : undefined
                 }
             >
-                The colour sheets on file cover Lynnfield only. Colours appear here after the first polish count at this location.
+                The color sheets on file cover Lynnfield only. Colors appear here after the first polish count at this location.
             </NothingHere>
         );
     }
@@ -186,7 +186,7 @@ export const PolishTab = ({
     return (
         <div ref={listTop} className="flex scroll-mt-20 flex-col gap-3">
             <DataTableToolbar
-                label="polish colours"
+                label="polish colors"
                 views={views}
                 view={view}
                 onViewChange={(id) => {
@@ -198,20 +198,20 @@ export const PolishTab = ({
                     setQuery(value);
                     reset();
                 }}
-                searchPlaceholder="Search by colour name, code or SKU"
-                compactSearchPlaceholder="Search colours"
+                searchPlaceholder="Search by color name, code or SKU"
+                compactSearchPlaceholder="Search colors"
                 filters={filterDefs}
                 activeFilters={filters}
                 onFiltersChange={(next) => {
-                    // Colour families and finishes belong to a line, so changing the line starts those filters again.
+                    // Color families and finishes belong to a line, so changing the line starts those filters again.
                     const lineChanged = next.line?.[0] !== filters.line?.[0];
                     setFilters(lineChanged ? Object.fromEntries(Object.entries(next).filter(([id]) => id !== "family" && id !== "finish")) : next);
                     reset();
                 }}
                 summary={
                     filtered.length > page.length
-                        ? `${paged.from.toLocaleString("en-US")}–${paged.to.toLocaleString("en-US")} of ${plural(filtered.length, "colour")}`
-                        : plural(filtered.length, "colour")
+                        ? `${paged.from.toLocaleString("en-US")}–${paged.to.toLocaleString("en-US")} of ${plural(filtered.length, "color")}`
+                        : plural(filtered.length, "color")
                 }
             />
 
@@ -253,7 +253,7 @@ export const PolishTab = ({
             )}
 
             {filtered.length === 0 ? (
-                <NothingHere title="No colours match">Try a different name or code, or clear the view and filters.</NothingHere>
+                <NothingHere title="No colors match">Try a different name or code, or clear the view and filters.</NothingHere>
             ) : (
                 <Card padded={false} className="p-2 lg:p-3">
                     <ul className="grid grid-cols-3 gap-1 xs:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
@@ -268,7 +268,7 @@ export const PolishTab = ({
                             const edited = variants ? variants.some((v) => backstock[`${r.item.id}:${v.id}`] !== undefined) : backstock[key] !== undefined;
                             const unit = variant?.id === "dip" ? "jar" : "bottle";
                             const detail = variants && !variant ? finishSummary(variants) : `In use ${inUse} · Backstock ${spare}`;
-                            // A dip count belongs to the dip-powder item; a colour with finishes is edited one finish at a time.
+                            // A dip count belongs to the dip-powder item; a color with finishes is edited one finish at a time.
                             const linkTo = variant?.linkedItemId ?? (variants && !variant ? r.item.id : undefined);
                             const countClass = cx(
                                 "min-h-7 px-1.5 text-xs font-medium max-lg:min-h-9",
@@ -307,12 +307,12 @@ export const PolishTab = ({
                                                 title={
                                                     variant
                                                         ? "Dip powder is its own item. Open it to change the count."
-                                                        : `${detail}. Open the colour to change a finish.`
+                                                        : `${detail}. Open the color to change a finish.`
                                                 }
                                             >
                                                 <AriaLink
                                                     href={ROUTES.item(linkTo)}
-                                                    aria-label={`${r.item.name}: ${plural(qty, unit)}. ${variant ? "Open the dip powder" : "Open the colour to change a finish"}`}
+                                                    aria-label={`${r.item.name}: ${plural(qty, unit)}. ${variant ? "Open the dip powder" : "Open the color to change a finish"}`}
                                                     className={cx(
                                                         countClass,
                                                         "inline-flex items-center rounded-md outline-focus-ring transition duration-100 ease-linear hover:bg-secondary focus-visible:outline-2",
@@ -351,7 +351,7 @@ export const PolishTab = ({
                 page={paged.page}
                 pageSize={pageSize}
                 total={filtered.length}
-                noun="colours"
+                noun="colors"
                 onPageChange={setPageNumber}
                 onPageSizeChange={(size) => {
                     onPageSizeChange(size);

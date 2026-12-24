@@ -4,7 +4,7 @@ import { DetailRail, RailField, RailSection } from "./detail-rail";
 
 const meta: Meta<typeof DetailRail> = {
     title: "Components/Operations/Shell & navigation/Detail rail",
-    // Pinned so links to these stories still open after the Dec 1, 2026 reorganisation.
+    // Pinned so links to these stories still open after the Dec 1, 2026 reorganization.
     id: "meraki-detail-rail",
     component: DetailRail,
     tags: ["autodocs"],
@@ -33,7 +33,7 @@ export const Default: Story = {
                 <RailField label="Last counted">Oct 10 by Morgan Lee</RailField>
             </RailSection>
             <RailSection
-                title="Organisation"
+                title="Organization"
                 action={
                     <Button color="link-color" size="sm">
                         Edit

@@ -392,7 +392,7 @@ const Grid = ({ rows, noun, onClose, onSave }: { rows: BulkEditRow[]; noun: stri
                                         />
                                     </td>
                                     <td className={cx("border-l p-0", border, v.paused !== row.paused && "bg-brand-primary_alt")}>
-                                        {/* Arrow keys leave the switch for the neighbouring cell, like the number cells. */}
+                                        {/* Arrow keys leave the switch for the neighboring cell, like the number cells. */}
                                         <div
                                             data-cell={`${rowIndex}:2`}
                                             className="flex min-h-11 items-center justify-center"
@@ -420,7 +420,7 @@ const Grid = ({ rows, noun, onClose, onSave }: { rows: BulkEditRow[]; noun: stri
             </div>
 
             {!isDesktop && (
-                <footer className="flex justify-end border-t border-secondary bg-primary px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+                <footer className="flex justify-end border-t border-secondary bg-primary px-3 pt-2.5 pb-[calc(0.625rem+var(--safe-bottom))]">
                     {saveCluster}
                 </footer>
             )}

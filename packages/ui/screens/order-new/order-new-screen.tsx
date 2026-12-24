@@ -55,7 +55,7 @@ const reasonsFor = (level: StockLevel, forecast: Forecast | undefined, location:
     const out: string[] = [];
     if (level.fillLevel === "half" || level.fillLevel === "quarter" || level.fillLevel === "empty") out.push("Half full or less");
     if (!level.fillLevel && forecast && forecast.confidence !== "none" && level.onHand <= forecast.reorderPoint) out.push("Below reorder point");
-    // The "Order?" tick is real on the Lynnfield sheet; Newburyport's ticks are generated.
+    // The "Order?" check is real on the Lynnfield sheet; Newburyport's checks are generated.
     if (level.reorderRequested) out.push(location === "lynnfield" ? "Requested on the sheet" : "Requested (sample)");
     if (!out.length) out.push("Below par");
     return out;
@@ -174,7 +174,7 @@ export const OrderNewScreen = ({
         Object.fromEntries(Object.entries(quantities ?? {}).map(([id, qty]) => [id, { checked: true, qty }])),
     );
     const [addedIds, setAddedIds] = useState<string[]>([]);
-    /** Finishes ticked in the picker for an added colour, by item id: shown on the line so the order says which. */
+    /** Finishes checked in the picker for an added color, by item id: shown on the line so the order says which. */
     const [addedFinishes, setAddedFinishes] = useState<Record<string, string[]>>({});
     const [pickerOpen, setPickerOpen] = useState(false);
     const [vendorFilter, setVendorFilter] = useState<VendorId | "all">(initialVendor);
@@ -255,7 +255,7 @@ export const OrderNewScreen = ({
     });
 
     // ---- add items ---------------------------------------------------------------------------
-    /** A dip powder is its own catalogue item; Regular and Gel of one colour are one line that names both finishes. */
+    /** A dip powder is its own catalog item; Regular and Gel of one color are one line that names both finishes. */
     const addPicks = (picks: PickerSelection[]) => {
         const ids: string[] = [];
         const finishes: Record<string, string[]> = {};
@@ -286,7 +286,7 @@ export const OrderNewScreen = ({
                     New <em>order</em>
                 </>
             }
-            description={`What ${locationName(location)} needs for the ${formatMonth(cycle)} cycle, grouped by vendor. Untick or change anything, then create one draft per vendor.`}
+            description={`What ${locationName(location)} needs for the ${formatMonth(cycle)} cycle, grouped by vendor. Uncheck or change anything, then create one draft per vendor.`}
             actions={
                 created ? undefined : (
                     <Button
@@ -781,7 +781,7 @@ export const OrderNewScreen = ({
                                     ))}
                                 </ul>
                             ) : (
-                                <p className="text-sm text-tertiary">Tick at least one line to create an order.</p>
+                                <p className="text-sm text-tertiary">Check at least one line to create an order.</p>
                             )}
                             <div className="flex items-baseline justify-between gap-3 border-t border-secondary pt-3">
                                 <span className="flex items-center gap-1.5 text-sm font-semibold text-secondary">
@@ -804,7 +804,7 @@ export const OrderNewScreen = ({
                 </div>
 
                 {/* Phone and tablet summary */}
-                <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 flex flex-col gap-2 rounded-xl bg-primary/95 p-3 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 xl:hidden">
+                <div className="sticky bottom-[calc(4.5rem+var(--safe-bottom))] z-20 flex flex-col gap-2 rounded-xl bg-primary/95 p-3 shadow-lg ring-1 ring-secondary backdrop-blur lg:bottom-4 xl:hidden">
                     <div className="flex items-baseline justify-between gap-3 text-sm">
                         <span className="font-semibold text-primary">
                             {selected.length} line{selected.length === 1 ? "" : "s"} across {selectedVendors.length} vendor
