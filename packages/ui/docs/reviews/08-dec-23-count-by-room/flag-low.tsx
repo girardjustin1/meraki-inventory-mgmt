@@ -103,6 +103,11 @@ export interface FlagLowProps {
     camera?: boolean;
     /** Open with the menu showing. */
     initialMenu?: boolean;
+    /**
+     * Shown inside another page that has its own menu and its own person (the "Four jobs" round):
+     * the hamburger calls this, and this page's menu and its link to the manager's page are left out.
+     */
+    onMenu?: () => void;
 }
 
 export const FlagLow = ({
@@ -117,6 +122,7 @@ export const FlagLow = ({
     initialTab = "rooms",
     camera: initialCamera = false,
     initialMenu = false,
+    onMenu,
 }: FlagLowProps) => {
     const place = locations.find((l) => l.id === location) ?? locations[0];
     const people = useMemo(() => users.filter((u) => u.locations.includes(location)), [location]);
@@ -141,6 +147,7 @@ export const FlagLow = ({
     const fieldId = useId();
     const fieldRef = useRef<HTMLInputElement>(null);
     const closeScan = () => setScan({ open: false, ids: [] });
+    const openMenu = onMenu ?? (() => setMenu(true));
 
     const room = rooms.find((r) => r.id === roomId) ?? null;
     const flagged = Object.keys(log.flags).length;
@@ -183,7 +190,7 @@ export const FlagLow = ({
             <header className={cx("flex items-center gap-1 border-b border-secondary bg-primary py-2 pr-3 pl-1.5", phone === "room" && "max-lg:hidden")}>
                 <AriaButton
                     aria-label="Open the menu"
-                    onPress={() => setMenu(true)}
+                    onPress={openMenu}
                     className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-secondary outline-focus-ring transition duration-100 ease-linear hover:bg-secondary_hover focus-visible:outline-2"
                 >
                     <Menu01 className="size-6" aria-hidden="true" />
@@ -197,7 +204,7 @@ export const FlagLow = ({
                 {user && (
                     <AriaButton
                         aria-label={`Checking as ${user.name}. Open the menu`}
-                        onPress={() => setMenu(true)}
+                        onPress={openMenu}
                         className="shrink-0 cursor-pointer rounded-full outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                         <Avatar size="md" initials={initialsOf(user.name)} alt="" />
@@ -519,20 +526,22 @@ export const FlagLow = ({
                             </ul>
                         </section>
 
-                        <a
-                            href={storyHref("reviews-dec-23-·-count-by-room-manager-·-order-day--try-it")}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1 text-md font-semibold text-brand-secondary outline-focus-ring hover:underline focus-visible:outline-2"
-                        >
-                            See what the manager gets
-                            <ArrowUpRight className="size-5" aria-hidden="true" />
-                        </a>
+                        {!onMenu && (
+                            <a
+                                href={storyHref("reviews-dec-23-·-count-by-room-manager-·-order-day--try-it")}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="flex min-h-11 items-center gap-1.5 self-start rounded-lg px-1 text-md font-semibold text-brand-secondary outline-focus-ring hover:underline focus-visible:outline-2"
+                            >
+                                See what the manager gets
+                                <ArrowUpRight className="size-5" aria-hidden="true" />
+                            </a>
+                        )}
                     </div>
                 </aside>
             </div>
 
-            {user && (
+            {user && !onMenu && (
                 <AppMenu
                     isOpen={menu}
                     onClose={() => setMenu(false)}

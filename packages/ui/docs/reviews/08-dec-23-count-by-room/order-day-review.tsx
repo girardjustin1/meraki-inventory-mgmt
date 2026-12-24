@@ -34,6 +34,11 @@ const Row = ({ line, onToggle }: { line: OrderLine; onToggle: (on: boolean) => v
                 <p className="line-clamp-2 text-md font-medium">{row.item.name}</p>
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-tertiary">
                     {plan?.flag && <Tag tone={plan.flag.level === "out" ? "error" : "warning"}>{FLAG_LABEL[plan.flag.level]}</Tag>}
+                    {plan?.fill && (
+                        <Tag tone={plan.fill.result === "filled" ? "success" : "error"}>
+                            {plan.fill.result === "filled" ? "Filled since" : "None to put out"}
+                        </Tag>
+                    )}
                     {/* Not a Tag: a Tag never wraps, and this wording is wider than the row on a phone. */}
                     {plan?.urgent && (
                         <span className="max-w-full rounded-md bg-error-primary px-2 py-0.5 text-xs font-semibold text-error-primary ring-1 ring-error_subtle ring-inset">
@@ -48,10 +53,15 @@ const Row = ({ line, onToggle }: { line: OrderLine; onToggle: (on: boolean) => v
                               : line.need.onHandText.replace(/^./, (c) => c.toUpperCase())}
                     </span>
                 </p>
-                <p className="truncate text-sm text-tertiary">
+                <p className="text-sm text-tertiary">
                     {room} · {row.vendor.name}
                     {plan?.looked && !plan.flag && ` · room looked at ${whenOf(plan.looked.at)}, not flagged`}
                 </p>
+                {plan?.fill && (
+                    <p className="text-sm text-tertiary">
+                        {plan.fill.result === "filled" ? "Filled" : "Checked"} by {whoOf(plan.fill.by)} · {whenOf(plan.fill.at)}
+                    </p>
+                )}
             </div>
             <p className={cx("shrink-0 text-right text-sm font-medium text-secondary tabular-nums", !line.on && "opacity-70")}>
                 {line.qty} {unitWord(line.qty, row.item.unit)}

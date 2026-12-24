@@ -4,7 +4,7 @@ import { fillLevelOrderQty, suggestOrderQty } from "@/engine/forecast";
 import { FILL_LABEL, formatCount, stockStatus } from "@/engine/stock";
 import type { CountEntry } from "./room-walk";
 import { FLAG_LABEL, whenOf, whoOf } from "./weekly-log";
-import type { Flag, FlagLevel, RoomCheck, WeeklyLog } from "./weekly-log";
+import type { Fill, Flag, FlagLevel, RoomCheck, WeeklyLog } from "./weekly-log";
 
 /**
  * The arithmetic behind the two order explorations. Kept beside them, not in the engine: if either
@@ -87,6 +87,8 @@ export interface PlanLine {
     /** On the order unless the manager says otherwise. */
     on: boolean;
     flag?: Flag;
+    /** What the person restocking said about it since: filled, or none to put out. */
+    fill?: Fill;
     /** Days of stock left at the usual rate, from the last count. */
     daysLeft?: number;
     /** It would run out before an order placed on the order day arrived. */
@@ -103,7 +105,8 @@ export interface PlanLine {
  *     (only supplies with a usage estimate can be here);
  *  3. what the last full count had as low, and nobody has flagged since.
  *
- * Group 1 starts ticked. Group 2 starts ticked unless somebody looked at that room this week and
+ * Group 1 starts ticked, except a thing the restocker has since filled: it is shown, unticked.
+ * Group 2 starts ticked unless somebody looked at that room this week and
  * left the thing alone: a person's eyes beat an estimate. Group 3 starts unticked.
  */
 export const planOrderDay = ({ rows, log, today, orderDay }: { rows: StockRow[]; log: WeeklyLog; today: string; orderDay: string }): PlanLine[] => {
@@ -113,11 +116,13 @@ export const planOrderDay = ({ rows, log, today, orderDay }: { rows: StockRow[];
         const flag = log.flags[row.item.id];
         if (flag) {
             const need = needOf(row, assumed(row, flag.level));
+            const fill = log.fills?.[row.item.id];
             plan.push({
                 row,
                 source: "flag",
-                on: true,
+                on: fill?.result !== "filled",
                 flag,
+                fill,
                 need: {
                     ...need,
                     include: true,

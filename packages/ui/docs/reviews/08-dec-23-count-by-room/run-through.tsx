@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, CheckCircle, Copy01, Mail01, Plus, Printer, RefreshCcw01, SearchLg } from "@untitledui/icons";
+import { ArrowLeft, ArrowRight, Check, CheckCircle, Copy01, Mail01, Menu01, Plus, Printer, RefreshCcw01, SearchLg } from "@untitledui/icons";
 import { Button as AriaButton } from "react-aria-components";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Input } from "@/components/base/input/input";
@@ -142,9 +142,11 @@ export interface RunThroughProps {
     initialEntries?: Record<string, CountEntry>;
     /** Keep progress in this browser so a reload does not lose it. Turned off in the fixed stories. */
     persist?: boolean;
+    /** Shown inside a page with a menu of its own (the "Four jobs" round): adds a hamburger that calls this. */
+    onMenu?: () => void;
 }
 
-export const RunThrough = ({ location = "lynnfield", mode = "count", initialStep, initialEntries, initialLog, persist = true }: RunThroughProps) => {
+export const RunThrough = ({ location = "lynnfield", mode = "count", initialStep, initialEntries, initialLog, persist = true, onMenu }: RunThroughProps) => {
     const orderDayMode = mode === "order-day";
     const steps: readonly { id: RunStep; label: string; help: string }[] = orderDayMode ? ORDER_DAY_STEPS : RUN_STEPS;
     const firstStep = steps[0]?.id ?? "count";
@@ -364,7 +366,16 @@ export const RunThrough = ({ location = "lynnfield", mode = "count", initialStep
         <div className="flex min-h-dvh flex-col bg-secondary font-body text-primary">
             <header className="border-b border-secondary bg-primary px-4 pt-4 pb-3 lg:px-6">
                 <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
+                    {onMenu && (
+                        <AriaButton
+                            aria-label="Open the menu"
+                            onPress={onMenu}
+                            className="-mt-1 -ml-2.5 flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-secondary outline-focus-ring transition duration-100 ease-linear hover:bg-secondary_hover focus-visible:outline-2"
+                        >
+                            <Menu01 className="size-6" aria-hidden="true" />
+                        </AriaButton>
+                    )}
+                    <div className="min-w-0 flex-1">
                         <p className="text-sm font-medium text-tertiary">
                             {place?.shortName} · {orderDayMode ? "manager" : "run-through"}
                         </p>

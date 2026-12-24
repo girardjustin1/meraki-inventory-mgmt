@@ -87,6 +87,27 @@ export const STATUS_ROWS: StatusRow[] = [
     },
     {
         area: "Screens",
+        item: "One phone app shaped by the jobs a person holds: check, restock, insights, order",
+        status: "in-review",
+        note: "An exploration: each job is a switch per person, starting from the app’s own permissions. Restock borrows “Receive deliveries” until it has a permission of its own. The people are sample people.",
+        more: "Reviews/Dec 24 · Four jobs on a phone/Summary",
+    },
+    {
+        area: "Screens",
+        item: "Restock: fill what was flagged, scan it, and confirm “Filled” or “None to put out”",
+        status: "in-review",
+        note: "An exploration: the answers stay in the browser and show on the order day. The scanner reads sample codes; no real camera was tried.",
+        more: "Reviews/Dec 24 · Four jobs on a phone/Summary",
+    },
+    {
+        area: "Screens",
+        item: "Insights on a phone: a card for each room, product groups, trends in the orders, and what is likely to run out",
+        status: "in-review",
+        note: "An exploration: the order history is the four real supply orders of 2026. The counts on file and the prices are sample values, and the seven earlier weeks of flags are generated and labeled as sample history.",
+        more: "Reviews/Dec 24 · Four jobs on a phone/Summary",
+    },
+    {
+        area: "Screens",
         item: "Barcode scanner on a real iPhone",
         status: "planned",
         note: "Works in desktop Chrome with a test video. Not yet tried on a phone in the salon.",

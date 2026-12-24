@@ -27,11 +27,20 @@ export interface RoomCheck {
     by: string;
     at: string;
 }
+/** What the person restocking said about a thing: they filled it, or there was none to put out. */
+export type FillResult = "filled" | "none";
+export interface Fill {
+    result: FillResult;
+    by: string;
+    at: string;
+}
 export interface WeeklyLog {
     /** By item id. */
     flags: Record<string, Flag>;
     /** By room: the area name in the data. */
     rooms: Record<string, RoomCheck>;
+    /** By item id: the restocker's answer. Left out by logs written before restocking existed. */
+    fills?: Record<string, Fill>;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -51,7 +60,7 @@ export const whenOf = (at: string) => new Date(at).toLocaleString("en-US", { wee
 /** A story opened on its own, without Storybook around it. Relative, so it works on the dev server and on the published build. */
 export const storyHref = (id: string) => `iframe.html?id=${encodeURIComponent(id)}&viewMode=story`;
 
-const EMPTY: WeeklyLog = { flags: {}, rooms: {} };
+const EMPTY: WeeklyLog = { flags: {}, rooms: {}, fills: {} };
 const keyFor = (location: LocationId) => `meraki:flag-log:v1:${location}`;
 const listeners = new Set<() => void>();
 /** The parsed log is cached by its text, so the same stored text always gives the same object back. */
@@ -69,7 +78,7 @@ const read = (key: string): WeeklyLog => {
     let log = EMPTY;
     try {
         const stored = raw ? (JSON.parse(raw) as { week?: string; log?: Partial<WeeklyLog> }) : null;
-        if (stored?.week === weekOf() && stored.log) log = { flags: stored.log.flags ?? {}, rooms: stored.log.rooms ?? {} };
+        if (stored?.week === weekOf() && stored.log) log = { flags: stored.log.flags ?? {}, rooms: stored.log.rooms ?? {}, fills: stored.log.fills ?? {} };
     } catch {
         log = EMPTY;
     }
@@ -125,7 +134,18 @@ export const useWeeklyLog = (location: LocationId, persist = true, initial: Week
                 const flags = { ...all.flags };
                 if (level) flags[itemId] = { level, by, at: new Date().toISOString() };
                 else delete flags[itemId];
-                return { ...all, flags };
+                // A new flag is a new look: whatever the restocker said about the old one no longer stands.
+                const fills = { ...all.fills };
+                delete fills[itemId];
+                return { ...all, flags, fills };
+            }),
+        /** The restocker's answer for a thing, or pass no result to take it back. */
+        fill: (itemId: string, result: FillResult | undefined, by: string) =>
+            update((all) => {
+                const fills = { ...all.fills };
+                if (result) fills[itemId] = { result, by, at: new Date().toISOString() };
+                else delete fills[itemId];
+                return { ...all, fills };
             }),
         /** Somebody looked at a room: what they did not flag is taken as fine. */
         looked: (roomId: string, by: string) => update((all) => ({ ...all, rooms: { ...all.rooms, [roomId]: { by, at: new Date().toISOString() } } })),
@@ -157,6 +177,23 @@ export const sampleLog = (by = "u-fd-lyn"): WeeklyLog => {
             "Cleaning Closet": { by, at: at(4) },
             "Wax Room": { by, at: at(9) },
             "Supply Closet": { by, at: at(15) },
+        },
+        fills: {},
+    };
+};
+
+/** The same week a little later: the sample restocker has filled two things and found none of a third. */
+export const sampleLogRestocked = (by = "u-fd-lyn", restocker = "u-tech-2"): WeeklyLog => {
+    const log = sampleLog(by);
+    const start = new Date();
+    start.setHours(10, 30, 0, 0);
+    const at = (minutes: number) => new Date(start.getTime() + minutes * 60_000).toISOString();
+    return {
+        ...log,
+        fills: {
+            "sup-berkley-jensen-paper-towel-ultra-strong": { result: "filled", by: restocker, at: at(0) },
+            "sup-laundry-detergent": { result: "filled", by: restocker, at: at(3) },
+            "sup-purell-hand-sanitizer": { result: "none", by: restocker, at: at(5) },
         },
     };
 };

@@ -597,9 +597,16 @@ export const Rounds = () => (
             {
                 date: "Dec 23",
                 title: "Count by room",
-                body: "A walk through the Lynnfield salon, room by room, showed where stock is kept and how it is labeled. The round in progress turns the count into that walk: a room, a shelf or bin, one tap for each thing. A first version is up to compare with the count as built.",
+                body: "A walk through the Lynnfield salon, room by room, showed where stock is kept and how it is labeled. This round turns the count into that walk: a room, a shelf or bin, one tap for each thing. A first version is up to compare with the count as built.",
                 status: "in-review",
                 links: [["Round summary", docs("Reviews/Dec 23 · Count by room/Summary")]],
+            },
+            {
+                date: "Dec 24",
+                title: "Four jobs on a phone",
+                body: "The phone app shaped by permission: a person sees only the jobs they hold. Check and order come from the round before; restock (fill, scan, confirm) and a dashboard for each room are new. The dashboard reads the four real supply orders of 2026 and says where its other numbers are sample values.",
+                status: "in-review",
+                links: [["Round summary", docs("Reviews/Dec 24 · Four jobs on a phone/Summary")]],
             },
             {
                 date: "Next",
