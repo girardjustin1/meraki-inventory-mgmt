@@ -34,7 +34,12 @@ const Row = ({ line, onToggle }: { line: OrderLine; onToggle: (on: boolean) => v
                 <p className="line-clamp-2 text-md font-medium">{row.item.name}</p>
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-tertiary">
                     {plan?.flag && <Tag tone={plan.flag.level === "out" ? "error" : "warning"}>{FLAG_LABEL[plan.flag.level]}</Tag>}
-                    {plan?.urgent && <Tag tone="error">Runs out before this order arrives</Tag>}
+                    {/* Not a Tag: a Tag never wraps, and this wording is wider than the row on a phone. */}
+                    {plan?.urgent && (
+                        <span className="max-w-full rounded-md bg-error-primary px-2 py-0.5 text-xs font-semibold text-error-primary ring-1 ring-error_subtle ring-inset">
+                            Runs out before this order arrives
+                        </span>
+                    )}
                     <span>
                         {plan?.flag
                             ? `${whoOf(plan.flag.by)} · ${whenOf(plan.flag.at)}`
