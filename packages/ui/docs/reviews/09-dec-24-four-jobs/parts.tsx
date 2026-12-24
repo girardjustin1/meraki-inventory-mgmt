@@ -118,6 +118,39 @@ export const ScanSheet = ({
     );
 };
 
+/** A small either-or switch: one choice is always on. */
+export const Segmented = <T extends string | number>({
+    label,
+    value,
+    onChange,
+    options,
+}: {
+    /** Shown above the choices, and the group's name for a screen reader. */
+    label: string;
+    value: T;
+    onChange: (value: T) => void;
+    options: { id: T; label: string }[];
+}) => (
+    <div role="group" aria-label={label} className="flex flex-col gap-1.5">
+        <span className="text-sm font-medium text-secondary">{label}</span>
+        <div className="grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-tertiary p-1">
+            {options.map((o) => (
+                <AriaButton
+                    key={o.id}
+                    onPress={() => onChange(o.id)}
+                    aria-pressed={o.id === value}
+                    className={cx(
+                        "flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-2 text-md font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2",
+                        o.id === value ? "bg-primary text-primary shadow-xs" : "text-tertiary hover:text-secondary",
+                    )}
+                >
+                    {o.label}
+                </AriaButton>
+            ))}
+        </div>
+    </div>
+);
+
 /** One number with its name: the top of a dashboard. */
 export const Stat = ({ value, label, tone }: { value: ReactNode; label: string; tone?: "error" | "warning" | "success" }) => (
     <div className="flex min-w-0 flex-col gap-0.5 rounded-xl bg-primary px-3 py-2.5 ring-1 ring-secondary ring-inset">

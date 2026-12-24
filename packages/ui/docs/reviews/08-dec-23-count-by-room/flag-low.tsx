@@ -592,6 +592,14 @@ export const FlagLow = ({
                             {scan.ids.length === 0 && !scan.note && (
                                 <p className="text-md text-secondary">When a code is read, the thing is named here and you say how it is: half, low or out.</p>
                             )}
+                            {scan.ids.length === 0 && (
+                                <AriaButton
+                                    onPress={closeScan}
+                                    className="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 text-md font-semibold text-secondary ring-1 ring-primary outline-focus-ring transition duration-100 ease-linear ring-inset hover:bg-primary_hover focus-visible:outline-2"
+                                >
+                                    No label to scan? Find it by room
+                                </AriaButton>
+                            )}
                             {scan.note && <p className={cx(listCard, "px-4 py-3 text-md text-secondary")}>{scan.note}</p>}
                             {scan.ids.flatMap((id) => {
                                 const r = byId.get(id);

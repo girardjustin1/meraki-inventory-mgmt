@@ -16,9 +16,9 @@ import { dayLabel } from "../08-dec-23-count-by-room/order-day";
 import { Tag } from "../08-dec-23-count-by-room/room-walk";
 import { FLAG_LABEL, sampleLogRestocked, useWeeklyLog, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
 import type { WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
-import { AHEAD_DAYS, HISTORY_WEEKS, buildInsights, localToday, orderDayFor } from "./insights-data";
-import type { RoomInsight } from "./insights-data";
-import { MiniBars, ShareBar, Stat, TopBar, card } from "./parts";
+import { AHEAD_CHOICES, DEFAULT_AHEAD, HISTORY_WEEKS, buildInsights, localToday, orderDayFor } from "./insights-data";
+import type { AheadDays, RoomInsight } from "./insights-data";
+import { MiniBars, Segmented, ShareBar, Stat, TopBar, card } from "./parts";
 
 /**
  * An exploration for the Dec 24 review, not a screen of the app.
@@ -63,7 +63,7 @@ const Line = ({ row, item = row?.item, name, note, end }: { row?: StockRow; item
     </li>
 );
 
-const RoomCard = ({ room, open, onToggle }: { room: RoomInsight; open: boolean; onToggle: () => void }) => {
+const RoomCard = ({ room, open, onToggle, days }: { room: RoomInsight; open: boolean; onToggle: () => void; days: number }) => {
     const flags = room.flagged.length;
     return (
         <li className={card}>
@@ -131,7 +131,7 @@ const RoomCard = ({ room, open, onToggle }: { room: RoomInsight; open: boolean; 
                     )}
                     {room.likely.length > 0 && (
                         <div>
-                            <p className="text-sm font-medium text-secondary">Likely to run out in {AHEAD_DAYS} days, from the order history</p>
+                            <p className="text-sm font-medium text-secondary">Likely to run out in {days} days, from the order history</p>
                             <ul className="divide-y divide-secondary">
                                 {room.likely.slice(0, 4).map((l) => (
                                     <Line
@@ -183,6 +183,8 @@ export interface InsightsProps {
     initialTab?: InsightsTab;
     /** Open with this room's card unfolded (its area name in the data). */
     initialRoom?: string;
+    /** How far ahead "likely to run out" looks when the page opens. */
+    initialAhead?: AheadDays;
     /** Shown inside the page that holds all four jobs: the hamburger calls this. */
     onMenu?: () => void;
     /** Given when this person may also order: adds a way across to the order. */
@@ -196,6 +198,7 @@ export const Insights = ({
     person = "u-owner",
     initialTab = "rooms",
     initialRoom,
+    initialAhead = DEFAULT_AHEAD,
     onMenu,
     onOrder,
 }: InsightsProps) => {
@@ -206,7 +209,8 @@ export const Insights = ({
     const [orderDay] = useState(() => orderDayFor(location, persist));
     const [tab, setTab] = useState(initialTab);
     const [openRoom, setOpenRoom] = useState<string | null>(initialRoom ?? null);
-    const data = useMemo(() => buildInsights({ location, log, today, orderDay }), [location, log, today, orderDay]);
+    const [aheadDays, setAheadDays] = useState<AheadDays>(initialAhead);
+    const data = useMemo(() => buildInsights({ location, log, today, orderDay, aheadDays }), [location, log, today, orderDay, aheadDays]);
     const { totals, ahead, trends } = data;
 
     return (
@@ -243,7 +247,7 @@ export const Insights = ({
                                 tone={totals.out > 0 ? "error" : totals.flagged > 0 ? "warning" : undefined}
                             />
                             <Stat value={totals.filled} label="filled by the restocker" tone={totals.filled > 0 ? "success" : undefined} />
-                            <Stat value={totals.likely} label={`likely to run out in ${AHEAD_DAYS} days`} />
+                            <Stat value={totals.likely} label={`likely to run out in ${aheadDays} days`} />
                         </div>
                         {totals.flagged === 0 && totals.looked === 0 && (
                             <div className={cx(card, "px-5 py-5 text-center")}>
@@ -266,6 +270,7 @@ export const Insights = ({
                                     room={room}
                                     open={openRoom === room.id}
                                     onToggle={() => setOpenRoom(openRoom === room.id ? null : room.id)}
+                                    days={aheadDays}
                                 />
                             ))}
                         </ul>
@@ -382,6 +387,12 @@ export const Insights = ({
                                 </AriaButton>
                             )}
                         </div>
+                        <Segmented
+                            label="Look ahead"
+                            value={aheadDays}
+                            onChange={setAheadDays}
+                            options={AHEAD_CHOICES.map((d) => ({ id: d, label: `${d} days` }))}
+                        />
                         <div className="grid grid-cols-2 gap-2">
                             <Stat value={ahead.urgent.length} label="run out before that order arrives" tone={ahead.urgent.length > 0 ? "error" : undefined} />
                             <Stat value={ahead.noneLeft.length} label="flagged, with none to put out" tone={ahead.noneLeft.length > 0 ? "error" : undefined} />
@@ -414,7 +425,7 @@ export const Insights = ({
                         )}
 
                         {(ahead.later.length > 0 || ahead.slow > 0) && (
-                            <Block title={`Runs out later, in the next ${AHEAD_DAYS} days`} source="mixed">
+                            <Block title={`Runs out later, in the next ${aheadDays} days`} source="mixed">
                                 <ul className="divide-y divide-secondary">
                                     {ahead.later.map(({ line, date }) => (
                                         <Line
@@ -427,8 +438,8 @@ export const Insights = ({
                                 </ul>
                                 {ahead.slow > 0 && (
                                     <p className="text-sm text-tertiary">
-                                        {ahead.slow} more {ahead.slow === 1 ? "is" : "are"} at or under the low mark but used slowly: more than {AHEAD_DAYS}{" "}
-                                        days left.
+                                        {ahead.slow} more {ahead.slow === 1 ? "is" : "are"} at or under the low mark but used slowly: more than {aheadDays} days
+                                        left.
                                     </p>
                                 )}
                             </Block>

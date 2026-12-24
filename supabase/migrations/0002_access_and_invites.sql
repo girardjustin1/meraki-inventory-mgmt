@@ -86,7 +86,7 @@ set search_path = ''
 as $$
 begin
   if p_permission not in (
-    'stock.view', 'stock.count', 'stock.adjust', 'usage.log',
+    'stock.view', 'stock.count', 'stock.adjust', 'stock.restock', 'usage.log',
     'counts.schedule', 'counts.approve',
     'orders.view', 'orders.create', 'orders.approve', 'orders.receive',
     'flags.view', 'flags.resolve', 'costs.view', 'reports.view', 'digests.view', 'activity.view',
@@ -99,12 +99,12 @@ begin
     -- Owners are always admins, so this row only matters as documentation.
     when 'owner' then true
     when 'manager' then p_permission in (
-      'stock.view', 'stock.count', 'usage.log', 'stock.adjust',
+      'stock.view', 'stock.count', 'usage.log', 'stock.adjust', 'stock.restock',
       'counts.schedule', 'counts.approve',
       'orders.view', 'orders.create', 'orders.receive',
       'flags.view', 'flags.resolve', 'costs.view', 'reports.view', 'digests.view', 'activity.view'
     )
-    when 'front_desk' then p_permission in ('stock.view', 'stock.count', 'usage.log', 'orders.view', 'orders.receive')
+    when 'front_desk' then p_permission in ('stock.view', 'stock.count', 'usage.log', 'stock.restock', 'orders.view', 'orders.receive')
     when 'technician' then p_permission in ('stock.view', 'stock.count', 'usage.log')
     else false
   end;
@@ -480,6 +480,8 @@ $$;
 --   stock.count       0001  count_sessions / count_lines: the assignee, or manager-level
 --   usage.log         0001  stock_movements insert, type = use: any active staff at the location
 --   stock.adjust      0001  stock_movements insert, adjust and transfers: is_manager(); par levels: guard_stock_level()
+--   stock.restock     ----  no table yet. The weekly flags and the restock answers are an exploration kept in
+--                           the browser; the grant is listed so the roles match permissions.ts
 --   counts.schedule   0001  count_sessions / count_lines insert and delete: is_manager()
 --   counts.approve    0001  guard_count_session(): is_manager(), and never a count they performed
 --   orders.view       HERE  purchase_orders select: was a list of roles, now can('orders.view')

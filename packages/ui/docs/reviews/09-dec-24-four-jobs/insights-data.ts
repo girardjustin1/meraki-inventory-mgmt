@@ -24,8 +24,10 @@ import type { Fill, Flag, FlagLevel, RoomCheck, WeeklyLog } from "../08-dec-23-c
  */
 
 export const HISTORY_WEEKS = 7;
-/** How far ahead "likely to run out" looks, in days of stock left. Past this, a thing under its low mark is only used slowly. */
-export const AHEAD_DAYS = 90;
+/** How far ahead "likely to run out" can look, in days of stock left. Past the choice, a thing under its low mark is only used slowly. */
+export const AHEAD_CHOICES = [30, 60, 90] as const;
+export type AheadDays = (typeof AHEAD_CHOICES)[number];
+export const DEFAULT_AHEAD: AheadDays = 60;
 
 export const localToday = () => {
     const d = new Date();
@@ -93,7 +95,7 @@ export interface RoomInsight {
     filled: number;
     noneLeft: number;
     flagged: FlaggedThing[];
-    /** What the order history says will run out in this room within AHEAD_DAYS, soonest first. */
+    /** What the order history says will run out in this room within the look-ahead, soonest first. */
     likely: PlanLine[];
     /** Flags per week: the sample history, then this week. Empty for a room the history does not cover. */
     weeks: { label: string; value: number; now?: boolean }[];
@@ -116,7 +118,19 @@ export interface TrendThing {
     note: string;
 }
 
-export const buildInsights = ({ location, log, today, orderDay }: { location: LocationId; log: WeeklyLog; today: string; orderDay: string }) => {
+export const buildInsights = ({
+    location,
+    log,
+    today,
+    orderDay,
+    aheadDays = DEFAULT_AHEAD,
+}: {
+    location: LocationId;
+    log: WeeklyLog;
+    today: string;
+    orderDay: string;
+    aheadDays?: AheadDays;
+}) => {
     const supplies = stockRows(location, "supply").filter((r) => !r.item.discontinued);
     const all = stockRows(location);
     const rowById = new Map(all.map((r) => [r.item.id, r]));
@@ -124,7 +138,7 @@ export const buildInsights = ({ location, log, today, orderDay }: { location: Lo
     const plan = planOrderDay({ rows: supplies, log, today, orderDay });
     const history = sampleHistory(supplies);
     const forecast = plan.filter((l) => l.source === "forecast").sort((a, b) => (a.daysLeft ?? 0) - (b.daysLeft ?? 0));
-    const soon = forecast.filter((l) => (l.daysLeft ?? 0) <= AHEAD_DAYS);
+    const soon = forecast.filter((l) => (l.daysLeft ?? 0) <= aheadDays);
     const thisWeek = weekOf();
     const weekLabel = (back: number) => {
         const d = new Date(`${addDays(thisWeek, -7 * back)}T12:00:00`);
@@ -290,7 +304,7 @@ export const buildInsights = ({ location, log, today, orderDay }: { location: Lo
             until,
             urgent: runsOut.filter((r) => r.line.urgent),
             later: runsOut.filter((r) => !r.line.urgent),
-            /** At or under the low mark, but with more than AHEAD_DAYS of stock at the usual rate. */
+            /** At or under the low mark, but with more days of stock than the look-ahead at the usual rate. */
             slow: forecast.length - soon.length,
             noneLeft: plan.filter((l) => l.fill?.result === "none"),
             lined: lined.length,

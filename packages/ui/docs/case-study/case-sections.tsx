@@ -604,7 +604,7 @@ export const Rounds = () => (
             {
                 date: "Dec 24",
                 title: "Four jobs on a phone",
-                body: "The phone app shaped by permission: a person sees only the jobs they hold. Check and order come from the round before; restock (fill, scan, confirm) and a dashboard for each room are new. The dashboard reads the four real supply orders of 2026 and says where its other numbers are sample values.",
+                body: "The phone app shaped by permission: a person sees only the job they hold. Staff hold one; a manager or the owner can hold several, and the owner and one named manager set who does what. Check and order come from the round before; restock (fill, scan, confirm) and a dashboard for each room are new, and restocking became a permission of its own. The dashboard reads the four real supply orders of 2026 and says where its other numbers are sample values.",
                 status: "in-review",
                 links: [["Round summary", docs("Reviews/Dec 24 · Four jobs on a phone/Summary")]],
             },

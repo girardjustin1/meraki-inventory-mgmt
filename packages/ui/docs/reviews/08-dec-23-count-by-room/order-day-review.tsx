@@ -36,7 +36,7 @@ const Row = ({ line, onToggle }: { line: OrderLine; onToggle: (on: boolean) => v
                     {plan?.flag && <Tag tone={plan.flag.level === "out" ? "error" : "warning"}>{FLAG_LABEL[plan.flag.level]}</Tag>}
                     {plan?.fill && (
                         <Tag tone={plan.fill.result === "filled" ? "success" : "error"}>
-                            {plan.fill.result === "filled" ? "Filled since" : "None to put out"}
+                            {plan.fill.result === "filled" ? "Filled from spares" : "None to put out"}
                         </Tag>
                     )}
                     {/* Not a Tag: a Tag never wraps, and this wording is wider than the row on a phone. */}
@@ -95,9 +95,13 @@ export const OrderDayReview = ({ lines, log, today, orderDay, onOrderDay, onTogg
         .sort((a, b) => Number(b.plan?.urgent ?? false) - Number(a.plan?.urgent ?? false) || (a.plan?.daysLeft ?? 0) - (b.plan?.daysLeft ?? 0));
     const last = lines.filter((l) => l.plan?.source === "last-count");
 
+    /** Flagged, then filled from a delivery: left off the order, and named so that nobody wonders where they went. */
+    const delivered = Object.entries(log.fills ?? {})
+        .filter(([id, f]) => f.result === "filled" && f.from === "delivery" && log.flags[id])
+        .flatMap(([id]) => getItem(id)?.name ?? []);
     const planned = new Set(lines.map((l) => l.id));
     /** Flags on things this page does not order: colors and tips have their own lists. */
-    const others = Object.keys(log.flags).filter((id) => !planned.has(id));
+    const others = Object.keys(log.flags).filter((id) => !planned.has(id) && !(log.fills?.[id]?.result === "filled" && log.fills[id]?.from === "delivery"));
     const rooms = [...new Set(lines.map((l) => l.row.level.area).concat(Object.keys(log.rooms)))];
     const lookedAt = rooms.filter((r) => log.rooms[r]);
     const notLooked = [...new Set(lines.map((l) => l.row.level.area))].filter((r) => !log.rooms[r]);
@@ -166,6 +170,12 @@ export const OrderDayReview = ({ lines, log, today, orderDay, onOrderDay, onTogg
                             <Row key={l.id} line={l} onToggle={(on) => onToggle(l.id, on)} />
                         ))}
                     </ul>
+                )}
+                {delivered.length > 0 && (
+                    <p className="text-sm text-tertiary">
+                        Flagged, then filled from a delivery, so left off: {delivered.join(", ")}. Add {delivered.length === 1 ? "it" : "one"} back from the
+                        list step if more is needed.
+                    </p>
                 )}
                 {others.length > 0 && (
                     <p className="text-sm text-tertiary">

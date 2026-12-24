@@ -12,17 +12,19 @@ import { cx } from "@/utils/cx";
 import { buildRows, titleOf, whereOf } from "../08-dec-23-count-by-room/look-up";
 import type { LookUpRow } from "../08-dec-23-count-by-room/look-up";
 import { ROOM_LABEL, Tag } from "../08-dec-23-count-by-room/room-walk";
-import { FLAG_LABEL, sampleLog, useWeeklyLog, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
-import type { Fill, FillResult, Flag, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
-import { ScanSheet, TopBar, card, primaryButton, quietButton } from "./parts";
+import { FILL_SOURCE_LABEL, FLAG_LABEL, sampleLog, useWeeklyLog, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
+import type { Fill, FillResult, FillSource, Flag, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
+import { ScanSheet, Segmented, TopBar, card, primaryButton, quietButton } from "./parts";
 
 /**
  * An exploration for the Dec 24 review, not a screen of the app.
  *
  * The restocker's phone. It lists what was flagged this week, room by room. The person fills a
  * thing, scans it, and confirms: "Filled", or "None to put out" when there was nothing left to
- * bring. Filled things are unticked on the order; things with none left stay on it, marked. Each answer
- * records who and when, in the same log the checker and the order page use.
+ * bring. Before filling, the person says where the stock is coming from: spare stock kept in the
+ * salon, or a delivery that just came in. Filled from a delivery, a thing comes off the order.
+ * Filled from spare stock, it stays on the order page, unticked. With none left, it stays on,
+ * marked. Each answer records who and when, in the same log the checker and the order page use.
  */
 
 const LEVEL_RANK = { out: 0, low: 1, half: 2 } as const;
@@ -52,7 +54,8 @@ const Answer = ({ row, flag, fill, onFill }: { row: LookUpRow; flag?: Flag; fill
         {fill ? (
             <div className="mt-2 flex items-center justify-between gap-2 pl-13">
                 <p className="text-sm font-medium text-secondary">
-                    {fill.result === "filled" ? "Filled" : "None to put out"} · {whoOf(fill.by)} · {whenOf(fill.at)}
+                    {fill.result === "filled" ? `Filled from ${FILL_SOURCE_LABEL[fill.from ?? "spares"]}` : "None to put out"} · {whoOf(fill.by)} ·{" "}
+                    {whenOf(fill.at)}
                 </p>
                 <AriaButton
                     onPress={() => onFill(undefined)}
@@ -89,6 +92,8 @@ export interface RestockProps {
     initialScan?: boolean;
     /** Open with the scanner showing this thing, as if its barcode had just been read. */
     initialScanItem?: string;
+    /** Where the stock is coming from when the page opens. */
+    initialFrom?: FillSource;
     /** Shown inside the page that holds all four jobs: the hamburger calls this. */
     onMenu?: () => void;
 }
@@ -100,6 +105,7 @@ export const Restock = ({
     person = "u-tech-2",
     initialScan = false,
     initialScanItem,
+    initialFrom = "spares",
     onMenu,
 }: RestockProps) => {
     const place = locations.find((l) => l.id === location) ?? locations[0];
@@ -113,6 +119,19 @@ export const Restock = ({
         ids: initialScanItem ? [initialScanItem] : [],
     });
     const closeScan = () => setScan({ open: false, ids: [] });
+    // Asked once for the run, not once a thing: a restock run usually comes from one place.
+    const [from, setFrom] = useState<FillSource>(initialFrom);
+    const source = (
+        <Segmented
+            label="Filling from"
+            value={from}
+            onChange={setFrom}
+            options={[
+                { id: "spares", label: "Spare stock" },
+                { id: "delivery", label: "A delivery" },
+            ]}
+        />
+    );
 
     // What is waiting, room by room, the emptiest first.
     const flaggedIds = Object.keys(log.flags).filter((id) => byId.has(id));
@@ -153,7 +172,7 @@ export const Restock = ({
         }
     };
 
-    const answer = (id: string) => (result: FillResult | undefined) => fill(id, result, person);
+    const answer = (id: string) => (result: FillResult | undefined) => fill(id, result, person, from);
 
     return (
         <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-secondary font-body text-primary">
@@ -161,8 +180,10 @@ export const Restock = ({
 
             <div className="bg-primary px-4 pt-4 pb-4">
                 <p className="text-md text-secondary">
-                    Fill a thing, scan it, and say it is done. If there is none left to bring, say so: the person ordering will see it.
+                    Say where the stock is coming from. Then fill a thing, scan it, and say it is done. If there is none left to bring, say so: the person
+                    ordering will see it.
                 </p>
+                <div className="mt-3">{source}</div>
                 <AriaButton onPress={() => setScan({ open: true, ids: [] })} className={cx(primaryButton, "mt-3 min-h-14 w-full text-lg")}>
                     <Scan className="size-6" aria-hidden="true" />
                     Scan what you filled
@@ -245,6 +266,7 @@ export const Restock = ({
                 {scan.ids.length > 0 && (
                     <section aria-label="Scanned" className="flex flex-col gap-3">
                         <h3 className="text-lg font-semibold">{scan.ids.length === 1 ? "Did you fill it?" : "Which did you fill?"}</h3>
+                        {source}
                         <ul className={card}>
                             {scan.ids.map((id) => {
                                 const row = byId.get(id);

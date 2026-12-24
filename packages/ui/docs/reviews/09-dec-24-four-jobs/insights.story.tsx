@@ -34,5 +34,7 @@ export const PhoneGroups: Story = { name: "Phone · groups", args: { ...week, in
 export const PhoneTrends: Story = { name: "Phone · trends", args: { ...week, initialTab: "trends" } };
 /** What is likely to run out, against the order day. */
 export const PhoneAhead: Story = { name: "Phone · ahead", args: { ...week, initialTab: "ahead" } };
+/** The same tab looking 90 days ahead instead of 60: the list of what runs out later gets longer. */
+export const PhoneAhead90: Story = { name: "Phone · ahead, 90 days", args: { ...week, initialTab: "ahead", initialAhead: 90 } };
 /** Nobody has scanned anything this week: only the order history has something to say. */
 export const PhoneNoScans: Story = { name: "Phone · no scans yet", args: { persist: false } };

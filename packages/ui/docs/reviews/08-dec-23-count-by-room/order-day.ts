@@ -105,7 +105,9 @@ export interface PlanLine {
  *     (only supplies with a usage estimate can be here);
  *  3. what the last full count had as low, and nobody has flagged since.
  *
- * Group 1 starts ticked, except a thing the restocker has since filled: it is shown, unticked.
+ * Group 1 starts ticked, except a thing the restocker has since filled. Filled from a delivery, it
+ * is left off altogether: new stock has arrived. Filled from spare stock, it is shown, unticked:
+ * the room is fine, and whether the spares need replacing is for the person ordering to say.
  * Group 2 starts ticked unless somebody looked at that room this week and
  * left the thing alone: a person's eyes beat an estimate. Group 3 starts unticked.
  */
@@ -117,6 +119,7 @@ export const planOrderDay = ({ rows, log, today, orderDay }: { rows: StockRow[];
         if (flag) {
             const need = needOf(row, assumed(row, flag.level));
             const fill = log.fills?.[row.item.id];
+            if (fill?.result === "filled" && fill.from === "delivery") continue;
             plan.push({
                 row,
                 source: "flag",

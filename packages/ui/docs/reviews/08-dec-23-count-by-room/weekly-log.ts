@@ -29,8 +29,13 @@ export interface RoomCheck {
 }
 /** What the person restocking said about a thing: they filled it, or there was none to put out. */
 export type FillResult = "filled" | "none";
+/** Where a fill came from: spare stock kept in the salon, or a delivery that just came in. */
+export type FillSource = "spares" | "delivery";
+export const FILL_SOURCE_LABEL: Record<FillSource, string> = { spares: "spare stock", delivery: "a delivery" };
 export interface Fill {
     result: FillResult;
+    /** Only on a fill. Left out by answers written before the question was asked: read as spare stock. */
+    from?: FillSource;
     by: string;
     at: string;
 }
@@ -140,10 +145,10 @@ export const useWeeklyLog = (location: LocationId, persist = true, initial: Week
                 return { ...all, flags, fills };
             }),
         /** The restocker's answer for a thing, or pass no result to take it back. */
-        fill: (itemId: string, result: FillResult | undefined, by: string) =>
+        fill: (itemId: string, result: FillResult | undefined, by: string, from?: FillSource) =>
             update((all) => {
                 const fills = { ...all.fills };
-                if (result) fills[itemId] = { result, by, at: new Date().toISOString() };
+                if (result) fills[itemId] = { result, by, at: new Date().toISOString(), ...(result === "filled" ? { from: from ?? "spares" } : {}) };
                 else delete fills[itemId];
                 return { ...all, fills };
             }),
@@ -182,7 +187,7 @@ export const sampleLog = (by = "u-fd-lyn"): WeeklyLog => {
     };
 };
 
-/** The same week a little later: the sample restocker has filled two things and found none of a third. */
+/** The same week a little later: the sample restocker has filled one thing from spare stock, one from a delivery, and found none of a third. */
 export const sampleLogRestocked = (by = "u-fd-lyn", restocker = "u-tech-2"): WeeklyLog => {
     const log = sampleLog(by);
     const start = new Date();
@@ -191,8 +196,8 @@ export const sampleLogRestocked = (by = "u-fd-lyn", restocker = "u-tech-2"): Wee
     return {
         ...log,
         fills: {
-            "sup-berkley-jensen-paper-towel-ultra-strong": { result: "filled", by: restocker, at: at(0) },
-            "sup-laundry-detergent": { result: "filled", by: restocker, at: at(3) },
+            "sup-berkley-jensen-paper-towel-ultra-strong": { result: "filled", from: "spares", by: restocker, at: at(0) },
+            "sup-laundry-detergent": { result: "filled", from: "delivery", by: restocker, at: at(3) },
             "sup-purell-hand-sanitizer": { result: "none", by: restocker, at: at(5) },
         },
     };

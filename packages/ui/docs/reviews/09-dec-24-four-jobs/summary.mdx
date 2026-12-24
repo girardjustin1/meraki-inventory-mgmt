@@ -6,11 +6,11 @@ import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, StatusT
 <Page>
 
 <Hero eyebrow="Review round" title="Dec 24 ·" accent="Four jobs on a phone">
-  One phone app, and what it shows depends on the jobs a person holds: check, restock, insights, order.
+  One phone app, and what it shows depends on the job a person holds: check, restock, insights, order.
 </Hero>
 
 <Lead>
-  Asked for: a view for the manager or whoever orders, with a dashboard for each room and the themes, trends and predictions that can be read from the products; and an app shaped by permission, so that one person only scans, another fills a room and confirms it, another reads what the scans add up to, and another sets and places the orders. Phone only for now. This page records a first version to try. It builds on the Dec 23 round and changes nothing in the app’s own screens.
+  Asked for: a view for the manager or whoever orders, with a dashboard for each room and the themes, trends and predictions that can be read from the products; and an app shaped by permission, so that one person only scans, another fills a room and confirms it, another reads what the scans add up to, and another sets and places the orders. Phone only for now. This page records a first version to try, and the nine decisions made after seeing it. It builds on the Dec 23 round. One thing changed in the app itself: restocking now has a permission of its own.
 </Lead>
 
 <StatusTag status="in-review" />
@@ -18,8 +18,8 @@ import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, StatusT
 <Facts
   items={[
     { value: "4", label: "Jobs", note: "Check, restock, insights, order" },
-    { value: "1", label: "Switch per job, per person", note: "A person can hold one job or several" },
-    { value: "5", label: "Rooms on the dashboard", note: "The Lynnfield rooms in the data today" },
+    { value: "1", label: "Job for each member of staff", note: "A manager or the owner can hold several" },
+    { value: "2", label: "People who set the jobs", note: "The owner, and one manager the owner names" },
     { value: "4", label: "Supply orders read", note: "January, March, April and July 2026" },
   ]}
 />
@@ -28,34 +28,75 @@ import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, StatusT
   The rooms, shelves, items, product groups and vendors are the prototype’s own. The order history is real: Meraki’s four supply orders for Lynnfield in 2026. The people are sample people, not Meraki staff. This week’s flags and restock answers are sample entries kept in the browser. The counts on file and every price are sample values. The app has no past weeks of flags yet, so the seven earlier weeks on the insights page are generated to show what a trend would look like, and every block that uses them says “Sample history”. Nothing is sent from any of these pages.
 </Callout>
 
+## Decided on Dec 24
+
+Nine questions were open after the first version. These are the answers, and each is built into the version on this page.
+
+<DocTable
+  columns={["Question", "Decision", "What it changed"]}
+  rows={[
+    ["Can one person hold more than one job?", "Only a manager or the owner. Staff hold exactly one.", "Staff pick one job from a list and open straight into it. A manager or the owner gets a switch for each job and a home page."],
+    ["Does restock get a permission of its own?", "Yes.", "“Restock rooms” was added to the app’s permissions, to the manager and front desk roles, and to the database rules that mirror them."],
+    ["Is the check the camera and nothing else?", "Scanner first, with the list as backup.", "The check opens on the scanner. “No label to scan? Find it by room” leads to the rooms and the find field."],
+    ["Where does the restocker fill from?", "Both: spare stock in the salon, or a delivery that just came in.", "The restocker says which, once for the run, before confirming."],
+    ["What happens on the order to a thing that was filled?", "It depends on where it was filled from.", "From a delivery: it comes off the order. From spare stock: it stays on the page, unticked, for the person ordering to decide."],
+    ["Who may see prices and costs?", "The order job and the insights job.", "Nothing: the dashboard keeps its rough order cost."],
+    ["Which insights matter most?", "All four: what runs out before the next order, room by room, what keeps getting flagged, and groups and trends.", "Nothing was cut."],
+    ["How far ahead should “likely to run out” look?", "Let the person choose.", "A switch on the Ahead tab: 30, 60 or 90 days. It opens on 60."],
+    ["Who is the super admin?", "The owner, and one manager the owner names.", "A “People and jobs” page that only those two can open."],
+  ]}
+/>
+
 ## The four jobs
 
-Each job is its own switch for each person. A person with one job opens straight into it, with no home screen and nothing else in the menu. A person with several gets a home screen with one card for each.
+A job is set on a person. Staff hold one job, and their phone opens straight on it, with nothing else in the menu. A manager or the owner can hold several, and gets a home page with a card for each.
 
 <DocTable
   columns={["Job", "What the person does", "What they see", "What they do not see"]}
   rows={[
-    ["Check", "Looks at a room, or scans a thing, and flags only what is half, low or out.", "Rooms, shelves, the things kept there, and what was flagged this week.", "Costs, orders, the dashboard."],
-    ["Restock", "Fills what was flagged, scans it, and confirms: “Filled”, or “None to put out”.", "The things waiting to be filled, by room, with who flagged each and when.", "Costs, orders, the dashboard."],
-    ["Insights", "Reads what the scans and the orders add up to. Changes nothing.", "A card for each room, the product groups, the trends in the orders, and what is likely to run out.", "The order itself, unless they also hold the order job."],
+    ["Check", "Scans a thing, or finds it in its room, and flags only what is half, low or out.", "The scanner, then rooms, shelves, the things kept there, and what was flagged this week.", "Costs, orders, the dashboard."],
+    ["Restock", "Says where the stock is coming from, fills what was flagged, scans it, and confirms: “Filled”, or “None to put out”.", "The things waiting to be filled, by room, with who flagged each and when.", "Costs, orders, the dashboard."],
+    ["Insights", "Reads what the scans and the orders add up to. Changes nothing.", "A card for each room, the product groups, the trends in the orders, what is likely to run out, and a rough order cost.", "The order itself, unless they also hold the order job."],
     ["Order", "Sets the order day, goes through what was flagged and what is forecast, builds one order per vendor, and sends it.", "Everything flagged, what the restocker answered, prices, vendors.", "Nothing is held back."],
   ]}
 />
 
 <Callout tone="note" title="How this sits on the app’s permissions">
-  The app already has a permission for three of these: “Count stock” for check, “See reports” for insights and “Build orders” for order. Restock has none of its own, so this version borrows “Receive deliveries”. Today’s roles bundle the permissions, so a technician starts with check only, the front desk with check and restock, and a manager and the owner with all four. The switches in the menu are there for this review, to try other combinations. In the app the owner would set them, and nobody would see them on their own phone.
+  Each job starts from one of the app’s permissions: “Count stock” for check, “Restock rooms” for restock, “See reports” for insights and “Build orders” for order. A role gives a person their starting job: a technician starts on check, the front desk on check, and a manager and the owner on all four. The People and jobs page changes it from there. A job given to somebody whose role does not carry its permission, such as a technician who restocks, is a grant on top of the role. In this exploration it lasts until the page is reloaded; in the app it would be stored with the person, and that part is not built.
 </Callout>
 
 <LinkCards
   items={[
-    { title: "1 · Try it", text: "Start as a manager with all four jobs. Switch person or turn jobs on and off from the menu. What one job enters, the next one sees.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Try It"), label: "Open" },
-    { title: "1 · All four jobs", text: "The home screen of a person who holds everything.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone All Four"), label: "Open" },
-    { title: "1 · Check only", text: "A technician: the app opens on the check, and that is all there is.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Check Only"), label: "Open" },
-    { title: "1 · Check and restock", text: "The front desk: two cards, each with a scan button.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Check And Restock"), label: "Open" },
+    { title: "1 · Try it", text: "Start as a manager with all four jobs. Become another sample person from the menu. What one job enters, the next one sees.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Try It"), label: "Open" },
+    { title: "1 · All four jobs", text: "The home page of a manager who holds everything.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone All Four"), label: "Open" },
+    { title: "1 · Check only", text: "A technician: the phone opens on the scanner.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Check Only"), label: "Open" },
+    { title: "1 · Check, the backup", text: "The scanner closed: rooms and a find field, for a thing with no label to read.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Check List"), label: "Open" },
+    { title: "1 · Restock only", text: "The sample week’s restocker.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Restock Only"), label: "Open" },
     { title: "1 · Insights only", text: "Somebody who reads the dashboard and changes nothing.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Insights Only"), label: "Open" },
-    { title: "1 · Order only", text: "Somebody who places the orders and does not walk the rooms.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Order Only"), label: "Open" },
-    { title: "1 · The menu", text: "The person, their jobs, and the switches for this review.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Menu"), label: "Open" },
-    { title: "1 · No jobs yet", text: "A person with nothing switched on.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone No Jobs"), label: "Open" },
+    { title: "1 · Order only", text: "A manager who places the orders and does not walk the rooms.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone Order Only"), label: "Open" },
+    { title: "1 · No job yet", text: "A person nobody has given a job to.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone No Jobs"), label: "Open" },
+  ]}
+/>
+
+## People and jobs
+
+New after the decisions. This is where the jobs are set, and only two people can open it: the owner, and one manager the owner names.
+
+<Steps
+  items={[
+    { title: "See who holds what", text: "A count for each job at the top, and a warning when nobody holds a job or somebody has none." },
+    { title: "Staff: pick one", text: "Open a member of staff and choose check, restock, insights, order, or no job." },
+    { title: "A manager or the owner: switch on several", text: "A switch for each job. The owner alone also decides which manager may set people’s jobs." },
+    { title: "The named manager", text: "Sets the staff’s jobs. Cannot change the owner’s jobs, or their own." },
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "2 · People and jobs", text: "As the owner: who holds each job, and everybody at the salon.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone People"), label: "Open" },
+    { title: "2 · One of the staff", text: "One job, picked from a list.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone People Staff"), label: "Open" },
+    { title: "2 · A manager", text: "A switch for each job, and whether they may set people’s jobs.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone People Manager"), label: "Open" },
+    { title: "2 · As the manager", text: "The same page for the named manager: their own jobs are set by the owner.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/The phone, job by job", "Phone People As Manager"), label: "Open" },
   ]}
 />
 
@@ -65,21 +106,22 @@ New in this round. The checker’s flags become the restocker’s list.
 
 <Steps
   items={[
+    { title: "Say where the stock is coming from", text: "Spare stock kept in the salon, or a delivery that just came in. Asked once for the run, not once a thing." },
     { title: "See what is waiting", text: "Flagged things, grouped by room, with what is out at the top. Each shows who flagged it and when." },
     { title: "Fill it, then scan it", text: "Scan the barcode on the thing, or the label on its shelf. A shelf label lists what is waiting on that shelf." },
     { title: "Confirm", text: "“Filled” when it was topped up. “None to put out” when there was nothing left to bring." },
-    { title: "The order hears about it", text: "A filled thing is unticked on the order, since the room is stocked again. A thing with none to put out stays ticked and is marked, so it is not missed." },
+    { title: "The order hears about it", text: "Filled from a delivery: the thing comes off the order, and the order page names it so nobody wonders where it went. Filled from spare stock: it stays on the page, unticked. None to put out: it stays ticked, and is marked." },
   ]}
 />
 
 <LinkCards
   items={[
-    { title: "2 · Try it", text: "Load a sample week, then answer a few. The answers show up on the order day in the same browser.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Try It"), label: "Open" },
-    { title: "2 · The list", text: "Seven things flagged, none answered yet.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone List"), label: "Open" },
-    { title: "2 · The scanner", text: "Its own screen, with sample codes to try.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Scan"), label: "Open" },
-    { title: "2 · Scanned", text: "The thing is named, and the person confirms.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Scanned"), label: "Open" },
-    { title: "2 · Part way", text: "Two filled, one with none to put out, four to go.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Part Done"), label: "Open" },
-    { title: "2 · Nothing waiting", text: "Before anybody has flagged a thing.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Nothing"), label: "Open" },
+    { title: "3 · Try it", text: "Load a sample week, then answer a few. The answers show up on the order day in the same browser.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Try It"), label: "Open" },
+    { title: "3 · The list", text: "Seven things flagged, none answered yet.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone List"), label: "Open" },
+    { title: "3 · The scanner", text: "Its own screen, with sample codes to try.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Scan"), label: "Open" },
+    { title: "3 · Scanned", text: "The thing is named, and the person confirms.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Scanned"), label: "Open" },
+    { title: "3 · Part way", text: "One filled from spare stock, one from a delivery, one with none to put out.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Part Done"), label: "Open" },
+    { title: "3 · Nothing waiting", text: "Before anybody has flagged a thing.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Restock · scan and confirm", "Phone Nothing"), label: "Open" },
   ]}
 />
 
@@ -93,7 +135,7 @@ Four tabs, read-only. Each block carries a small label saying where its numbers 
     ["Rooms", "A card for each room: whether it was looked at and by whom, what is out, low or half, what was filled, and what is likely to run out there. Open a card for flags week by week and the things that keep getting flagged.", "This week’s scans. The weeks before are sample history."],
     ["Groups", "The product groups from Meraki’s sheet: each group’s share of what was ordered, whether that share is growing or shrinking, and what is flagged in it now.", "The four real supply orders of 2026."],
     ["Trends", "Units on each order, what is on every order, what was ordered more lately, and what has dropped off the last two orders.", "The four real orders. “Flagged most often” is sample history."],
-    ["Ahead", "What runs out before the next order arrives, what runs out in the next 90 days, what may be worth keeping more of, and where the order would go by vendor.", "Real order history worked against sample counts and sample prices."],
+    ["Ahead", "What runs out before the next order arrives, what runs out later, what may be worth keeping more of, and where the order would go by vendor. A switch sets how far “later” reaches: 30, 60 or 90 days.", "Real order history worked against sample counts and sample prices."],
   ]}
 />
 
@@ -103,19 +145,20 @@ Four tabs, read-only. Each block carries a small label saying where its numbers 
 
 <LinkCards
   items={[
-    { title: "3 · Try it", text: "The dashboard on whatever this browser holds for the week.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Try It"), label: "Open" },
-    { title: "3 · Rooms", text: "Five room cards and the week in four numbers.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Rooms"), label: "Open" },
-    { title: "3 · A room, open", text: "The cleaning closet: flags a week, what is flagged, what is likely to run out.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Room Open"), label: "Open" },
-    { title: "3 · Groups", text: "What stands out, then a card for each product group.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Groups"), label: "Open" },
-    { title: "3 · Trends", text: "Order by order through 2026.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Trends"), label: "Open" },
-    { title: "3 · Ahead", text: "What runs out, when, and what the order would come to.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Ahead"), label: "Open" },
-    { title: "3 · Before any scans", text: "The dashboard on an empty week: the order history still has something to say.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone No Scans"), label: "Open" },
+    { title: "4 · Try it", text: "The dashboard on whatever this browser holds for the week.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Try It"), label: "Open" },
+    { title: "4 · Rooms", text: "Five room cards and the week in four numbers.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Rooms"), label: "Open" },
+    { title: "4 · A room, open", text: "The cleaning closet: flags a week, what is flagged, what is likely to run out.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Room Open"), label: "Open" },
+    { title: "4 · Groups", text: "What stands out, then a card for each product group.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Groups"), label: "Open" },
+    { title: "4 · Trends", text: "Order by order through 2026.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Trends"), label: "Open" },
+    { title: "4 · Ahead", text: "What runs out, when, and what the order would come to, looking 60 days ahead.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Ahead"), label: "Open" },
+    { title: "4 · Ahead, 90 days", text: "The same tab looking further: a longer list.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone Ahead 90"), label: "Open" },
+    { title: "4 · Before any scans", text: "The dashboard on an empty week: the order history still has something to say.", href: newStory("Reviews/Dec 24 · Four jobs on a phone/Insights · room by room", "Phone No Scans"), label: "Open" },
   ]}
 />
 
 ## Check and order
 
-Both come from the <DocLink href={docs("Reviews/Dec 23 · Count by room/Summary")}>Dec 23 round</DocLink> and are shown here inside the same phone app. The check is “Flag what is low”, with the scan button in the find field. The order is the order day: review, list, one order per vendor, prices, send. The order day now shows the restocker’s answer on each flagged thing.
+Both come from the <DocLink href={docs("Reviews/Dec 23 · Count by room/Summary")}>Dec 23 round</DocLink> and are shown here inside the same phone app. The check is “Flag what is low”, now opening on its scanner. The order is the order day: review, list, one order per vendor, prices, send. The order day now shows the restocker’s answer on each flagged thing, and leaves off what was filled from a delivery.
 
 ## What was checked, and what was not
 
@@ -123,26 +166,25 @@ Both come from the <DocLink href={docs("Reviews/Dec 23 · Count by room/Summary"
   columns={["Checked", "How"]}
   rows={[
     ["Every fixed view at phone width", "Opened in a browser at 390 pixels wide and looked at. No errors on any of them."],
-    ["The walk between jobs", "In one browser: loaded a sample week, answered three things in restock (one by scanning), saw the counts change on the home screen, opened insights, and went through to the order, where the answers were shown."],
-    ["People and switches", "Switched to a technician, who landed straight in the check; turned restock on for them and got a home screen; turned everything off and got the “nothing switched on” screen."],
+    ["Setting a job", "As the named manager: opened People and jobs, changed a member of staff from check to restock, became that person, and landed straight on the restock list."],
+    ["Where a fill came from", "Filled one thing from a delivery and one from spare stock, then opened the order: the first was left off and named, the second was shown unticked."],
+    ["The look-ahead", "Switched between 30, 60 and 90 days and watched the lists and the counts on the Rooms tab follow."],
+    ["The new permission", "The engine tests and the database rule tests pass with “Restock rooms” in both places: 398 tests in all."],
     ["Not checked", "A real phone, and a real camera. The scanner here reads sample codes. A tablet or a desk: this round is phone only."],
   ]}
 />
 
-## Open questions
+## Still open
 
 <DocTable
   columns={["Question", "Why it changes the design"]}
   rows={[
-    ["Can one person hold more than one job?", "This version says yes, and gives a home screen to anybody with two or more. If each person has exactly one job, the home screen and the switches can go."],
-    ["Does restock get a permission of its own?", "It borrows “Receive deliveries” today. Its own permission means a change to the roles and to the database rules behind them."],
-    ["Is “scanner only” the camera and nothing else?", "The check still offers a room list and a find field beside the scan button. A camera-only check is simpler, and stops working for anything without a readable label."],
-    ["Where does the restocker fill from: stock held in the salon, or a delivery that just came in?", "Filling from stock held back means the app should know what is held back. Filling from a delivery joins this job to receiving an order."],
-    ["Should a filled thing come off the order?", "Today it is unticked and stays on the page for the person ordering to decide. If the spare stock is now gone, it may need ordering all the same."],
-    ["Should “None to put out” reach the person ordering at once?", "At once needs a notification. Today it waits, marked, at the top of the order day."],
-    ["Which of these insights would the owner act on?", "The dashboard shows what can be worked out today. Knowing which three matter most would let the rest go."],
-    ["Who may see prices and costs?", "The insights job shows a rough order cost. If the person reading the dashboard should not see money, the Ahead tab loses two blocks."],
-    ["Is 90 days the right distance to look ahead?", "It decides how long the “likely to run out” lists are. With an order about once a month, 60 may be enough."],
+    ["Where is a person’s job stored?", "The app has roles and permissions, and no place yet for one person’s job. It needs a field on the person and a rule in the database before this leaves the exploration."],
+    ["Does the named manager also add rooms and items, or only set jobs?", "This version gives them jobs only. Rooms and items are still set up in the app’s own settings, by an admin."],
+    ["Should the people page cover both salons at once?", "It shows one salon. The owner sees both in the app, so a switch between them is the likely next step."],
+    ["Should “None to put out” reach the person ordering at once?", "At once needs a notification. Today it waits, marked, on the order day."],
+    ["Should the app know how much spare stock is left?", "The restocker now says a fill came from spare stock. Counting that stock down would tell the person ordering when the spares themselves need replacing."],
+    ["Does a technician restock?", "The roles give “Restock rooms” to a manager and the front desk. The sample week’s restocker is a technician, by a grant on top of the role. The owner may want it in the technician role, or kept out."],
   ]}
 />
 

@@ -326,7 +326,7 @@ console.log("== 0002: the permission matrix matches packages/ui/engine/permissio
     const m = block.match(new RegExp(`\\n\\s*"?${key}"?\\s*:\\s*\\[([^\\]]*)\\]`));
     return m ? [...m[1].matchAll(/"([a-z]+\.[a-z]+)"/g)].map((x) => x[1]) : null;
   };
-  if (all.length === 19) ok("permissions.ts lists 19 permissions"); else bad("permissions.ts lists 19 permissions", `found ${all.length}: update app.role_grants() and this check`);
+  if (all.length === 20) ok("permissions.ts lists 20 permissions"); else bad("permissions.ts lists 20 permissions", `found ${all.length}: update app.role_grants() and this check`);
   const sqlList = `array[${all.map((p) => `'${p}'`).join(",")}]`;
   for (const [tsRole, dbRole] of [["manager", "manager"], ["front-desk", "front_desk"], ["technician", "technician"]]) {
     const want = listFor(tsRole);
