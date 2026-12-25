@@ -27,7 +27,8 @@ import type { Sign } from "./quiet-row";
  *
  * The check in two steps, where the versions before did both on one row:
  *
- * 1. Pick. One row holds everything that narrows the list: search, filters and the rooms as chips.
+ * 1. Pick. One strip holds everything that narrows the list: search, filters, scan and the rooms as chips.
+ *    The strip scrolls sideways as a whole.
  *    Search opens in place of the row; filters open as a sheet. Each thing in the list has a plus,
  *    and picking is all this step does.
  * 2. Status. Only the things picked, each with its bar of signs (and its "Move 1" line for a color
@@ -229,11 +230,16 @@ export const PickThenStatus = ({
     };
     const toggle = (id: string) => setPicks((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]));
 
-    // The chip that is picked is brought into view: the row is wider than a phone.
+    // The strip is wider than a phone and scrolls as a whole. The chip that is picked is brought into view with the least
+    // movement, so search and filters stay on screen whenever the chip fits beside them.
     useEffect(() => {
         const row = chips.current;
         const on = row?.querySelector<HTMLElement>('[aria-current="true"]');
-        if (row && on) row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2 });
+        if (!row || !on) return;
+        const edge = 16;
+        const start = on.offsetLeft - row.offsetLeft;
+        if (start + on.offsetWidth + edge > row.scrollLeft + row.clientWidth) row.scrollTo({ left: start + on.offsetWidth + edge - row.clientWidth });
+        else if (start - edge < row.scrollLeft) row.scrollTo({ left: Math.max(0, start - edge) });
     }, [filters.room, searching, step]);
     useEffect(() => {
         if (searching) fieldRef.current?.focus();
@@ -302,27 +308,6 @@ export const PickThenStatus = ({
                 )}
             </header>
 
-            {/* Where the person is: two steps, and the one they are on. */}
-            {step !== "done" && (
-                <ol aria-label="Steps" className="flex items-center gap-2 bg-primary px-4 pt-3 text-sm font-semibold">
-                    {(["pick", "status"] as const).map((s, i) => (
-                        <li key={s} aria-current={step === s ? "step" : undefined} className={cx("flex items-center gap-2", i === 1 && "flex-1")}>
-                            {i === 1 && <span className="h-px flex-1 bg-quaternary" aria-hidden="true" />}
-                            <span
-                                className={cx(
-                                    "flex size-6 items-center justify-center rounded-full text-xs tabular-nums",
-                                    step === s ? "bg-brand-solid text-white" : s === "pick" ? "bg-success-solid text-white" : "bg-secondary text-tertiary",
-                                )}
-                            >
-                                {s === "pick" && step === "status" ? <Check className="size-3.5" aria-hidden="true" /> : i + 1}
-                            </span>
-                            <span className={step === s ? "text-primary" : "text-tertiary"}>{s === "pick" ? "Pick" : "Status"}</span>
-                            {i === 1 && <span className="flex-1" aria-hidden="true" />}
-                        </li>
-                    ))}
-                </ol>
-            )}
-
             {/* Step 1: narrow the list, and add what is running low. */}
             {step === "pick" && (
                 <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
@@ -372,7 +357,10 @@ export const PickThenStatus = ({
                                 </AriaButton>
                             </div>
                         ) : (
-                            <div className="flex items-center gap-2">
+                            <div
+                                ref={chips}
+                                className="-mx-4 -my-1.5 flex [scrollbar-width:none] items-center gap-2 overflow-x-auto px-4 py-1.5 [&::-webkit-scrollbar]:hidden"
+                            >
                                 <AriaButton aria-label="Search" onPress={() => setSearching(true)} className={round}>
                                     <SearchLg className="size-5" aria-hidden="true" />
                                 </AriaButton>
@@ -387,32 +375,26 @@ export const PickThenStatus = ({
                                 <AriaButton aria-label="Scan a barcode" onPress={() => setScan({ open: true })} className={round}>
                                     <Scan className="size-5" aria-hidden="true" />
                                 </AriaButton>
-                                <span className="h-7 shrink-0 border-l border-secondary" aria-hidden="true" />
-                                <div
-                                    ref={chips}
-                                    className="relative -mr-4 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-2 overflow-x-auto py-0.5 pr-4 [&::-webkit-scrollbar]:hidden"
+                                <AriaButton
+                                    onPress={() => change({ ...filters, room: "all", place: "all" })}
+                                    aria-current={filters.room === "all" ? "true" : undefined}
+                                    className={cx(chip, filters.room === "all" ? chipOn : chipOff)}
                                 >
-                                    <AriaButton
-                                        onPress={() => change({ ...filters, room: "all", place: "all" })}
-                                        aria-current={filters.room === "all" ? "true" : undefined}
-                                        className={cx(chip, filters.room === "all" ? chipOn : chipOff)}
-                                    >
-                                        All
-                                    </AriaButton>
-                                    {rooms.map((r) => {
-                                        const on = filters.room === r.id;
-                                        return (
-                                            <AriaButton
-                                                key={r.id}
-                                                onPress={() => change({ ...filters, room: r.id, place: "all", brand: "all" })}
-                                                aria-current={on ? "true" : undefined}
-                                                className={cx(chip, on ? chipOn : chipOff)}
-                                            >
-                                                {r.label}
-                                            </AriaButton>
-                                        );
-                                    })}
-                                </div>
+                                    All
+                                </AriaButton>
+                                {rooms.map((r) => {
+                                    const on = filters.room === r.id;
+                                    return (
+                                        <AriaButton
+                                            key={r.id}
+                                            onPress={() => change({ ...filters, room: r.id, place: "all", brand: "all" })}
+                                            aria-current={on ? "true" : undefined}
+                                            className={cx(chip, on ? chipOn : chipOff)}
+                                        >
+                                            {r.label}
+                                        </AriaButton>
+                                    );
+                                })}
                             </div>
                         )}
                     </div>
