@@ -292,6 +292,11 @@ export const PhoneSignIn = ({
                             >
                                 {wait > 0 ? `Send a new code in ${wait} seconds` : "Send a new code"}
                             </AriaButton>
+                            {sampleNumbers && state !== "locked" && (
+                                <p className="rounded-xl bg-secondary px-4 py-3 text-center text-sm text-secondary">
+                                    Prototype: no text is sent. Any six digits work, like 123456. Only 000000 is wrong.
+                                </p>
+                            )}
                             <p className="text-center text-sm text-tertiary">The code works for 10 minutes. Never share it with anybody, not even the salon.</p>
                         </>
                     ) : (

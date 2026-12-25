@@ -13,6 +13,7 @@ import { cx } from "@/utils/cx";
 import { VIEWER_COOKIE } from "@/utils/viewer-cookie";
 import { ALL, APPS } from "./scenarios";
 import type { Mark, Stop, Width } from "./scenarios";
+import { useTurnOnTapToFill } from "./tap-to-fill";
 
 /**
  * Prototype only: a menu of every person, what they are allowed to do, and the situations to look
@@ -76,6 +77,7 @@ const Preview = ({ stop, width }: { stop: Stop; width: Width }) => {
 
 export default function Page() {
     const { params } = useView();
+    useTurnOnTapToFill();
     const wanted = text(params.s);
     const index = Math.max(
         0,
@@ -226,6 +228,8 @@ export default function Page() {
                             iconLeading={LinkExternal01}
                             href={stop.scenario.href}
                             target="_blank"
+                            // The new tab keeps tap-to-fill, which is remembered per tab.
+                            rel="opener"
                             aria-label="Open in a new tab"
                         />
                         <Button size="sm" color="secondary" iconLeading={ArrowLeft} isDisabled={index === 0} onPress={() => step(-1)} aria-label="Back" />

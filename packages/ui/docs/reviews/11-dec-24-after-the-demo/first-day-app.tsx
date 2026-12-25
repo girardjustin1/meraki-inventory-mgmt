@@ -29,10 +29,16 @@ type Stage = "door" | "lesson" | "app";
 const STRANGER = "19785550199";
 
 /** A later round can hand over its own check screen. Left out, the app is as it was in this round. */
-export const AfterTheDemoApp = ({ mergeMove, checkScreen }: Pick<FiveJobsAppProps, "mergeMove" | "checkScreen"> = {}) => {
+export interface AfterTheDemoAppProps extends Pick<FiveJobsAppProps, "mergeMove" | "checkScreen"> {
+    /** Open the door in this state, with this number already typed. */
+    initialDoor?: DoorState;
+    initialNumber?: string;
+}
+
+export const AfterTheDemoApp = ({ mergeMove, checkScreen, initialDoor = "default", initialNumber }: AfterTheDemoAppProps = {}) => {
     const [people, setPeople] = useState<Person[]>(samplePeople);
     const [stage, setStage] = useState<Stage>("door");
-    const [door, setDoor] = useState<DoorState>("default");
+    const [door, setDoor] = useState<DoorState>(initialDoor);
     const [phone, setPhone] = useState<string | null>(null);
     // Who has been through their first day in this visit: they go straight to the job next time.
     const [seen, setSeen] = useState<string[]>([]);
@@ -88,6 +94,7 @@ export const AfterTheDemoApp = ({ mergeMove, checkScreen }: Pick<FiveJobsAppProp
         <PhoneSignIn
             key={door}
             state={door}
+            number={door === initialDoor ? initialNumber : undefined}
             sampleNumbers={[
                 ...people.map((p) => ({
                     phone: p.phone,

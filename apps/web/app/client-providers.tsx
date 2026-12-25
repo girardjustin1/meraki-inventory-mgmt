@@ -10,6 +10,7 @@ import { VIEWER_COOKIE } from "@/utils/viewer-cookie";
 import { BASE_PATH, withBase, withoutBase } from "~/lib/base-path";
 import { useCookie, writeCookie } from "~/lib/use-view";
 import { DEFAULT_VIEWER_ID } from "~/lib/view-params";
+import { TapToFill } from "./scenarios/tap-to-fill";
 
 /**
  * Client-side wiring for the app:
@@ -89,6 +90,8 @@ export function ClientProviders({ children, fallback, canSwitchViewer }: { child
             <ViewerProvider viewerId={viewerId} onSwitch={canSwitchViewer ? switchViewer : undefined}>
                 <RouterProvider navigate={(href) => router.push(withoutBase(href))} useHref={withBase}>
                     {inBrowser ? children : fallback}
+                    {/* Prototype only: in the scenario demos, tapping an empty field fills in a sample. */}
+                    {canSwitchViewer && <TapToFill />}
                 </RouterProvider>
             </ViewerProvider>
         </UrlSyncProvider>

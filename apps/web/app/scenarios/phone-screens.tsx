@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { FirstDay } from "../../../../packages/ui/docs/reviews/10-dec-24-sign-in-and-first-day/first-day";
 import { sampleLogWithMoves } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/boxes";
 import { AfterTheDemoApp } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/first-day-app";
+import type { AfterTheDemoAppProps } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/first-day-app";
 import { FiveJobsApp } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/five-jobs-app";
 import type { CheckScreenProps, FiveJobsAppProps } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/five-jobs-app";
 import { LESSONS } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/lessons";
@@ -18,8 +19,8 @@ import type { PickThenStatusProps } from "../../../../packages/ui/docs/reviews/1
 /**
  * The phone screens the scenarios menu opens, by name. They are the explorations from the review
  * rounds (packages/ui/docs/reviews), run live here; when a newer round replaces one, change it in
- * this file. Each opens on the same sample week every time and keeps nothing, except "whole",
- * which remembers the week in this browser so one job's work reaches the next.
+ * this file. Each opens on the same sample week every time and keeps nothing, except the way in
+ * ("whole" and "door"), which remembers the week in this browser so one job's work reaches the next.
  */
 
 /**
@@ -36,6 +37,9 @@ const checkScreen = ({ canFlag, canMove, location, persist, initialLog, checker,
 const app = (person: string, props: Partial<FiveJobsAppProps> = {}) => (
     <FiveJobsApp persist={false} initialLog={sampleLogWithMoves()} phone={person} initialScan={false} mergeMove checkScreen={checkScreen} {...props} />
 );
+
+/** The way in, which carries on to the lesson and the job once a code is typed. */
+const door = (props: AfterTheDemoAppProps = {}) => <AfterTheDemoApp mergeMove checkScreen={checkScreen} {...props} />;
 
 const OWNER = "19785550101";
 const MANAGER = "19785550102";
@@ -56,12 +60,12 @@ const partWay = (by: string) => ({
 const steps = (props: Partial<PickThenStatusProps>) => <PickThenStatus persist={false} initialLog={partWay("u-fd-lyn")} initialPicks={PICKS} {...props} />;
 
 export const PHONE_SCREENS = {
-    whole: () => <AfterTheDemoApp mergeMove checkScreen={checkScreen} />,
-    door: () => <PhoneSignIn />,
-    "door-code": () => <PhoneSignIn state="code" number={CHECK_MOVE} />,
-    "door-wrong": () => <PhoneSignIn state="wrong-code" number={CHECK_MOVE} />,
+    whole: () => door(),
+    door: () => door(),
+    "door-code": () => door({ initialDoor: "code", initialNumber: CHECK_MOVE }),
+    "door-wrong": () => door({ initialDoor: "wrong-code", initialNumber: CHECK_MOVE }),
     "door-locked": () => <PhoneSignIn state="locked" number={CHECK_MOVE} />,
-    "door-stranger": () => <PhoneSignIn state="not-on-list" number="19785550199" />,
+    "door-stranger": () => door({ initialDoor: "not-on-list", initialNumber: "19785550199" }),
 
     "owner-home": () => app(OWNER),
     "owner-people": () => app(OWNER, { open: "people" }),

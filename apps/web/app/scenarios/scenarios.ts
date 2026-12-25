@@ -81,8 +81,8 @@ const PHONE: ScenarioPerson[] = [
         scenarios: screens([
             ["whole", "Start to finish", "Pick a sample number, type any six digits, take the lesson and land on the job. This one remembers what you do."],
             ["door", "Sign in", "The first page: what the app is, and a box for a mobile number."],
-            ["door-code", "Type the code", "The text has gone out. Six digits, and a way to change the number."],
-            ["door-wrong", "Wrong code", "The code does not match."],
+            ["door-code", "Type the code", "The text has gone out. In the prototype, any six digits work."],
+            ["door-wrong", "Wrong code", "What a code that does not match looks like. Type any other six digits to get in."],
             ["door-locked", "Too many tries", "A pause, and who to ask.", "stop"],
             ["door-stranger", "Not on the list", "A number the salon has not added is turned away before any text is sent.", "stop"],
         ]),
