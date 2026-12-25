@@ -70,6 +70,8 @@ const COLORS = ["Funny Bunny", "Bubble Bath", "Big Apple Red"];
 const searchFor = (words: string) => {
     if (/collections/.test(words)) return "Pedicure";
     if (/tip set/.test(words)) return "Almond";
+    // DND is a brand, and a stretch of the polish wall.
+    if (/find a (brand|shelf or bin)/.test(words)) return "DND";
     if (/search by color name or code/.test(words) && window.location.pathname.endsWith("/insights")) return "Pink";
     const list = /color|polish/.test(words) ? COLORS : SEARCHES;
     const shown = (document.querySelector("main") ?? document.body).innerText.toLowerCase();

@@ -13,7 +13,7 @@ import type { Move } from "../08-dec-23-count-by-room/weekly-log";
 import { card, primaryButton, quietButton } from "../09-dec-24-four-jobs/parts";
 import { foundNone, sparesLeft } from "../11-dec-24-after-the-demo/boxes";
 import type { BoxLine } from "../11-dec-24-after-the-demo/boxes";
-import { boxLinesOf } from "./quiet-row";
+import { RemoveButton, boxLinesOf } from "./quiet-row";
 
 /**
  * An exploration for the "Check and move" round of Dec 24, not a component of the app.
@@ -130,6 +130,7 @@ export const MoveList = ({
     moves,
     selected,
     onSelect,
+    onRemove,
 }: {
     things: MoveThing[];
     location: LocationId;
@@ -137,6 +138,8 @@ export const MoveList = ({
     /** The keys of the sources that are ticked. */
     selected: string[];
     onSelect: (keys: string[]) => void;
+    /** Take a thing off the picks. */
+    onRemove?: (id: string) => void;
 }) => (
     <ul className={card}>
         {things.map((thing) => {
@@ -152,26 +155,33 @@ export const MoveList = ({
                     : thing.home;
             return (
                 <li key={thing.id} className={cx("border-b border-secondary last:border-b-0", on && "bg-brand-primary")}>
-                    <AriaButton
-                        isDisabled={open.length === 0}
-                        aria-pressed={on}
-                        aria-label={`${on ? "Leave" : "Move"} ${thing.item.name}`}
-                        onPress={() => onSelect(on ? others : [...others, open[0]?.key ?? ""])}
-                        className={cx(
-                            "flex w-full items-center gap-3 px-3 py-2.5 text-left outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2",
-                            open.length === 0 ? "cursor-not-allowed opacity-60" : "cursor-pointer",
-                            !on && open.length > 0 && "hover:bg-primary_hover",
+                    <div className="flex items-center">
+                        <AriaButton
+                            isDisabled={open.length === 0}
+                            aria-pressed={on}
+                            aria-label={`${on ? "Leave" : "Move"} ${thing.item.name}`}
+                            onPress={() => onSelect(on ? others : [...others, open[0]?.key ?? ""])}
+                            className={cx(
+                                "flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 text-left outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2",
+                                open.length === 0 ? "cursor-not-allowed opacity-60" : "cursor-pointer",
+                                !on && open.length > 0 && "hover:bg-primary_hover",
+                            )}
+                        >
+                            <span className={cx(tick, on ? "bg-brand-solid text-white" : "ring-2 ring-primary ring-inset")}>
+                                {on && <Check className="size-5" aria-hidden="true" />}
+                            </span>
+                            <ItemThumb item={thing.item} size="md" />
+                            <span className="min-w-0 flex-1">
+                                <span className="line-clamp-2 text-md font-medium">{titleOf(thing.item)}</span>
+                                <span className="block truncate text-sm text-tertiary">{where}</span>
+                            </span>
+                        </AriaButton>
+                        {onRemove && (
+                            <span className="pr-3">
+                                <RemoveButton name={thing.item.name} onPress={() => onRemove(thing.id)} />
+                            </span>
                         )}
-                    >
-                        <span className={cx(tick, on ? "bg-brand-solid text-white" : "ring-2 ring-primary ring-inset")}>
-                            {on && <Check className="size-5" aria-hidden="true" />}
-                        </span>
-                        <ItemThumb item={thing.item} size="md" />
-                        <span className="min-w-0 flex-1">
-                            <span className="line-clamp-2 text-md font-medium">{titleOf(thing.item)}</span>
-                            <span className="block truncate text-sm text-tertiary">{where}</span>
-                        </span>
-                    </AriaButton>
+                    </div>
                     {on && boxes.length > 1 && (
                         <div className="flex flex-wrap items-center gap-2 pr-3 pb-3 pl-[3.75rem]">
                             {boxes.map((s) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { ReverseLeft, SwitchHorizontal01 } from "@untitledui/icons";
+import { ReverseLeft, SwitchHorizontal01, XClose } from "@untitledui/icons";
 import { Button as AriaButton } from "react-aria-components";
 import { FillGlyph } from "@/components/meraki/fill-level-picker";
 import { ItemThumb } from "@/components/meraki/item-thumb";
@@ -46,7 +46,20 @@ export interface FlagRowProps {
     location?: LocationId;
     /** Name the chosen sign under it, in place of a key at the top of the page. */
     labelUnder?: boolean;
+    /** Take the thing off the list it is on: a cross at the end of its first line. */
+    onRemove?: () => void;
 }
+
+/** Take a picked thing off again. The name is for a screen reader: beside its row, the cross is enough. */
+export const RemoveButton = ({ name, onPress }: { name: string; onPress: () => void }) => (
+    <AriaButton
+        aria-label={`Remove ${name}`}
+        onPress={onPress}
+        className="-mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-fg-quaternary outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover hover:text-fg-secondary focus-visible:outline-2"
+    >
+        <XClose className="size-5" aria-hidden="true" />
+    </AriaButton>
+);
 
 export type Sign = FlagLevel | "missing";
 export const SIGNS: Sign[] = [...FLAG_LEVELS, "missing"];
@@ -232,6 +245,7 @@ const Row = ({
     by = "",
     location = "lynnfield",
     labelUnder = false,
+    onRemove,
     canFlag,
     canMove,
 }: FlagRowProps & { canFlag: boolean; canMove: boolean }) => {
@@ -278,6 +292,7 @@ const Row = ({
                     )}
                     {flag && where === "flagged" && sub && <p className="truncate text-sm text-tertiary">{sub}</p>}
                 </div>
+                {onRemove && <RemoveButton name={item.name} onPress={onRemove} />}
             </div>
             {(canFlag || boxes.length > 0) && (
                 <div className="mt-2.5 pl-13">

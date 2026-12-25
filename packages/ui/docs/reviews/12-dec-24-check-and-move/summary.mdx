@@ -42,17 +42,33 @@ The third version, and the one to react to first.
     { title: "A room, two picked", text: "The plus turns into a tick, and the bar at the foot counts.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Picked"), label: "Open" },
     { title: "Search", text: "The row turns into a field, with “Cancel” to bring it back.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Search"), label: "Open" },
     { title: "The filter sheet", text: "Show only, room, shelf or bin, kind and brand.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Filters"), label: "Open" },
+    { title: "Brands", text: "A page of its own: find by name, or sort by letter or by product type.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Brands"), label: "Open" },
     { title: "Filters on", text: "The button counts them and a line under the row names them.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Filtered"), label: "Open" },
     { title: "Part way through a week", text: "What is already flagged shows its sign, and a cart opens the week’s list.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Week"), label: "Open" },
     { title: "Step 2 · status", text: "Only what was picked, each with its bar of signs. Nothing about moving.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Status"), label: "Open" },
     { title: "Step 2 · move", text: "The other side of the switch: the same things to tick. A color says which finish.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Move"), label: "Open" },
     { title: "Move to", text: "One destination for what is ticked: its own place, or a room and a shelf.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Move To"), label: "Open" },
-    { title: "Step 3 · review", text: "Everything in the check, read only: each sign, what was moved, and what was left with no sign. “Send” is at the foot.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review"), label: "Open" },
+    { title: "Step 3 · review", text: "Everything in the check: each sign, what was moved, and what was left with no sign. A cross takes a thing off, and “Send” is at the foot.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review"), label: "Open" },
     { title: "Nothing to send", text: "No sign given and nothing moved: the button says so and stays off.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review Empty"), label: "Open" },
     { title: "Sent", text: "The receipt: that it went, what was in it, who it went to and when.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Sent"), label: "Open" },
     { title: "The week’s list", text: "Opened from the receipt, the cart or the menu, with “New” on what was just added.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Done"), label: "Open" },
   ]}
 />
+
+## Added on Dec 25
+
+Three things came back from trying the third version in the prototype.
+
+<DocTable
+  columns={["What was asked", "What changed", "Try it"]}
+  rows={[
+    ["“Why can’t I delete my selections?”", "Every picked thing has a cross in step 2 and on the review, and “Clear all” takes off the lot. A sign given in this check goes with it; a sign from earlier in the week stays. “Undo” shows for eight seconds.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review")}>Review</DocLink>],
+    ["“We need a review screen.”", "Somebody who only moves stock was still on the second version, which has none. They now have the same steps with no signs: pick, say where it goes, review, send. Their list opens on the colors waiting for a bottle.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Mover Review")}>Only moves</DocLink>],
+    ["The brand drop-down should be a page of its own, by letter or by type of beauty product.", "Brand and “Shelf or bin” open as a full page over the filters. Brands have a field to find one, letters as headings, and a switch to “Product type”. A brand with several types is under each, and choosing it there keeps that type only.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Brands")}>Brands</DocLink>],
+  ]}
+/>
+
+The product types are eleven plain names over the catalog’s own categories. “No type yet” holds what the spreadsheet has not filed. Aprés was in the list twice, with and without its accent, and is now one brand.
 
 ## What the third version changes
 
@@ -67,7 +83,7 @@ The third version, and the one to react to first.
     ["Moving meant one thing only: a bottle from its back-stock box to the wall.", "Anything picked can be moved. A color with spares comes out of its box, one bottle for each finish ticked; anything else is taken from the place it is kept.", "The destination was never said before, because there was only one. Now it is chosen and shown."],
     ["A scanned thing opened a card with its signs.", "A scanned thing is added to the picks, and the scanner stays open for the next one. A shelf label sets the room and the shelf.", "Scanning is another way to pick, so it ends in the same step 2."],
     ["The cart counted by sign as each was tapped.", "The bar at the foot counts what is picked and says “Next”. Once the week has flags, a cart beside it opens the week’s list.", "In step 1 nothing is flagged yet, so the bar counts picks."],
-    ["“Done” closed step 2 and opened the week’s list. Nothing said the check had gone anywhere.", "Step 2 ends in “Review”: everything in the check on one page, read only, with “Send” at the foot. Then a receipt: “Sent”, how many were flagged and moved, who it went to, who sent it and when. The week’s list is one tap from the receipt.", "A person who has finished wants to be told it arrived. The review is a last look before it goes, and the only place “Send” is."],
+    ["“Done” closed step 2 and opened the week’s list. Nothing said the check had gone anywhere.", "Step 2 ends in “Review”: everything in the check on one page, with “Send” at the foot. Then a receipt: “Sent”, how many were flagged and moved, who it went to, who sent it and when. The week’s list is one tap from the receipt.", "A person who has finished wants to be told it arrived. The review is a last look before it goes, and the only place “Send” is."],
   ]}
 />
 
@@ -174,7 +190,7 @@ These were not asked for. Each is a guess to react to. The first seventeen are i
     ["A picked thing left with no sign is left off the list.", "It counts as fine. The review lists it under “No sign” so it is seen before sending.", "Ask for a sign on every pick before “Send”."],
     ["The receipt names who the check went to.", "“Sent” with no name leaves the question of who has it. The name is the manager of that salon who can build orders.", "Say “whoever builds the order”, as the week’s list does."],
     ["A check with no sign and nothing moved cannot be sent.", "There is nothing in it. The button reads “Nothing to send”.", "Let it go as “All fine”, so the manager knows the room was looked at."],
-    ["The review cannot be changed in place.", "It has “Back” to step 2, where the signs and “Undo” already are. One place to change a thing.", "Let a sign be tapped on the review itself."],
+    ["The review can take a thing off, but not change its sign.", "Taking off is the last thing somebody wants before “Send”. Signs are one tap back, on “Back”.", "Let a sign be tapped on the review itself."],
     ["“The same for all” sits above the picks in step 2.", "A shelf where everything is low is one tap. “Half” skips colors, and says so.", "Leave it out and keep step 2 to one tap for each thing."],
     ["The list shows forty things at a time, with “Show more”.", "With no room chosen there are more than a thousand colors.", "Open on a room, as the second version did."],
     ["The phone app in this round still opens the second version.", "The steps are shown by themselves until one version is chosen.", "Swap the steps into the app."],

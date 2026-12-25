@@ -12,7 +12,6 @@ import { MoveStock } from "../../../../packages/ui/docs/reviews/11-dec-24-after-
 import { PeopleList } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/people-list";
 import { PhoneSignIn } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/phone-sign-in";
 import { VendorLists } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/vendor-lists";
-import { CheckAndMove } from "../../../../packages/ui/docs/reviews/12-dec-24-check-and-move/check-and-move";
 import { PickThenStatus } from "../../../../packages/ui/docs/reviews/12-dec-24-check-and-move/pick-then-status";
 import type { PickThenStatusProps } from "../../../../packages/ui/docs/reviews/12-dec-24-check-and-move/pick-then-status";
 
@@ -24,15 +23,12 @@ import type { PickThenStatusProps } from "../../../../packages/ui/docs/reviews/1
  */
 
 /**
- * The newest check: pick, then status. It has no version for somebody who only moves stock, so
- * that person gets the version before it, which does.
+ * The newest check: pick, say what it is or where it goes, review, send. Somebody who only moves
+ * stock has the same steps with no signs.
  */
-const checkScreen = ({ canFlag, canMove, location, persist, initialLog, checker, onMenu, onOrder, initialScan }: CheckScreenProps) =>
-    canFlag ? (
-        <PickThenStatus {...{ location, persist, initialLog, checker, onMenu, onOrder, canMove }} />
-    ) : (
-        <CheckAndMove {...{ location, persist, initialLog, checker, onMenu, onOrder, canFlag, canMove, initialScan }} />
-    );
+const checkScreen = ({ canFlag, canMove, location, persist, initialLog, checker, onMenu, onOrder }: CheckScreenProps) => (
+    <PickThenStatus {...{ location, persist, initialLog, checker, onMenu, onOrder, canFlag, canMove }} />
+);
 
 const app = (person: string, props: Partial<FiveJobsAppProps> = {}) => (
     <FiveJobsApp persist={false} initialLog={sampleLogWithMoves()} phone={person} initialScan={false} mergeMove checkScreen={checkScreen} {...props} />
@@ -58,6 +54,17 @@ const partWay = (by: string) => ({
     rooms: {},
 });
 const steps = (props: Partial<PickThenStatusProps>) => <PickThenStatus persist={false} initialLog={partWay("u-fd-lyn")} initialPicks={PICKS} {...props} />;
+
+/** A mop that went from the closet to the wax room: what the mover's review and receipt show. */
+const MOVED = {
+    id: "sample/mop",
+    itemId: "sup-swiffer-wet-jet",
+    result: "moved" as const,
+    what: "",
+    from: "Cleaning closet",
+    to: "Wax room",
+};
+const mover = (props: Partial<PickThenStatusProps>) => steps({ canFlag: false, checker: "u-tech-1", initialStep: "status", ...props });
 
 export const PHONE_SCREENS = {
     whole: () => door(),
@@ -103,6 +110,8 @@ export const PHONE_SCREENS = {
     "both-move": () => steps({ initialStep: "status", initialTab: "move", initialMoving: ["pol-opi-wh02"] }),
     "both-move-to": () =>
         steps({ initialStep: "status", initialTab: "move", initialMoving: ["pol-opi-wh02", "sup-swiffer-wet-jet"], initialDestination: true }),
+    "both-filters": () => steps({ initialStep: "pick", initialSheet: true }),
+    "both-brands": () => steps({ initialStep: "pick", initialSheet: true, initialList: "brand" }),
     "both-review": () => steps({ initialStep: "review" }),
     "both-sent": () => steps({ initialStep: "sent" }),
     "both-nothing": () => steps({ initialLog: undefined, initialStep: "review" }),
@@ -125,6 +134,9 @@ export const PHONE_SCREENS = {
     "move-lesson": () => <FirstDay name="Sam" jobs={[]} topics={["move"]} tutorials={LESSONS} />,
     "move-practice": () => <FirstDay name="Sam" jobs={[]} topics={["move"]} tutorials={LESSONS} initialStage="practice" initialPractice={1} />,
     "move-open": () => app(MOVE),
+    "move-where": () => mover({}),
+    "move-review": () => mover({ initialStep: "review", initialSent: [MOVED] }),
+    "move-sent": () => mover({ initialStep: "sent", initialSent: [MOVED] }),
     "move-scanned": () => <MoveStock persist={false} initialLog={sampleLogWithMoves()} person="u-tech-1" initialScanItem="pol-opi-pk01" />,
     "move-menu": () => app(MOVE, { initialMenu: true }),
 

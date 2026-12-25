@@ -44,6 +44,8 @@ export const PhonePicked: Story = {
 export const PhoneSearch: Story = { name: "Phone · 1 · search", args: { ...empty, initialQuery: "bunny", initialPicks: picks.slice(0, 2) } };
 /** The filter sheet. */
 export const PhoneFilters: Story = { name: "Phone · 1 · filters", args: { ...empty, initialFilters: { room: "Supply Closet" }, initialSheet: true } };
+/** The long list of brands, as a page of its own: a field to find one, and two ways to sort. */
+export const PhoneBrands: Story = { name: "Phone · 1 · brands", args: { ...empty, initialSheet: true, initialList: "brand" } };
 /** Filters on: the button counts them, and the line under the row names them. */
 export const PhoneFiltered: Story = {
     name: "Phone · 1 · filters on",
@@ -74,7 +76,7 @@ export const PhoneMoveTo: Story = {
         initialDestination: true,
     },
 };
-/** Everything in this check, read only, with "Send" at the foot. */
+/** Everything in this check. A cross takes a thing off, and "Send" is at the foot. */
 export const PhoneReview: Story = { name: "Phone · 3 · review", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "review" } };
 /** Nothing has a sign and nothing was moved: there is nothing to send. */
 export const PhoneReviewEmpty: Story = { name: "Phone · 3 · nothing to send", args: { persist: false, initialPicks: picks, initialStep: "review" } };
@@ -82,3 +84,24 @@ export const PhoneReviewEmpty: Story = { name: "Phone · 3 · nothing to send", 
 export const PhoneSent: Story = { name: "Phone · 4 · sent", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "sent" } };
 /** The week's list, with what was just added marked. Opened from the receipt, the cart or the menu. */
 export const PhoneDone: Story = { name: "Phone · the week’s list", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "done" } };
+
+/** Somebody who only moves stock: the same steps, no signs. */
+const mover = { persist: false, canFlag: false, checker: "u-tech-1" };
+/** Their list opens on the flagged colors that have a spare in a box. */
+export const PhoneMoverPick: Story = { name: "Phone · only moves · 1 · pick", args: { ...mover, initialLog: sampleLogWithMoves() } };
+/** What they picked, ticked already: "Where to" is one tap away. */
+export const PhoneMoverWhere: Story = {
+    name: "Phone · only moves · 2 · where to",
+    args: { ...mover, initialLog: partWay, initialPicks: picks, initialStep: "status" },
+};
+/** What moved, with "Undo", and what did not, with a cross. */
+export const PhoneMoverReview: Story = {
+    name: "Phone · only moves · 3 · review",
+    args: {
+        ...mover,
+        initialLog: partWay,
+        initialPicks: picks,
+        initialStep: "review",
+        initialSent: [{ id: "sample/mop", itemId: "sup-swiffer-wet-jet", result: "moved", what: "", from: "Cleaning closet", to: "Wax room" }],
+    },
+};
