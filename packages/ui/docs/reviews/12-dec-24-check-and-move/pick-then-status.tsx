@@ -1,7 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronLeft, FilterLines, Menu01, Plus, Scan, SearchLg, ShoppingCart01, SwitchHorizontal01, XClose } from "@untitledui/icons";
+import {
+    ArrowRight,
+    Check,
+    CheckCircle,
+    ChevronLeft,
+    ChevronRight,
+    FilterLines,
+    Menu01,
+    Plus,
+    Scan,
+    SearchLg,
+    Send01,
+    ShoppingCart01,
+    SwitchHorizontal01,
+    XClose,
+} from "@untitledui/icons";
 import { Button as AriaButton, Dialog as AriaDialog, Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { SampleDataNote } from "@/components/meraki/app-shell";
@@ -10,6 +25,7 @@ import { ItemThumb } from "@/components/meraki/item-thumb";
 import { DEMO_CODES, describeCode, lookupCode } from "@/components/meraki/scan-lookup";
 import { locations, users } from "@/data/inventory";
 import type { Item, ItemKind, LocationId } from "@/data/types";
+import { can } from "@/engine/permissions";
 import { stockStatus } from "@/engine/stock";
 import { cx } from "@/utils/cx";
 import { AppMenu, initialsOf } from "../08-dec-23-count-by-room/app-menu";
@@ -34,7 +50,13 @@ import type { Sign } from "./quiet-row";
  *    and picking is all this step does.
  * 2. Only the things picked, under a switch with two sides. "Status" is the bar of signs for each
  *    thing, and one bar that sets them all. "Move" is the same things as a list to tick, then one
- *    destination for what is ticked. The two never share a row. "Done" opens the week's list.
+ *    destination for what is ticked. The two never share a row.
+ * 3. Review. Everything picked, read only: the sign each thing was given, what was left with no sign, and
+ *    what was moved. "Send" is here and nowhere else.
+ * 4. The receipt: that it was sent, what was in it, who it went to and when. The week's list is one tap away.
+ *
+ * A sign is still written to the week as it is tapped, so nothing is lost when the phone is put down.
+ * "Send" is the moment the person who orders is told. Nothing is sent to anyone in this exploration.
  */
 
 /** Everything that narrows the list, apart from the words typed. */
@@ -92,7 +114,7 @@ export interface PickThenStatusProps {
     /** Things already picked: their ids. */
     initialPicks?: string[];
     /** Open on this step. */
-    initialStep?: "pick" | "status" | "done";
+    initialStep?: "pick" | "status" | "review" | "sent" | "done";
     /** In step 2, open on this side of the switch. */
     initialTab?: "status" | "move";
     /** In step 2, things already ticked for moving: their ids. */
@@ -116,6 +138,7 @@ const chip =
 const chipOn = "bg-brand-solid text-white";
 const chipOff = "bg-primary text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover";
 const dot = "rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold tabular-nums";
+const pill = "flex shrink-0 items-center gap-1.5 rounded-full py-1 pr-2.5 pl-2 text-sm leading-none font-semibold whitespace-nowrap";
 export const PickThenStatus = ({
     location = "lynnfield",
     persist = true,
@@ -185,6 +208,8 @@ export const PickThenStatus = ({
     const [destOpen, setDestOpen] = useState(initialDestination);
     const [sent, setSent] = useState<Sent[]>([]);
     const [moveNote, setMoveNote] = useState("");
+    // When this check was sent. A story that opens on the receipt has no tap to take the time from.
+    const [sentAt, setSentAt] = useState<string | null>(null);
     const serial = useRef(0);
     const user = people.find((u) => u.id === checker) ?? users.find((u) => u.id === checker) ?? people[0];
     const fieldRef = useRef<HTMLInputElement>(null);
@@ -215,7 +240,19 @@ export const PickThenStatus = ({
 
     const flaggedIds = Object.keys(log.flags);
     const signOf = (id: string): Sign | undefined => (log.flags[id] ? (log.flags[id]?.missing ? "missing" : log.flags[id]?.level) : undefined);
-    const set = picks.filter((id) => log.flags[id]).length;
+    const flaggedPicks = picks.filter((id) => log.flags[id] && entryOf.has(id));
+    const plainPicks = picks.filter((id) => !log.flags[id] && entryOf.has(id));
+    const set = flaggedPicks.length;
+    // Who the check goes to: the manager of this salon who builds the order, or anyone else here who can.
+    const orderer =
+        people.find((u) => u.id !== checker && u.role === "manager" && can(u, "orders.create", location)) ??
+        people.find((u) => u.id !== checker && can(u, "orders.create", location));
+    const sentWhen =
+        sentAt ??
+        flaggedPicks
+            .map((id) => log.flags[id]?.at ?? "")
+            .sort()
+            .pop();
 
     const things: MoveThing[] = picks.flatMap((id) => {
         const e = entryOf.get(id);
@@ -323,6 +360,42 @@ export const PickThenStatus = ({
     const draftBrands = draft
         ? [...new Set(entries.filter((e) => draft.room === "all" || e.room === draft.room).map((e) => e.brand))].filter(Boolean).sort()
         : [];
+
+    const itemOf = new Map(things.map((t) => [t.id, t.item]));
+    const sum = [set > 0 && `${set} flagged`, sent.length > 0 && `${sent.length} moved`].filter(Boolean).join(" and ");
+    // What this check holds, read only: the review shows it before it goes, the receipt after.
+    const contents = (
+        <>
+            {flaggedPicks.length > 0 && (
+                <section aria-label="Flagged">
+                    <h3 className={cx(heading, "mb-2")}>Flagged {flaggedPicks.length}</h3>
+                    <ul className={card}>
+                        {flaggedPicks.map((id) => {
+                            const e = entryOf.get(id);
+                            const sign = signOf(id);
+                            if (!e || !sign) return null;
+                            return (
+                                <li key={id} className="flex items-center gap-3 border-b border-secondary px-4 py-2.5 last:border-b-0">
+                                    <ItemThumb item={e.item} size="md" />
+                                    <div className="min-w-0 flex-1">
+                                        <p className="line-clamp-2 text-md font-medium">{titleOf(e.item)}</p>
+                                        <p className="truncate text-sm text-tertiary">
+                                            {e.roomLabel} · {e.placeLabel}
+                                        </p>
+                                    </div>
+                                    <span className={cx(pill, signOn[sign])}>
+                                        <LevelSign sign={sign} className="h-4 w-3" />
+                                        {SIGN_LABEL[sign]}
+                                    </span>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            )}
+            <SentList sent={sent} items={itemOf} />
+        </>
+    );
 
     return (
         <div className="flex min-h-dvh flex-col bg-secondary font-body text-primary">
@@ -635,7 +708,7 @@ export const PickThenStatus = ({
                                 </p>
                             )}
                             <MoveList things={things} location={location} moves={moves} selected={ticked} onSelect={setMoving} />
-                            <SentList sent={sent} items={new Map(things.map((t) => [t.id, t.item]))} onUndo={undoSent} />
+                            <SentList sent={sent} items={itemOf} onUndo={undoSent} />
                             <SampleDataNote className="mt-auto">
                                 An exploration. A bottle taken from a box is counted against that box for the week. Where a thing was moved to is shown on this
                                 screen only: nothing stores a destination yet.
@@ -645,7 +718,82 @@ export const PickThenStatus = ({
                 </main>
             )}
 
-            {/* After "Done": the week's list, with what was just added in it. */}
+            {/* Step 3: everything in this check, read only, before it goes. */}
+            {step === "review" && (
+                <main aria-label="Review" className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
+                    <div className="bg-primary px-4 pt-4 pb-4">
+                        <h2 className="text-display-xs font-semibold">Review</h2>
+                        <p className="mt-1 text-md text-secondary">
+                            {sum === ""
+                                ? "Nothing to send yet. Go back and give a thing its sign."
+                                : orderer
+                                  ? `Look it over, then send it to ${whoOf(orderer.id)}.`
+                                  : "Look it over, then send it."}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-4 p-4">
+                        {contents}
+                        {plainPicks.length > 0 && (
+                            <section aria-label="No sign">
+                                <h3 className={cx(heading, "mb-2")}>No sign {plainPicks.length}</h3>
+                                <ul className={card}>
+                                    {plainPicks.map((id) => {
+                                        const e = entryOf.get(id);
+                                        if (!e) return null;
+                                        return (
+                                            <li key={id} className="flex items-center gap-3 border-b border-secondary px-4 py-2.5 last:border-b-0">
+                                                <ItemThumb item={e.item} size="md" />
+                                                <div className="min-w-0 flex-1">
+                                                    <p className="line-clamp-2 text-md font-medium text-secondary">{titleOf(e.item)}</p>
+                                                    <p className="truncate text-sm text-tertiary">Left off: it counts as fine</p>
+                                                </div>
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </section>
+                        )}
+                    </div>
+                </main>
+            )}
+
+            {/* The receipt: it went, what was in it, who has it now. */}
+            {step === "sent" && (
+                <main aria-label="Sent" className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
+                    <div className="flex flex-col gap-2 bg-primary px-4 pt-6 pb-5" aria-live="polite">
+                        <CheckCircle className="size-10 text-fg-success-primary" aria-hidden="true" />
+                        <h2 className="text-display-xs font-semibold">Sent</h2>
+                        <p className="text-md text-secondary">
+                            {sum || "This check"} went to {orderer ? `${whoOf(orderer.id)}, who builds the order` : "whoever builds the order"}.
+                        </p>
+                        <p className="text-sm text-tertiary">
+                            {whoOf(checker)}
+                            {sentWhen && ` · ${whenOf(sentWhen)}`}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-4 p-4">
+                        {contents}
+                        <AriaButton
+                            onPress={() => {
+                                setStep("done");
+                                top();
+                            }}
+                            className={cx(
+                                card,
+                                "flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 text-left text-md font-semibold outline-focus-ring transition duration-100 ease-linear hover:bg-primary_hover focus-visible:outline-2",
+                            )}
+                        >
+                            <ShoppingCart01 className="size-5 shrink-0 text-fg-tertiary" aria-hidden="true" />
+                            <span className="min-w-0 flex-1">This week’s list</span>
+                            <span className={cx(dot, "bg-warning-solid text-ink")}>{flaggedIds.length}</span>
+                            <ChevronRight className="size-5 shrink-0 text-fg-quaternary" aria-hidden="true" />
+                        </AriaButton>
+                        <p className="text-sm text-tertiary">This is a prototype. Nothing is sent to anyone yet.</p>
+                    </div>
+                </main>
+            )}
+
+            {/* The week's list, with what was just added in it. */}
             {step === "done" && (
                 <main aria-label="Flagged this week" className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
                     <div className="bg-primary px-4 pt-4 pb-4">
@@ -687,7 +835,7 @@ export const PickThenStatus = ({
                                 </section>
                             );
                         })}
-                        <SentList sent={sent} items={new Map(things.map((t) => [t.id, t.item]))} />
+                        <SentList sent={sent} items={itemOf} />
                     </div>
                 </main>
             )}
@@ -759,26 +907,64 @@ export const PickThenStatus = ({
                             ) : (
                                 <AriaButton
                                     onPress={() => {
-                                        setStep("done");
+                                        setStep("review");
                                         top();
                                     }}
                                     className={cx(primaryButton, "min-h-14 flex-1 rounded-2xl")}
                                 >
-                                    <Check className="size-5" aria-hidden="true" />
-                                    Done
+                                    Review
                                     {tab === "status" && (
                                         <span className={cx(dot, "bg-primary-solid text-white")}>
                                             {set} of {picks.length}
                                         </span>
                                     )}
+                                    <ArrowRight className="size-5" aria-hidden="true" />
                                 </AriaButton>
                             )}
                         </>
                     )}
-                    {step === "done" && (
+                    {step === "review" && (
                         <>
                             <AriaButton
                                 onPress={() => {
+                                    setStep("status");
+                                    top();
+                                }}
+                                className={cx(quietButton, "min-h-14 shrink-0 rounded-2xl pl-3")}
+                            >
+                                <ChevronLeft className="size-5" aria-hidden="true" />
+                                Back
+                            </AriaButton>
+                            <AriaButton
+                                isDisabled={sum === ""}
+                                onPress={() => {
+                                    setSentAt(new Date().toISOString());
+                                    setStep("sent");
+                                    top();
+                                }}
+                                className={cx(
+                                    sum === ""
+                                        ? "flex cursor-not-allowed items-center justify-center bg-secondary text-md font-medium text-tertiary ring-1 ring-secondary ring-inset"
+                                        : primaryButton,
+                                    "min-h-14 flex-1 rounded-2xl",
+                                )}
+                            >
+                                {sum === "" ? (
+                                    "Nothing to send"
+                                ) : (
+                                    <>
+                                        <Send01 className="size-5" aria-hidden="true" />
+                                        Send
+                                    </>
+                                )}
+                            </AriaButton>
+                        </>
+                    )}
+                    {(step === "done" || step === "sent") && (
+                        <>
+                            <AriaButton
+                                onPress={() => {
+                                    setSentAt(null);
                                     setPicks([]);
                                     setSkipped("");
                                     setMoving([]);

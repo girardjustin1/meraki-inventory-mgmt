@@ -47,7 +47,10 @@ The third version, and the one to react to first.
     { title: "Step 2 · status", text: "Only what was picked, each with its bar of signs. Nothing about moving.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Status"), label: "Open" },
     { title: "Step 2 · move", text: "The other side of the switch: the same things to tick. A color says which finish.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Move"), label: "Open" },
     { title: "Move to", text: "One destination for what is ticked: its own place, or a room and a shelf.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Move To"), label: "Open" },
-    { title: "Done", text: "The week’s list, with “New” on what was just added.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Done"), label: "Open" },
+    { title: "Step 3 · review", text: "Everything in the check, read only: each sign, what was moved, and what was left with no sign. “Send” is at the foot.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review"), label: "Open" },
+    { title: "Nothing to send", text: "No sign given and nothing moved: the button says so and stays off.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review Empty"), label: "Open" },
+    { title: "Sent", text: "The receipt: that it went, what was in it, who it went to and when.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Sent"), label: "Open" },
+    { title: "The week’s list", text: "Opened from the receipt, the cart or the menu, with “New” on what was just added.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Done"), label: "Open" },
   ]}
 />
 
@@ -63,7 +66,8 @@ The third version, and the one to react to first.
     ["A key to the four signs sat at the top of the page, and the word showed beside the name once a sign was tapped.", "No key. In step 2 the name of a sign is written under it when it is tapped: “Out”, “Low”, “Half”, “Can’t find”. The line beside the name says only who and when. “The same for all” shows its sign the same way when every pick carries it, and a second tap takes it off.", "The word is read where the tap was, and the page loses a line. The room for the word is kept under every bar, so a tap never moves the rows below."],
     ["Moving meant one thing only: a bottle from its back-stock box to the wall.", "Anything picked can be moved. A color with spares comes out of its box, one bottle for each finish ticked; anything else is taken from the place it is kept.", "The destination was never said before, because there was only one. Now it is chosen and shown."],
     ["A scanned thing opened a card with its signs.", "A scanned thing is added to the picks, and the scanner stays open for the next one. A shelf label sets the room and the shelf.", "Scanning is another way to pick, so it ends in the same step 2."],
-    ["The cart counted by sign as each was tapped.", "The bar at the foot counts what is picked and says “Next”. Once the week has flags, a cart beside it opens the week’s list. After “Done” the list shows by itself.", "In step 1 nothing is flagged yet, so the bar counts picks."],
+    ["The cart counted by sign as each was tapped.", "The bar at the foot counts what is picked and says “Next”. Once the week has flags, a cart beside it opens the week’s list.", "In step 1 nothing is flagged yet, so the bar counts picks."],
+    ["“Done” closed step 2 and opened the week’s list. Nothing said the check had gone anywhere.", "Step 2 ends in “Review”: everything in the check on one page, read only, with “Send” at the foot. Then a receipt: “Sent”, how many were flagged and moved, who it went to, who sent it and when. The week’s list is one tap from the receipt.", "A person who has finished wants to be told it arrived. The review is a last look before it goes, and the only place “Send” is."],
   ]}
 />
 
@@ -152,7 +156,7 @@ The decision from the round before stands: moving a bottle is a job a person can
 
 ## Choices made in these versions
 
-These were not asked for. Each is a guess to react to. The first fourteen are in the third version; the rest are from the two before it.
+These were not asked for. Each is a guess to react to. The first seventeen are in the third version; the rest are from the two before it.
 
 <DocTable
   columns={["Choice", "Why", "The other way"]}
@@ -166,8 +170,11 @@ These were not asked for. Each is a guess to react to. The first fourteen are in
     ["Picking a room far along the row moves the row with it.", "The picked chip has to be seen. Search and filters slide off to the left and come back with a swipe.", "Keep the three buttons still and scroll only the chips."],
     ["Scan is a third button in the row.", "The scanner is the fastest way to one bottle, and it picks like a tap on the plus does.", "Put it inside the search field, where it was."],
     ["Three “show only” filters.", "Each is a list somebody already wants: the likely ones, what is left to do, and what can be moved.", "Add “flagged more than once” or “on the last order” if those lists are asked for."],
-    ["A sign is saved the moment it is tapped in step 2.", "Nothing is lost if the phone is put down. “Done” only closes the step.", "Hold every answer until “Done”."],
-    ["A picked thing left with no sign is left off the list.", "It counts as fine, and the page says so.", "Ask for a sign on every pick before “Done”."],
+    ["A sign is saved the moment it is tapped in step 2.", "Nothing is lost if the phone is put down. “Send” is when the person who orders is told.", "Hold every answer until “Send”."],
+    ["A picked thing left with no sign is left off the list.", "It counts as fine. The review lists it under “No sign” so it is seen before sending.", "Ask for a sign on every pick before “Send”."],
+    ["The receipt names who the check went to.", "“Sent” with no name leaves the question of who has it. The name is the manager of that salon who can build orders.", "Say “whoever builds the order”, as the week’s list does."],
+    ["A check with no sign and nothing moved cannot be sent.", "There is nothing in it. The button reads “Nothing to send”.", "Let it go as “All fine”, so the manager knows the room was looked at."],
+    ["The review cannot be changed in place.", "It has “Back” to step 2, where the signs and “Undo” already are. One place to change a thing.", "Let a sign be tapped on the review itself."],
     ["“The same for all” sits above the picks in step 2.", "A shelf where everything is low is one tap. “Half” skips colors, and says so.", "Leave it out and keep step 2 to one tap for each thing."],
     ["The list shows forty things at a time, with “Show more”.", "With no room chosen there are more than a thousand colors.", "Open on a room, as the second version did."],
     ["The phone app in this round still opens the second version.", "The steps are shown by themselves until one version is chosen.", "Swap the steps into the app."],
@@ -189,8 +196,8 @@ These were not asked for. Each is a guess to react to. The first fourteen are in
 <DocTable
   columns={["Checked", "How"]}
   rows={[
-    ["Every view in this round at phone width", "All 29 opened in a browser at 390 pixels wide, with no errors."],
-    ["The taps", "In a browser, on the first version: a sign tapped and tapped again, “can’t find”, a bottle moved, a box found empty, and each taken back. On the second: a sign tapped and the cart counting it, a second storage place picked, and the cart opened. On the third: two things picked, a room chosen in the filter sheet, “Next”, one sign for both, and “Done”; then a color and a mop ticked and moved to a room, a bottle moved to its own place and taken back."],
+    ["Every view in this round at phone width", "All 32 opened in a browser at 390 pixels wide, with no errors."],
+    ["The taps", "In a browser, on the first version: a sign tapped and tapped again, “can’t find”, a bottle moved, a box found empty, and each taken back. On the second: a sign tapped and the cart counting it, a second storage place picked, and the cart opened. On the third: two things picked, a room chosen in the filter sheet, “Next”, one sign for both, and “Done”; then a color and a mop ticked and moved to a room, a bottle moved to its own place and taken back. On the ending: a bottle moved, “Review”, “Send”, the receipt, the week’s list opened from it, and “Check more”."],
     ["The rounds before", "Their views were opened again. One shared piece changed, the phone app from the round before, and its merged entry is switched on only in this round, so they read as they did."],
     ["Not checked", "A real phone, a real camera, or a member of staff. Whether the four signs are told apart at arm’s length. A tablet or a desk: this round is phone only."],
     ["Not redone", "The first-day lessons still show the row with word buttons. They are retaken once a row is chosen."],
@@ -207,6 +214,8 @@ These were not asked for. Each is a guess to react to. The first fourteen are in
     ["Is two steps faster than one page?", "Two steps means one more tap for each visit, and a short list to answer. If a checker flags one thing at a time, the one page may still be quicker. Only a try in a room settles it."],
     ["Which filters are used?", "Seven is a guess. Each one that nobody opens is a line of the sheet to take off."],
     ["Should checking and moving become one job?", "With one screen, two jobs may be one more thing to set for each person than the salon needs. If they merge, the People page loses a switch and the lesson for moving folds into the lesson for checking."],
+    ["What does “Send” do to a sign that was already saved?", "A sign is written to the week as it is tapped, so the week’s list shows it before “Send”. Either the list holds it back until it is sent, or “Send” is only the message that says a check is finished. Nothing is sent to anyone yet: the receipt says so."],
+    ["Who is told, and how?", "The receipt names one manager. If two people build orders, or the owner wants to know as well, it is a list. A text, a line in the app, or both is not decided."],
     ["Are the signs read without a key?", "The third version has none: a sign is named only after it is tapped. If a first tap is a guess, the first-day lesson has to teach the four signs."],
     ["What should “Status” show?", "Today it is how many are still to order and how many were refilled. If staff should see that an order went out, the order has to write back to the week."],
     ["Should the cart bar take whoever orders straight to the order?", "Today “Order” opens the list first, and “Build order” is at the foot of it: two taps. One tap skips the list."],

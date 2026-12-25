@@ -74,5 +74,11 @@ export const PhoneMoveTo: Story = {
         initialDestination: true,
     },
 };
-/** After "Done": the week's list, with what was just added marked. */
-export const PhoneDone: Story = { name: "Phone · done", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "done" } };
+/** Everything in this check, read only, with "Send" at the foot. */
+export const PhoneReview: Story = { name: "Phone · 3 · review", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "review" } };
+/** Nothing has a sign and nothing was moved: there is nothing to send. */
+export const PhoneReviewEmpty: Story = { name: "Phone · 3 · nothing to send", args: { persist: false, initialPicks: picks, initialStep: "review" } };
+/** After "Send": that it went, what was in it, and who has it now. */
+export const PhoneSent: Story = { name: "Phone · 4 · sent", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "sent" } };
+/** The week's list, with what was just added marked. Opened from the receipt, the cart or the menu. */
+export const PhoneDone: Story = { name: "Phone · the week’s list", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "done" } };
