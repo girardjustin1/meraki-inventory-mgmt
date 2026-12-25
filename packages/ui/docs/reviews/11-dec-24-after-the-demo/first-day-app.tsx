@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FirstDay } from "../10-dec-24-sign-in-and-first-day/first-day";
 import { FiveJobsApp } from "./five-jobs-app";
+import type { FiveJobsAppProps } from "./five-jobs-app";
 import { fourOnly, jobInfo } from "./jobs";
 import { LESSONS, lessonsFor } from "./lessons";
 import { personByPhone, samplePeople } from "./people";
@@ -27,7 +28,8 @@ type Stage = "door" | "lesson" | "app";
 /** A number that is on nobody's list, to see the door turn somebody away. */
 const STRANGER = "19785550199";
 
-export const AfterTheDemoApp = () => {
+/** A later round can hand over its own check screen. Left out, the app is as it was in this round. */
+export const AfterTheDemoApp = ({ mergeMove, checkScreen }: Pick<FiveJobsAppProps, "mergeMove" | "checkScreen"> = {}) => {
     const [people, setPeople] = useState<Person[]>(samplePeople);
     const [stage, setStage] = useState<Stage>("door");
     const [door, setDoor] = useState<DoorState>("default");
@@ -66,6 +68,8 @@ export const AfterTheDemoApp = () => {
                 people={people}
                 phone={me.phone}
                 onPeople={setPeople}
+                mergeMove={mergeMove}
+                checkScreen={checkScreen}
                 onShowHow={() => {
                     setAgain(true);
                     setStage("lesson");

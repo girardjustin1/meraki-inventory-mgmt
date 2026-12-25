@@ -66,6 +66,8 @@ export const ROUTES = {
     tasks: "/tasks",
     task: (id: string) => `/tasks/${id}`,
     more: "/more",
+    /** Prototype only: every person and what they can do, one click each. */
+    scenarios: "/scenarios",
     invite: (token: string) => `/invite/${token}`,
     signIn: "/sign-in",
     lock: "/lock",
@@ -341,6 +343,16 @@ export const AppShell = ({ activeUrl = "/", location = "lynnfield", onLocationCh
                                         </Select.Item>
                                     )}
                                 </Select>
+                            )}
+                            {switchViewer && (
+                                // "_top": the menu shows this app in a frame, and the link should leave the frame.
+                                <a
+                                    href={ROUTES.scenarios}
+                                    target="_top"
+                                    className="w-fit rounded-xs text-sm font-semibold text-brand-secondary outline-focus-ring hover:text-brand-secondary_hover focus-visible:outline-2 focus-visible:outline-offset-2"
+                                >
+                                    All scenarios
+                                </a>
                             )}
                         </div>
                     }
