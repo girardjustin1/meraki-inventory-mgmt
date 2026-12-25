@@ -20,7 +20,7 @@ import type { FlagLevel, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log
 import { card, primaryButton, quietButton } from "../09-dec-24-four-jobs/parts";
 import { DestinationSheet, MoveList, Picker, SentList, destinationLabel, heading, planMove, sourcesOf } from "./move-parts";
 import type { Destination, MoveThing, Sent, Source } from "./move-parts";
-import { LevelKey, LevelSign, QuietRowCheckOnly, SIGNS, SIGN_LABEL, boxLinesOf, recordBoxMove, takeBackBoxMove } from "./quiet-row";
+import { LevelSign, QuietRowCheckOnly, SIGNS, SIGN_LABEL, SignName, boxLinesOf, recordBoxMove, signOn, takeBackBoxMove } from "./quiet-row";
 import type { Sign } from "./quiet-row";
 
 /**
@@ -316,7 +316,15 @@ export const PickThenStatus = ({
     };
 
     // One answer for everything picked. A bottle of polish is there or it is not, so "half" skips the colors and says so.
+    // The sign every pick carries, when they all carry the same one: the bar for all of them shows it, and a second tap takes it off.
+    const first = picks.length > 0 ? signOf(picks[0] as string) : undefined;
+    const allSign = first && picks.every((id) => signOf(id) === first) ? first : undefined;
     const setAll = (sign: Sign) => {
+        if (sign === allSign) {
+            for (const id of picks) flag(id, undefined, checker);
+            setSkipped("");
+            return;
+        }
         let left = 0;
         for (const id of picks) {
             const item = entryOf.get(id)?.item;
@@ -576,28 +584,35 @@ export const PickThenStatus = ({
                         ) : (
                             <h2 className="text-display-xs font-semibold">How is each one?</h2>
                         )}
-                        {tab === "status" ? <LevelKey /> : <p className="text-md text-secondary">Tick what you are moving, then say where it goes.</p>}
+                        {tab === "move" && <p className="text-md text-secondary">Tick what you are moving, then say where it goes.</p>}
                     </div>
                     {tab === "status" && (
                         <div className="flex flex-col gap-4 p-4">
                             {picks.length > 1 && (
-                                <section aria-label="The same for all" className="flex flex-col gap-2">
+                                <section aria-label="The same for all" className="-mb-2 flex flex-col gap-2">
                                     <h3 className={heading}>The same for all {picks.length}</h3>
-                                    <div
-                                        role="group"
-                                        aria-label="Set all"
-                                        className="flex h-11 items-stretch overflow-hidden rounded-xl border border-primary bg-primary"
-                                    >
-                                        {SIGNS.map((sign) => (
-                                            <AriaButton
-                                                key={sign}
-                                                aria-label={`All ${SIGN_LABEL[sign].toLowerCase()}`}
-                                                onPress={() => setAll(sign)}
-                                                className="flex flex-1 cursor-pointer items-center justify-center border-l border-secondary text-fg-tertiary outline-focus-ring transition duration-100 ease-linear first:border-l-0 hover:bg-primary_hover hover:text-fg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2"
-                                            >
-                                                <LevelSign sign={sign} className="h-5 w-3.5" />
-                                            </AriaButton>
-                                        ))}
+                                    <div>
+                                        <div
+                                            role="group"
+                                            aria-label="Set all"
+                                            className="flex h-11 items-stretch overflow-hidden rounded-xl border border-primary bg-primary"
+                                        >
+                                            {SIGNS.map((sign) => (
+                                                <AriaButton
+                                                    key={sign}
+                                                    aria-label={`All ${SIGN_LABEL[sign].toLowerCase()}`}
+                                                    aria-pressed={sign === allSign}
+                                                    onPress={() => setAll(sign)}
+                                                    className={cx(
+                                                        "flex flex-1 cursor-pointer items-center justify-center border-l border-secondary outline-focus-ring transition duration-100 ease-linear first:border-l-0 focus-visible:outline-2 focus-visible:-outline-offset-2",
+                                                        sign === allSign ? signOn[sign] : "text-fg-tertiary hover:bg-primary_hover hover:text-fg-secondary",
+                                                    )}
+                                                >
+                                                    <LevelSign sign={sign} className="h-5 w-3.5" />
+                                                </AriaButton>
+                                            ))}
+                                        </div>
+                                        <SignName signs={SIGNS} current={allSign} />
                                     </div>
                                     {skipped && (
                                         <p className="text-sm text-tertiary" aria-live="polite">
@@ -621,6 +636,7 @@ export const PickThenStatus = ({
                                             week={week}
                                             by={checker}
                                             location={location}
+                                            labelUnder
                                         />
                                     );
                                 })}

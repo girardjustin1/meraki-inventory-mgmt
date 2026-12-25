@@ -44,6 +44,8 @@ export interface FlagRowProps {
     /** Who is holding the phone. */
     by?: string;
     location?: LocationId;
+    /** Name the chosen sign under it, in place of a key at the top of the page. */
+    labelUnder?: boolean;
 }
 
 export type Sign = FlagLevel | "missing";
@@ -81,12 +83,34 @@ export const LevelKey = ({ className }: { className?: string }) => (
     </ul>
 );
 
-const signOn: Record<Sign, string> = {
+/** The fill of a chosen sign. */
+export const signOn: Record<Sign, string> = {
     half: "bg-warning-secondary text-warning-primary",
     low: "bg-warning-solid text-ink",
     out: "bg-error-solid text-white",
     missing: "bg-primary-solid text-white",
 };
+
+const signInk: Record<Sign, string> = {
+    half: "text-warning-primary",
+    low: "text-warning-primary",
+    out: "text-error-primary",
+    missing: "text-primary",
+};
+
+/**
+ * The name of the chosen sign, written under it. The line keeps its height when nothing is chosen, so a tap never moves the rows below.
+ * It is for the eye only: each sign already carries its name for a screen reader.
+ */
+export const SignName = ({ signs, current }: { signs: Sign[]; current?: Sign }) => (
+    <p aria-hidden="true" data-sign-name className="mt-1 flex h-4 items-center text-sm leading-none font-semibold whitespace-nowrap">
+        {signs.map((sign) => (
+            <span key={sign} className={cx("flex min-w-0 flex-1 justify-center", signInk[sign])}>
+                {sign === current && SIGN_LABEL[sign]}
+            </span>
+        ))}
+    </p>
+);
 
 /** The boxes are read from the data once for each salon, not once for each row. */
 const boxesBySalon = new Map<LocationId, Map<string, BoxLine[]>>();
@@ -207,9 +231,12 @@ const Row = ({
     week,
     by = "",
     location = "lynnfield",
+    labelUnder = false,
     canFlag,
     canMove,
 }: FlagRowProps & { canFlag: boolean; canMove: boolean }) => {
+    // The sign is named under the bar, so the line beside the name only says who and when.
+    const under = labelUnder && canFlag;
     // A bottle of polish is there or it is not: "half" is for tubs, bags and packs.
     const signs = SIGNS.filter((s) => (s === "half" ? item.kind !== "polish" : s === "missing" ? cantFind : true));
     const current: Sign | undefined = flag ? (flag.missing ? "missing" : flag.level) : undefined;
@@ -221,7 +248,7 @@ const Row = ({
     // A bottle is fetched when its color is low on the wall, so the line waits for a flag. Found by name or scanned, it is there straight away.
     const boxes = canMove && week && (flag || where === "scan" || where === "find") ? boxLinesOf(location, item.id) : [];
     return (
-        <li className="border-b border-secondary px-4 py-3 last:border-b-0">
+        <li className={cx("border-b border-secondary px-4 last:border-b-0", under ? "pt-3 pb-2" : "py-3")}>
             <div className="flex items-center gap-3">
                 <ItemThumb item={item} size="md" />
                 <div className="min-w-0 flex-1">
@@ -230,10 +257,20 @@ const Row = ({
                         <p className="flex items-center gap-1.5 text-sm text-tertiary">
                             {!canFlag && <LevelSign sign={current} className="h-4 w-3 text-fg-secondary" />}
                             <span className="truncate">
-                                <span className={cx("font-semibold", current === "half" || current === "low" ? "text-warning-primary" : "text-error-primary")}>
-                                    {SIGN_LABEL[current]}
-                                </span>{" "}
-                                · {whoOf(flag.by)} · {whenOf(flag.at)}
+                                {!under && (
+                                    <>
+                                        <span
+                                            className={cx(
+                                                "font-semibold",
+                                                current === "half" || current === "low" ? "text-warning-primary" : "text-error-primary",
+                                            )}
+                                        >
+                                            {SIGN_LABEL[current]}
+                                        </span>{" "}
+                                        ·{" "}
+                                    </>
+                                )}
+                                {whoOf(flag.by)} · {whenOf(flag.at)}
                             </span>
                         </p>
                     ) : (
@@ -263,6 +300,7 @@ const Row = ({
                             ))}
                         </div>
                     )}
+                    {under && <SignName signs={signs} current={current} />}
                     {week &&
                         [...new Set(boxes.map((l) => l.box))].map((box) => {
                             const inBox = boxes.filter((l) => l.box === box);
