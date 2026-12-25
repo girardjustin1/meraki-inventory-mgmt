@@ -1,0 +1,208 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, StatusTag, docs, newStory } from "../../components";
+
+<Meta title="Reviews/Dec 24 · Check and move/Summary" />
+
+<Page>
+
+<Hero eyebrow="Review round" title="Dec 24 ·" accent="Check and move">
+  The check on a phone, tried three ways in one evening. The latest is two steps: pick what is low, then say how low. Search, filters, the scanner and the rooms share one row, and the signs are asked for once, on a short list.
+</Hero>
+
+<Lead>
+  The round before was opened on a phone the same evening, and the check did not hold up. Each thing had three word buttons and a fourth, full-width button under them, so a room read as a wall of buttons. Moving a bottle from its back-stock box was a second screen with its own entry in the menu. This round is three answers to try, each a reaction to the one before: a first version with the quieter row, a second that puts the rooms across the top and a cart at the foot of the page, and a third that splits the page in two steps, picking first and signs second. All three are here to compare, and the round before is left as it was.
+</Lead>
+
+<StatusTag status="in-review" />
+
+<Facts
+  items={[
+    { value: "2", label: "Steps in the latest version", note: "Pick, then status" },
+    { value: "1", label: "Row for search, filters, scan and rooms", note: "They were a key, a field and two rows of chips" },
+    { value: "1", label: "Bar for each thing", note: "It was two rows of buttons" },
+    { value: "0", label: "Words on the bar", note: "The word shows beside the name once a sign is tapped" },
+    { value: "1", label: "Menu entry for checking and moving", note: "They were two" },
+    { value: "1", label: "Page for rooms, places and things", note: "A room was a page of its own" },
+    { value: "2", label: "Jobs, still", note: "A person can be given one, the other, or both" },
+  ]}
+/>
+
+<Callout tone="note" title="What is real on this page">
+  These are explorations, not screens of the app. Rooms, shelves, items, box codes and the spares in each box are Meraki’s, from the spreadsheets as they were imported; the boxes cover Lynnfield only. The people are sample people, not Meraki staff. Flags and moves are kept in the browser and nowhere else. Nothing was tried on a real phone or with a member of staff.
+</Callout>
+
+## Start here: pick, then status
+
+The third version, and the one to react to first.
+
+<LinkCards
+  items={[
+    { title: "Try it", text: "Tap the plus on two or three things, then “Next”, then a sign for each.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Try It"), label: "Open" },
+    { title: "Step 1 · pick", text: "One row at the top: search, filters, scan, then the rooms. A plus on every thing.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Pick"), label: "Open" },
+    { title: "A room, two picked", text: "The plus turns into a tick, and the bar at the foot counts.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Picked"), label: "Open" },
+    { title: "Search", text: "The row turns into a field, with “Cancel” to bring it back.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Search"), label: "Open" },
+    { title: "The filter sheet", text: "Show only, room, shelf or bin, kind and brand.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Filters"), label: "Open" },
+    { title: "Filters on", text: "The button counts them and a line under the row names them.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Filtered"), label: "Open" },
+    { title: "Part way through a week", text: "What is already flagged shows its sign, and a cart opens the week’s list.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Week"), label: "Open" },
+    { title: "Step 2 · status", text: "Only what was picked, each with its bar of signs.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Status"), label: "Open" },
+    { title: "Done", text: "The week’s list, with “New” on what was just added.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Done"), label: "Open" },
+  ]}
+/>
+
+## What the third version changes
+
+<DocTable
+  columns={["The second version", "The third", "Why"]}
+  rows={[
+    ["One page did everything: find a thing, read its row, tap its sign.", "Two steps. Step 1 is a list with a plus on each row: tap what is low and nothing else. Step 2 lists only what was picked, each with its bar of signs.", "Picking needs no reading. The signs are asked for once, on a short list, where there were four small buttons on every row of a long one."],
+    ["A key, a find field and two rows of chips, stacked at the top.", "One row. Search, filters and scan are three round buttons that stay put; the rooms are chips beside them that scroll. Search opens in place of the row, with “Cancel”.", "Everything that narrows the list is in one place, and the list starts higher on the page."],
+    ["Storage places were a second row of chips.", "A filter sheet: show only (low at the last count, not flagged yet, has spares in a box), room, shelf or bin, kind and brand. The button counts the filters that are on, and a line under the row names them.", "The second row took a line of every page for something used now and then. A sheet has room for more ways to narrow."],
+    ["A scanned thing opened a card with its signs.", "A scanned thing is added to the picks, and the scanner stays open for the next one. A shelf label sets the room and the shelf.", "Scanning is another way to pick, so it ends in the same step 2."],
+    ["The cart counted by sign as each was tapped.", "The bar at the foot counts what is picked and says “Next”. Once the week has flags, a cart beside it opens the week’s list. After “Done” the list shows by itself.", "In step 1 nothing is flagged yet, so the bar counts picks."],
+  ]}
+/>
+
+## The filters
+
+<DocTable
+  columns={["Filter", "Narrows to", "Who it is for"]}
+  rows={[
+    ["Low at the last count", "What the last count had as low or out. It reads sample counts today.", "A checker who wants the likely ones first."],
+    ["Not flagged yet", "Everything except what is already on this week’s list.", "A checker picking up where somebody stopped."],
+    ["Has spares in a box", "Colors with bottles in a back-stock box.", "Whoever moves stock from a box to the wall."],
+    ["Room", "One of the five rooms. The same choice as the chips in the row.", "Everybody."],
+    ["Shelf or bin", "One storage place in the chosen room.", "Somebody standing at one shelf."],
+    ["Kind", "Supplies, polish or tips.", "Somebody doing only the wall, or only the closets."],
+    ["Brand", "One maker.", "Somebody checking one line of polish."],
+  ]}
+/>
+
+## The two versions before it
+
+<LinkCards
+  items={[
+    { title: "Try it", text: "Pick a room and tap a sign: the cart counts it. On the polish wall, flag a color and move a bottle for it.", href: newStory("Reviews/Dec 24 · Check and move/The row · signs for words", "Try It"), label: "Open" },
+    { title: "A room", text: "Its chip is picked, its storage places are the second row, and the cart counts what is flagged.", href: newStory("Reviews/Dec 24 · Check and move/The row · signs for words", "Phone Room Flagged"), label: "Open" },
+    { title: "The polish wall", text: "Many places, so the second row scrolls.", href: newStory("Reviews/Dec 24 · Check and move/The row · signs for words", "Phone Wall"), label: "Open" },
+    { title: "A color with a box", text: "Flagged low: its box, what the box should hold, and “Move 1”.", href: newStory("Reviews/Dec 24 · Check and move/The row · signs for words", "Phone Find Color"), label: "Open" },
+    { title: "The cart", text: "Everything flagged, by sign. Each thing keeps its bar, and the week’s moves are underneath.", href: newStory("Reviews/Dec 24 · Check and move/The row · signs for words", "Phone Flagged"), label: "Open" },
+    { title: "The cart, for whoever orders", text: "The same list, and “Build order” at the foot of it.", href: newStory("Reviews/Dec 24 · Check and move/The row · signs for words", "Phone Cart Order"), label: "Open" },
+    { title: "Scanned", text: "A bottle was read: its signs and its box, straight away.", href: newStory("Reviews/Dec 24 · Check and move/The row · signs for words", "Phone Scanned"), label: "Open" },
+    { title: "The menu", text: "Four entries for a manager where there were five.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Menu"), label: "Open" },
+  ]}
+/>
+
+## What the first two versions changed
+
+<DocTable
+  columns={["Before", "Now", "Why"]}
+  rows={[
+    ["Three buttons with a word on each: Half, Low, Out.", "One bar of three signs: the small container the count already uses, drawn half full, nearly empty and empty.", "A room is a long list. A sign is read at a glance, and a bar is one thing to look at where there were three."],
+    ["“Can’t find it” as a fourth, full-width button under the others.", "A fourth sign on the same bar: a dashed container with a question mark.", "It is an answer to the same question, so it belongs with the others. Every row is one line shorter."],
+    ["The word was on the button.", "The word shows once, beside the name, after a sign is tapped: “Low · who · when”. A key to the four signs sits at the top of each page.", "Nobody has to learn the signs before the first tap, and nobody reads the words on every row."],
+    ["Moving a bottle from its box was a screen of its own, with its own entry in the menu.", "A flagged color that has spares in a box gets a line under its bar: the box and what it should hold, then “Move 1”.", "The person standing at the wall with a flagged color is the person who needs the box. One screen, one menu entry."],
+    ["“Moved 1” and “Box empty”, side by side under every color on the move screen.", "“Move 1”, with “Empty” at the end of the same line. After a move, “Empty” turns into “Undo”.", "One line for each finish of the color, where there were two buttons and three lines of text."],
+    ["The flagged list was read only: a name and a cross to take the flag off.", "Each thing on the flagged list keeps its bar and, for a color, its line for moving. The bottles moved this week are listed underneath.", "Somebody who only moves stock starts here, and somebody who checks can change an answer without going back to the room."],
+    ["The rooms were a list of cards. Opening one led to a page of its own, with a way back.", "The rooms are a row of chips at the top of the one page. Picking a room shows its storage places (shelves, bins, groups on the polish wall) as a second row of chips, and picking a place lists its things. A chip shows a tick once the room has been looked at, and how many things are flagged in it.", "Changing room or shelf is one tap from anywhere, and the page never goes two levels deep."],
+    ["Two tabs at the foot of the page: Rooms and Flagged.", "A cart. One bar at the foot of the page counts what is flagged by sign, with a cart and the total at its end. Tapping it opens the list.", "Each tap on a sign is seen to land somewhere, and the count says how the week is going without leaving the room."],
+    ["The flagged list said it “goes to whoever builds the order”, and stopped there.", "For staff the bar says “Status”, and the list says how many are still to order and how many were refilled. For whoever builds the order the bar says “Order”, and the list ends in “Build order”.", "The same list is the end of one job and the start of another."],
+  ]}
+/>
+
+## The four signs
+
+<DocTable
+  columns={["Sign", "Says", "For the order"]}
+  rows={[
+    ["A container half full", "About half is left. Tubs, bags and packs only: a bottle of polish is there or it is not.", "Something to watch."],
+    ["A container nearly empty", "Low.", "Lined up for the next order."],
+    ["An empty container", "Out.", "Lined up for the next order, first."],
+    ["A dashed container with a question mark", "It should be here and is not.", "Counts as out, and is named differently on every list so somebody looks for it before more is bought."],
+  ]}
+/>
+
+Tapping the sign that is already on takes the flag off. Each sign is a button with its name for a screen reader, so the bar reads “Half, Low, Out, Can’t find” to somebody who cannot see it.
+
+## Checking and moving are still two jobs
+
+The decision from the round before stands: moving a bottle is a job a person can be given without the rest. What changed is where it lives. There is one screen, and it shows what each job allows.
+
+<DocTable
+  columns={["The person holds", "The screen is called", "What they see"]}
+  rows={[
+    ["Check and move stock", "Check and move", "The signs on every thing, and the line for moving on a flagged color."],
+    ["Check only", "Flag what is low", "The signs. No line for moving."],
+    ["Move stock only", "Move stock", "The flagged list first. What the checker said, read only, and the line for moving."],
+  ]}
+/>
+
+<LinkCards
+  items={[
+    { title: "Staff who check and move", text: "The phone opens straight on the one screen.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Staff"), label: "Open" },
+    { title: "Staff who only check", text: "The signs, and nothing about boxes.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Checker"), label: "Open" },
+    { title: "Staff who only move", text: "The same screen, opened on what was flagged.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Mover"), label: "Open" },
+    { title: "A manager’s home", text: "One card for checking and moving.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Manager"), label: "Open" },
+  ]}
+/>
+
+## Choices made in these versions
+
+These were not asked for. Each is a guess to react to. The first seven are in the third version; the rest are from the two before it.
+
+<DocTable
+  columns={["Choice", "Why", "The other way"]}
+  rows={[
+    ["Scan is a third button in the row.", "The scanner is the fastest way to one bottle, and it picks like a tap on the plus does.", "Put it inside the search field, where it was."],
+    ["Three “show only” filters.", "Each is a list somebody already wants: the likely ones, what is left to do, and what can be moved.", "Add “flagged more than once” or “on the last order” if those lists are asked for."],
+    ["A sign is saved the moment it is tapped in step 2.", "Nothing is lost if the phone is put down. “Done” only closes the step.", "Hold every answer until “Done”."],
+    ["A picked thing left with no sign is left off the list.", "It counts as fine, and the page says so.", "Ask for a sign on every pick before “Done”."],
+    ["“The same for all” sits above the picks in step 2.", "A shelf where everything is low is one tap. “Half” skips colors, and says so.", "Leave it out and keep step 2 to one tap for each thing."],
+    ["The list shows forty things at a time, with “Show more”.", "With no room chosen there are more than a thousand colors.", "Open on a room, as the second version did."],
+    ["The phone app in this round still opens the second version.", "The steps are shown by themselves until one version is chosen.", "Swap the steps into the app."],
+    ["A key to the signs at the top of each page.", "Four small words, said once, so the bar can go without them.", "Take the key off and let the first-day lesson teach the signs."],
+    ["The line for moving waits until the color is flagged.", "The polish wall has hundreds of colors. A line under every one would double the list.", "Show it on every color that has a box. Found by name or scanned, it already shows straight away."],
+    ["The box and its count sit on a small line above “Move 1”.", "On a phone the button has room for two or three words, not for a box code and a count as well.", "Put the count on the button and drop the finish, for colors kept in one finish."],
+    ["The list of every box is not in this version.", "It was a way to browse, and nobody asked for it. A box code typed into “Find a thing” does not find its colors yet either.", "Bring it back as a room of its own, “Back stock”, beside the others."],
+    ["A flagged row is no longer tinted.", "The sign that is on carries the color, and the word beside the name says it again.", "Bring the tint back if a flagged thing is too easy to miss in a long room."],
+    ["The page opens on the first room nobody has looked at this week.", "With chips there is no page of rooms to start from, so a room is always showing.", "Open on no room, with the find field alone, and wait for a chip."],
+    ["One storage place shows at a time.", "The polish wall holds hundreds of colors. A whole room in one list would not be read.", "Show the whole room for the small rooms, with the places as headings."],
+    ["“Next place” and “Room done” sit under each list.", "The person at the end of a shelf should not scroll back up to the chips. “Room done” records who looked and when, and moves to the next room.", "Leave them out and let the chips do it."],
+    ["The cart counts by sign, with no words.", "The bar is one line on a phone, and the signs are already learned from the rows.", "Say it in words: “11 flagged”."],
+    ["“Refilled” on the cart means a restocker said they filled it.", "It is the only answer the week holds about a flagged thing so far. Nothing here knows whether an order was placed.", "Add “ordered” once the order writes back to the week."],
+  ]}
+/>
+
+## What was checked, and what was not
+
+<DocTable
+  columns={["Checked", "How"]}
+  rows={[
+    ["Every view in this round at phone width", "All 27 opened in a browser at 390 pixels wide, with no errors."],
+    ["The taps", "In a browser, on the first version: a sign tapped and tapped again, “can’t find”, a bottle moved, a box found empty, and each taken back. On the second: a sign tapped and the cart counting it, a second storage place picked, and the cart opened. On the third: two things picked, a room chosen in the filter sheet, “Next”, one sign for both, and “Done”."],
+    ["The rounds before", "Their views were opened again. One shared piece changed, the phone app from the round before, and its merged entry is switched on only in this round, so they read as they did."],
+    ["Not checked", "A real phone, a real camera, or a member of staff. Whether the four signs are told apart at arm’s length. A tablet or a desk: this round is phone only."],
+    ["Not redone", "The first-day lessons still show the row with word buttons. They are retaken once a row is chosen."],
+  ]}
+/>
+
+## Still open
+
+<DocTable
+  columns={["Question", "Why it changes the design"]}
+  rows={[
+    ["Is two steps faster than one page?", "Two steps means one more tap for each visit, and a short list to answer. If a checker flags one thing at a time, the one page may still be quicker. Only a try in a room settles it."],
+    ["Which filters are used?", "Seven is a guess. Each one that nobody opens is a line of the sheet to take off."],
+    ["Should checking and moving become one job?", "With one screen, two jobs may be one more thing to set for each person than the salon needs. If they merge, the People page loses a switch and the lesson for moving folds into the lesson for checking."],
+    ["Do the signs need the key?", "If people learn them in a day, the key is a line of the page that can go."],
+    ["What should “Status” show?", "Today it is how many are still to order and how many were refilled. If staff should see that an order went out, the order has to write back to the week."],
+    ["Should the cart bar take whoever orders straight to the order?", "Today “Order” opens the list first, and “Build order” is at the foot of it: two taps. One tap skips the list."],
+    ["Is the list of boxes missed?", "If somebody restocks the wall box by box, not color by color, they need a way in by box."],
+    ["Does an empty box always go on the order?", "Carried over from the round before. If yes, “Empty” can add the color by itself."],
+  ]}
+/>
+
+<Callout tone="note" title="Earlier rounds">
+  This round changes two pages of <DocLink href={docs("Reviews/Dec 24 · After the demo/Summary")}>Dec 24 · After the demo</DocLink>: “Check · can’t find it” and “Move stock · box to wall”. Both are still there, as they were. The rounds before those are <DocLink href={docs("Reviews/Dec 24 · Sign in and first day/Summary")}>Dec 24 · Sign in and first day</DocLink>, <DocLink href={docs("Reviews/Dec 24 · Four jobs on a phone/Summary")}>Dec 24 · Four jobs on a phone</DocLink> and <DocLink href={docs("Reviews/Dec 23 · Count by room/Summary")}>Dec 23 · Count by room</DocLink>, and the seven before those are in <DocLink href={docs("Project record/About this record")}>Project record</DocLink>.
+</Callout>
+
+</Page>

@@ -623,6 +623,13 @@ export const Rounds = () => (
                 links: [["Round summary", docs("Reviews/Dec 24 · After the demo/Summary")]],
             },
             {
+                date: "Dec 24",
+                title: "Check and move",
+                body: "The check from the round before was opened on a phone and read as a wall of buttons. This round quiets the row: one bar of signs (a small container drawn half full, nearly empty and empty, and a dashed one for a thing that cannot be found) in place of four word buttons. Moving a bottle from its back-stock box became a line on the color’s own row, so the screen that did only that is gone and the menu has one entry where it had two. Checking and moving are still two jobs a person can be given.",
+                status: "in-review",
+                links: [["Round summary", docs("Reviews/Dec 24 · Check and move/Summary")]],
+            },
+            {
                 date: "Next",
                 title: "Walk the screens with the owner",
                 body: "Settle the open questions, then connect real accounts and load the cleaned supply list.",

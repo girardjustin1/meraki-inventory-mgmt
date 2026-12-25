@@ -1,0 +1,897 @@
+"use client";
+
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { ArrowRight, Check, ChevronDown, ChevronLeft, FilterLines, Menu01, Plus, Scan, SearchLg, ShoppingCart01, XClose } from "@untitledui/icons";
+import { Button as AriaButton, Dialog as AriaDialog, Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
+import { Avatar } from "@/components/base/avatar/avatar";
+import { SampleDataNote } from "@/components/meraki/app-shell";
+import { BarcodeScanner } from "@/components/meraki/barcode-scanner";
+import { ItemThumb } from "@/components/meraki/item-thumb";
+import { DEMO_CODES, describeCode, lookupCode } from "@/components/meraki/scan-lookup";
+import { locations, users } from "@/data/inventory";
+import type { Item, ItemKind, LocationId } from "@/data/types";
+import { stockStatus } from "@/engine/stock";
+import { cx } from "@/utils/cx";
+import { AppMenu, initialsOf } from "../08-dec-23-count-by-room/app-menu";
+import { buildRows, findTyped, lineOf, titleOf } from "../08-dec-23-count-by-room/look-up";
+import { buildRooms } from "../08-dec-23-count-by-room/room-walk";
+import { useWeeklyLog, weekOf, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
+import type { FlagLevel, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
+import { card, primaryButton, quietButton } from "../09-dec-24-four-jobs/parts";
+import { LevelKey, LevelSign, QuietRow, QuietRowCheckOnly, SIGNS, SIGN_LABEL, boxLinesOf } from "./quiet-row";
+import type { Sign } from "./quiet-row";
+
+/**
+ * An exploration for the "Check and move" round of Dec 24, not a screen of the app.
+ *
+ * The check in two steps, where the versions before did both on one row:
+ *
+ * 1. Pick. One row holds everything that narrows the list: search, filters and the rooms as chips.
+ *    Search opens in place of the row; filters open as a sheet. Each thing in the list has a plus,
+ *    and picking is all this step does.
+ * 2. Status. Only the things picked, each with its bar of signs (and its "Move 1" line for a color
+ *    with spares in a box). "Done" puts them on the week's list.
+ */
+
+/** Everything that narrows the list, apart from the words typed. */
+export interface PickFilters {
+    /** A room: its area name in the data, or "all". */
+    room: string;
+    /** A storage place of that room: its id, or "all". */
+    place: string;
+    kind: "all" | ItemKind;
+    /** A brand, or a polish line, as it is shown beside the name. */
+    brand: string;
+    /** Only what the last count had as low or out. */
+    lowLast: boolean;
+    /** Only colors with spare bottles in a back-stock box. */
+    spares: boolean;
+    /** Leave out what is already flagged this week. */
+    unflagged: boolean;
+}
+const NO_FILTERS: PickFilters = { room: "all", place: "all", kind: "all", brand: "all", lowLast: false, spares: false, unflagged: false };
+
+const KIND_LABEL: Record<ItemKind, string> = { supply: "Supplies", polish: "Polish", tips: "Tips" };
+const ONLY: { id: "lowLast" | "spares" | "unflagged"; label: string; note: string }[] = [
+    { id: "lowLast", label: "Low at the last count", note: "What the last count had as low or out" },
+    { id: "unflagged", label: "Not flagged yet", note: "Leave out what is already on this week’s list" },
+    { id: "spares", label: "Has spares in a box", note: "Colors with bottles in a back-stock box" },
+];
+const SIGN_ORDER: Sign[] = ["missing", "out", "low", "half"];
+const PAGE = 40;
+
+interface Entry {
+    id: string;
+    item: Item;
+    room: string;
+    roomLabel: string;
+    place: string;
+    placeLabel: string;
+    brand: string;
+    low: boolean;
+}
+
+export interface PickThenStatusProps {
+    location?: LocationId;
+    /** Keep the week in this browser and share it with the other jobs. Turned off in the fixed stories. */
+    persist?: boolean;
+    /** The week to start from when `persist` is off. */
+    initialLog?: WeeklyLog;
+    /** Who is checking: the id of a sample person. */
+    checker?: string;
+    /** Filters already set. */
+    initialFilters?: Partial<PickFilters>;
+    /** Open with the search field showing, and this typed in it. */
+    initialQuery?: string;
+    /** Open with the filter sheet showing. */
+    initialSheet?: boolean;
+    /** Things already picked: their ids. */
+    initialPicks?: string[];
+    /** Open on this step. */
+    initialStep?: "pick" | "status" | "done";
+    /** Open with the menu showing. */
+    initialMenu?: boolean;
+    /** The person holds the move job: a flagged color gets its line for moving. */
+    canMove?: boolean;
+    /** The person builds the order: the week's list leads on to it. */
+    onOrder?: () => void;
+    /** Shown inside the phone app, which has its own menu and its own person. */
+    onMenu?: () => void;
+}
+
+const round =
+    "flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-primary text-fg-secondary ring-1 ring-primary outline-focus-ring transition duration-100 ease-linear ring-inset hover:bg-primary_hover focus-visible:outline-2 focus-visible:outline-offset-2";
+const chip =
+    "flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-md font-semibold whitespace-nowrap outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:outline-offset-2";
+const chipOn = "bg-brand-solid text-white";
+const chipOff = "bg-primary text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover";
+const dot = "rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold tabular-nums";
+const heading = "text-xs font-semibold tracking-wide text-tertiary uppercase";
+
+/** A native picker: on a phone it opens the wheel, which is the easiest way through a long list. */
+const Picker = ({ label, value, onChange, children }: { label: string; value: string; onChange: (value: string) => void; children: ReactNode }) => {
+    const id = useId();
+    return (
+        <div>
+            <label htmlFor={id} className={heading}>
+                {label}
+            </label>
+            <span className="relative mt-2 block">
+                <select
+                    id={id}
+                    value={value}
+                    onChange={(e) => onChange(e.target.value)}
+                    className="min-h-12 w-full cursor-pointer appearance-none rounded-xl bg-primary pr-10 pl-3.5 text-md text-primary ring-1 ring-primary outline-hidden ring-inset focus:ring-2 focus:ring-brand"
+                >
+                    {children}
+                </select>
+                <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-fg-quaternary" aria-hidden="true" />
+            </span>
+        </div>
+    );
+};
+
+export const PickThenStatus = ({
+    location = "lynnfield",
+    persist = true,
+    initialLog,
+    checker: initialChecker = "u-fd-lyn",
+    initialFilters,
+    initialQuery,
+    initialSheet = false,
+    initialPicks = [],
+    initialStep = "pick",
+    initialMenu = false,
+    canMove = true,
+    onOrder,
+    onMenu,
+}: PickThenStatusProps) => {
+    const place = locations.find((l) => l.id === location) ?? locations[0];
+    const people = useMemo(() => users.filter((u) => u.locations.includes(location)), [location]);
+    const rooms = useMemo(() => buildRooms(location), [location]);
+    const rows = useMemo(() => buildRows(location), [location]);
+    const byId = useMemo(() => new Map(rows.map((r) => [r.item.id, r])), [rows]);
+    // Every thing once, with the room and the place it is kept in.
+    const entries = useMemo(() => {
+        const seen = new Set<string>();
+        const list: Entry[] = [];
+        for (const r of rooms)
+            for (const c of r.containers)
+                for (const l of c.lines) {
+                    if (seen.has(l.key)) continue;
+                    seen.add(l.key);
+                    const status = stockStatus(l.level);
+                    list.push({
+                        id: l.key,
+                        item: l.item,
+                        room: r.id,
+                        roomLabel: r.label,
+                        place: c.id,
+                        placeLabel: c.label,
+                        brand: lineOf(l.item),
+                        low: status === "low" || status === "out",
+                    });
+                }
+        return list;
+    }, [rooms]);
+    const entryOf = useMemo(() => new Map(entries.map((e) => [e.id, e])), [entries]);
+
+    const week = useWeeklyLog(location, persist, initialLog);
+    const { log, flag } = week;
+    const Row = canMove ? QuietRow : QuietRowCheckOnly;
+    const [weekStart] = useState(() => weekOf());
+    const [checker, setChecker] = useState(initialChecker);
+    const [step, setStep] = useState(initialStep);
+    const [filters, setFilters] = useState<PickFilters>({ ...NO_FILTERS, ...initialFilters });
+    const [draft, setDraft] = useState<PickFilters | null>(initialSheet ? { ...NO_FILTERS, ...initialFilters } : null);
+    const [query, setQuery] = useState(initialQuery ?? "");
+    const [searching, setSearching] = useState(initialQuery !== undefined);
+    const [picks, setPicks] = useState<string[]>(initialPicks);
+    const [shown, setShown] = useState(PAGE);
+    const [scan, setScan] = useState<{ open: boolean; note?: string; added?: string }>({ open: false });
+    const [skipped, setSkipped] = useState("");
+    const [menu, setMenu] = useState(initialMenu);
+    const user = people.find((u) => u.id === checker) ?? users.find((u) => u.id === checker) ?? people[0];
+    const fieldRef = useRef<HTMLInputElement>(null);
+    const chips = useRef<HTMLDivElement>(null);
+    const openMenu = onMenu ?? (() => setMenu(true));
+    const top = () => window.scrollTo({ top: 0 });
+    const weekLabel = new Date(`${weekStart}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+    const typed = useMemo(() => (query.trim() ? new Set(findTyped(rows, byId, query, 400).map((r) => r.item.id)) : null), [rows, byId, query]);
+    const passes = (e: Entry, f: PickFilters) =>
+        (f.room === "all" || e.room === f.room) &&
+        (f.place === "all" || e.place === f.place) &&
+        (f.kind === "all" || e.item.kind === f.kind) &&
+        (f.brand === "all" || e.brand === f.brand) &&
+        (!f.lowLast || e.low) &&
+        (!f.unflagged || !log.flags[e.id]) &&
+        (!f.spares || boxLinesOf(location, e.id).length > 0);
+    const found = entries.filter((e) => passes(e, filters) && (!typed || typed.has(e.id)));
+    const extra = [filters.place !== "all", filters.kind !== "all", filters.brand !== "all", filters.lowLast, filters.spares, filters.unflagged].filter(
+        Boolean,
+    ).length;
+    const said = [
+        filters.place !== "all" && entries.find((e) => e.place === filters.place)?.placeLabel,
+        filters.kind !== "all" && KIND_LABEL[filters.kind],
+        filters.brand !== "all" && filters.brand,
+        ...ONLY.filter((o) => filters[o.id]).map((o) => o.label),
+    ].filter(Boolean);
+
+    const flaggedIds = Object.keys(log.flags);
+    const signOf = (id: string): Sign | undefined => (log.flags[id] ? (log.flags[id]?.missing ? "missing" : log.flags[id]?.level) : undefined);
+    const set = picks.filter((id) => log.flags[id]).length;
+
+    const change = (next: PickFilters) => {
+        setFilters(next);
+        setShown(PAGE);
+    };
+    const toggle = (id: string) => setPicks((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]));
+
+    // The chip that is picked is brought into view: the row is wider than a phone.
+    useEffect(() => {
+        const row = chips.current;
+        const on = row?.querySelector<HTMLElement>('[aria-current="true"]');
+        if (row && on) row.scrollTo({ left: on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2 });
+    }, [filters.room, searching, step]);
+    useEffect(() => {
+        if (searching) fieldRef.current?.focus();
+    }, [searching]);
+
+    const onScan = (code: string) => {
+        const result = lookupCode(code, location);
+        if (result.kind === "item") {
+            if (!entryOf.has(result.item.id))
+                return setScan({ open: true, note: `${result.item.name} is not kept at ${place?.shortName ?? "this location"}.` });
+            setPicks((now) => (now.includes(result.item.id) ? now : [...now, result.item.id]));
+            setScan({ open: true, added: result.item.id });
+        } else if (result.kind === "shelf") {
+            const r = rooms.find((x) => x.id === result.area);
+            const label = /^\d/.test(result.shelf) ? `Shelf ${result.shelf}` : result.shelf;
+            if (r) change({ ...NO_FILTERS, room: r.id, place: r.containers.find((c) => c.label === label)?.id ?? "all" });
+            setScan({ open: false });
+        } else {
+            setScan({ open: true, note: `Nothing in the catalog carries the code ${code}. Close the scanner and type its name.` });
+        }
+    };
+
+    // One answer for everything picked. A bottle of polish is there or it is not, so "half" skips the colors and says so.
+    const setAll = (sign: Sign) => {
+        let left = 0;
+        for (const id of picks) {
+            const item = entryOf.get(id)?.item;
+            if (!item) continue;
+            if (sign === "half" && item.kind === "polish") left += 1;
+            else if (sign === "missing") flag(id, "out", checker, true);
+            else flag(id, sign as FlagLevel, checker);
+        }
+        setSkipped(left ? `Half skipped ${left} ${left === 1 ? "color" : "colors"}: a bottle is there or it is not.` : "");
+    };
+
+    const draftCount = draft ? entries.filter((e) => passes(e, draft) && (!typed || typed.has(e.id))).length : 0;
+    const draftRoom = draft ? rooms.find((r) => r.id === draft.room) : undefined;
+    const draftBrands = draft
+        ? [...new Set(entries.filter((e) => draft.room === "all" || e.room === draft.room).map((e) => e.brand))].filter(Boolean).sort()
+        : [];
+
+    return (
+        <div className="flex min-h-dvh flex-col bg-secondary font-body text-primary">
+            <header className="flex items-center gap-1 border-b border-secondary bg-primary pt-[calc(0.5rem+var(--safe-top))] pr-3 pb-2 pl-1.5">
+                <AriaButton
+                    aria-label="Open the menu"
+                    onPress={openMenu}
+                    className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-secondary outline-focus-ring transition duration-100 ease-linear hover:bg-secondary_hover focus-visible:outline-2"
+                >
+                    <Menu01 className="size-6" aria-hidden="true" />
+                </AriaButton>
+                <div className="min-w-0 flex-1">
+                    <h1 className="truncate text-lg font-semibold">{canMove ? "Check and move" : "Check"}</h1>
+                    <p className="truncate text-sm text-tertiary">
+                        {place?.shortName} · week of {weekLabel}
+                    </p>
+                </div>
+                {user && (
+                    <AriaButton
+                        aria-label={`Checking as ${user.name}. Open the menu`}
+                        onPress={openMenu}
+                        className="shrink-0 cursor-pointer rounded-full outline-focus-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                        <Avatar size="md" initials={initialsOf(user.name)} alt="" />
+                    </AriaButton>
+                )}
+            </header>
+
+            {/* Where the person is: two steps, and the one they are on. */}
+            {step !== "done" && (
+                <ol aria-label="Steps" className="flex items-center gap-2 bg-primary px-4 pt-3 text-sm font-semibold">
+                    {(["pick", "status"] as const).map((s, i) => (
+                        <li key={s} aria-current={step === s ? "step" : undefined} className={cx("flex items-center gap-2", i === 1 && "flex-1")}>
+                            {i === 1 && <span className="h-px flex-1 bg-quaternary" aria-hidden="true" />}
+                            <span
+                                className={cx(
+                                    "flex size-6 items-center justify-center rounded-full text-xs tabular-nums",
+                                    step === s ? "bg-brand-solid text-white" : s === "pick" ? "bg-success-solid text-white" : "bg-secondary text-tertiary",
+                                )}
+                            >
+                                {s === "pick" && step === "status" ? <Check className="size-3.5" aria-hidden="true" /> : i + 1}
+                            </span>
+                            <span className={step === s ? "text-primary" : "text-tertiary"}>{s === "pick" ? "Pick" : "Status"}</span>
+                            {i === 1 && <span className="flex-1" aria-hidden="true" />}
+                        </li>
+                    ))}
+                </ol>
+            )}
+
+            {/* Step 1: narrow the list, and add what is running low. */}
+            {step === "pick" && (
+                <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
+                    <div className="bg-primary px-4 pt-3 pb-3">
+                        {searching ? (
+                            <div className="flex items-center gap-1">
+                                <label className="flex min-h-11 min-w-0 flex-1 items-center rounded-full bg-primary ring-1 ring-primary ring-inset focus-within:ring-2 focus-within:ring-brand">
+                                    <span className="sr-only">Find a thing</span>
+                                    <SearchLg className="ml-3.5 size-5 shrink-0 text-fg-quaternary" aria-hidden="true" />
+                                    <input
+                                        ref={fieldRef}
+                                        type="text"
+                                        inputMode="search"
+                                        enterKeyHint="search"
+                                        autoComplete="off"
+                                        placeholder={
+                                            filters.room === "all" ? "Name or code" : `In ${rooms.find((r) => r.id === filters.room)?.label ?? "this room"}`
+                                        }
+                                        value={query}
+                                        onChange={(e) => {
+                                            setQuery(e.target.value);
+                                            setShown(PAGE);
+                                        }}
+                                        className="min-w-0 flex-1 bg-transparent px-2.5 py-2 text-md text-primary outline-hidden placeholder:text-placeholder"
+                                    />
+                                    {query !== "" && (
+                                        <AriaButton
+                                            aria-label="Clear"
+                                            onPress={() => {
+                                                setQuery("");
+                                                fieldRef.current?.focus();
+                                            }}
+                                            className="mr-1 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-fg-quaternary outline-focus-ring hover:text-fg-secondary focus-visible:outline-2"
+                                        >
+                                            <XClose className="size-5" aria-hidden="true" />
+                                        </AriaButton>
+                                    )}
+                                </label>
+                                <AriaButton
+                                    onPress={() => {
+                                        setQuery("");
+                                        setSearching(false);
+                                    }}
+                                    className="min-h-11 shrink-0 cursor-pointer rounded-lg px-2.5 text-md font-semibold text-brand-secondary outline-focus-ring focus-visible:outline-2"
+                                >
+                                    Cancel
+                                </AriaButton>
+                            </div>
+                        ) : (
+                            <div className="flex items-center gap-2">
+                                <AriaButton aria-label="Search" onPress={() => setSearching(true)} className={round}>
+                                    <SearchLg className="size-5" aria-hidden="true" />
+                                </AriaButton>
+                                <AriaButton
+                                    aria-label={extra ? `Filters, ${extra} on` : "Filters"}
+                                    onPress={() => setDraft(filters)}
+                                    className={cx(round, "relative", extra > 0 && "text-brand-secondary ring-2 ring-brand")}
+                                >
+                                    <FilterLines className="size-5" aria-hidden="true" />
+                                    {extra > 0 && <span className={cx(dot, "absolute -top-1 -right-1 bg-brand-solid text-white")}>{extra}</span>}
+                                </AriaButton>
+                                <AriaButton aria-label="Scan a barcode" onPress={() => setScan({ open: true })} className={round}>
+                                    <Scan className="size-5" aria-hidden="true" />
+                                </AriaButton>
+                                <span className="h-7 shrink-0 border-l border-secondary" aria-hidden="true" />
+                                <div
+                                    ref={chips}
+                                    className="relative -mr-4 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-2 overflow-x-auto py-0.5 pr-4 [&::-webkit-scrollbar]:hidden"
+                                >
+                                    <AriaButton
+                                        onPress={() => change({ ...filters, room: "all", place: "all" })}
+                                        aria-current={filters.room === "all" ? "true" : undefined}
+                                        className={cx(chip, filters.room === "all" ? chipOn : chipOff)}
+                                    >
+                                        All
+                                    </AriaButton>
+                                    {rooms.map((r) => {
+                                        const on = filters.room === r.id;
+                                        return (
+                                            <AriaButton
+                                                key={r.id}
+                                                onPress={() => change({ ...filters, room: r.id, place: "all", brand: "all" })}
+                                                aria-current={on ? "true" : undefined}
+                                                className={cx(chip, on ? chipOn : chipOff)}
+                                            >
+                                                {r.label}
+                                            </AriaButton>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="flex items-baseline justify-between gap-3 px-4 pt-3 text-sm text-tertiary">
+                        <p className="min-w-0 truncate tabular-nums" aria-live="polite">
+                            <span className="font-semibold text-secondary">
+                                {found.length.toLocaleString("en-US")} {found.length === 1 ? "thing" : "things"}
+                            </span>
+                            {said.length > 0 && ` · ${said.join(" · ")}`}
+                        </p>
+                        {(extra > 0 || filters.room !== "all") && (
+                            <AriaButton
+                                onPress={() => change(NO_FILTERS)}
+                                className="shrink-0 cursor-pointer rounded-sm font-semibold text-brand-secondary outline-focus-ring focus-visible:outline-2"
+                            >
+                                Clear
+                            </AriaButton>
+                        )}
+                    </div>
+
+                    <div className="p-4 pt-3">
+                        {found.length === 0 ? (
+                            <p className={cx(card, "px-4 py-4 text-md text-secondary")}>
+                                Nothing matches. Try fewer letters, another room, or take a filter off.
+                            </p>
+                        ) : (
+                            <ul className={card}>
+                                {found.slice(0, shown).map((e) => {
+                                    const on = picks.includes(e.id);
+                                    const sign = signOf(e.id);
+                                    return (
+                                        <li key={e.id} className="border-b border-secondary last:border-b-0">
+                                            <AriaButton
+                                                onPress={() => toggle(e.id)}
+                                                aria-pressed={on}
+                                                aria-label={`${on ? "Take off" : "Add"} ${e.item.name}`}
+                                                className={cx(
+                                                    "flex w-full cursor-pointer items-center gap-3 px-3 py-2.5 text-left outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2",
+                                                    on ? "bg-brand-primary" : "hover:bg-primary_hover",
+                                                )}
+                                            >
+                                                <span
+                                                    className={cx(
+                                                        "flex size-9 shrink-0 items-center justify-center rounded-full",
+                                                        on ? "bg-brand-solid text-white" : "text-fg-brand-primary ring-2 ring-brand ring-inset",
+                                                    )}
+                                                >
+                                                    {on ? <Check className="size-5" aria-hidden="true" /> : <Plus className="size-5" aria-hidden="true" />}
+                                                </span>
+                                                <ItemThumb item={e.item} size="md" />
+                                                <span className="min-w-0 flex-1">
+                                                    <span className="line-clamp-2 text-md font-medium">{titleOf(e.item)}</span>
+                                                    <span className="block truncate text-sm text-tertiary">
+                                                        {[filters.room === "all" ? e.roomLabel : e.brand, e.placeLabel].filter(Boolean).join(" · ")}
+                                                    </span>
+                                                </span>
+                                                {sign && (
+                                                    <span
+                                                        className={cx(
+                                                            "flex shrink-0 items-center gap-1.5 text-sm font-semibold",
+                                                            sign === "half" || sign === "low" ? "text-warning-primary" : "text-error-primary",
+                                                        )}
+                                                    >
+                                                        <LevelSign sign={sign} className="h-4 w-3" />
+                                                        {SIGN_LABEL[sign]}
+                                                    </span>
+                                                )}
+                                            </AriaButton>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        )}
+                        {found.length > shown && (
+                            <AriaButton onPress={() => setShown(shown + PAGE)} className={cx(quietButton, "mt-3 w-full")}>
+                                Show more
+                            </AriaButton>
+                        )}
+                    </div>
+
+                    <SampleDataNote className="mx-4 mt-auto mb-4">
+                        An exploration, not a screen of the app. Rooms, shelves, items, box codes and spares come from Meraki’s spreadsheets. “Low at the last
+                        count” reads sample counts. The people are sample people, and what is flagged is kept in this browser only.
+                    </SampleDataNote>
+                </main>
+            )}
+
+            {/* Step 2: only what was picked, and how each one is. */}
+            {step === "status" && (
+                <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
+                    <div className="flex flex-col gap-3 bg-primary px-4 pt-3 pb-4">
+                        <h2 className="text-display-xs font-semibold">How is each one?</h2>
+                        <LevelKey />
+                    </div>
+                    <div className="flex flex-col gap-4 p-4">
+                        {picks.length > 1 && (
+                            <section aria-label="The same for all" className="flex flex-col gap-2">
+                                <h3 className={heading}>The same for all {picks.length}</h3>
+                                <div
+                                    role="group"
+                                    aria-label="Set all"
+                                    className="flex h-11 items-stretch overflow-hidden rounded-xl border border-primary bg-primary"
+                                >
+                                    {SIGNS.map((sign) => (
+                                        <AriaButton
+                                            key={sign}
+                                            aria-label={`All ${SIGN_LABEL[sign].toLowerCase()}`}
+                                            onPress={() => setAll(sign)}
+                                            className="flex flex-1 cursor-pointer items-center justify-center border-l border-secondary text-fg-tertiary outline-focus-ring transition duration-100 ease-linear first:border-l-0 hover:bg-primary_hover hover:text-fg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                        >
+                                            <LevelSign sign={sign} className="h-5 w-3.5" />
+                                        </AriaButton>
+                                    ))}
+                                </div>
+                                {skipped && (
+                                    <p className="text-sm text-tertiary" aria-live="polite">
+                                        {skipped}
+                                    </p>
+                                )}
+                            </section>
+                        )}
+                        <ul className={card}>
+                            {picks.map((id) => {
+                                const e = entryOf.get(id);
+                                if (!e) return null;
+                                return (
+                                    <Row
+                                        key={id}
+                                        item={e.item}
+                                        sub={`${e.roomLabel} · ${e.placeLabel}`}
+                                        flag={log.flags[id]}
+                                        onFlag={(level, missing) => flag(id, level, checker, missing)}
+                                        where="room"
+                                        week={week}
+                                        by={checker}
+                                        location={location}
+                                    />
+                                );
+                            })}
+                        </ul>
+                        <p className="text-sm text-tertiary">A thing with no sign is left off the list: it counts as fine.</p>
+                    </div>
+                </main>
+            )}
+
+            {/* After "Done": the week's list, with what was just added in it. */}
+            {step === "done" && (
+                <main aria-label="Flagged this week" className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
+                    <div className="bg-primary px-4 pt-4 pb-4">
+                        <h2 className="text-display-xs font-semibold">Flagged this week</h2>
+                        <p className="mt-1 text-md text-secondary">
+                            {flaggedIds.length === 0 ? "Nothing yet." : "This list goes to whoever builds the order."}
+                        </p>
+                    </div>
+                    <div className="flex flex-col gap-4 p-4">
+                        {SIGN_ORDER.map((sign) => {
+                            const ids = flaggedIds.filter((id) => signOf(id) === sign);
+                            if (ids.length === 0) return null;
+                            return (
+                                <section key={sign} aria-label={SIGN_LABEL[sign]}>
+                                    <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-secondary">
+                                        <LevelSign sign={sign} className="h-4 w-3 text-fg-secondary" />
+                                        {SIGN_LABEL[sign]}
+                                        <span className="font-medium text-tertiary tabular-nums">{ids.length}</span>
+                                    </h3>
+                                    <ul className={card}>
+                                        {ids.map((id) => {
+                                            const e = entryOf.get(id);
+                                            const f = log.flags[id];
+                                            if (!e || !f) return null;
+                                            return (
+                                                <li key={id} className="flex items-center gap-3 border-b border-secondary px-4 py-2.5 last:border-b-0">
+                                                    <ItemThumb item={e.item} size="md" />
+                                                    <div className="min-w-0 flex-1">
+                                                        <p className="line-clamp-2 text-md font-medium">{titleOf(e.item)}</p>
+                                                        <p className="truncate text-sm text-tertiary">
+                                                            {e.roomLabel} · {whoOf(f.by)} · {whenOf(f.at)}
+                                                        </p>
+                                                    </div>
+                                                    {picks.includes(id) && <span className={cx(dot, "bg-brand-primary text-brand-secondary")}>New</span>}
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                </section>
+                            );
+                        })}
+                    </div>
+                </main>
+            )}
+
+            {/* The foot of the page: what is picked and the way on. */}
+            <div className="fixed inset-x-0 bottom-0 z-20 border-t border-secondary bg-primary px-3 pt-2 pb-[calc(0.5rem+var(--safe-bottom))]">
+                <div className="mx-auto flex w-full max-w-2xl items-center gap-2">
+                    {step === "pick" && (
+                        <>
+                            {flaggedIds.length > 0 && (
+                                <AriaButton
+                                    aria-label={`${flaggedIds.length} flagged this week. Open the list`}
+                                    onPress={() => {
+                                        setStep("done");
+                                        top();
+                                    }}
+                                    className={cx(quietButton, "relative min-h-14 w-14 shrink-0 rounded-2xl px-0")}
+                                >
+                                    <ShoppingCart01 className="size-6" aria-hidden="true" />
+                                    <span className={cx(dot, "absolute top-1.5 right-1.5 bg-warning-solid text-ink")}>{flaggedIds.length}</span>
+                                </AriaButton>
+                            )}
+                            <AriaButton
+                                isDisabled={picks.length === 0}
+                                onPress={() => {
+                                    setStep("status");
+                                    top();
+                                }}
+                                className={cx(
+                                    "flex min-h-14 flex-1 cursor-pointer items-center gap-3 rounded-2xl pr-4 pl-5 text-md font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:outline-offset-2",
+                                    picks.length > 0
+                                        ? "bg-primary-solid text-white"
+                                        : "cursor-not-allowed bg-secondary font-medium text-tertiary ring-1 ring-secondary ring-inset",
+                                )}
+                            >
+                                <span className="min-w-0 flex-1 truncate text-left tabular-nums">
+                                    {picks.length === 0 ? "Tap + on what is low" : `${picks.length} picked`}
+                                </span>
+                                {picks.length > 0 && (
+                                    <>
+                                        Next
+                                        <ArrowRight className="size-5" aria-hidden="true" />
+                                    </>
+                                )}
+                            </AriaButton>
+                        </>
+                    )}
+                    {step === "status" && (
+                        <>
+                            <AriaButton
+                                onPress={() => {
+                                    setStep("pick");
+                                    top();
+                                }}
+                                className={cx(quietButton, "min-h-14 shrink-0 rounded-2xl pl-3")}
+                            >
+                                <ChevronLeft className="size-5" aria-hidden="true" />
+                                Back
+                            </AriaButton>
+                            <AriaButton
+                                onPress={() => {
+                                    setStep("done");
+                                    top();
+                                }}
+                                className={cx(primaryButton, "min-h-14 flex-1 rounded-2xl")}
+                            >
+                                <Check className="size-5" aria-hidden="true" />
+                                Done
+                                <span className={cx(dot, "bg-primary-solid text-white")}>
+                                    {set} of {picks.length}
+                                </span>
+                            </AriaButton>
+                        </>
+                    )}
+                    {step === "done" && (
+                        <>
+                            <AriaButton
+                                onPress={() => {
+                                    setPicks([]);
+                                    setSkipped("");
+                                    setStep("pick");
+                                    top();
+                                }}
+                                className={cx(onOrder ? quietButton : primaryButton, "min-h-14 flex-1 rounded-2xl")}
+                            >
+                                <Plus className="size-5" aria-hidden="true" />
+                                Check more
+                            </AriaButton>
+                            {onOrder && (
+                                <AriaButton onPress={onOrder} className={cx(primaryButton, "min-h-14 flex-1 rounded-2xl")}>
+                                    <ShoppingCart01 className="size-5" aria-hidden="true" />
+                                    Build order
+                                </AriaButton>
+                            )}
+                        </>
+                    )}
+                </div>
+            </div>
+
+            {/* The filters, as a sheet. Nothing changes behind it until "Show". */}
+            <AriaModalOverlay
+                isOpen={draft !== null}
+                onOpenChange={(open) => !open && setDraft(null)}
+                isDismissable
+                className="fixed inset-0 z-50 flex items-end justify-center bg-overlay/70"
+            >
+                <AriaModal className="flex max-h-[92dvh] w-full max-w-2xl flex-col rounded-t-3xl bg-primary font-body text-primary shadow-xl">
+                    <AriaDialog aria-label="Filters" className="flex min-h-0 flex-1 flex-col outline-hidden">
+                        {draft && (
+                            <>
+                                <header className="flex items-center justify-between gap-3 border-b border-secondary py-2 pr-2 pl-5">
+                                    <h2 className="text-lg font-semibold">Filters</h2>
+                                    <AriaButton
+                                        aria-label="Close the filters"
+                                        onPress={() => setDraft(null)}
+                                        className="flex size-11 cursor-pointer items-center justify-center rounded-full text-fg-quaternary outline-focus-ring hover:text-fg-secondary focus-visible:outline-2"
+                                    >
+                                        <XClose className="size-6" aria-hidden="true" />
+                                    </AriaButton>
+                                </header>
+                                <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-5 py-5">
+                                    <section aria-label="Show only">
+                                        <h3 className={heading}>Show only</h3>
+                                        <ul className="mt-2 flex flex-col gap-1">
+                                            {ONLY.map((o) => (
+                                                <li key={o.id}>
+                                                    <AriaButton
+                                                        aria-pressed={draft[o.id]}
+                                                        onPress={() => setDraft({ ...draft, [o.id]: !draft[o.id] })}
+                                                        className={cx(
+                                                            "-mx-2 flex min-h-14 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2",
+                                                            draft[o.id] ? "bg-brand-primary" : "hover:bg-primary_hover",
+                                                        )}
+                                                    >
+                                                        <span className="min-w-0 flex-1">
+                                                            <span className="block text-md font-semibold">{o.label}</span>
+                                                            <span className="block text-sm text-tertiary">{o.note}</span>
+                                                        </span>
+                                                        {draft[o.id] && <Check className="size-6 shrink-0 text-fg-brand-primary" aria-hidden="true" />}
+                                                    </AriaButton>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </section>
+
+                                    <section aria-label="Room">
+                                        <h3 className={heading}>Room</h3>
+                                        <div className="mt-2 flex flex-wrap gap-2">
+                                            {[{ id: "all", label: "All" }, ...rooms].map((r) => (
+                                                <AriaButton
+                                                    key={r.id}
+                                                    aria-pressed={draft.room === r.id}
+                                                    onPress={() => setDraft({ ...draft, room: r.id, place: "all", brand: "all" })}
+                                                    className={cx(chip, draft.room === r.id ? chipOn : chipOff)}
+                                                >
+                                                    {r.label}
+                                                </AriaButton>
+                                            ))}
+                                        </div>
+                                    </section>
+
+                                    {draftRoom && draftRoom.containers.length > 1 && (
+                                        <Picker label="Shelf or bin" value={draft.place} onChange={(v) => setDraft({ ...draft, place: v })}>
+                                            <option value="all">All of {draftRoom.label}</option>
+                                            {draftRoom.containers.map((c) => (
+                                                <option key={c.id} value={c.id}>
+                                                    {c.label}
+                                                </option>
+                                            ))}
+                                        </Picker>
+                                    )}
+
+                                    <section aria-label="Kind">
+                                        <h3 className={heading}>Kind</h3>
+                                        <div className="mt-2 flex flex-wrap gap-2">
+                                            {(["all", "supply", "polish", "tips"] as const).map((k) => (
+                                                <AriaButton
+                                                    key={k}
+                                                    aria-pressed={draft.kind === k}
+                                                    onPress={() => setDraft({ ...draft, kind: k })}
+                                                    className={cx(chip, draft.kind === k ? chipOn : chipOff)}
+                                                >
+                                                    {k === "all" ? "All" : KIND_LABEL[k]}
+                                                </AriaButton>
+                                            ))}
+                                        </div>
+                                    </section>
+
+                                    <Picker label="Brand" value={draft.brand} onChange={(v) => setDraft({ ...draft, brand: v })}>
+                                        <option value="all">All brands</option>
+                                        {draftBrands.map((b) => (
+                                            <option key={b} value={b}>
+                                                {b}
+                                            </option>
+                                        ))}
+                                    </Picker>
+                                </div>
+                                <footer className="grid grid-cols-2 gap-2 border-t border-secondary px-4 pt-3 pb-[calc(0.75rem+var(--safe-bottom))]">
+                                    <AriaButton onPress={() => setDraft(NO_FILTERS)} className={cx(quietButton, "min-h-14 rounded-2xl")}>
+                                        Reset
+                                    </AriaButton>
+                                    <AriaButton
+                                        onPress={() => {
+                                            change(draft);
+                                            setDraft(null);
+                                        }}
+                                        className={cx(primaryButton, "min-h-14 rounded-2xl tabular-nums")}
+                                    >
+                                        Show {draftCount.toLocaleString("en-US")}
+                                    </AriaButton>
+                                </footer>
+                            </>
+                        )}
+                    </AriaDialog>
+                </AriaModal>
+            </AriaModalOverlay>
+
+            {user && !onMenu && (
+                <AppMenu
+                    isOpen={menu}
+                    onClose={() => setMenu(false)}
+                    user={user}
+                    place={place?.name ?? ""}
+                    people={people}
+                    onSwitch={setChecker}
+                    current={scan.open ? "scan" : step === "done" ? "flagged" : "rooms"}
+                    flagged={flaggedIds.length}
+                    onGo={(to) => {
+                        if (to === "scan") setScan({ open: true });
+                        else {
+                            setStep(to === "flagged" ? "done" : "pick");
+                            top();
+                        }
+                    }}
+                />
+            )}
+
+            {/* The scanner: a code that is read adds its thing to what is picked. */}
+            <AriaModalOverlay
+                isOpen={scan.open}
+                onOpenChange={(open) => !open && setScan({ open: false })}
+                isDismissable
+                className="fixed inset-0 z-50 flex bg-overlay/70 lg:items-center lg:justify-center lg:p-6"
+            >
+                <AriaModal className="flex size-full flex-col bg-secondary font-body text-primary lg:h-auto lg:max-h-full lg:max-w-md lg:overflow-hidden lg:rounded-2xl lg:shadow-xl">
+                    <AriaDialog aria-label="Scan" className="flex min-h-0 flex-1 flex-col overflow-y-auto outline-hidden">
+                        <header className="flex items-center justify-between gap-3 bg-primary pt-[calc(0.5rem+var(--safe-top))] pr-2 pb-2 pl-4">
+                            <h2 className="text-lg font-semibold">Scan to add</h2>
+                            <AriaButton
+                                aria-label="Close the scanner"
+                                onPress={() => setScan({ open: false })}
+                                className="flex size-11 cursor-pointer items-center justify-center rounded-lg text-fg-quaternary outline-focus-ring hover:text-fg-secondary focus-visible:outline-2"
+                            >
+                                <XClose className="size-6" aria-hidden="true" />
+                            </AriaButton>
+                        </header>
+                        <BarcodeScanner
+                            onDetect={onScan}
+                            paused={Boolean(scan.added)}
+                            simulate={{ codes: DEMO_CODES, label: (code) => describeCode(code, location) }}
+                            hint="Point at the barcode on a bottle or box, or at a shelf label"
+                            className="shrink-0"
+                        />
+                        <div className="flex flex-col gap-3 p-4 pb-[calc(1rem+var(--safe-bottom))]" aria-live="polite">
+                            {!scan.added && !scan.note && <p className="text-md text-secondary">A thing that is read is added to what you picked.</p>}
+                            {scan.note && <p className={cx(card, "px-4 py-3 text-md text-secondary")}>{scan.note}</p>}
+                            {scan.added && entryOf.get(scan.added) && (
+                                <>
+                                    <div className={cx(card, "flex items-center gap-3 px-4 py-3")}>
+                                        <ItemThumb item={entryOf.get(scan.added)!.item} size="md" />
+                                        <div className="min-w-0 flex-1">
+                                            <p className="line-clamp-2 text-md font-medium">{titleOf(entryOf.get(scan.added)!.item)}</p>
+                                            <p className="text-sm font-semibold text-success-primary">Added · {picks.length} picked</p>
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <AriaButton onPress={() => setScan({ open: true })} className={quietButton}>
+                                            <Scan className="size-5" aria-hidden="true" />
+                                            Scan another
+                                        </AriaButton>
+                                        <AriaButton onPress={() => setScan({ open: false })} className={primaryButton}>
+                                            <Check className="size-5" aria-hidden="true" />
+                                            Done
+                                        </AriaButton>
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                    </AriaDialog>
+                </AriaModal>
+            </AriaModalOverlay>
+        </div>
+    );
+};

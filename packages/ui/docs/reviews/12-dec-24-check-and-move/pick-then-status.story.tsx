@@ -1,0 +1,60 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
+import { sampleLogWithMoves } from "../11-dec-24-after-the-demo/boxes";
+import { PickThenStatus } from "./pick-then-status";
+
+/**
+ * The check in two steps. Step 1 only picks: one row holds search, filters, the scanner and the
+ * rooms as chips, and each thing in the list has a plus. Step 2 shows only what was picked, each
+ * with its bar of signs. "Done" puts them on the week's list.
+ *
+ * An exploration for the "Check and move" round of Dec 24, not a screen of the app. Rooms, shelves,
+ * items, box codes and spares come from Meraki's spreadsheets; "Low at the last count" reads
+ * sample counts; the people are sample people, and what is flagged stays in this browser.
+ */
+const meta: Meta<typeof PickThenStatus> = {
+    title: "Reviews/Dec 24 · Check and move/The steps · pick, then status",
+    component: PickThenStatus,
+    parameters: { layout: "fullscreen" },
+    globals: { viewport: { value: "mobile", isRotated: false } },
+};
+export default meta;
+type Story = StoryObj<typeof PickThenStatus>;
+
+/** The fixed stories below always open the same way. Only "Try it" keeps what you do. */
+const empty = { persist: false };
+const picks = ["sup-purell-hand-sanitizer", "sup-swiffer-wet-jet", "pol-opi-wh02"];
+const at = "2026-12-24T09:21:00";
+/** Two of the three picked things already have their sign. */
+const partWay: WeeklyLog = {
+    flags: { "sup-purell-hand-sanitizer": { level: "out", by: "u-fd-lyn", at }, "pol-opi-wh02": { level: "low", by: "u-fd-lyn", at } },
+    rooms: {},
+};
+
+/** The one to use: narrow the list, add a few things, tap Next, and say how each one is. */
+export const TryIt: Story = { name: "Try it" };
+/** Step 1, as it opens: every room, nothing picked. */
+export const PhonePick: Story = { name: "Phone · 1 · pick", args: empty };
+/** A room chip is on, and two things are picked. */
+export const PhonePicked: Story = {
+    name: "Phone · 1 · a room, two picked",
+    args: { ...empty, initialFilters: { room: "Cleaning Closet" }, initialPicks: picks.slice(0, 2) },
+};
+/** Search opens in place of the row, and looks inside the room that is on. */
+export const PhoneSearch: Story = { name: "Phone · 1 · search", args: { ...empty, initialQuery: "bunny", initialPicks: picks.slice(0, 2) } };
+/** The filter sheet. */
+export const PhoneFilters: Story = { name: "Phone · 1 · filters", args: { ...empty, initialFilters: { room: "Supply Closet" }, initialSheet: true } };
+/** Filters on: the button counts them, and the line under the row names them. */
+export const PhoneFiltered: Story = {
+    name: "Phone · 1 · filters on",
+    args: { ...empty, initialFilters: { room: "Supply Closet", lowLast: true, unflagged: true } },
+};
+/** A week part way through: what is already flagged shows its sign, and the week's list is one tap away. */
+export const PhoneWeek: Story = {
+    name: "Phone · 1 · part way through a week",
+    args: { persist: false, initialLog: sampleLogWithMoves(), initialFilters: { room: "Cleaning Closet" } },
+};
+/** Step 2: only what was picked. Two have their sign; the color has its line for moving. */
+export const PhoneStatus: Story = { name: "Phone · 2 · status", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "status" } };
+/** After "Done": the week's list, with what was just added marked. */
+export const PhoneDone: Story = { name: "Phone · done", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "done" } };
