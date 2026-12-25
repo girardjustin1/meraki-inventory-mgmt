@@ -253,24 +253,6 @@ export const PickThenStatus = ({
         setDest(null);
         setDestOpen(false);
     };
-    const boxEmpty = (thing: MoveThing, sources: Source[]) => {
-        const at = (serial.current += 1);
-        const lines = sources.filter((s) => s.line);
-        for (const s of lines) if (s.line) recordBoxMove(week, s.line, "none", checker);
-        setSent((now) => [
-            ...lines.map((s) => ({
-                id: `${at}/${s.key}`,
-                itemId: thing.id,
-                result: "none" as const,
-                what: whatOf(s),
-                from: s.label,
-                variant: s.line?.variant.id,
-            })),
-            ...now,
-        ]);
-        setMoving(ticked.filter((k) => !sources.some((s) => s.key === k)));
-        setMoveNote("");
-    };
     const undoSent = (s: Sent) => {
         if (s.variant) takeBackBoxMove(week, s.itemId, s.variant, s.result, checker);
         setSent((now) => now.filter((x) => x.id !== s.id));
@@ -652,7 +634,7 @@ export const PickThenStatus = ({
                                     {moveNote}
                                 </p>
                             )}
-                            <MoveList things={things} location={location} moves={moves} selected={ticked} onSelect={setMoving} onEmpty={boxEmpty} />
+                            <MoveList things={things} location={location} moves={moves} selected={ticked} onSelect={setMoving} />
                             <SentList sent={sent} items={new Map(things.map((t) => [t.id, t.item]))} onUndo={undoSent} />
                             <SampleDataNote className="mt-auto">
                                 An exploration. A bottle taken from a box is counted against that box for the week. Where a thing was moved to is shown on this

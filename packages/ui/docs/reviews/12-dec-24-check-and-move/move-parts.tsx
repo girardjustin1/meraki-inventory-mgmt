@@ -72,11 +72,11 @@ export interface Source {
 /** Where the ticked things go: each to its own place, or all to one room (and one shelf or bin of it). */
 export type Destination = { kind: "own" } | { kind: "place"; room: string; place: string };
 
-/** One thing moved, or one box found empty, on this visit. */
+/** One thing moved on this visit. */
 export interface Sent {
     id: string;
     itemId: string;
-    result: "moved" | "none";
+    result: "moved";
     /** "1 regular" for a bottle from a box. */
     what: string;
     from: string;
@@ -130,7 +130,6 @@ export const MoveList = ({
     moves,
     selected,
     onSelect,
-    onEmpty,
 }: {
     things: MoveThing[];
     location: LocationId;
@@ -138,8 +137,6 @@ export const MoveList = ({
     /** The keys of the sources that are ticked. */
     selected: string[];
     onSelect: (keys: string[]) => void;
-    /** The box had none of what was ticked. */
-    onEmpty: (thing: MoveThing, sources: Source[]) => void;
 }) => (
     <ul className={card}>
         {things.map((thing) => {
@@ -175,30 +172,26 @@ export const MoveList = ({
                             <span className="block truncate text-sm text-tertiary">{where}</span>
                         </span>
                     </AriaButton>
-                    {on && boxes.length > 0 && (
+                    {on && boxes.length > 1 && (
                         <div className="flex flex-wrap items-center gap-2 pr-3 pb-3 pl-[3.75rem]">
-                            {boxes.length > 1 &&
-                                boxes.map((s) => {
-                                    const picked = selected.includes(s.key);
-                                    return (
-                                        <AriaButton
-                                            key={s.key}
-                                            isDisabled={!canTake(s)}
-                                            aria-pressed={picked}
-                                            onPress={() => onSelect(picked ? selected.filter((k) => k !== s.key) : [...selected, s.key])}
-                                            className={cx(
-                                                small,
-                                                picked ? "bg-brand-solid text-white" : "bg-primary text-secondary ring-1 ring-primary ring-inset",
-                                                !canTake(s) && "cursor-not-allowed opacity-50",
-                                            )}
-                                        >
-                                            1 {s.line?.variant.label.toLowerCase()}
-                                        </AriaButton>
-                                    );
-                                })}
-                            <AriaButton onPress={() => onEmpty(thing, mine)} className={cx(small, "ml-auto px-2 text-tertiary underline underline-offset-2")}>
-                                Box is empty
-                            </AriaButton>
+                            {boxes.map((s) => {
+                                const picked = selected.includes(s.key);
+                                return (
+                                    <AriaButton
+                                        key={s.key}
+                                        isDisabled={!canTake(s)}
+                                        aria-pressed={picked}
+                                        onPress={() => onSelect(picked ? selected.filter((k) => k !== s.key) : [...selected, s.key])}
+                                        className={cx(
+                                            small,
+                                            picked ? "bg-brand-solid text-white" : "bg-primary text-secondary ring-1 ring-primary ring-inset",
+                                            !canTake(s) && "cursor-not-allowed opacity-50",
+                                        )}
+                                    >
+                                        1 {s.line?.variant.label.toLowerCase()}
+                                    </AriaButton>
+                                );
+                            })}
                         </div>
                     )}
                 </li>
@@ -210,13 +203,9 @@ export const MoveList = ({
 /** What was moved on this visit, newest first, each with a way to take it back. */
 export const SentList = ({ sent, items, onUndo }: { sent: Sent[]; items: Map<string, Item>; onUndo?: (s: Sent) => void }) => {
     if (sent.length === 0) return null;
-    const moved = sent.filter((s) => s.result === "moved").length;
     return (
         <section aria-label="Moved">
-            <h3 className={cx(heading, "mb-2")}>
-                Moved {moved}
-                {sent.length > moved && ` · ${sent.length - moved} not there`}
-            </h3>
+            <h3 className={cx(heading, "mb-2")}>Moved {sent.length}</h3>
             <ul className={card}>
                 {sent.map((s) => {
                     const item = items.get(s.itemId);
@@ -226,16 +215,12 @@ export const SentList = ({ sent, items, onUndo }: { sent: Sent[]; items: Map<str
                             <ItemThumb item={item} size="md" />
                             <div className="min-w-0 flex-1">
                                 <p className="line-clamp-2 text-md font-medium">{titleOf(item)}</p>
-                                {s.result === "moved" ? (
-                                    <p className="text-sm text-tertiary">
-                                        {s.what && `${s.what} · `}
-                                        {s.from}
-                                        <ArrowRight className="mx-1 inline size-3.5 align-[-2px]" aria-label="to" />
-                                        {s.to}
-                                    </p>
-                                ) : (
-                                    <p className="text-sm font-medium text-error-primary">None in {s.from.replace(/^Box /, "box ")}</p>
-                                )}
+                                <p className="text-sm text-tertiary">
+                                    {s.what && `${s.what} · `}
+                                    {s.from}
+                                    <ArrowRight className="mx-1 inline size-3.5 align-[-2px]" aria-label="to" />
+                                    {s.to}
+                                </p>
                             </div>
                             {onUndo && (
                                 <AriaButton
