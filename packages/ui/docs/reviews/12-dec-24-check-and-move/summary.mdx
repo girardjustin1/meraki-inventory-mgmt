@@ -6,7 +6,7 @@ import { Callout, DocLink, DocTable, Facts, Hero, Lead, LinkCards, Page, StatusT
 <Page>
 
 <Hero eyebrow="Review round" title="Dec 24 ·" accent="Check and move">
-  The check on a phone, tried three ways in one evening. The latest is two steps: pick what is low, then say how low. Search, filters, the scanner and the rooms share one row, and the signs are asked for once, on a short list.
+  The check on a phone, tried three ways in one evening. The latest is two steps: pick the things, then choose what to do with them. “Status” gives each pick its sign. “Move” ticks what is going somewhere and asks where. Search, filters, the scanner and the rooms share one row.
 </Hero>
 
 <Lead>
@@ -44,7 +44,9 @@ The third version, and the one to react to first.
     { title: "The filter sheet", text: "Show only, room, shelf or bin, kind and brand.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Filters"), label: "Open" },
     { title: "Filters on", text: "The button counts them and a line under the row names them.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Filtered"), label: "Open" },
     { title: "Part way through a week", text: "What is already flagged shows its sign, and a cart opens the week’s list.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Week"), label: "Open" },
-    { title: "Step 2 · status", text: "Only what was picked, each with its bar of signs.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Status"), label: "Open" },
+    { title: "Step 2 · status", text: "Only what was picked, each with its bar of signs. Nothing about moving.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Status"), label: "Open" },
+    { title: "Step 2 · move", text: "The other side of the switch: the same things to tick. A color says which finish.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Move"), label: "Open" },
+    { title: "Move to", text: "One destination for what is ticked: its own place, or a room and a shelf.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Move To"), label: "Open" },
     { title: "Done", text: "The week’s list, with “New” on what was just added.", href: newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Done"), label: "Open" },
   ]}
 />
@@ -57,6 +59,8 @@ The third version, and the one to react to first.
     ["One page did everything: find a thing, read its row, tap its sign.", "Two steps. Step 1 is a list with a plus on each row: tap what is low and nothing else. Step 2 lists only what was picked, each with its bar of signs.", "Picking needs no reading. The signs are asked for once, on a short list, where there were four small buttons on every row of a long one."],
     ["A key, a find field and two rows of chips, stacked at the top.", "One row that scrolls sideways as a whole: search, filters and scan as three round buttons, then the rooms as chips. Search opens in place of the row, with “Cancel”.", "Everything that narrows the list is in one place, and the list starts higher on the page."],
     ["Storage places were a second row of chips.", "A filter sheet: show only (low at the last count, not flagged yet, has spares in a box), room, shelf or bin, kind and brand. The button counts the filters that are on, and a line under the row names them.", "The second row took a line of every page for something used now and then. A sheet has room for more ways to narrow."],
+    ["A flagged color had its box and “Move 1 | Empty” under its bar of signs, on the same row.", "Step 2 has a switch with two sides. “Status” is the signs and nothing else. “Move” is the picked things as a list to tick, then a sheet that asks where they go: each to its own place, or a room and a shelf or bin of it. What moved is listed underneath with “Undo”.", "Two questions on one row read as one muddle. Each side now asks one thing, and both can be answered for several things at once."],
+    ["Moving meant one thing only: a bottle from its back-stock box to the wall.", "Anything picked can be moved. A color with spares comes out of its box, one bottle for each finish ticked; anything else is taken from the place it is kept.", "The destination was never said before, because there was only one. Now it is chosen and shown."],
     ["A scanned thing opened a card with its signs.", "A scanned thing is added to the picks, and the scanner stays open for the next one. A shelf label sets the room and the shelf.", "Scanning is another way to pick, so it ends in the same step 2."],
     ["The cart counted by sign as each was tapped.", "The bar at the foot counts what is picked and says “Next”. Once the week has flags, a cart beside it opens the week’s list. After “Done” the list shows by itself.", "In step 1 nothing is flagged yet, so the bar counts picks."],
   ]}
@@ -147,11 +151,16 @@ The decision from the round before stands: moving a bottle is a job a person can
 
 ## Choices made in these versions
 
-These were not asked for. Each is a guess to react to. The first nine are in the third version; the rest are from the two before it.
+These were not asked for. Each is a guess to react to. The first fourteen are in the third version; the rest are from the two before it.
 
 <DocTable
   columns={["Choice", "Why", "The other way"]}
   rows={[
+    ["One switch for every pick, not a menu on each thing.", "It keeps what was liked about the bar that sets every sign at once: one answer for several things.", "A small menu on each row: status, move, and whatever comes next."],
+    ["One destination for everything ticked.", "A trip is usually to one place. Things going to two places are two trips.", "A destination for each thing."],
+    ["“Its own place” is offered first when everything ticked comes out of a box.", "It is the move that was asked for at the demo: from the box to the wall.", "Always ask."],
+    ["One bottle for each finish ticked.", "The week holds a line for each bottle.", "A number to step up and down."],
+    ["“Box is empty” is a small link under a ticked color.", "It has to be said somewhere, and it is not a move.", "Put it on the “Status” side, as a fifth sign."],
     ["No steps shown at the top.", "They were there at first and came off: the bar at the foot already says “Next”, and step 2 has “Back”.", "Bring back a small “1 of 2” if people lose their place."],
     ["Picking a room far along the row moves the row with it.", "The picked chip has to be seen. Search and filters slide off to the left and come back with a swipe.", "Keep the three buttons still and scroll only the chips."],
     ["Scan is a third button in the row.", "The scanner is the fastest way to one bottle, and it picks like a tap on the plus does.", "Put it inside the search field, where it was."],
@@ -179,8 +188,8 @@ These were not asked for. Each is a guess to react to. The first nine are in the
 <DocTable
   columns={["Checked", "How"]}
   rows={[
-    ["Every view in this round at phone width", "All 27 opened in a browser at 390 pixels wide, with no errors."],
-    ["The taps", "In a browser, on the first version: a sign tapped and tapped again, “can’t find”, a bottle moved, a box found empty, and each taken back. On the second: a sign tapped and the cart counting it, a second storage place picked, and the cart opened. On the third: two things picked, a room chosen in the filter sheet, “Next”, one sign for both, and “Done”."],
+    ["Every view in this round at phone width", "All 29 opened in a browser at 390 pixels wide, with no errors."],
+    ["The taps", "In a browser, on the first version: a sign tapped and tapped again, “can’t find”, a bottle moved, a box found empty, and each taken back. On the second: a sign tapped and the cart counting it, a second storage place picked, and the cart opened. On the third: two things picked, a room chosen in the filter sheet, “Next”, one sign for both, and “Done”; then a color and a mop ticked and moved to a room, a bottle moved to its own place and taken back, and a box said to be empty."],
     ["The rounds before", "Their views were opened again. One shared piece changed, the phone app from the round before, and its merged entry is switched on only in this round, so they read as they did."],
     ["Not checked", "A real phone, a real camera, or a member of staff. Whether the four signs are told apart at arm’s length. A tablet or a desk: this round is phone only."],
     ["Not redone", "The first-day lessons still show the row with word buttons. They are retaken once a row is chosen."],
@@ -192,6 +201,8 @@ These were not asked for. Each is a guess to react to. The first nine are in the
 <DocTable
   columns={["Question", "Why it changes the design"]}
   rows={[
+    ["Where can a thing be moved to?", "Today the choices are the five rooms and their shelves. If stock also goes between the two salons, or back into a box, the sheet needs those, and the record needs a from and a to. Nothing stores a destination yet: it shows on the screen only."],
+    ["How many at a time?", "One bottle for each finish is the rule the week already had. Supplies may want a number."],
     ["Is two steps faster than one page?", "Two steps means one more tap for each visit, and a short list to answer. If a checker flags one thing at a time, the one page may still be quicker. Only a try in a room settles it."],
     ["Which filters are used?", "Seven is a guess. Each one that nobody opens is a line of the sheet to take off."],
     ["Should checking and moving become one job?", "With one screen, two jobs may be one more thing to set for each person than the salon needs. If they merge, the People page loses a switch and the lesson for moving folds into the lesson for checking."],

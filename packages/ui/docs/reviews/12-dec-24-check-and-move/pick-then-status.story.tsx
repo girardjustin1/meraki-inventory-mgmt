@@ -5,8 +5,8 @@ import { PickThenStatus } from "./pick-then-status";
 
 /**
  * The check in two steps. Step 1 only picks: one row holds search, filters, the scanner and the
- * rooms as chips, and each thing in the list has a plus. Step 2 shows only what was picked, each
- * with its bar of signs. "Done" puts them on the week's list.
+ * rooms as chips, and each thing in the list has a plus. Step 2 shows only what was picked, under
+ * a switch: "Status" for the signs, "Move" to tick things and send them to one destination.
  *
  * An exploration for the "Check and move" round of Dec 24, not a screen of the app. Rooms, shelves,
  * items, box codes and spares come from Meraki's spreadsheets; "Low at the last count" reads
@@ -54,7 +54,25 @@ export const PhoneWeek: Story = {
     name: "Phone · 1 · part way through a week",
     args: { persist: false, initialLog: sampleLogWithMoves(), initialFilters: { room: "Cleaning Closet" } },
 };
-/** Step 2: only what was picked. Two have their sign; the color has its line for moving. */
+/** Step 2, the "Status" side: only what was picked. Two have their sign. */
 export const PhoneStatus: Story = { name: "Phone · 2 · status", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "status" } };
+/** Step 2, the "Move" side: the same things to tick. The color comes out of its box; the mop from where it is kept. */
+export const PhoneMove: Story = {
+    name: "Phone · 2 · move",
+    args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "status", initialTab: "move", initialMoving: ["pol-opi-wh02"] },
+};
+/** Where the ticked things are going: each to its own place, or a room and a shelf of it. */
+export const PhoneMoveTo: Story = {
+    name: "Phone · 2 · move to",
+    args: {
+        persist: false,
+        initialLog: partWay,
+        initialPicks: picks,
+        initialStep: "status",
+        initialTab: "move",
+        initialMoving: ["pol-opi-wh02", "sup-swiffer-wet-jet"],
+        initialDestination: true,
+    },
+};
 /** After "Done": the week's list, with what was just added marked. */
 export const PhoneDone: Story = { name: "Phone · done", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "done" } };

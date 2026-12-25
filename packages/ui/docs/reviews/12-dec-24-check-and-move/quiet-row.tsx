@@ -100,6 +100,21 @@ export const boxLinesOf = (location: LocationId, itemId: string): BoxLine[] => {
     return byItem.get(itemId) ?? [];
 };
 
+/** One trip to a box, written to the week: a bottle taken out, or none there. A flag on the color gets its answer from it. */
+export const recordBoxMove = (week: Week, line: BoxLine, result: Move["result"], by: string) => {
+    week.move(line.item.id, line.variant.id, line.box, result, by);
+    if (week.log.flags[line.item.id] && !(week.log.fills ?? {})[line.item.id]) week.fill(line.item.id, result === "moved" ? "filled" : "none", by, "spares");
+};
+/** Take the newest matching trip back, and the answer it gave the flag when it was the only one. */
+export const takeBackBoxMove = (week: Week, itemId: string, variant: string, result: Move["result"], by: string) => {
+    const moves = week.log.moves ?? [];
+    const last = [...moves].reverse().find((m) => m.itemId === itemId && m.variant === variant && m.result === result);
+    if (!last) return;
+    week.unmove(last.id);
+    const others = moves.filter((m) => m.id !== last.id && m.itemId === itemId);
+    if (others.length === 0 && (week.log.fills ?? {})[itemId]?.by === last.by) week.fill(itemId, undefined, by);
+};
+
 /** Say that a bottle went from its box to the wall, or that the box had none. A flag on the color gets its answer from it. */
 const useMoves = (line: BoxLine, week: Week, by: string) => {
     const moves = week.log.moves ?? [];

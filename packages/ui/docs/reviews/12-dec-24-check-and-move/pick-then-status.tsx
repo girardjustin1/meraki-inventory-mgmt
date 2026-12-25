@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
-import { ArrowRight, Check, ChevronDown, ChevronLeft, FilterLines, Menu01, Plus, Scan, SearchLg, ShoppingCart01, XClose } from "@untitledui/icons";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, Check, ChevronLeft, FilterLines, Menu01, Plus, Scan, SearchLg, ShoppingCart01, SwitchHorizontal01, XClose } from "@untitledui/icons";
 import { Button as AriaButton, Dialog as AriaDialog, Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
 import { Avatar } from "@/components/base/avatar/avatar";
 import { SampleDataNote } from "@/components/meraki/app-shell";
@@ -19,7 +18,9 @@ import { buildRooms } from "../08-dec-23-count-by-room/room-walk";
 import { useWeeklyLog, weekOf, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
 import type { FlagLevel, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
 import { card, primaryButton, quietButton } from "../09-dec-24-four-jobs/parts";
-import { LevelKey, LevelSign, QuietRow, QuietRowCheckOnly, SIGNS, SIGN_LABEL, boxLinesOf } from "./quiet-row";
+import { DestinationSheet, MoveList, Picker, SentList, destinationLabel, heading, planMove, sourcesOf } from "./move-parts";
+import type { Destination, MoveThing, Sent, Source } from "./move-parts";
+import { LevelKey, LevelSign, QuietRowCheckOnly, SIGNS, SIGN_LABEL, boxLinesOf, recordBoxMove, takeBackBoxMove } from "./quiet-row";
 import type { Sign } from "./quiet-row";
 
 /**
@@ -31,8 +32,9 @@ import type { Sign } from "./quiet-row";
  *    The strip scrolls sideways as a whole.
  *    Search opens in place of the row; filters open as a sheet. Each thing in the list has a plus,
  *    and picking is all this step does.
- * 2. Status. Only the things picked, each with its bar of signs (and its "Move 1" line for a color
- *    with spares in a box). "Done" puts them on the week's list.
+ * 2. Only the things picked, under a switch with two sides. "Status" is the bar of signs for each
+ *    thing, and one bar that sets them all. "Move" is the same things as a list to tick, then one
+ *    destination for what is ticked. The two never share a row. "Done" opens the week's list.
  */
 
 /** Everything that narrows the list, apart from the words typed. */
@@ -91,9 +93,15 @@ export interface PickThenStatusProps {
     initialPicks?: string[];
     /** Open on this step. */
     initialStep?: "pick" | "status" | "done";
+    /** In step 2, open on this side of the switch. */
+    initialTab?: "status" | "move";
+    /** In step 2, things already ticked for moving: their ids. */
+    initialMoving?: string[];
+    /** Open with the destination sheet showing. */
+    initialDestination?: boolean;
     /** Open with the menu showing. */
     initialMenu?: boolean;
-    /** The person holds the move job: a flagged color gets its line for moving. */
+    /** The person holds the move job: step 2 gets its "Move" side. */
     canMove?: boolean;
     /** The person builds the order: the week's list leads on to it. */
     onOrder?: () => void;
@@ -108,31 +116,6 @@ const chip =
 const chipOn = "bg-brand-solid text-white";
 const chipOff = "bg-primary text-secondary ring-1 ring-primary ring-inset hover:bg-primary_hover";
 const dot = "rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold tabular-nums";
-const heading = "text-xs font-semibold tracking-wide text-tertiary uppercase";
-
-/** A native picker: on a phone it opens the wheel, which is the easiest way through a long list. */
-const Picker = ({ label, value, onChange, children }: { label: string; value: string; onChange: (value: string) => void; children: ReactNode }) => {
-    const id = useId();
-    return (
-        <div>
-            <label htmlFor={id} className={heading}>
-                {label}
-            </label>
-            <span className="relative mt-2 block">
-                <select
-                    id={id}
-                    value={value}
-                    onChange={(e) => onChange(e.target.value)}
-                    className="min-h-12 w-full cursor-pointer appearance-none rounded-xl bg-primary pr-10 pl-3.5 text-md text-primary ring-1 ring-primary outline-hidden ring-inset focus:ring-2 focus:ring-brand"
-                >
-                    {children}
-                </select>
-                <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-fg-quaternary" aria-hidden="true" />
-            </span>
-        </div>
-    );
-};
-
 export const PickThenStatus = ({
     location = "lynnfield",
     persist = true,
@@ -143,6 +126,9 @@ export const PickThenStatus = ({
     initialSheet = false,
     initialPicks = [],
     initialStep = "pick",
+    initialTab = "status",
+    initialMoving = [],
+    initialDestination = false,
     initialMenu = false,
     canMove = true,
     onOrder,
@@ -180,7 +166,6 @@ export const PickThenStatus = ({
 
     const week = useWeeklyLog(location, persist, initialLog);
     const { log, flag } = week;
-    const Row = canMove ? QuietRow : QuietRowCheckOnly;
     const [weekStart] = useState(() => weekOf());
     const [checker, setChecker] = useState(initialChecker);
     const [step, setStep] = useState(initialStep);
@@ -193,6 +178,14 @@ export const PickThenStatus = ({
     const [scan, setScan] = useState<{ open: boolean; note?: string; added?: string }>({ open: false });
     const [skipped, setSkipped] = useState("");
     const [menu, setMenu] = useState(initialMenu);
+    // Step 2 has two sides. Moving has its own ticks, one destination, and a list of what went.
+    const [tab, setTab] = useState<"status" | "move">(canMove ? initialTab : "status");
+    const [moving, setMoving] = useState<string[] | null>(null);
+    const [dest, setDest] = useState<Destination | null>(null);
+    const [destOpen, setDestOpen] = useState(initialDestination);
+    const [sent, setSent] = useState<Sent[]>([]);
+    const [moveNote, setMoveNote] = useState("");
+    const serial = useRef(0);
     const user = people.find((u) => u.id === checker) ?? users.find((u) => u.id === checker) ?? people[0];
     const fieldRef = useRef<HTMLInputElement>(null);
     const chips = useRef<HTMLDivElement>(null);
@@ -223,6 +216,66 @@ export const PickThenStatus = ({
     const flaggedIds = Object.keys(log.flags);
     const signOf = (id: string): Sign | undefined => (log.flags[id] ? (log.flags[id]?.missing ? "missing" : log.flags[id]?.level) : undefined);
     const set = picks.filter((id) => log.flags[id]).length;
+
+    const things: MoveThing[] = picks.flatMap((id) => {
+        const e = entryOf.get(id);
+        return e ? [{ id, item: e.item, roomId: e.room, placeId: e.place, home: `${e.roomLabel} · ${e.placeLabel}` }] : [];
+    });
+    const moves = log.moves ?? [];
+    const allSources = things.flatMap((t) => sourcesOf(location, t, moves));
+    const firstOpen = (id: string) => allSources.find((s) => s.itemId === id && (!s.line || (s.left ?? 0) > 0))?.key;
+    // What is ticked. A story can start with things ticked: each gets the first place it can be taken from.
+    const ticked = moving ?? initialMoving.flatMap((id) => firstOpen(id) ?? []);
+    const tickedSources = allSources.filter((s) => ticked.includes(s.key));
+    const allFromBoxes = tickedSources.length > 0 && tickedSources.every((s) => s.line);
+    const going = dest ?? (allFromBoxes ? ({ kind: "own" } as Destination) : null);
+    const plan = going ? planMove(things, tickedSources, going, rooms) : null;
+    const whatOf = (s: Source) => (s.line ? `1 ${s.line.variant.label.toLowerCase()}` : "");
+
+    const doMove = () => {
+        if (!plan || !going || plan.go.length === 0) return;
+        const at = (serial.current += 1);
+        for (const g of plan.go) if (g.source.line) recordBoxMove(week, g.source.line, "moved", checker);
+        setSent((now) => [
+            ...plan.go.map((g) => ({
+                id: `${at}/${g.source.key}`,
+                itemId: g.thing.id,
+                result: "moved" as const,
+                what: whatOf(g.source),
+                from: g.source.label,
+                to: g.to,
+                variant: g.source.line?.variant.id,
+            })),
+            ...now,
+        ]);
+        setMoveNote(`Moved ${plan.go.length} to ${destinationLabel(going, rooms)}.`);
+        setMoving([]);
+        setDest(null);
+        setDestOpen(false);
+    };
+    const boxEmpty = (thing: MoveThing, sources: Source[]) => {
+        const at = (serial.current += 1);
+        const lines = sources.filter((s) => s.line);
+        for (const s of lines) if (s.line) recordBoxMove(week, s.line, "none", checker);
+        setSent((now) => [
+            ...lines.map((s) => ({
+                id: `${at}/${s.key}`,
+                itemId: thing.id,
+                result: "none" as const,
+                what: whatOf(s),
+                from: s.label,
+                variant: s.line?.variant.id,
+            })),
+            ...now,
+        ]);
+        setMoving(ticked.filter((k) => !sources.some((s) => s.key === k)));
+        setMoveNote("");
+    };
+    const undoSent = (s: Sent) => {
+        if (s.variant) takeBackBoxMove(week, s.itemId, s.variant, s.result, checker);
+        setSent((now) => now.filter((x) => x.id !== s.id));
+        setMoveNote("");
+    };
 
     const change = (next: PickFilters) => {
         setFilters(next);
@@ -487,57 +540,110 @@ export const PickThenStatus = ({
             {step === "status" && (
                 <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
                     <div className="flex flex-col gap-3 bg-primary px-4 pt-3 pb-4">
-                        <h2 className="text-display-xs font-semibold">How is each one?</h2>
-                        <LevelKey />
-                    </div>
-                    <div className="flex flex-col gap-4 p-4">
-                        {picks.length > 1 && (
-                            <section aria-label="The same for all" className="flex flex-col gap-2">
-                                <h3 className={heading}>The same for all {picks.length}</h3>
-                                <div
-                                    role="group"
-                                    aria-label="Set all"
-                                    className="flex h-11 items-stretch overflow-hidden rounded-xl border border-primary bg-primary"
-                                >
-                                    {SIGNS.map((sign) => (
+                        {canMove ? (
+                            <div
+                                role="group"
+                                aria-label="What to do with these"
+                                className="grid grid-cols-2 gap-1 rounded-2xl bg-secondary p-1 ring-1 ring-secondary ring-inset"
+                            >
+                                {(["status", "move"] as const).map((t) => {
+                                    const on = tab === t;
+                                    const count = t === "status" ? `${set} of ${picks.length}` : sent.filter((x) => x.result === "moved").length || "";
+                                    return (
                                         <AriaButton
-                                            key={sign}
-                                            aria-label={`All ${SIGN_LABEL[sign].toLowerCase()}`}
-                                            onPress={() => setAll(sign)}
-                                            className="flex flex-1 cursor-pointer items-center justify-center border-l border-secondary text-fg-tertiary outline-focus-ring transition duration-100 ease-linear first:border-l-0 hover:bg-primary_hover hover:text-fg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                            key={t}
+                                            aria-pressed={on}
+                                            onPress={() => {
+                                                setTab(t);
+                                                top();
+                                            }}
+                                            className={cx(
+                                                "flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl text-md font-semibold outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2",
+                                                on
+                                                    ? "bg-primary text-primary shadow-xs ring-1 ring-secondary ring-inset"
+                                                    : "text-tertiary hover:text-secondary",
+                                            )}
                                         >
-                                            <LevelSign sign={sign} className="h-5 w-3.5" />
+                                            {t === "move" && <SwitchHorizontal01 className="size-5" aria-hidden="true" />}
+                                            {t === "status" ? "Status" : "Move"}
+                                            {count !== "" && (
+                                                <span className={cx(dot, on ? "bg-primary-solid text-white" : "bg-quaternary text-secondary")}>{count}</span>
+                                            )}
                                         </AriaButton>
-                                    ))}
-                                </div>
-                                {skipped && (
-                                    <p className="text-sm text-tertiary" aria-live="polite">
-                                        {skipped}
-                                    </p>
-                                )}
-                            </section>
+                                    );
+                                })}
+                            </div>
+                        ) : (
+                            <h2 className="text-display-xs font-semibold">How is each one?</h2>
                         )}
-                        <ul className={card}>
-                            {picks.map((id) => {
-                                const e = entryOf.get(id);
-                                if (!e) return null;
-                                return (
-                                    <Row
-                                        key={id}
-                                        item={e.item}
-                                        sub={`${e.roomLabel} · ${e.placeLabel}`}
-                                        flag={log.flags[id]}
-                                        onFlag={(level, missing) => flag(id, level, checker, missing)}
-                                        where="room"
-                                        week={week}
-                                        by={checker}
-                                        location={location}
-                                    />
-                                );
-                            })}
-                        </ul>
-                        <p className="text-sm text-tertiary">A thing with no sign is left off the list: it counts as fine.</p>
+                        {tab === "status" ? <LevelKey /> : <p className="text-md text-secondary">Tick what you are moving, then say where it goes.</p>}
                     </div>
+                    {tab === "status" && (
+                        <div className="flex flex-col gap-4 p-4">
+                            {picks.length > 1 && (
+                                <section aria-label="The same for all" className="flex flex-col gap-2">
+                                    <h3 className={heading}>The same for all {picks.length}</h3>
+                                    <div
+                                        role="group"
+                                        aria-label="Set all"
+                                        className="flex h-11 items-stretch overflow-hidden rounded-xl border border-primary bg-primary"
+                                    >
+                                        {SIGNS.map((sign) => (
+                                            <AriaButton
+                                                key={sign}
+                                                aria-label={`All ${SIGN_LABEL[sign].toLowerCase()}`}
+                                                onPress={() => setAll(sign)}
+                                                className="flex flex-1 cursor-pointer items-center justify-center border-l border-secondary text-fg-tertiary outline-focus-ring transition duration-100 ease-linear first:border-l-0 hover:bg-primary_hover hover:text-fg-secondary focus-visible:outline-2 focus-visible:-outline-offset-2"
+                                            >
+                                                <LevelSign sign={sign} className="h-5 w-3.5" />
+                                            </AriaButton>
+                                        ))}
+                                    </div>
+                                    {skipped && (
+                                        <p className="text-sm text-tertiary" aria-live="polite">
+                                            {skipped}
+                                        </p>
+                                    )}
+                                </section>
+                            )}
+                            <ul className={card}>
+                                {picks.map((id) => {
+                                    const e = entryOf.get(id);
+                                    if (!e) return null;
+                                    return (
+                                        <QuietRowCheckOnly
+                                            key={id}
+                                            item={e.item}
+                                            sub={`${e.roomLabel} · ${e.placeLabel}`}
+                                            flag={log.flags[id]}
+                                            onFlag={(level, missing) => flag(id, level, checker, missing)}
+                                            where="room"
+                                            week={week}
+                                            by={checker}
+                                            location={location}
+                                        />
+                                    );
+                                })}
+                            </ul>
+                            <p className="text-sm text-tertiary">A thing with no sign is left off the list: it counts as fine.</p>
+                        </div>
+                    )}
+                    {tab === "move" && (
+                        <div className="flex flex-1 flex-col gap-4 p-4">
+                            {moveNote && (
+                                <p className="flex items-center gap-2 text-md font-semibold text-success-primary" aria-live="polite">
+                                    <Check className="size-5" aria-hidden="true" />
+                                    {moveNote}
+                                </p>
+                            )}
+                            <MoveList things={things} location={location} moves={moves} selected={ticked} onSelect={setMoving} onEmpty={boxEmpty} />
+                            <SentList sent={sent} items={new Map(things.map((t) => [t.id, t.item]))} onUndo={undoSent} />
+                            <SampleDataNote className="mt-auto">
+                                An exploration. A bottle taken from a box is counted against that box for the week. Where a thing was moved to is shown on this
+                                screen only: nothing stores a destination yet.
+                            </SampleDataNote>
+                        </div>
+                    )}
                 </main>
             )}
 
@@ -583,6 +689,7 @@ export const PickThenStatus = ({
                                 </section>
                             );
                         })}
+                        <SentList sent={sent} items={new Map(things.map((t) => [t.id, t.item]))} />
                     </div>
                 </main>
             )}
@@ -642,19 +749,32 @@ export const PickThenStatus = ({
                                 <ChevronLeft className="size-5" aria-hidden="true" />
                                 Back
                             </AriaButton>
-                            <AriaButton
-                                onPress={() => {
-                                    setStep("done");
-                                    top();
-                                }}
-                                className={cx(primaryButton, "min-h-14 flex-1 rounded-2xl")}
-                            >
-                                <Check className="size-5" aria-hidden="true" />
-                                Done
-                                <span className={cx(dot, "bg-primary-solid text-white")}>
-                                    {set} of {picks.length}
-                                </span>
-                            </AriaButton>
+                            {tab === "move" && ticked.length > 0 ? (
+                                <AriaButton
+                                    onPress={() => setDestOpen(true)}
+                                    className="flex min-h-14 flex-1 cursor-pointer items-center gap-3 rounded-2xl bg-primary-solid pr-4 pl-5 text-md font-semibold text-white outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2 focus-visible:outline-offset-2"
+                                >
+                                    <span className="min-w-0 flex-1 truncate text-left tabular-nums">{ticked.length} to move</span>
+                                    Where to
+                                    <ArrowRight className="size-5" aria-hidden="true" />
+                                </AriaButton>
+                            ) : (
+                                <AriaButton
+                                    onPress={() => {
+                                        setStep("done");
+                                        top();
+                                    }}
+                                    className={cx(primaryButton, "min-h-14 flex-1 rounded-2xl")}
+                                >
+                                    <Check className="size-5" aria-hidden="true" />
+                                    Done
+                                    {tab === "status" && (
+                                        <span className={cx(dot, "bg-primary-solid text-white")}>
+                                            {set} of {picks.length}
+                                        </span>
+                                    )}
+                                </AriaButton>
+                            )}
                         </>
                     )}
                     {step === "done" && (
@@ -663,6 +783,10 @@ export const PickThenStatus = ({
                                 onPress={() => {
                                     setPicks([]);
                                     setSkipped("");
+                                    setMoving([]);
+                                    setSent([]);
+                                    setMoveNote("");
+                                    setTab("status");
                                     setStep("pick");
                                     top();
                                 }}
@@ -681,6 +805,22 @@ export const PickThenStatus = ({
                     )}
                 </div>
             </div>
+
+            <DestinationSheet
+                isOpen={destOpen && step === "status" && ticked.length > 0}
+                onClose={() => {
+                    setDestOpen(false);
+                    setDest(null);
+                }}
+                rooms={rooms}
+                names={[...new Set(tickedSources.map((s) => things.find((t) => t.id === s.itemId)?.item.name ?? ""))]}
+                hasBox={tickedSources.some((s) => s.line)}
+                value={going}
+                onChange={setDest}
+                going={plan?.go.length ?? 0}
+                staying={[...new Set((plan?.stay ?? []).map((t) => t.item.name))]}
+                onMove={doMove}
+            />
 
             {/* The filters, as a sheet. Nothing changes behind it until "Show". */}
             <AriaModalOverlay
