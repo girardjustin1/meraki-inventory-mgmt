@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { parseDate } from "@internationalized/date";
 import { ArrowUpRight, ChevronDown, Flag01 } from "@untitledui/icons";
+import type { DateValue } from "react-aria-components";
 import { Button as AriaButton } from "react-aria-components";
+import { DatePicker } from "@/components/application/date-picker/date-picker";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { ItemThumb } from "@/components/meraki/item-thumb";
 import { unitWord } from "@/components/meraki/quantity-stepper";
@@ -85,6 +88,9 @@ export interface OrderDayReviewProps {
 
 export const OrderDayReview = ({ lines, log, today, orderDay, onOrderDay, onToggle, supplyCount, historyCount, onLoadSample }: OrderDayReviewProps) => {
     const [showLast, setShowLast] = useState(false);
+    /** The day chosen in the open calendar. It becomes the order day on "Apply"; closing any other way drops it. */
+    const [draft, setDraft] = useState<DateValue | null>(null);
+    const earliest = parseDate(today);
     const until = Math.max(0, daysBetween(today, orderDay));
 
     const flagged = lines
@@ -109,16 +115,19 @@ export const OrderDayReview = ({ lines, log, today, orderDay, onOrderDay, onTogg
     return (
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 lg:p-6">
             <section aria-label="Order day" className={cx(card, "flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between")}>
-                <label className="flex flex-col gap-1.5 text-sm font-medium text-secondary">
-                    Order day
-                    <input
-                        type="date"
-                        value={orderDay}
-                        min={today}
-                        onChange={(e) => e.target.value && onOrderDay(e.target.value)}
-                        className="min-h-11 rounded-lg bg-primary px-3 text-md font-semibold text-primary ring-1 ring-primary outline-focus-ring ring-inset focus-visible:outline-2"
+                <div className="flex flex-col items-start gap-1.5">
+                    <p className="text-sm font-medium text-secondary">Order day</p>
+                    <DatePicker
+                        aria-label="Order day"
+                        size="lg"
+                        placement="bottom left"
+                        value={draft ?? parseDate(orderDay)}
+                        minValue={earliest}
+                        onChange={setDraft}
+                        onApply={() => draft && draft.compare(earliest) >= 0 && onOrderDay(draft.toString())}
+                        onOpenChange={(open) => !open && setDraft(null)}
                     />
-                </label>
+                </div>
                 <p className="text-md text-secondary sm:max-w-sm sm:text-right" aria-live="polite">
                     <span className="font-semibold text-primary">
                         {until === 0 ? "Today" : `In ${until} ${until === 1 ? "day" : "days"}`} · {dayLabel(orderDay)}.

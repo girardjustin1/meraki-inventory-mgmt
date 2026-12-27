@@ -22,6 +22,8 @@ const config: NextConfig = {
         ...(staticSite ? { resolveAlias: { "@clerk/nextjs": "~/lib/clerk-static" } } : {}),
     },
     experimental: { externalDir: true },
+    // Next's round "N" button sits over the foot of a phone screen. Errors still open their own panel.
+    devIndicators: false,
     env: { NEXT_PUBLIC_BASE_PATH: basePath },
     ...(staticSite
         ? {

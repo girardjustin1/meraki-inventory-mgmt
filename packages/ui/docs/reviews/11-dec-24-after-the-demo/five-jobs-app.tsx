@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { FC } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import type { FC, ReactNode } from "react";
 import { ArrowRight, ClockRewind, HelpCircle, Home05, Lock01, LogOut01, MessageTextSquare01, Scan, Users01, XClose } from "@untitledui/icons";
 import { Button as AriaButton, Dialog as AriaDialog, Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
 import { Avatar } from "@/components/base/avatar/avatar";
@@ -21,7 +21,7 @@ import { Segmented, TopBar, card, primaryButton, quietButton } from "../09-dec-2
 import { Restock } from "../09-dec-24-four-jobs/restock";
 import { buildBoxLines } from "./boxes";
 import { inOrder, jobInfo } from "./jobs";
-import type { Job } from "./jobs";
+import type { Job, JobInfo } from "./jobs";
 import { MoveStock } from "./move-stock";
 import { SALON_LABEL, formatPhone, roleWords, samplePeople } from "./people";
 import type { Person } from "./people";
@@ -46,7 +46,26 @@ import { WhoDidWhat } from "./who-did-what";
  * The job screens themselves are the earlier rounds' own, shown inside this shell.
  */
 
-type Place = Job | "home" | "people" | "timeline" | "lists";
+export type Place = Job | "home" | "people" | "timeline" | "lists";
+
+/** What the shell hands to a check screen from a later round. */
+export interface CheckScreenProps {
+    location: LocationId;
+    persist: boolean;
+    initialLog?: WeeklyLog;
+    onMenu: () => void;
+    /** The sample person in the data this seat stands for. */
+    checker: string;
+    initialScan: boolean;
+    /** The person may say what level a thing is at: they hold the check job or, with the two merged, the move job. */
+    canFlag: boolean;
+    /** The person holds the move job. */
+    canMove: boolean;
+    /** The person may refill from this screen: with the two merged, anybody who holds the move or the restock job. */
+    canFill: boolean;
+    /** Go to the order job. Only for a person who holds it. */
+    onOrder?: () => void;
+}
 
 export interface FiveJobsAppProps {
     /** Keep the week in this browser, shared by the jobs. Turned off in the fixed stories. */
@@ -71,6 +90,19 @@ export interface FiveJobsAppProps {
     onShowHow?: (person: Person) => void;
     /** Adds "Sign out" to the menu. */
     onSignOut?: () => void;
+    /**
+     * Checking and moving stock as one entry on the home page and in the menu (the Dec 24 "Check
+     * and move" round). They stay two jobs a person can hold: the one screen shows what each allows.
+     * Off, the app is as it was.
+     */
+    mergeMove?: boolean;
+    /** The screen for that entry, in place of the earlier rounds' check. */
+    checkScreen?: (props: CheckScreenProps) => ReactNode;
+    /**
+     * Told which page was asked for, which one is showing (somebody with one job is always in it) and
+     * whether the menu is open, each time one changes, for a page that keeps it in its address (a deep link).
+     */
+    onView?: (view: { open: Place; showing: Place | "none"; menu: boolean }) => void;
 }
 
 export const FiveJobsApp = ({
@@ -85,6 +117,9 @@ export const FiveJobsApp = ({
     onPeople,
     onShowHow,
     onSignOut,
+    mergeMove = false,
+    checkScreen,
+    onView,
 }: FiveJobsAppProps) => {
     const [people, setPeopleState] = useState<Person[]>(() => firstPeople ?? samplePeople());
     const setPeople = (next: Person[]) => {
@@ -103,13 +138,25 @@ export const FiveJobsApp = ({
     const userId = me.userId ?? "u-fd-lyn";
     const user = users.find((u) => u.id === me.userId) ?? ({ name: me.name } as User);
     const first = me.name.split(" ")[0] ?? me.name;
-    const held = inOrder(me.jobs);
+    const all = inOrder(me.jobs);
+    const canMove = all.includes("move");
+    // Merged, whoever moves stock also says what level it is at: nobody has a move screen with no signs.
+    const canFlag = all.includes("check") || (mergeMove && canMove);
+    // Merged, whoever takes stock to a shelf can also say they filled it: the check screen has a "Refill" side for them.
+    const canFill = mergeMove && (canMove || all.includes("restock"));
+    // Merged, moving has no entry of its own: it opens the check's, also for somebody whose only job is moving.
+    const held: Job[] = mergeMove ? all.map((j): Job => (j === "move" ? "check" : j)).filter((j, i, list) => list.indexOf(j) === i) : all;
+    const info = (id: Job): JobInfo =>
+        mergeMove && id === "check" && canMove
+            ? { ...jobInfo("check"), label: "Check and move", does: "Flag what is low, move stock and refill" }
+            : jobInfo(id);
     const admin = Boolean(me.owner || me.setsJobs);
     const reads = held.includes("insights") || held.includes("order") || admin;
     const orders = held.includes("order");
 
     // One job and nothing else to open: the phone is that job. Otherwise wherever the person went, as long as it is still theirs.
     const extras = admin || reads || orders;
+    const want: Place = mergeMove && at === "move" ? "check" : at;
     const showing: Place | "none" =
         at === "people" && admin
             ? "people"
@@ -123,9 +170,13 @@ export const FiveJobsApp = ({
                       : "none"
                   : held.length === 1 && !extras
                     ? (held[0] as Job)
-                    : at !== "home" && at !== "people" && at !== "timeline" && at !== "lists" && held.includes(at)
-                      ? at
+                    : want !== "home" && want !== "people" && want !== "timeline" && want !== "lists" && held.includes(want)
+                      ? want
                       : "home";
+
+    useEffect(() => {
+        onView?.({ open: at, showing, menu });
+    }, [onView, at, showing, menu]);
 
     const { log } = useWeeklyLog(location, persist, initialLog);
     const [today] = useState(localToday);
@@ -140,7 +191,10 @@ export const FiveJobsApp = ({
     const weekLabel = new Date(`${weekOf()}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
     const status: Record<Job, string> = {
-        check: `${data.totals.looked} of ${data.totals.rooms} rooms looked at · ${data.totals.flagged} flagged${cantFind > 0 ? ` · ${cantFind} can’t be found` : ""}`,
+        check:
+            mergeMove && canMove
+                ? `${data.totals.looked} of ${data.totals.rooms} rooms looked at · ${data.totals.flagged} flagged · ${toMove} waiting for a bottle`
+                : `${data.totals.looked} of ${data.totals.rooms} rooms looked at · ${data.totals.flagged} flagged${cantFind > 0 ? ` · ${cantFind} can’t be found` : ""}`,
         move:
             boxed.size === 0
                 ? "No boxes are on the list for this salon yet"
@@ -182,7 +236,22 @@ export const FiveJobsApp = ({
 
     return (
         <>
-            {showing === "check" && <FlagLow key={`check/${key}/${scanFirst}`} {...shared} checker={userId} initialScan={scanFirst ?? true} cantFind />}
+            {showing === "check" &&
+                (checkScreen ? (
+                    <Fragment key={`check/${key}/${scanFirst}`}>
+                        {checkScreen({
+                            ...shared,
+                            checker: userId,
+                            initialScan: scanFirst ?? true,
+                            canFlag,
+                            canMove,
+                            canFill,
+                            onOrder: orders ? () => go("order") : undefined,
+                        })}
+                    </Fragment>
+                ) : (
+                    <FlagLow key={`check/${key}/${scanFirst}`} {...shared} checker={userId} initialScan={scanFirst ?? true} cantFind />
+                ))}
             {showing === "move" && <MoveStock key={`move/${key}/${scanFirst}`} {...shared} person={userId} initialScan={scanFirst ?? false} />}
             {showing === "restock" && <Restock key={`restock/${key}/${scanFirst}`} {...shared} person={userId} initialScan={scanFirst ?? false} />}
             {showing === "insights" && <Insights key={`insights/${key}`} {...shared} person={userId} onOrder={orders ? () => go("order") : undefined} />}
@@ -210,7 +279,7 @@ export const FiveJobsApp = ({
                             <>
                                 {held.length > 0 && <h2 className="text-sm font-semibold text-secondary">Your jobs</h2>}
                                 {held.map((id) => {
-                                    const job = jobInfo(id);
+                                    const job = info(id);
                                     const scans = id === "check" || id === "move" || id === "restock";
                                     return (
                                         <section key={id} aria-label={job.label} className={cx(card, "flex flex-col gap-3 p-4")}>
@@ -337,7 +406,7 @@ export const FiveJobsApp = ({
                                         </li>
                                     )}
                                     {held.map((id) => {
-                                        const job = jobInfo(id);
+                                        const job = info(id);
                                         const active = showing === id;
                                         return (
                                             <li key={id}>

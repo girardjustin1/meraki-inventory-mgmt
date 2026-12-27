@@ -441,7 +441,6 @@ const BRANDS = [
     "CnC",
     "Spa Redi",
     "DND",
-    "Apres",
     "KDS",
     "Chisel",
     "Mia Secret",
@@ -476,6 +475,8 @@ const BRANDS = [
 const brandOf = (name: string) => {
     if (/^farm ?house fresh/i.test(name)) return "FarmHouse Fresh";
     if (/^barbacide/i.test(name)) return "Barbicide";
+    // The sheet writes it both ways: one brand, not two in a list of brands.
+    if (/^apr[eé]s/i.test(name)) return "Aprés";
     return BRANDS.find((b) => name.toLowerCase().startsWith(b.toLowerCase()));
 };
 

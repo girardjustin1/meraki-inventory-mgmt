@@ -116,7 +116,8 @@ export const CaseLines = () => (
                 "Status",
                 <>
                     A working prototype, <a href={published.app}>published</a> on sample data. It is not in use at the salons. Sign-in, the database and email
-                    are written and tested but not connected, and the walkthrough with the owner is the next step.
+                    are written and tested but not connected. The phone app was shown to the owner on Dec 24, and the rounds since then work through what was
+                    asked for.
                 </>,
             ],
         ]}

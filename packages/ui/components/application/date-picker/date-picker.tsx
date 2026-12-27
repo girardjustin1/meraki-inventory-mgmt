@@ -4,7 +4,7 @@ import { getLocalTimeZone, today } from "@internationalized/date";
 import { useControlledState } from "@react-stately/utils";
 import { Calendar as CalendarIcon } from "@untitledui/icons";
 import { useDateFormatter } from "react-aria";
-import type { DatePickerProps as AriaDatePickerProps, DateValue } from "react-aria-components";
+import type { DatePickerProps as AriaDatePickerProps, PopoverProps as AriaPopoverProps, DateValue } from "react-aria-components";
 import { DatePicker as AriaDatePicker, Dialog as AriaDialog, Group as AriaGroup, Popover as AriaPopover } from "react-aria-components";
 import { Button, type ButtonProps } from "@/components/base/buttons/button";
 import { cx } from "@/utils/cx";
@@ -19,9 +19,20 @@ interface DatePickerProps extends AriaDatePickerProps<DateValue> {
     onCancel?: () => void;
     /** Controls the size of the trigger button that opens the calendar. */
     size?: ButtonProps["size"];
+    /** [Meraki] Where the calendar opens, relative to the trigger button. */
+    placement?: AriaPopoverProps["placement"];
 }
 
-export const DatePicker = ({ value: valueProp, defaultValue, onChange, onApply, onCancel, size = "sm", ...props }: DatePickerProps) => {
+export const DatePicker = ({
+    value: valueProp,
+    defaultValue,
+    onChange,
+    onApply,
+    onCancel,
+    size = "sm",
+    placement = "bottom right",
+    ...props
+}: DatePickerProps) => {
     const formatter = useDateFormatter({
         month: "short",
         day: "numeric",
@@ -40,7 +51,7 @@ export const DatePicker = ({ value: valueProp, defaultValue, onChange, onApply, 
             </AriaGroup>
             <AriaPopover
                 offset={8}
-                placement="bottom right"
+                placement={placement}
                 className={({ isEntering, isExiting }) =>
                     cx(
                         "origin-(--trigger-anchor-point) will-change-transform",

@@ -31,6 +31,8 @@ export const parameters = {
                 ["Problem", "Solution", "Information architecture", "User flows", "Mediums", "Start to finish"],
                 "Reviews",
                 [
+                    "Dec 24 · Check and move",
+                    ["Summary", "The steps · pick, then status", "The row · signs for words", "The phone · one entry for two jobs"],
                     "Dec 24 · After the demo",
                     [
                         "Summary",

@@ -150,6 +150,13 @@ export const STATUS_ROWS: StatusRow[] = [
     },
     {
         area: "Screens",
+        item: "Check and move: one bar of signs for each thing, and moving a bottle as a line on its row",
+        status: "in-review",
+        note: "An exploration that changes the two entries above: signs in place of word buttons, “can’t find” on the same bar, and “Move 1” under a flagged color that has spares in a box. One screen and one menu entry; still two jobs. The latest version is two steps: pick what is low, then a sign, a move or a refill for each pick, then a review and Send. Not tried on a real phone or with staff.",
+        more: "Reviews/Dec 24 · Check and move/Summary",
+    },
+    {
+        area: "Screens",
         item: "Order: one list for each vendor, by the vendor’s own code, as a text or an email",
         status: "in-review",
         note: "An exploration: a labeled list for each salon in one message. Both buttons open a draft on the person’s own phone and send nothing. The two vendors and which line goes to which are sample choices.",
