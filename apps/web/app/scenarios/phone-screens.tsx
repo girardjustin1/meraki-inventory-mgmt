@@ -2,6 +2,8 @@
 
 import type { ReactNode } from "react";
 import { FirstDay } from "../../../../packages/ui/docs/reviews/10-dec-24-sign-in-and-first-day/first-day";
+import type { WeeklyLog } from "../../../../packages/ui/docs/reviews/08-dec-23-count-by-room/weekly-log";
+import { Restock } from "../../../../packages/ui/docs/reviews/09-dec-24-four-jobs/restock";
 import { sampleLogWithMoves } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/boxes";
 import { AfterTheDemoApp } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/first-day-app";
 import type { AfterTheDemoAppProps } from "../../../../packages/ui/docs/reviews/11-dec-24-after-the-demo/first-day-app";
@@ -23,11 +25,11 @@ import type { PickThenStatusProps } from "../../../../packages/ui/docs/reviews/1
  */
 
 /**
- * The newest check: pick, say what it is or where it goes, review, send. Somebody who only moves
- * stock has the same steps with no signs.
+ * The newest check: pick, say what it is, where it goes or what was refilled, review, send. The
+ * move job opens all of it; the check job alone has the signs.
  */
-const checkScreen = ({ canFlag, canMove, location, persist, initialLog, checker, onMenu, onOrder }: CheckScreenProps) => (
-    <PickThenStatus {...{ location, persist, initialLog, checker, onMenu, onOrder, canFlag, canMove }} />
+const checkScreen = ({ canFlag, canMove, canFill, location, persist, initialLog, checker, onMenu, onOrder }: CheckScreenProps) => (
+    <PickThenStatus {...{ location, persist, initialLog, checker, onMenu, onOrder, canFlag, canMove, canFill }} />
 );
 
 const app = (person: string, props: Partial<FiveJobsAppProps> = {}) => (
@@ -53,7 +55,14 @@ const partWay = (by: string) => ({
     flags: { "sup-purell-hand-sanitizer": { level: "out" as const, by, at }, "pol-opi-wh02": { level: "low" as const, by, at } },
     rooms: {},
 });
-const steps = (props: Partial<PickThenStatusProps>) => <PickThenStatus persist={false} initialLog={partWay("u-fd-lyn")} initialPicks={PICKS} {...props} />;
+/** The same, with the hand sanitizer refilled from spare stock on the same visit. */
+const refilled = (by: string): WeeklyLog => ({
+    ...partWay(by),
+    fills: { "sup-purell-hand-sanitizer": { result: "filled", from: "spares", by, at: "2026-12-24T09:26:00" } },
+});
+const steps = (props: Partial<PickThenStatusProps>) => (
+    <PickThenStatus persist={false} initialLog={partWay("u-fd-lyn")} initialPicks={PICKS} canFill {...props} />
+);
 
 /** A mop that went from the closet to the wax room: what the review and receipt show for somebody whose job is moving. */
 const MOVED = {
@@ -67,7 +76,52 @@ const MOVED = {
 /** Somebody whose one job is moving stock. They give the signs too, so their steps are the whole check. */
 const mover = (props: Partial<PickThenStatusProps>) => steps({ checker: "u-tech-1", initialLog: partWay("u-tech-1"), initialStep: "status", ...props });
 
+/**
+ * One week at Lynnfield for the story at the top of the menu. Before the delivery, the only refill
+ * is the checker's own, from spare stock. After it, two things on the order have been put away.
+ */
+const TOWEL = "sup-berkley-jensen-paper-towel-ultra-strong";
+const DETERGENT = "sup-laundry-detergent";
+const storyWeek = (delivered = false): WeeklyLog => {
+    const log = sampleLogWithMoves();
+    const today = (hour: number, minute: number) => {
+        const d = new Date();
+        d.setHours(hour, minute, 0, 0);
+        return d.toISOString();
+    };
+    const kept = Object.fromEntries(Object.entries(log.fills ?? {}).filter(([id]) => id.startsWith("pol-")));
+    return {
+        ...log,
+        fills: {
+            ...kept,
+            "sup-purell-hand-sanitizer": { result: "filled", from: "spares", by: "u-fd-lyn", at: today(9, 26) },
+            ...(delivered
+                ? {
+                      [TOWEL]: { result: "filled" as const, from: "delivery" as const, by: "u-tech-2", at: today(14, 10) },
+                      [DETERGENT]: { result: "filled" as const, from: "delivery" as const, by: "u-tech-2", at: today(14, 12) },
+                  }
+                : {}),
+        },
+    };
+};
+
 export const PHONE_SCREENS = {
+    // The week in order, from the way in to the delivery being put away.
+    "story-door": () => door(),
+    "story-pick": () => steps({ initialStep: "pick", initialLog: undefined, initialFilters: { room: "Cleaning Closet" } }),
+    "story-status": () => steps({ initialStep: "status" }),
+    "story-move": () => steps({ initialStep: "status", initialTab: "move", initialMoving: ["sup-swiffer-wet-jet"] }),
+    "story-refill": () => steps({ initialStep: "status", initialTab: "fill", initialLog: refilled("u-fd-lyn") }),
+    "story-review": () => steps({ initialStep: "review", initialLog: refilled("u-fd-lyn"), initialSent: [MOVED] }),
+    "story-sent": () => steps({ initialStep: "sent", initialLog: refilled("u-fd-lyn"), initialSent: [MOVED] }),
+    "story-home": () => app(MANAGER, { initialLog: storyWeek() }),
+    "story-insights": () => app(MANAGER, { open: "insights", initialLog: storyWeek() }),
+    "story-order": () => app(MANAGER, { open: "order", initialLog: storyWeek() }),
+    "story-lists": () => app(MANAGER, { open: "lists", initialLog: storyWeek() }),
+    "story-texted": () => <VendorLists initialSupplier="local-shop" initialSent="text" />,
+    "story-delivery": () => <Restock persist={false} initialLog={storyWeek()} person="u-tech-2" initialFrom="delivery" />,
+    "story-timeline": () => app(OWNER, { open: "timeline", initialLog: storyWeek(true) }),
+
     whole: () => door(),
     door: () => door(),
     "door-code": () => door({ initialDoor: "code", initialNumber: CHECK_MOVE }),
@@ -111,7 +165,9 @@ export const PHONE_SCREENS = {
     "both-move": () => steps({ initialStep: "status", initialTab: "move", initialMoving: ["pol-opi-wh02"] }),
     "both-move-to": () =>
         steps({ initialStep: "status", initialTab: "move", initialMoving: ["pol-opi-wh02", "sup-swiffer-wet-jet"], initialDestination: true }),
+    "both-refill": () => steps({ initialStep: "status", initialTab: "fill", initialLog: refilled("u-fd-lyn") }),
     "both-filters": () => steps({ initialStep: "pick", initialSheet: true }),
+    "both-by-status": () => steps({ initialStep: "pick", initialPicks: [], initialLog: sampleLogWithMoves(), initialFilters: { sign: "any" } }),
     "both-brands": () => steps({ initialStep: "pick", initialSheet: true, initialList: "brand" }),
     "both-review": () => steps({ initialStep: "review" }),
     "both-sent": () => steps({ initialStep: "sent" }),
@@ -124,6 +180,7 @@ export const PHONE_SCREENS = {
         steps({
             initialStep: "status",
             canMove: false,
+            canFill: false,
             checker: "u-fd-nbp",
             location: "newburyport",
             // The polish wall is Lynnfield's, so only the two supplies.
@@ -137,6 +194,7 @@ export const PHONE_SCREENS = {
     "move-open": () => app(MOVE),
     "move-status": () => mover({}),
     "move-side": () => mover({ initialTab: "move", initialMoving: ["pol-opi-wh02"] }),
+    "move-refill": () => mover({ initialTab: "fill", initialLog: refilled("u-tech-1") }),
     "move-review": () => mover({ initialStep: "review", initialSent: [MOVED] }),
     "move-sent": () => mover({ initialStep: "sent", initialSent: [MOVED] }),
     "move-scanned": () => <MoveStock persist={false} initialLog={sampleLogWithMoves()} person="u-tech-1" initialScanItem="pol-opi-pk01" />,

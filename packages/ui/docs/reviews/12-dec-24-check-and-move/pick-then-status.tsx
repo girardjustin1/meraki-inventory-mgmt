@@ -9,6 +9,7 @@ import {
     ChevronRight,
     FilterLines,
     Menu01,
+    PackageCheck,
     Plus,
     Scan,
     SearchLg,
@@ -31,9 +32,9 @@ import { cx } from "@/utils/cx";
 import { AppMenu, initialsOf } from "../08-dec-23-count-by-room/app-menu";
 import { buildRows, findTyped, lineOf, titleOf } from "../08-dec-23-count-by-room/look-up";
 import { buildRooms } from "../08-dec-23-count-by-room/room-walk";
-import { useWeeklyLog, weekOf, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
-import type { Fill, Flag, FlagLevel, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
-import { card, primaryButton, quietButton } from "../09-dec-24-four-jobs/parts";
+import { FILL_SOURCE_LABEL, useWeeklyLog, weekOf, whenOf, whoOf } from "../08-dec-23-count-by-room/weekly-log";
+import type { Fill, FillResult, FillSource, Flag, FlagLevel, WeeklyLog } from "../08-dec-23-count-by-room/weekly-log";
+import { Segmented, card, primaryButton, quietButton } from "../09-dec-24-four-jobs/parts";
 import { ListField, ListPage, TYPES, plain, typeOf } from "./list-page";
 import { DestinationSheet, MoveList, SentList, destinationLabel, heading, planMove, sourcesOf } from "./move-parts";
 import type { Destination, MoveThing, Sent, Source } from "./move-parts";
@@ -60,8 +61,9 @@ import type { Sign } from "./quiet-row";
  * A sign given in this check goes with it; a sign somebody gave earlier in the week stays. One tap on
  * "Undo" brings it back.
  *
- * Somebody who only moves stock has the same steps with no signs: pick, say where it goes, review, send.
- * Their list opens on the colors that are waiting for a bottle, when there are any.
+ * Whoever may refill has a third side in step 2, "Refill": where the stock came from (spare stock or a
+ * delivery), then "Filled" or "None left" for each thing. It is the restock job's answer, given on the
+ * same visit. The list can also be narrowed to the things that carry a sign this week.
  *
  * A sign is still written to the week as it is tapped, so nothing is lost when the phone is put down.
  * "Send" is the moment the person who orders is told. Nothing is sent to anyone in this exploration.
@@ -84,8 +86,20 @@ export interface PickFilters {
     spares: boolean;
     /** Leave out what is already flagged this week. */
     unflagged: boolean;
+    /** Only what carries this sign this week. "any" is everything with a sign, the worst first. */
+    sign: "all" | "any" | Sign;
 }
-const NO_FILTERS: PickFilters = { room: "all", place: "all", kind: "all", brand: "all", type: "all", lowLast: false, spares: false, unflagged: false };
+const NO_FILTERS: PickFilters = {
+    room: "all",
+    place: "all",
+    kind: "all",
+    brand: "all",
+    type: "all",
+    lowLast: false,
+    spares: false,
+    unflagged: false,
+    sign: "all",
+};
 
 const KIND_LABEL: Record<ItemKind, string> = { supply: "Supplies", polish: "Polish", tips: "Tips" };
 const ONLY: { id: "lowLast" | "spares" | "unflagged"; label: string; note: string }[] = [
@@ -94,6 +108,9 @@ const ONLY: { id: "lowLast" | "spares" | "unflagged"; label: string; note: strin
     { id: "spares", label: "Has spares in a box", note: "Colors with bottles in a back-stock box" },
 ];
 const SIGN_ORDER: Sign[] = ["missing", "out", "low", "half"];
+/** The sides of step 2. */
+type Side = "status" | "move" | "fill";
+const SIDE_LABEL: Record<Side, string> = { status: "Status", move: "Move", fill: "Refill" };
 const PAGE = 40;
 
 interface Entry {
@@ -129,7 +146,9 @@ export interface PickThenStatusProps {
     /** Open on this step. */
     initialStep?: "pick" | "status" | "review" | "sent" | "done";
     /** In step 2, open on this side of the switch. */
-    initialTab?: "status" | "move";
+    initialTab?: Side;
+    /** On the "Refill" side, where the stock is coming from when the page opens. */
+    initialFrom?: FillSource;
     /** In step 2, things already ticked for moving: their ids. */
     initialMoving?: string[];
     /** Open with the destination sheet showing. */
@@ -140,6 +159,8 @@ export interface PickThenStatusProps {
     canMove?: boolean;
     /** The person holds the check job. Without it there are no signs: step 2 is the "Move" side alone. */
     canFlag?: boolean;
+    /** The person may refill: step 2 gets its "Refill" side. Off unless asked for. */
+    canFill?: boolean;
     /** Things already moved on this visit. */
     initialSent?: Sent[];
     /** The person builds the order: the week's list leads on to it. */
@@ -173,6 +194,8 @@ export const PickThenStatus = ({
     initialMenu = false,
     canMove = true,
     canFlag = true,
+    canFill = false,
+    initialFrom = "spares",
     initialSent = [],
     onOrder,
     onMenu,
@@ -228,8 +251,12 @@ export const PickThenStatus = ({
     const [choosing, setChoosing] = useState<"brand" | "place" | null>(null);
     const [skipped, setSkipped] = useState("");
     const [menu, setMenu] = useState(initialMenu);
-    // Step 2 has two sides. Moving has its own ticks, one destination, and a list of what went.
-    const [tab, setTab] = useState<"status" | "move">(!canFlag ? "move" : canMove ? initialTab : "status");
+    // Step 2 has a side for each thing the person may do. Moving has its own ticks, one destination, and a list of what went.
+    const sides: Side[] = [...(canFlag ? ["status" as const] : []), ...(canMove ? ["move" as const] : []), ...(canFill ? ["fill" as const] : [])];
+    const firstSide: Side = sides[0] ?? "status";
+    const [tab, setTab] = useState<Side>(sides.includes(initialTab) ? initialTab : firstSide);
+    // Asked once for the visit, not once a thing: a refill usually comes from one place.
+    const [from, setFrom] = useState<FillSource>(initialFrom);
     const [moving, setMoving] = useState<string[] | null>(null);
     const [dest, setDest] = useState<Destination | null>(null);
     const [destOpen, setDestOpen] = useState(initialDestination);
@@ -252,7 +279,9 @@ export const PickThenStatus = ({
     const weekLabel = new Date(`${weekStart}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
     const typed = useMemo(() => (query.trim() ? new Set(findTyped(rows, byId, query, 400).map((r) => r.item.id)) : null), [rows, byId, query]);
+    const signOf = (id: string): Sign | undefined => (log.flags[id] ? (log.flags[id]?.missing ? "missing" : log.flags[id]?.level) : undefined);
     const passes = (e: Entry, f: PickFilters) =>
+        (f.sign === "all" || (f.sign === "any" ? Boolean(signOf(e.id)) : signOf(e.id) === f.sign)) &&
         (f.room === "all" || (f.room === "waiting" ? waits(e.id) : e.room === f.room)) &&
         (f.place === "all" || e.place === f.place) &&
         (f.kind === "all" || e.item.kind === f.kind) &&
@@ -261,24 +290,35 @@ export const PickThenStatus = ({
         (!f.lowLast || e.low) &&
         (!f.unflagged || !log.flags[e.id]) &&
         (!f.spares || boxLinesOf(location, e.id).length > 0);
-    const found = entries.filter((e) => passes(e, filters) && (!typed || typed.has(e.id)));
-    const extra = [filters.place !== "all", filters.kind !== "all", filters.brand !== "all", filters.lowLast, filters.spares, filters.unflagged].filter(
-        Boolean,
-    ).length;
+    const matching = entries.filter((e) => passes(e, filters) && (!typed || typed.has(e.id)));
+    // Everything with a sign is listed by how bad it is: can't find and out first, half last.
+    const worst = (id: string) => SIGN_ORDER.indexOf(signOf(id) as Sign);
+    const found = filters.sign === "any" ? [...matching].sort((a, b) => worst(a.id) - worst(b.id)) : matching;
+    const extra = [
+        filters.place !== "all",
+        filters.kind !== "all",
+        filters.brand !== "all",
+        filters.sign !== "all",
+        filters.lowLast,
+        filters.spares,
+        filters.unflagged,
+    ].filter(Boolean).length;
     const said = [
         filters.place !== "all" && entries.find((e) => e.place === filters.place)?.placeLabel,
         filters.kind !== "all" && KIND_LABEL[filters.kind],
         filters.brand !== "all" && filters.brand,
         filters.type !== "all" && filters.type,
+        filters.sign !== "all" && (filters.sign === "any" ? "Has a sign" : SIGN_LABEL[filters.sign]),
         ...ONLY.filter((o) => filters[o.id]).map((o) => o.label),
     ].filter(Boolean);
 
     const flaggedIds = Object.keys(log.flags);
-    const signOf = (id: string): Sign | undefined => (log.flags[id] ? (log.flags[id]?.missing ? "missing" : log.flags[id]?.level) : undefined);
     const isMoved = (id: string) => sent.some((s) => s.itemId === id);
     const flaggedPicks = canFlag ? picks.filter((id) => log.flags[id] && entryOf.has(id)) : [];
-    // Picked, and nothing came of it: no sign, and not moved.
-    const plainPicks = picks.filter((id) => entryOf.has(id) && !isMoved(id) && !flaggedPicks.includes(id));
+    // What has a refill answer: "Filled", or "None left".
+    const filledPicks = canFill ? picks.filter((id) => log.fills?.[id] && entryOf.has(id)) : [];
+    // Picked, and nothing came of it: no sign, not moved, not refilled.
+    const plainPicks = picks.filter((id) => entryOf.has(id) && !isMoved(id) && !flaggedPicks.includes(id) && !filledPicks.includes(id));
     const set = flaggedPicks.length;
     // Who the check goes to: the manager of this salon who builds the order, or anyone else here who can.
     const orderer =
@@ -341,6 +381,11 @@ export const PickThenStatus = ({
     const sign = (id: string, level: FlagLevel | undefined, missing?: boolean) => {
         setBefore((now) => (id in now ? now : { ...now, [id]: { flag: log.flags[id], fill: log.fills?.[id] } }));
         flag(id, level, checker, missing);
+    };
+    /** Say a thing was refilled, or that there was none left to put out. No answer takes it back. */
+    const refill = (id: string, result: FillResult | undefined) => {
+        setBefore((now) => (id in now ? now : { ...now, [id]: { flag: log.flags[id], fill: log.fills?.[id] } }));
+        week.fill(id, result, checker, from);
     };
     /** Take things off this check: the picks, their ticks, and the signs given on this visit. What was moved stays moved, with its own "Undo". */
     const takeOff = (ids: string[]) => {
@@ -500,7 +545,15 @@ export const PickThenStatus = ({
         draft ? entries.filter((e) => passes(e, { ...draft, room, place: id }) && (!typed || typed.has(e.id))).length : 0;
 
     const itemOf = useMemo(() => new Map(entries.map((e) => [e.id, e.item])), [entries]);
-    const sum = [set > 0 && `${set} flagged`, sent.length > 0 && `${sent.length} moved`].filter(Boolean).join(" and ");
+    const refilled = filledPicks.filter((id) => log.fills?.[id]?.result === "filled").length;
+    const noneLeft = filledPicks.length - refilled;
+    const parts = [
+        set > 0 && `${set} flagged`,
+        sent.length > 0 && `${sent.length} moved`,
+        refilled > 0 && `${refilled} refilled`,
+        noneLeft > 0 && `${noneLeft} with none left`,
+    ].filter((part): part is string => Boolean(part));
+    const sum = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : (parts[0] ?? "");
     // What this check holds: the review shows it before it goes, with a way to take each thing off, and the receipt after, read only.
     const contents = (open: boolean) => (
         <>
@@ -533,6 +586,38 @@ export const PickThenStatus = ({
                 </section>
             )}
             <SentList sent={sent} items={itemOf} onUndo={open ? undoSent : undefined} />
+            {filledPicks.length > 0 && (
+                <section aria-label="Refilled">
+                    <h3 className={cx(heading, "mb-2")}>Refilled {filledPicks.length}</h3>
+                    <ul className={card}>
+                        {filledPicks.map((id) => {
+                            const e = entryOf.get(id);
+                            const fill = log.fills?.[id];
+                            if (!e || !fill) return null;
+                            return (
+                                <li key={id} className="flex items-center gap-3 border-b border-secondary px-4 py-2.5 last:border-b-0">
+                                    <ItemThumb item={e.item} size="md" />
+                                    <div className="min-w-0 flex-1">
+                                        <p className="line-clamp-2 text-md font-medium">{titleOf(e.item)}</p>
+                                        <p className="truncate text-sm text-tertiary">
+                                            {fill.result === "filled" ? `Filled from ${FILL_SOURCE_LABEL[fill.from ?? "spares"]}` : "None left to put out"}
+                                        </p>
+                                    </div>
+                                    {open && (
+                                        <AriaButton
+                                            aria-label={`Undo the refill of ${e.item.name}`}
+                                            onPress={() => refill(id, undefined)}
+                                            className="flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg px-2 text-sm font-semibold text-brand-secondary outline-focus-ring focus-visible:outline-2"
+                                        >
+                                            Undo
+                                        </AriaButton>
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            )}
         </>
     );
     // What "Clear all" takes off: everything picked, except what has moved already, which has its own "Undo".
@@ -773,15 +858,22 @@ export const PickThenStatus = ({
             {step === "status" && (
                 <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col pb-[calc(6rem+var(--safe-bottom))]">
                     <div className="flex flex-col gap-3 bg-primary px-4 pt-3 pb-4">
-                        {canMove && canFlag ? (
+                        {sides.length > 1 ? (
                             <div
                                 role="group"
                                 aria-label="What to do with these"
-                                className="grid grid-cols-2 gap-1 rounded-2xl bg-secondary p-1 ring-1 ring-secondary ring-inset"
+                                className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl bg-secondary p-1 ring-1 ring-secondary ring-inset"
                             >
-                                {(["status", "move"] as const).map((t) => {
+                                {sides.map((t) => {
                                     const on = tab === t;
-                                    const count = t === "status" ? `${set} of ${picks.length}` : sent.filter((x) => x.result === "moved").length || "";
+                                    const count =
+                                        t === "status"
+                                            ? sides.length > 2
+                                                ? set || ""
+                                                : `${set} of ${picks.length}`
+                                            : t === "move"
+                                              ? sent.filter((x) => x.result === "moved").length || ""
+                                              : filledPicks.length || "";
                                     return (
                                         <AriaButton
                                             key={t}
@@ -797,8 +889,8 @@ export const PickThenStatus = ({
                                                     : "text-tertiary hover:text-secondary",
                                             )}
                                         >
-                                            {t === "move" && <SwitchHorizontal01 className="size-5" aria-hidden="true" />}
-                                            {t === "status" ? "Status" : "Move"}
+                                            {t === "move" && sides.length < 3 && <SwitchHorizontal01 className="size-5" aria-hidden="true" />}
+                                            {SIDE_LABEL[t]}
                                             {count !== "" && (
                                                 <span className={cx(dot, on ? "bg-primary-solid text-white" : "bg-quaternary text-secondary")}>{count}</span>
                                             )}
@@ -807,8 +899,11 @@ export const PickThenStatus = ({
                                 })}
                             </div>
                         ) : (
-                            <h2 className="text-display-xs font-semibold">{canFlag ? "How is each one?" : "Where is it going?"}</h2>
+                            <h2 className="text-display-xs font-semibold">
+                                {firstSide === "status" ? "How is each one?" : firstSide === "move" ? "Where is it going?" : "What did you refill?"}
+                            </h2>
                         )}
+                        {tab === "fill" && <p className="text-md text-secondary">Say where the stock came from, then what you filled.</p>}
                         {tab === "move" && (
                             <p className="text-md text-secondary">
                                 {toMove.length > 0
@@ -910,6 +1005,97 @@ export const PickThenStatus = ({
                             </SampleDataNote>
                         </div>
                     )}
+                    {tab === "fill" && (
+                        <div className="flex flex-1 flex-col gap-4 p-4">
+                            <Segmented
+                                label="Filling from"
+                                value={from}
+                                onChange={setFrom}
+                                options={[
+                                    { id: "spares", label: "Spare stock" },
+                                    { id: "delivery", label: "A delivery" },
+                                ]}
+                            />
+                            <section aria-label="Picked">
+                                <div className="mb-2 flex items-center justify-between gap-3">
+                                    <h3 className={heading}>Picked {picks.length}</h3>
+                                    {picks.length > 1 && clearAll}
+                                </div>
+                                <ul className={card}>
+                                    {picks.map((id) => {
+                                        const e = entryOf.get(id);
+                                        if (!e) return null;
+                                        const fill = log.fills?.[id];
+                                        const has = signOf(id);
+                                        return (
+                                            <li key={id} className="flex flex-col gap-2.5 border-b border-secondary px-4 py-3 last:border-b-0">
+                                                <div className="flex items-center gap-3">
+                                                    <ItemThumb item={e.item} size="md" />
+                                                    <div className="min-w-0 flex-1">
+                                                        <p className="line-clamp-2 text-md font-medium">{titleOf(e.item)}</p>
+                                                        <p className="truncate text-sm text-tertiary">
+                                                            {has ? `${SIGN_LABEL[has]} · ` : ""}
+                                                            {e.roomLabel} · {e.placeLabel}
+                                                        </p>
+                                                    </div>
+                                                    <RemoveButton name={e.item.name} onPress={() => takeOff([id])} />
+                                                </div>
+                                                {fill ? (
+                                                    <div className="flex items-center gap-2">
+                                                        <p
+                                                            className={cx(
+                                                                "flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold",
+                                                                fill.result === "filled" ? "text-success-primary" : "text-secondary",
+                                                            )}
+                                                        >
+                                                            {fill.result === "filled" && <Check className="size-5 shrink-0" aria-hidden="true" />}
+                                                            <span className="min-w-0">
+                                                                {fill.result === "filled"
+                                                                    ? `Filled from ${FILL_SOURCE_LABEL[fill.from ?? "spares"]}`
+                                                                    : "None left to put out"}
+                                                                <span className="font-medium text-tertiary">
+                                                                    {" "}
+                                                                    · {whoOf(fill.by)} · {whenOf(fill.at)}
+                                                                </span>
+                                                            </span>
+                                                        </p>
+                                                        <AriaButton
+                                                            aria-label={`Undo the refill of ${e.item.name}`}
+                                                            onPress={() => refill(id, undefined)}
+                                                            className="flex min-h-11 shrink-0 cursor-pointer items-center rounded-lg px-2 text-sm font-semibold text-brand-secondary outline-focus-ring focus-visible:outline-2"
+                                                        >
+                                                            Undo
+                                                        </AriaButton>
+                                                    </div>
+                                                ) : (
+                                                    <div className="grid grid-cols-2 gap-2">
+                                                        <AriaButton
+                                                            aria-label={`Filled ${e.item.name}`}
+                                                            onPress={() => refill(id, "filled")}
+                                                            className={cx(primaryButton, "min-h-11 px-2")}
+                                                        >
+                                                            <PackageCheck className="size-5" aria-hidden="true" />
+                                                            Filled
+                                                        </AriaButton>
+                                                        <AriaButton
+                                                            aria-label={`None left of ${e.item.name}`}
+                                                            onPress={() => refill(id, "none")}
+                                                            className={cx(quietButton, "min-h-11 px-2")}
+                                                        >
+                                                            None left
+                                                        </AriaButton>
+                                                    </div>
+                                                )}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </section>
+                            <p className="text-sm text-tertiary">
+                                Filled from a delivery, a thing comes off the order. Filled from spare stock, it stays on for whoever orders to decide.
+                            </p>
+                        </div>
+                    )}
                 </main>
             )}
 
@@ -934,9 +1120,9 @@ export const PickThenStatus = ({
                     <div className="flex flex-col gap-4 p-4">
                         {contents(true)}
                         {plainPicks.length > 0 && (
-                            <section aria-label={canFlag ? "No sign" : "Not moved"}>
+                            <section aria-label={canFlag ? "Nothing said" : "Not moved"}>
                                 <h3 className={cx(heading, "mb-2")}>
-                                    {canFlag ? "No sign" : "Not moved"} {plainPicks.length}
+                                    {canFlag ? "Nothing said" : "Not moved"} {plainPicks.length}
                                 </h3>
                                 <ul className={card}>
                                     {plainPicks.map((id) => {
@@ -1194,7 +1380,7 @@ export const PickThenStatus = ({
                                     setSent([]);
                                     setBefore({});
                                     setMoveNote("");
-                                    setTab(canFlag ? "status" : "move");
+                                    setTab(firstSide);
                                     setStep("pick");
                                     top();
                                 }}
@@ -1259,7 +1445,13 @@ export const PickThenStatus = ({
                                                 <li key={o.id}>
                                                     <AriaButton
                                                         aria-pressed={draft[o.id]}
-                                                        onPress={() => setDraft({ ...draft, [o.id]: !draft[o.id] })}
+                                                        onPress={() =>
+                                                            setDraft({
+                                                                ...draft,
+                                                                [o.id]: !draft[o.id],
+                                                                ...(o.id === "unflagged" && !draft.unflagged ? { sign: "all" } : {}),
+                                                            })
+                                                        }
                                                         className={cx(
                                                             "-mx-2 flex min-h-14 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left outline-focus-ring transition duration-100 ease-linear focus-visible:outline-2",
                                                             draft[o.id] ? "bg-brand-primary" : "hover:bg-primary_hover",
@@ -1275,6 +1467,25 @@ export const PickThenStatus = ({
                                             ))}
                                         </ul>
                                     </section>
+
+                                    {canFlag && (
+                                        <section aria-label="Status">
+                                            <h3 className={heading}>Status this week</h3>
+                                            <div className="mt-2 flex flex-wrap gap-2">
+                                                {(["all", "any", ...SIGN_ORDER] as const).map((sign) => (
+                                                    <AriaButton
+                                                        key={sign}
+                                                        aria-pressed={draft.sign === sign}
+                                                        onPress={() => setDraft({ ...draft, sign, ...(sign !== "all" ? { unflagged: false } : {}) })}
+                                                        className={cx(chip, draft.sign === sign ? chipOn : chipOff)}
+                                                    >
+                                                        {sign !== "all" && sign !== "any" && <LevelSign sign={sign} className="h-4 w-3" />}
+                                                        {sign === "all" ? "All" : sign === "any" ? "Has a sign" : SIGN_LABEL[sign]}
+                                                    </AriaButton>
+                                                ))}
+                                            </div>
+                                        </section>
+                                    )}
 
                                     <section aria-label="Room">
                                         <h3 className={heading}>Room</h3>

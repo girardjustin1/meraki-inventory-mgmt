@@ -6,7 +6,8 @@ import { PickThenStatus } from "./pick-then-status";
 /**
  * The check in two steps. Step 1 only picks: one row holds search, filters, the scanner and the
  * rooms as chips, and each thing in the list has a plus. Step 2 shows only what was picked, under
- * a switch: "Status" for the signs, "Move" to tick things and send them to one destination.
+ * a switch: "Status" for the signs, "Move" to tick things and send them to one destination, and
+ * "Refill" (for whoever may refill) to say a shelf was filled and where the stock came from.
  *
  * An exploration for the "Check and move" round of Dec 24, not a screen of the app. Rooms, shelves,
  * items, box codes and spares come from Meraki's spreadsheets; "Low at the last count" reads
@@ -31,6 +32,12 @@ const partWay: WeeklyLog = {
     rooms: {},
 };
 
+/** The same check, with the hand sanitizer refilled from spare stock on the same visit. */
+const refilled: WeeklyLog = {
+    ...partWay,
+    fills: { "sup-purell-hand-sanitizer": { result: "filled", from: "spares", by: "u-fd-lyn", at: "2026-12-24T09:26:00" } },
+};
+
 /** The one to use: narrow the list, add a few things, tap Next, and say how each one is. */
 export const TryIt: Story = { name: "Try it" };
 /** Step 1, as it opens: every room, nothing picked. */
@@ -52,6 +59,11 @@ export const PhoneFiltered: Story = {
     args: { ...empty, initialFilters: { room: "Supply Closet", lowLast: true, unflagged: true } },
 };
 /** A week part way through: what is already flagged shows its sign, and the week's list is one tap away. */
+/** "Has a sign" in the filter sheet: only what is flagged this week, the worst first. */
+export const PhoneByStatus: Story = {
+    name: "Phone · 1 · by status",
+    args: { persist: false, initialLog: sampleLogWithMoves(), initialFilters: { sign: "any" } },
+};
 export const PhoneWeek: Story = {
     name: "Phone · 1 · part way through a week",
     args: { persist: false, initialLog: sampleLogWithMoves(), initialFilters: { room: "Cleaning Closet" } },
@@ -75,6 +87,16 @@ export const PhoneMoveTo: Story = {
         initialMoving: ["pol-opi-wh02", "sup-swiffer-wet-jet"],
         initialDestination: true,
     },
+};
+/** Step 2, the "Refill" side, for whoever may refill: where the stock came from, then "Filled" or "None left" for each thing. */
+export const PhoneRefill: Story = {
+    name: "Phone · 2 · refill",
+    args: { persist: false, initialLog: refilled, initialPicks: picks, initialStep: "status", canFill: true, initialTab: "fill" },
+};
+/** The review with a refill in it, under what was flagged. */
+export const PhoneReviewRefill: Story = {
+    name: "Phone · 3 · review, with a refill",
+    args: { persist: false, initialLog: refilled, initialPicks: picks, initialStep: "review", canFill: true },
 };
 /** Everything in this check. A cross takes a thing off, and "Send" is at the foot. */
 export const PhoneReview: Story = { name: "Phone · 3 · review", args: { persist: false, initialLog: partWay, initialPicks: picks, initialStep: "review" } };

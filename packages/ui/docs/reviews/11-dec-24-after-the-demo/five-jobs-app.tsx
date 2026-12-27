@@ -61,6 +61,8 @@ export interface CheckScreenProps {
     canFlag: boolean;
     /** The person holds the move job. */
     canMove: boolean;
+    /** The person may refill from this screen: with the two merged, anybody who holds the move or the restock job. */
+    canFill: boolean;
     /** Go to the order job. Only for a person who holds it. */
     onOrder?: () => void;
 }
@@ -134,11 +136,13 @@ export const FiveJobsApp = ({
     const canMove = all.includes("move");
     // Merged, whoever moves stock also says what level it is at: nobody has a move screen with no signs.
     const canFlag = all.includes("check") || (mergeMove && canMove);
+    // Merged, whoever takes stock to a shelf can also say they filled it: the check screen has a "Refill" side for them.
+    const canFill = mergeMove && (canMove || all.includes("restock"));
     // Merged, moving has no entry of its own: it opens the check's, also for somebody whose only job is moving.
     const held: Job[] = mergeMove ? all.map((j): Job => (j === "move" ? "check" : j)).filter((j, i, list) => list.indexOf(j) === i) : all;
     const info = (id: Job): JobInfo =>
         mergeMove && id === "check" && canMove
-            ? { ...jobInfo("check"), label: "Check and move", does: "Flag what is low, and bring a bottle from its box" }
+            ? { ...jobInfo("check"), label: "Check and move", does: "Flag what is low, move stock and refill" }
             : jobInfo(id);
     const admin = Boolean(me.owner || me.setsJobs);
     const reads = held.includes("insights") || held.includes("order") || admin;
@@ -231,6 +235,7 @@ export const FiveJobsApp = ({
                             initialScan: scanFirst ?? true,
                             canFlag,
                             canMove,
+                            canFill,
                             onOrder: orders ? () => go("order") : undefined,
                         })}
                     </Fragment>

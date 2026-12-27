@@ -72,12 +72,14 @@ The product types are eleven plain names over the catalog’s own categories. �
 
 ## Added on Dec 27
 
-One question came back from the prototype: why is there a screen that only moves?
+Three things came back from the prototype: why is there a screen that only moves, can the same screen refill a shelf, and can the list be narrowed by status.
 
 <DocTable
   columns={["What was asked", "What changed", "Try it"]}
   rows={[
     ["Whoever moves stock should also be able to say what level it is at.", "The “Move stock” job now opens the whole check: the signs and the Move side. Nobody has a screen with moving and no signs. The check job alone still has the signs and no moving. On a first day, somebody given the move job takes the lesson on giving a sign as well.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Mover")}>Staff with the move job</DocLink>],
+    ["The check and move screen should also let somebody stock and refill.", "Step 2 has a third side, “Refill”, for anybody who holds the move job or the restock job. It asks once where the stock came from, spare stock or a delivery, then “Filled” or “None left” for each picked thing. The review and the receipt list what was refilled. The rule is the restock job’s: filled from a delivery, a thing comes off the order; filled from spare stock, it stays on for whoever orders to decide. The check job alone still has the signs and nothing else, and the restock job keeps its own screen.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Refill")}>The Refill side</DocLink>],
+    ["Sort the list by status from the filter sheet.", "The sheet has a “Status this week” section: all, has a sign, can’t find, out, low, half. “Has a sign” lists everything flagged this week with the worst first. A single sign lists only those. Choosing one turns “Not flagged yet” off, since the two cannot both be true.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone By Status")}>By status</DocLink>],
   ]}
 />
 
@@ -103,6 +105,7 @@ One question came back from the prototype: why is there a screen that only moves
 <DocTable
   columns={["Filter", "Narrows to", "Who it is for"]}
   rows={[
+    ["Status this week", "What carries a sign on this week’s list: any sign, worst first, or one sign.", "Somebody refilling or moving what was flagged, or a manager reading the list."],
     ["Low at the last count", "What the last count had as low or out. It reads sample counts today.", "A checker who wants the likely ones first."],
     ["Not flagged yet", "Everything except what is already on this week’s list.", "A checker picking up where somebody stopped."],
     ["Has spares in a box", "Colors with bottles in a back-stock box.", "Whoever moves stock from a box to the wall."],
@@ -223,7 +226,7 @@ These were not asked for. Each is a guess to react to. The first seventeen are i
 <DocTable
   columns={["Checked", "How"]}
   rows={[
-    ["Every view in this round at phone width", "All 32 opened in a browser at 390 pixels wide, with no errors."],
+    ["Every view in this round at phone width", "All 36 opened in a browser at 390 pixels wide, with no errors."],
     ["The taps", "In a browser, on the first version: a sign tapped and tapped again, “can’t find”, a bottle moved, a box found empty, and each taken back. On the second: a sign tapped and the cart counting it, a second storage place picked, and the cart opened. On the third: two things picked, a room chosen in the filter sheet, “Next”, one sign for both, and “Done”; then a color and a mop ticked and moved to a room, a bottle moved to its own place and taken back. On the ending: a bottle moved, “Review”, “Send”, the receipt, the week’s list opened from it, and “Check more”."],
     ["The rounds before", "Their views were opened again. One shared piece changed, the phone app from the round before, and its merged entry is switched on only in this round, so they read as they did."],
     ["Not checked", "A real phone, a real camera, or a member of staff. Whether the four signs are told apart at arm’s length. A tablet or a desk: this round is phone only."],
