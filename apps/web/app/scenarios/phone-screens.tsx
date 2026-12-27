@@ -34,8 +34,8 @@ const app = (person: string, props: Partial<FiveJobsAppProps> = {}) => (
     <FiveJobsApp persist={false} initialLog={sampleLogWithMoves()} phone={person} initialScan={false} mergeMove checkScreen={checkScreen} {...props} />
 );
 
-/** The way in, which carries on to the lesson and the job once a code is typed. */
-const door = (props: AfterTheDemoAppProps = {}) => <AfterTheDemoApp mergeMove checkScreen={checkScreen} {...props} />;
+/** The way in, which carries on to the lesson and the job once a code is typed. No list of sample numbers: a tap on the box fills one in. */
+const door = (props: AfterTheDemoAppProps = {}) => <AfterTheDemoApp mergeMove checkScreen={checkScreen} sampleList={false} {...props} />;
 
 const OWNER = "19785550101";
 const MANAGER = "19785550102";

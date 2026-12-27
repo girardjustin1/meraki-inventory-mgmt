@@ -79,7 +79,7 @@ const PHONE: ScenarioPerson[] = [
         cannot: [],
         width: "phone",
         scenarios: screens([
-            ["whole", "Start to finish", "Pick a sample number, type any six digits, take the lesson and land on the job. This one remembers what you do."],
+            ["whole", "Start to finish", "Tap the number box to fill in a sample, type any six digits, take the lesson and land on the job. This one remembers what you do."],
             ["door", "Sign in", "The first page: what the app is, and a box for a mobile number."],
             ["door-code", "Type the code", "The text has gone out. In the prototype, any six digits work."],
             ["door-wrong", "Wrong code", "What a code that does not match looks like. Type any other six digits to get in."],

@@ -33,9 +33,11 @@ export interface AfterTheDemoAppProps extends Pick<FiveJobsAppProps, "mergeMove"
     /** Open the door in this state, with this number already typed. */
     initialDoor?: DoorState;
     initialNumber?: string;
+    /** Offer the sample numbers under the number box. On unless turned off: the scenarios menu fills the box on a tap, so it has no use for the list. */
+    sampleList?: boolean;
 }
 
-export const AfterTheDemoApp = ({ mergeMove, checkScreen, initialDoor = "default", initialNumber }: AfterTheDemoAppProps = {}) => {
+export const AfterTheDemoApp = ({ mergeMove, checkScreen, initialDoor = "default", initialNumber, sampleList = true }: AfterTheDemoAppProps = {}) => {
     const [people, setPeople] = useState<Person[]>(samplePeople);
     const [stage, setStage] = useState<Stage>("door");
     const [door, setDoor] = useState<DoorState>(initialDoor);
@@ -96,13 +98,13 @@ export const AfterTheDemoApp = ({ mergeMove, checkScreen, initialDoor = "default
             state={door}
             number={door === initialDoor ? initialNumber : undefined}
             sampleNumbers={[
-                ...people.map((p) => ({
+                ...(sampleList ? people : []).map((p) => ({
                     phone: p.phone,
                     label: `${p.name} · ${p.jobs.length > 0 ? p.jobs.map((j) => jobInfo(j).label).join(", ") : "no job set"}${
                         p.jobs.length === 0 ? "" : p.status === "ready" ? " · has done the lesson" : " · first time"
                     }`,
                 })),
-                { phone: STRANGER, label: "A number that is not on the list" },
+                ...(sampleList ? [{ phone: STRANGER, label: "A number that is not on the list" }] : []),
             ]}
             onNumber={(typed) => {
                 const person = personByPhone(people, typed);
