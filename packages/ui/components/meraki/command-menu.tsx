@@ -58,7 +58,7 @@ interface PageDoc extends SearchDoc {
 }
 
 const PAGES: PageDoc[] = [
-    { id: "p-home", kind: "page", title: "Home", href: "/", icon: HomeLine, keywords: "dashboard overview today" },
+    { id: "p-home", kind: "page", title: "Home", href: "/home", icon: HomeLine, keywords: "dashboard overview today" },
     { id: "p-stock", kind: "page", title: "Stock", href: "/stock", icon: Package, keywords: "inventory supplies items shelf" },
     {
         id: "p-polish",

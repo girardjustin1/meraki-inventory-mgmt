@@ -229,7 +229,7 @@ const FULL: ScenarioPerson[] = [
         ]),
     },
     fullPerson("u-tech-1", "phone", [
-        ["home", "Home", "Two tasks and what is running low.", "/"],
+        ["home", "Home", "Two tasks and what is running low.", "/home"],
         ["use", "Log what was used", "Scan, then say how much.", "/scan?mode=use"],
         ["count", "Start a count", "The Wax Room, assigned to Sam.", "/counts/cs-lyn-wax"],
         ["pickup", "Costco run", "A list to shop from.", "/tasks/task-pickup-costco"],
@@ -243,7 +243,7 @@ const FULL: ScenarioPerson[] = [
         ["receive-gap", "Receive a delivery, by link", "Technicians cannot receive, but the page opens.", DELIVERY, "gap"],
     ]),
     fullPerson("u-fd-lyn", "phone", [
-        ["home", "Home", "Their tasks for today.", "/"],
+        ["home", "Home", "Their tasks for today.", "/home"],
         ["count", "Finish a count", "The Cleaning Closet, part way through.", "/counts/cs-lyn-cleaning"],
         ["receive", "Receive a delivery", "Jordan ordered it, Morgan checks it in.", DELIVERY],
         ["pickup", "Pickup run", "The nail supply store list, in progress.", "/tasks/task-pickup-supply"],
@@ -255,7 +255,7 @@ const FULL: ScenarioPerson[] = [
         ["costs-gap", "Costs on an order", "Front desk should not see costs. This page shows them.", WAITING, "gap"],
     ]),
     fullPerson("u-mgr-nbp", "desktop", [
-        ["home", "Home", "Newburyport only: no salon switch.", "/"],
+        ["home", "Home", "Newburyport only: no salon switch.", "/home"],
         ["overdue", "Late deliveries", "Orders sent and never marked received.", "/flags?type=overdue-receipt"],
         ["counts", "Counts", "The Nail Area count is past due.", "/counts?view=all"],
         [
@@ -267,7 +267,7 @@ const FULL: ScenarioPerson[] = [
         ],
     ]),
     fullPerson("u-mgr-lyn", "desktop", [
-        ["home", "Home", "Lynnfield only.", "/"],
+        ["home", "Home", "Lynnfield only.", "/home"],
         ["build", "Build an order", "What is needed, grouped by vendor, with a suggested quantity.", "/orders/new"],
         ["own-order", "Cannot approve their own order", "Jordan created it, so it waits for somebody else.", WAITING, "stop"],
         ["send", "Send orders", "One vendor at a time, once approved.", "/orders/send"],
@@ -304,4 +304,7 @@ export interface Stop {
 }
 
 /** Every scenario in the order of the menu, for Back and Next. */
+/** The week told in order: the first group of the phone app, and where "Start the week" begins. */
+export const STORY = PHONE[0] as ScenarioPerson;
+
 export const ALL: Stop[] = APPS.flatMap((app) => app.people.flatMap((person) => person.scenarios.map((scenario) => ({ app: app.id, person, scenario }))));
