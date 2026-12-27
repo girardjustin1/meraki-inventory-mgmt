@@ -55,7 +55,7 @@ const partWay = (by: string) => ({
 });
 const steps = (props: Partial<PickThenStatusProps>) => <PickThenStatus persist={false} initialLog={partWay("u-fd-lyn")} initialPicks={PICKS} {...props} />;
 
-/** A mop that went from the closet to the wax room: what the mover's review and receipt show. */
+/** A mop that went from the closet to the wax room: what the review and receipt show for somebody whose job is moving. */
 const MOVED = {
     id: "sample/mop",
     itemId: "sup-swiffer-wet-jet",
@@ -64,7 +64,8 @@ const MOVED = {
     from: "Cleaning closet",
     to: "Wax room",
 };
-const mover = (props: Partial<PickThenStatusProps>) => steps({ canFlag: false, checker: "u-tech-1", initialStep: "status", ...props });
+/** Somebody whose one job is moving stock. They give the signs too, so their steps are the whole check. */
+const mover = (props: Partial<PickThenStatusProps>) => steps({ checker: "u-tech-1", initialLog: partWay("u-tech-1"), initialStep: "status", ...props });
 
 export const PHONE_SCREENS = {
     whole: () => door(),
@@ -131,10 +132,11 @@ export const PHONE_SCREENS = {
         }),
     "check-menu": () => app(CHECK, { initialMenu: true }),
 
-    "move-lesson": () => <FirstDay name="Sam" jobs={[]} topics={["move"]} tutorials={LESSONS} />,
+    "move-lesson": () => <FirstDay name="Sam" jobs={["check"]} topics={["check", "move"]} tutorials={LESSONS} />,
     "move-practice": () => <FirstDay name="Sam" jobs={[]} topics={["move"]} tutorials={LESSONS} initialStage="practice" initialPractice={1} />,
     "move-open": () => app(MOVE),
-    "move-where": () => mover({}),
+    "move-status": () => mover({}),
+    "move-side": () => mover({ initialTab: "move", initialMoving: ["pol-opi-wh02"] }),
     "move-review": () => mover({ initialStep: "review", initialSent: [MOVED] }),
     "move-sent": () => mover({ initialStep: "sent", initialSent: [MOVED] }),
     "move-scanned": () => <MoveStock persist={false} initialLog={sampleLogWithMoves()} person="u-tech-1" initialScanItem="pol-opi-pk01" />,

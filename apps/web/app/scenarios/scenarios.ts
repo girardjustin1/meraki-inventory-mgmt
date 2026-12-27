@@ -54,6 +54,8 @@ const phonePerson = (phone: string, id: string, list: PhoneRow[]): ScenarioPerso
     const p = onList.find((x) => x.phone === phone);
     if (!p) throw new Error(`No sample person has the number ${phone}`);
     const admin = Boolean(p.owner || p.setsJobs);
+    // The phone app here has checking and moving as one screen, and the move job gives the signs too.
+    const does = (job: (typeof JOBS)[number]["id"]) => p.jobs.includes(job) || (job === "check" && p.jobs.includes("move"));
     const extra: [string, boolean][] = [
         ["See who did what", admin || p.jobs.includes("insights") || p.jobs.includes("order")],
         ["Send lists to vendors", p.jobs.includes("order")],
@@ -63,8 +65,8 @@ const phonePerson = (phone: string, id: string, list: PhoneRow[]): ScenarioPerso
         id,
         name: p.name,
         who: roleWords(p),
-        can: [...JOBS.filter((j) => p.jobs.includes(j.id)).map((j) => j.label), ...extra.filter(([, yes]) => yes).map(([label]) => label)],
-        cannot: [...JOBS.filter((j) => !p.jobs.includes(j.id)).map((j) => j.label), ...extra.filter(([, yes]) => !yes).map(([label]) => label)],
+        can: [...JOBS.filter((j) => does(j.id)).map((j) => j.label), ...extra.filter(([, yes]) => yes).map(([label]) => label)],
+        cannot: [...JOBS.filter((j) => !does(j.id)).map((j) => j.label), ...extra.filter(([, yes]) => !yes).map(([label]) => label)],
         width: "phone",
         scenarios: screens(list),
     };
@@ -133,14 +135,15 @@ const PHONE: ScenarioPerson[] = [
         ["check-menu", "Menu", "One job and nothing else."],
     ]),
     phonePerson("19785550106", "phone-move", [
-        ["move-lesson", "First day", "The move lesson."],
+        ["move-lesson", "First day", "Two lessons: giving a sign, and moving a bottle."],
         ["move-practice", "Practice", "A pretend bottle, scanned."],
-        ["move-open", "Opens on what is waiting", "Colors flagged on the wall that have a spare in a box. No signs to give."],
-        ["move-where", "Say where it goes", "What was picked, ready to move. The cross takes one off."],
-        ["move-review", "Review", "What moved, with Undo, and what did not, with a cross."],
-        ["move-sent", "Sent", "The receipt: what moved, who it went to and when."],
+        ["move-open", "Opens on check and move", "The move job opens the whole screen. Tap the plus on what is low, or on what is going somewhere."],
+        ["move-status", "Give each a sign", "Whoever moves stock also says what level it is at."],
+        ["move-side", "Move side", "Tick what is going somewhere, then say where."],
+        ["move-review", "Review", "The signs given and what moved, with a cross to take a thing off and Send at the foot."],
+        ["move-sent", "Sent", "The receipt: what was in it, who it went to and when."],
         ["move-scanned", "A bottle scanned", "Its box is named, with one tap to say it moved. This is the earlier move screen."],
-        ["move-menu", "Menu", "One job and nothing else."],
+        ["move-menu", "Menu", "One entry: check and move."],
     ]),
     phonePerson("19785550107", "phone-restock", [
         ["restock-lesson", "First day", "Has never signed in: the restock lesson."],

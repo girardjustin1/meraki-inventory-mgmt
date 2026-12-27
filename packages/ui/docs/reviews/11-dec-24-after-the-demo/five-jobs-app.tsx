@@ -57,7 +57,7 @@ export interface CheckScreenProps {
     /** The sample person in the data this seat stands for. */
     checker: string;
     initialScan: boolean;
-    /** The person holds the check job. */
+    /** The person may say what level a thing is at: they hold the check job or, with the two merged, the move job. */
     canFlag: boolean;
     /** The person holds the move job. */
     canMove: boolean;
@@ -131,16 +131,15 @@ export const FiveJobsApp = ({
     const user = users.find((u) => u.id === me.userId) ?? ({ name: me.name } as User);
     const first = me.name.split(" ")[0] ?? me.name;
     const all = inOrder(me.jobs);
-    const canFlag = all.includes("check");
     const canMove = all.includes("move");
-    // Merged, moving has no entry of its own: it is part of the check's, or stands in its place for somebody who only moves.
-    const held: Job[] = mergeMove ? all.filter((j) => j !== "move" || !canFlag).map((j) => (j === "move" ? "check" : j)) : all;
-    const info = (id: Job): JobInfo => {
-        if (!mergeMove || id !== "check" || !canMove) return jobInfo(id);
-        return canFlag
+    // Merged, whoever moves stock also says what level it is at: nobody has a move screen with no signs.
+    const canFlag = all.includes("check") || (mergeMove && canMove);
+    // Merged, moving has no entry of its own: it opens the check's, also for somebody whose only job is moving.
+    const held: Job[] = mergeMove ? all.map((j): Job => (j === "move" ? "check" : j)).filter((j, i, list) => list.indexOf(j) === i) : all;
+    const info = (id: Job): JobInfo =>
+        mergeMove && id === "check" && canMove
             ? { ...jobInfo("check"), label: "Check and move", does: "Flag what is low, and bring a bottle from its box" }
-            : { ...jobInfo("move"), id: "check" };
-    };
+            : jobInfo(id);
     const admin = Boolean(me.owner || me.setsJobs);
     const reads = held.includes("insights") || held.includes("order") || admin;
     const orders = held.includes("order");
@@ -180,9 +179,7 @@ export const FiveJobsApp = ({
     const status: Record<Job, string> = {
         check:
             mergeMove && canMove
-                ? canFlag
-                    ? `${data.totals.looked} of ${data.totals.rooms} rooms looked at · ${data.totals.flagged} flagged · ${toMove} waiting for a bottle`
-                    : `${toMove} waiting for a bottle · ${moved} moved`
+                ? `${data.totals.looked} of ${data.totals.rooms} rooms looked at · ${data.totals.flagged} flagged · ${toMove} waiting for a bottle`
                 : `${data.totals.looked} of ${data.totals.rooms} rooms looked at · ${data.totals.flagged} flagged${cantFind > 0 ? ` · ${cantFind} can’t be found` : ""}`,
         move:
             boxed.size === 0
@@ -199,7 +196,7 @@ export const FiveJobsApp = ({
         insights: `${data.totals.out} out · ${data.ahead.urgent.length} run out before the next order arrives`,
         order: `Order day ${dayLabel(orderDay)} · ${data.ahead.lined} things lined up`,
     };
-    const count: Partial<Record<Job, number>> = { check: mergeMove && !canFlag ? toMove : data.totals.flagged, move: toMove, restock: waiting };
+    const count: Partial<Record<Job, number>> = { check: data.totals.flagged, move: toMove, restock: waiting };
     const without = people.filter((p) => p.jobs.length === 0).length;
 
     const go = (to: Place, scan?: boolean) => {

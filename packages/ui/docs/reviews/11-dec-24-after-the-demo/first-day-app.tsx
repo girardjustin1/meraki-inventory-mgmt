@@ -5,6 +5,7 @@ import { FirstDay } from "../10-dec-24-sign-in-and-first-day/first-day";
 import { FiveJobsApp } from "./five-jobs-app";
 import type { FiveJobsAppProps } from "./five-jobs-app";
 import { fourOnly, jobInfo } from "./jobs";
+import type { Job } from "./jobs";
 import { LESSONS, lessonsFor } from "./lessons";
 import { personByPhone, samplePeople } from "./people";
 import type { Person } from "./people";
@@ -48,6 +49,8 @@ export const AfterTheDemoApp = ({ mergeMove, checkScreen, initialDoor = "default
     const [wrong, setWrong] = useState(0);
 
     const me = personByPhone(people, phone);
+    // With checking and moving merged, somebody whose job is moving also gives the signs, so they get that lesson too.
+    const lessonJobs = (jobs: Job[]): Job[] => (mergeMove && jobs.includes("move") && !jobs.includes("check") ? ["check", ...jobs] : jobs);
     const top = () => window.scrollTo({ top: 0 });
 
     if (stage === "lesson" && me)
@@ -56,7 +59,7 @@ export const AfterTheDemoApp = ({ mergeMove, checkScreen, initialDoor = "default
                 key={`${me.phone}/${again ? "again" : "first"}`}
                 name={me.name.split(" ")[0] ?? me.name}
                 jobs={fourOnly(me.jobs)}
-                topics={lessonsFor(me.jobs, Boolean(me.owner || me.setsJobs))}
+                topics={lessonsFor(lessonJobs(me.jobs), Boolean(me.owner || me.setsJobs))}
                 tutorials={LESSONS}
                 returning={again}
                 onFinish={() => {

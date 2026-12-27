@@ -63,12 +63,23 @@ Three things came back from trying the third version in the prototype.
   columns={["What was asked", "What changed", "Try it"]}
   rows={[
     ["“Why can’t I delete my selections?”", "Every picked thing has a cross in step 2 and on the review, and “Clear all” takes off the lot. A sign given in this check goes with it; a sign from earlier in the week stays. “Undo” shows for eight seconds.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review")}>Review</DocLink>],
-    ["“We need a review screen.”", "Somebody who only moves stock was still on the second version, which has none. They now have the same steps with no signs: pick, say where it goes, review, send. Their list opens on the colors waiting for a bottle.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Mover Review")}>Only moves</DocLink>],
+    ["“We need a review screen.”", "Somebody who only moves stock was still on the second version, which has none. They were given the same steps: pick, say where it goes, review, send. Since Dec 27 they give the signs too, so theirs is the whole check.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Review")}>Review</DocLink>],
     ["The brand drop-down should be a page of its own, by letter or by type of beauty product.", "Brand and “Shelf or bin” open as a full page over the filters. Brands have a field to find one, letters as headings, and a switch to “Product type”. A brand with several types is under each, and choosing it there keeps that type only.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The steps · pick, then status", "Phone Brands")}>Brands</DocLink>],
   ]}
 />
 
 The product types are eleven plain names over the catalog’s own categories. “No type yet” holds what the spreadsheet has not filed. Aprés was in the list twice, with and without its accent, and is now one brand.
+
+## Added on Dec 27
+
+One question came back from the prototype: why is there a screen that only moves?
+
+<DocTable
+  columns={["What was asked", "What changed", "Try it"]}
+  rows={[
+    ["Whoever moves stock should also be able to say what level it is at.", "The “Move stock” job now opens the whole check: the signs and the Move side. Nobody has a screen with moving and no signs. The check job alone still has the signs and no moving. On a first day, somebody given the move job takes the lesson on giving a sign as well.", <DocLink href={newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Mover")}>Staff with the move job</DocLink>],
+  ]}
+/>
 
 ## What the third version changes
 
@@ -150,14 +161,14 @@ Tapping the sign that is already on takes the flag off. Each sign is a button wi
 
 ## Checking and moving are still two jobs
 
-The decision from the round before stands: moving a bottle is a job a person can be given without the rest. What changed is where it lives. There is one screen, and it shows what each job allows.
+The decision from the round before stands: moving a bottle is a job a person can be given. What changed is where it lives. There is one screen, and it shows what each job allows. Since Dec 27 the move job allows the signs as well.
 
 <DocTable
   columns={["The person holds", "The screen is called", "What they see"]}
   rows={[
     ["Check and move stock", "Check and move", "The signs on every thing, and the line for moving on a flagged color."],
     ["Check only", "Flag what is low", "The signs. No line for moving."],
-    ["Move stock only", "Move stock", "The flagged list first. What the checker said, read only, and the line for moving."],
+    ["Move stock only", "Check and move", "The same as somebody who holds both: the signs and the moving."],
   ]}
 />
 
@@ -165,7 +176,7 @@ The decision from the round before stands: moving a bottle is a job a person can
   items={[
     { title: "Staff who check and move", text: "The phone opens straight on the one screen.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Staff"), label: "Open" },
     { title: "Staff who only check", text: "The signs, and nothing about boxes.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Checker"), label: "Open" },
-    { title: "Staff who only move", text: "The same screen, opened on what was flagged.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Mover"), label: "Open" },
+    { title: "Staff with the move job", text: "The whole screen: the signs and the moving.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Mover"), label: "Open" },
     { title: "A manager’s home", text: "One card for checking and moving.", href: newStory("Reviews/Dec 24 · Check and move/The phone · one entry for two jobs", "Phone Manager"), label: "Open" },
   ]}
 />

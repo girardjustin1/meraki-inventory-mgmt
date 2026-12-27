@@ -5,7 +5,8 @@ import { CheckAndMoveApp } from "./check-and-move";
 /**
  * The phone app from the round before with one entry where it had two. "Check" and "Move stock"
  * open the same screen, so the home page and the menu list them once, as "Check and move". They
- * are still two jobs a person can be given: the screen shows what each one allows.
+ * are still two jobs a person can be given. The move job gives the signs as well as the moving;
+ * the check job alone gives the signs and no moving.
  *
  * An exploration for the "Check and move" round of Dec 24, not a screen of the app. The people and
  * their numbers are sample ones; items and rooms come from Meraki's spreadsheets.
@@ -28,7 +29,7 @@ export const PhoneMenu: Story = { name: "Phone · menu", args: { initialMenu: tr
 export const PhoneManager: Story = { name: "Phone · a manager’s home" };
 /** A manager on the check: the cart at the foot of the page leads on to the order. */
 export const PhoneManagerCheck: Story = { name: "Phone · a manager checking", args: { open: "check" } };
-/** One of the staff who only moves: the same screen, opened on what was flagged. */
-export const PhoneMover: Story = { name: "Phone · staff who only move", args: { phone: "19785550106" } };
+/** One of the staff whose one job is "Move stock": the whole screen, signs and moving. */
+export const PhoneMover: Story = { name: "Phone · staff with the move job", args: { phone: "19785550106" } };
 /** One of the staff who only checks. */
 export const PhoneChecker: Story = { name: "Phone · staff who only check", args: { phone: "19785550105" } };
