@@ -109,7 +109,20 @@ const ONLY: { id: "lowLast" | "spares" | "unflagged"; label: string; note: strin
 ];
 const SIGN_ORDER: Sign[] = ["missing", "out", "low", "half"];
 /** The sides of step 2. */
-type Side = "status" | "move" | "fill";
+export type Side = "status" | "move" | "fill";
+/** The sides a person gets, in the order they are shown. The first is the one step 2 opens on. */
+export const sidesFor = ({ canFlag = true, canMove = true, canFill = false }: { canFlag?: boolean; canMove?: boolean; canFill?: boolean }): Side[] => [
+    ...(canFlag ? ["status" as const] : []),
+    ...(canMove ? ["move" as const] : []),
+    ...(canFill ? ["fill" as const] : []),
+];
+export type CheckStep = "pick" | "status" | "review" | "sent" | "done";
+/** Where the person is in the check: enough for a link to open the same screen again. */
+export interface CheckView {
+    step: CheckStep;
+    side: Side;
+    picks: string[];
+}
 const SIDE_LABEL: Record<Side, string> = { status: "Status", move: "Move", fill: "Refill" };
 const PAGE = 40;
 
@@ -144,7 +157,7 @@ export interface PickThenStatusProps {
     /** Things already picked: their ids. */
     initialPicks?: string[];
     /** Open on this step. */
-    initialStep?: "pick" | "status" | "review" | "sent" | "done";
+    initialStep?: CheckStep;
     /** In step 2, open on this side of the switch. */
     initialTab?: Side;
     /** On the "Refill" side, where the stock is coming from when the page opens. */
@@ -167,6 +180,8 @@ export interface PickThenStatusProps {
     onOrder?: () => void;
     /** Shown inside the phone app, which has its own menu and its own person. */
     onMenu?: () => void;
+    /** Told where the person is each time it changes, for a page that keeps it in its address (a deep link). */
+    onView?: (view: CheckView) => void;
 }
 
 const round =
@@ -199,6 +214,7 @@ export const PickThenStatus = ({
     initialSent = [],
     onOrder,
     onMenu,
+    onView,
 }: PickThenStatusProps) => {
     const place = locations.find((l) => l.id === location) ?? locations[0];
     const people = useMemo(() => users.filter((u) => u.locations.includes(location)), [location]);
@@ -252,7 +268,7 @@ export const PickThenStatus = ({
     const [skipped, setSkipped] = useState("");
     const [menu, setMenu] = useState(initialMenu);
     // Step 2 has a side for each thing the person may do. Moving has its own ticks, one destination, and a list of what went.
-    const sides: Side[] = [...(canFlag ? ["status" as const] : []), ...(canMove ? ["move" as const] : []), ...(canFill ? ["fill" as const] : [])];
+    const sides = sidesFor({ canFlag, canMove, canFill });
     const firstSide: Side = sides[0] ?? "status";
     const [tab, setTab] = useState<Side>(sides.includes(initialTab) ? initialTab : firstSide);
     // Asked once for the visit, not once a thing: a refill usually comes from one place.
@@ -452,6 +468,9 @@ export const PickThenStatus = ({
     useEffect(() => {
         if (searching) fieldRef.current?.focus();
     }, [searching]);
+    useEffect(() => {
+        onView?.({ step, side: tab, picks });
+    }, [onView, step, tab, picks]);
     // A story that opens on one of the lists waits a moment: two layers opened at once leave the one on top deaf to taps.
     useEffect(() => {
         if (!initialList) return;

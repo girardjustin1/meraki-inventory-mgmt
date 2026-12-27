@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import type { FC, ReactNode } from "react";
 import { ArrowRight, ClockRewind, HelpCircle, Home05, Lock01, LogOut01, MessageTextSquare01, Scan, Users01, XClose } from "@untitledui/icons";
 import { Button as AriaButton, Dialog as AriaDialog, Modal as AriaModal, ModalOverlay as AriaModalOverlay } from "react-aria-components";
@@ -46,7 +46,7 @@ import { WhoDidWhat } from "./who-did-what";
  * The job screens themselves are the earlier rounds' own, shown inside this shell.
  */
 
-type Place = Job | "home" | "people" | "timeline" | "lists";
+export type Place = Job | "home" | "people" | "timeline" | "lists";
 
 /** What the shell hands to a check screen from a later round. */
 export interface CheckScreenProps {
@@ -98,6 +98,11 @@ export interface FiveJobsAppProps {
     mergeMove?: boolean;
     /** The screen for that entry, in place of the earlier rounds' check. */
     checkScreen?: (props: CheckScreenProps) => ReactNode;
+    /**
+     * Told which page was asked for, which one is showing (somebody with one job is always in it) and
+     * whether the menu is open, each time one changes, for a page that keeps it in its address (a deep link).
+     */
+    onView?: (view: { open: Place; showing: Place | "none"; menu: boolean }) => void;
 }
 
 export const FiveJobsApp = ({
@@ -114,6 +119,7 @@ export const FiveJobsApp = ({
     onSignOut,
     mergeMove = false,
     checkScreen,
+    onView,
 }: FiveJobsAppProps) => {
     const [people, setPeopleState] = useState<Person[]>(() => firstPeople ?? samplePeople());
     const setPeople = (next: Person[]) => {
@@ -167,6 +173,10 @@ export const FiveJobsApp = ({
                     : want !== "home" && want !== "people" && want !== "timeline" && want !== "lists" && held.includes(want)
                       ? want
                       : "home";
+
+    useEffect(() => {
+        onView?.({ open: at, showing, menu });
+    }, [onView, at, showing, menu]);
 
     const { log } = useWeeklyLog(location, persist, initialLog);
     const [today] = useState(localToday);

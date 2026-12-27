@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { ArrowLeft, ArrowRight, ChevronDown, LinkExternal01 } from "@untitledui/icons";
-import { withBase } from "~/lib/base-path";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Link01, LinkExternal01 } from "@untitledui/icons";
+import { withBase, withoutBase } from "~/lib/base-path";
 import { useView, writeCookie } from "~/lib/use-view";
 import { oneOf, text } from "~/lib/view-params";
 import { Badge } from "@/components/base/badges/badges";
@@ -19,6 +19,11 @@ import { useTurnOnTapToFill } from "./tap-to-fill";
  * Prototype only: a menu of every person, what they are allowed to do, and the situations to look
  * at as them. On a computer the screen runs beside the menu; on a phone it opens full screen.
  * Deep link: /scenarios?s=u-owner.approve&w=phone
+ *
+ * The address also follows the person inside the screen. Once they tap somewhere that changes the
+ * screen's own address (a job in the phone app, a step of the check, a filter in the full app), it
+ * is kept here as `at`, so the link in the address bar opens the same place again:
+ * /scenarios?s=both-open&at=/scenarios/phone?screen=both-open%26open=check%26step=status
  */
 
 const MARK: Record<Mark, { label: string; color: "gray" | "warning" }> = {
@@ -35,11 +40,35 @@ const lookAs = (stop: Stop) => {
 
 const focus = "outline-focus-ring focus-visible:outline-2 focus-visible:-outline-offset-2";
 
+/** A page's address without the trailing slash the published site adds, so two spellings of one page compare equal. */
+const tidy = (address: string) => {
+    const [path = "", ...query] = address.split("?");
+    return [path.replace(/(.)\/$/, "$1"), ...query].join("?");
+};
+
+/** `at` from a link, if it is a page of this app. Anything else (another site, a script) is dropped. */
+const inside = (at: string | undefined) => {
+    if (!at || !at.startsWith("/") || at.startsWith("//") || at.includes("\\")) return undefined;
+    try {
+        // Resolved against a stand-in site: a path that stays on it is a path of this app.
+        const url = new URL(at, "http://app.invalid");
+        return url.origin === "http://app.invalid" ? `${url.pathname}${url.search}` : undefined;
+    } catch {
+        return undefined;
+    }
+};
+
 /** The screen itself, in a frame of its own so its phone and computer layouts are the real ones. */
-const Preview = ({ stop, width }: { stop: Stop; width: Width }) => {
+const Preview = ({ stop, width, at, onAt }: { stop: Stop; width: Width; at?: string; onAt: (at: string | undefined) => void }) => {
     const box = useRef<HTMLDivElement>(null);
     const frame = useRef<HTMLIFrameElement>(null);
     const [size, setSize] = useState({ w: 1280, h: 800 });
+    // Where the link asked to open, read once: after that the screen leads and this page follows.
+    const [first] = useState(at);
+    const tell = useRef(onAt);
+    useEffect(() => {
+        tell.current = onAt;
+    });
 
     useEffect(() => {
         const el = box.current;
@@ -52,7 +81,27 @@ const Preview = ({ stop, width }: { stop: Stop; width: Width }) => {
     // The person first, then the page: the page reads who is looking as it loads.
     useEffect(() => {
         lookAs(stop);
-        if (frame.current) frame.current.src = withBase(stop.scenario.href);
+        if (frame.current) frame.current.src = withBase(inside(first) ?? stop.scenario.href);
+    }, [stop, first]);
+
+    // Follow the screen: when its own address is no longer the one the stop opens on, keep it in this page's address.
+    useEffect(() => {
+        let last: string | undefined;
+        const timer = window.setInterval(() => {
+            let now: string;
+            try {
+                const place = frame.current?.contentWindow?.location;
+                if (!place || place.origin !== window.location.origin) return;
+                now = tidy(`${withoutBase(place.pathname)}${place.search}`);
+            } catch {
+                // Somewhere this page may not read (another site): leave the address as it is.
+                return;
+            }
+            if (now === last) return;
+            last = now;
+            tell.current(now === tidy(stop.scenario.href) ? undefined : now);
+        }, 400);
+        return () => window.clearInterval(timer);
     }, [stop]);
 
     // The computer layout needs 1280 px. Where there is less, it is drawn at 1280 and scaled down.
@@ -90,8 +139,32 @@ export default function Page() {
     const open = folded?.on === stop.scenario.id ? folded.open : stop.person.id;
     const app = APPS.find((a) => a.id === stop.app) as (typeof APPS)[number];
 
-    const show = (scenario: string, as?: Width) =>
-        window.history.replaceState(null, "", withBase(`/scenarios?${new URLSearchParams({ s: scenario, ...(as ? { w: as } : {}) })}`));
+    const at = text(params.at, 1600);
+    const asked = oneOf(params.w, ["phone", "desktop"]);
+
+    const show = (scenario: string, as?: Width, place?: string) => {
+        const target = withBase(`/scenarios?${new URLSearchParams({ s: scenario, ...(as ? { w: as } : {}), ...(place ? { at: place } : {}) })}`);
+        if (target !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", target);
+    };
+    const [copied, setCopied] = useState(false);
+    const copy = async () => {
+        // The address bar may still be bare on the first stop: the link always names the stop.
+        const url = new URL(window.location.href);
+        url.searchParams.set("s", stop.scenario.id);
+        try {
+            await navigator.clipboard.writeText(url.toString());
+        } catch {
+            window.prompt("Copy this link", url.toString());
+        }
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+    };
+
+    // A link to a stop far down the menu opens with that row in view.
+    const menu = useRef<HTMLElement>(null);
+    useEffect(() => {
+        menu.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+    }, [stop]);
     const step = (by: number) => {
         const next = ALL[index + by];
         if (next) show(next.scenario.id);
@@ -106,6 +179,7 @@ export default function Page() {
     return (
         <div className="flex min-h-dvh flex-col bg-secondary_alt font-body text-primary lg:h-dvh lg:flex-row">
             <nav
+                ref={menu}
                 aria-label="Scenarios"
                 className="flex shrink-0 flex-col bg-primary pt-[var(--safe-top)] lg:w-88 lg:overflow-y-auto lg:border-r lg:border-secondary"
             >
@@ -218,15 +292,18 @@ export default function Page() {
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                         {stop.app === "full" && (
-                            <Button size="sm" color="secondary" onPress={() => show(stop.scenario.id, width === "phone" ? "desktop" : "phone")}>
+                            <Button size="sm" color="secondary" onPress={() => show(stop.scenario.id, width === "phone" ? "desktop" : "phone", at)}>
                                 {width === "phone" ? "Computer size" : "Phone size"}
                             </Button>
                         )}
+                        <Button size="sm" color="secondary" iconLeading={copied ? Check : Link01} onPress={copy}>
+                            {copied ? "Copied" : "Copy link"}
+                        </Button>
                         <Button
                             size="sm"
                             color="secondary"
                             iconLeading={LinkExternal01}
-                            href={stop.scenario.href}
+                            href={inside(at) ?? stop.scenario.href}
                             target="_blank"
                             // The new tab keeps tap-to-fill, which is remembered per tab.
                             rel="opener"
@@ -239,7 +316,7 @@ export default function Page() {
                     </div>
                 </header>
                 <div className={cx("flex min-h-0 flex-1 flex-col", width === "phone" && "px-6 pb-6")}>
-                    <Preview key={stop.scenario.id} stop={stop} width={width} />
+                    <Preview key={stop.scenario.id} stop={stop} width={width} at={at} onAt={(place) => show(stop.scenario.id, asked, place)} />
                 </div>
             </main>
         </div>
