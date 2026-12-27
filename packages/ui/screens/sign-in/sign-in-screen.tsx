@@ -16,6 +16,8 @@ export interface SignInScreenProps {
     showInstallHint?: boolean;
     /** Called when "Continue with Google" is pressed. Without it the screen only shows the loading state. */
     onContinue?: () => void;
+    /** Prototype only: where the scenarios are. Adds a note that sign-in is not connected, with a link to look around without an account. */
+    scenariosHref?: string;
 }
 
 const PROMISES = [
@@ -33,6 +35,7 @@ export const SignInScreen = ({
     attemptedEmail = "sam.personal@example.com",
     showInstallHint = false,
     onContinue,
+    scenariosHref,
 }: SignInScreenProps) => {
     const [state, setState] = useState<SignInState>(initialState);
     const [hintOpen, setHintOpen] = useState(showInstallHint);
@@ -105,6 +108,22 @@ export const SignInScreen = ({
                         </p>
 
                         <p className="text-center text-sm text-quaternary">Have an invite link? Open it to create your account.</p>
+
+                        {scenariosHref && (
+                            <p className="rounded-lg bg-secondary px-3 py-2.5 text-center text-sm text-tertiary ring-1 ring-secondary ring-inset">
+                                <span className="font-semibold text-secondary">Prototype. </span>
+                                Sign-in is not connected yet. To look around without an account,{" "}
+                                {/* "_top": the scenarios menu shows this page in a frame, and the link should leave the frame. */}
+                                <a
+                                    href={scenariosHref}
+                                    target="_top"
+                                    className="rounded-xs font-semibold whitespace-nowrap text-brand-secondary underline outline-focus-ring hover:text-brand-secondary_hover focus-visible:outline-2 focus-visible:outline-offset-2"
+                                >
+                                    see the scenarios
+                                </a>
+                                .
+                            </p>
+                        )}
 
                         {demoNote && (
                             <p role="status" className="rounded-lg bg-secondary px-3 py-2 text-center text-xs text-tertiary ring-1 ring-secondary ring-inset">

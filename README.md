@@ -4,9 +4,11 @@ The inventory app for Meraki Spa's two salons, Lynnfield and Newburyport. Staff 
 
 **[Open the prototype](https://girardjustin1.github.io/meraki-inventory-mgmt/)** · **[Open the Storybook](https://girardjustin1.github.io/meraki-inventory-mgmt/storybook/?path=/docs/start-here-overview--docs)**
 
-[![The Home screen: what to reorder, review and receive today](docs/images/home-desktop.png)](https://girardjustin1.github.io/meraki-inventory-mgmt/)
+[![The Home screen: what to reorder, review and receive today](docs/images/home-desktop.png)](https://girardjustin1.github.io/meraki-inventory-mgmt/home/)
 
 This is a working prototype. You can click through every screen with no account and nothing to install. It runs on Meraki's real catalog and 2026 order history, with sample values where the records hold none. Sign-in, the database and email are built but not connected yet, so nothing you change is saved.
+
+The link opens on a start page: what the prototype is, and a list of scenarios to open one at a time, each seen as the person who would use it. The full app is one click from there.
 
 ## What people do with it
 
@@ -54,6 +56,7 @@ These apply to the owner too.
 
 ### Trying the prototype
 
+- **Scenarios**: the [start page](https://girardjustin1.github.io/meraki-inventory-mgmt/) lists every sample person, what they can and cannot do, and situations to open as them. "The week, in order" walks from the weekly check to the order going out and the delivery being put away. Every stop has its own link.
 - **View as**: there is no sign-in yet. The name at the bottom left of the sidebar switches between the owner, a manager, front desk and a technician. It opens as the owner.
 - **Both salons**: as the owner, switch between Lynnfield and Newburyport in the sidebar. Other roles see their own salon.
 - **Search**: the search icon beside the logo, or Cmd+K, finds products, color codes, orders, flags and pages.

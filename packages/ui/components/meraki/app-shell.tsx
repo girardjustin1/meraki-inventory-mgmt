@@ -40,7 +40,8 @@ import { LocationSwitcher } from "./location-switcher";
 
 /** Every route in the app. Screens link with these so Storybook and the Next.js app stay in step. */
 export const ROUTES = {
-    home: "/",
+    /** The full app's Home. "/" is the front page: the way in while the app is a prototype, the same Home once sign-in is connected. */
+    home: "/home",
     stock: "/stock",
     item: (id: string) => `/items/${id}`,
     collections: "/collections",
