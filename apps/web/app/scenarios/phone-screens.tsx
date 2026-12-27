@@ -19,7 +19,7 @@ import type { CheckStep, CheckView, PickThenStatusProps, Side } from "../../../.
 
 /**
  * The phone screens the scenarios menu opens, by name. They are the explorations from the review
- * rounds (packages/ui/docs/reviews), run live here; when a newer round replaces one, change it in
+ * rounds (packages/ui/docs/reviews), run here; when a newer round replaces one, change it in
  * this file. Each opens on the same sample week every time and keeps nothing, except the way in
  * ("whole" and "door"), which remembers the week in this browser so one job's work reaches the next.
  *

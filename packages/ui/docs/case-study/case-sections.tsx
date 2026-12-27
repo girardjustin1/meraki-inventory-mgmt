@@ -312,7 +312,7 @@ export const NotYet = () => (
         rows={[
             [
                 "Use by the salons",
-                "Staff have tried the prototype on their own phones, and some changes came from what they did. It is not in use at the salons; the walkthrough with the owner is the next step.",
+                "Staff have tried the prototype on their own phones, and some changes came from what they did. It is not in use at the salons. The phone app was shown to the owner on Dec 24, and the rounds since then work through what was asked for.",
             ],
             ["Real accounts and saved data", "Sign-in, the database and email are written and tested, and not connected."],
             ["The scanner on a real phone in the salon", "It works in a desktop browser with a test video. Read rates on small polish bottles are not known."],
@@ -625,7 +625,7 @@ export const Rounds = () => (
             {
                 date: "Dec 24",
                 title: "Check and move",
-                body: "The check from the round before was opened on a phone and read as a wall of buttons. This round quiets the row: one bar of signs (a small container drawn half full, nearly empty and empty, and a dashed one for a thing that cannot be found) in place of four word buttons. Moving a bottle from its back-stock box became a line on the color’s own row, so the screen that did only that is gone and the menu has one entry where it had two. Checking and moving are still two jobs a person can be given.",
+                body: "The check from the round before was opened on a phone and read as a wall of buttons. This round quiets the row: one bar of signs (a small container drawn half full, nearly empty and empty, and a dashed one for a thing that cannot be found) in place of four word buttons. Moving a bottle from its back-stock box became a line on the color’s own row, so the screen that did only that is gone and the menu has one entry where it had two. Checking and moving are still two jobs a person can be given. The latest version splits the check in two steps: pick what is low, then give each pick its sign, move it or say it was refilled, and end on a review, Send and a receipt.",
                 status: "in-review",
                 links: [["Round summary", docs("Reviews/Dec 24 · Check and move/Summary")]],
             },

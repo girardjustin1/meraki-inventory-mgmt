@@ -3,5 +3,5 @@
 /* Tailwind only scans this app by default — also scan the shared design system. */
 @source "../../../packages/ui/components";
 @source "../../../packages/ui/screens";
-/* The phone screens from the review rounds, shown live on /scenarios. */
+/* The phone screens from the review rounds, run on /scenarios. */
 @source "../../../packages/ui/docs/reviews";
